@@ -5,14 +5,14 @@ import { money } from '../game/money.ts'
 type Props = {
   name: string
   player: number
-  open: OpenClue
   rightButton?: RefObject<HTMLButtonElement | null>
   onStep: (step: Step) => void
-}
+} & ({ open: OpenClue } | { bet: number })
 
-export function MarkButtons({ name, player, open, rightButton, onStep }: Props) {
-  const value = clueValue(open)
-  const isDisabled = !canMark(open, player)
+export function MarkButtons(props: Props) {
+  const { name, player, rightButton, onStep } = props
+  const value = 'open' in props ? clueValue(props.open) : props.bet
+  const isDisabled = 'open' in props && !canMark(props.open, player)
   return (
     <>
       <button

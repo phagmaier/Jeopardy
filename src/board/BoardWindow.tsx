@@ -1,6 +1,8 @@
 import { Fragment, useEffect } from 'react'
-import { clueAt, placeholderBoard } from '../clues/placeholderBoard.ts'
-import { CLUE_VALUES, type Game, MIN_BET, type OpenClue, clueValue, isBoardFinished, isPlayed, stateOf } from '../game/game.ts'
+import { Countdown } from '../Countdown.tsx'
+import { Result } from '../Result.tsx'
+import { clueAt, finalClue, placeholderBoard } from '../clues/placeholderBoard.ts'
+import { CLUE_VALUES, type Final, type Game, MIN_BET, type OpenClue, clueValue, isPlayed, stateOf } from '../game/game.ts'
 import { money } from '../game/money.ts'
 import artwork from '../spotlight.svg'
 import type { BoardSession } from '../windows/boardSession.ts'
@@ -38,16 +40,16 @@ export function BoardWindow({ session }: { session: BoardSession }) {
 
 function GameOnBoard({ game }: { game: Game }) {
   const state = stateOf(game)
-  const isFinished = isBoardFinished(state)
+  const { final } = state
   const categories = placeholderBoard[state.board]
   return (
     <main className="board">
       {state.open ? (
         <ClueOnBoard clue={state.open} picker={game.players[state.picker] ?? ''} />
-      ) : isFinished ? (
-        <section className="board-message">
-          <h1>Both boards complete!</h1>
-        </section>
+      ) : final?.phase === 'result' ? (
+        <Result final={final} players={game.players} scores={state.scores} />
+      ) : final ? (
+        <FinalOnBoard final={final} players={game.players} />
       ) : (
         <section className="board-grid" aria-label={`Board ${state.board + 1}`}>
           {categories.map(({ title }) => (
@@ -66,17 +68,51 @@ function GameOnBoard({ game }: { game: Game }) {
       )}
       <ul className="board-scores">
         {game.players.map((name, player) => {
-          const isPicking = !state.open && !isFinished && player === state.picker
+          let label = ''
+          if (!state.open && !final && player === state.picker) label = 'Picks the clue'
+          if (final?.phase === 'category' && final.order.includes(player)) label = 'In the final'
+          if (final?.phase === 'marking' && final.order[0] === player) label = 'Scoring now'
+          if (final?.phase === 'result' && final.winners.includes(player)) label = 'Winner'
           return (
-            <li key={name} className={isPicking ? 'picking' : undefined}>
+            <li key={name} className={label ? 'picking' : undefined}>
               <span>{name}</span>
               <strong>{money(state.scores[player] ?? 0)}</strong>
-              <span className="picker-label">{isPicking && 'Picks the clue'}</span>
+              <span className="picker-label">{label}</span>
             </li>
           )
         })}
       </ul>
     </main>
+  )
+}
+
+function FinalOnBoard({ final, players }: { final: Exclude<Final, { phase: 'result' }>; players: string[] }) {
+  return (
+    <section className="board-clue">
+      {final.phase === 'category' ? (
+        <>
+          <p>Final clue</p>
+          <h1>{finalClue.title}</h1>
+          <p>In the final? Write down a bet from $0 to your score.</p>
+        </>
+      ) : (
+        <>
+          <p>{finalClue.title}</p>
+          <h1>{finalClue.text}</h1>
+          {final.phase === 'writing' ? (
+            <>
+              <p>Write down your answer.</p>
+              <Countdown endsAt={final.endsAt} />
+            </>
+          ) : (
+            <>
+              <p className="board-answer">{finalClue.answer}</p>
+              {final.bet !== null && <p>{players[final.order[0]!]} bets <strong>{money(final.bet)}</strong></p>}
+            </>
+          )}
+        </>
+      )}
+    </section>
   )
 }
 
@@ -96,6 +132,7 @@ function ClueOnBoard({ clue, picker }: { clue: OpenClue; picker: string }) {
     <section className="board-clue">
       <p>{title} {dailyDouble && `· ${picker} bets`} <strong>{money(clueValue(clue))}</strong></p>
       <h1>{text}</h1>
+      {!clue.answerShown && clue.endsAt !== null && <Countdown endsAt={clue.endsAt} />}
       {clue.answerShown && <p className="board-answer">{answer}</p>}
     </section>
   )

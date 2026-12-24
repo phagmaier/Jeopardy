@@ -62,6 +62,26 @@
   overflow-wrap: anywhere;
 }
 .board-clue .board-answer { color: #ffe178; font-weight: 800; }
+.board .countdown {
+  padding: .35em .8em;
+  border-radius: 2em;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: min(3vw, 5.3vh);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.board .result {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 3vh;
+  padding: 2vh 3vw;
+  background: #5634cb;
+  border-radius: 1.5vw;
+  font-size: min(2.4vw, 4.3vh);
+}
+.board .result h1 { color: #ffe178; font-size: min(4.2vw, 7.5vh); text-wrap: balance; }
 .board-scores {
   display: grid;
   grid-template-rows: auto auto auto;

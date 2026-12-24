@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { type Game, type Step, isBoardFinished, setHostPlaying, stateOf, takeStep, undoStep } from './game.ts'
+import { type Game, type Step, setHostPlaying, stateOf, takeStep, undoStep } from './game.ts'
 
 const MAYA = 0
 const ROB = 1
@@ -230,8 +230,94 @@ test('closing the first board opens a fresh doubled board with the same scores a
       game = play([close], game)
     }
   }
-  expect(isBoardFinished(stateOf(game))).toBe(true)
-  expect(stateOf(game).scores).toEqual([0, -36900, 0])
+  expect(stateOf(game)).toMatchObject({
+    scores: [0, -36900, 0],
+    final: { phase: 'result', skipped: true, winners: [MAYA, COUCH] },
+  })
+  expect(takeStep(game, startFinal)).toBe(game)
+})
+
+const startFinal: Step = { type: 'final', startedAt: 1000, isHostPlaying: true }
+const countdown: Step = { type: 'countdown', startedAt: 1000 }
+
+test('the ten-second clock runs only on a visible, unanswered clue and never scores it', () => {
+  const picked = play([open(4, 1)])
+  expect(takeStep(picked, countdown)).toBe(picked)
+  const timed = play([bet(50), countdown], picked)
+  expect(stateOf(timed)).toMatchObject({ scores: [0, 0, 0], open: { endsAt: 11000, answerShown: false } })
+  expect(stateOf(undoStep(timed)).open?.endsAt).toBeNull()
+  const regular = play([open(0, 0), countdown, wrong(ROB)])
+  expect(stateOf(regular)).toMatchObject({ scores: [0, -200, 0], open: { endsAt: 11000, answerShown: false } })
+  expect(takeStep(regular, countdown)).toBe(regular)
+  const answered = play([right(MAYA)], regular)
+  expect(takeStep(answered, countdown)).toBe(answered)
+  expect(stateOf(play([close, open(0, 1)], answered)).open?.endsAt).toBeNull()
+})
+
+function bothBoards() {
+  const game = newGame()
+  for (const doubles of game.dailyDoubles) {
+    for (let category = 0; category < 6; category++) {
+      for (let row = 0; row < 5; row++) {
+        game.steps.push(open(category, row))
+        if (doubles.some(position => position.category === category && position.row === row)) {
+          game.steps.push(bet(100), right(MAYA))
+        } else {
+          game.steps.push(nobody)
+        }
+        game.steps.push(close)
+      }
+    }
+  }
+  return game
+}
+
+describe('final clue', () => {
+  test('only positive scores qualify and undoing a correction restores eligibility', () => {
+    const category = play([correct(ROB, -100)], bothBoards())
+    expect(stateOf(category).final).toEqual({ phase: 'category', order: [MAYA] })
+    const skipped = play([correct(MAYA, -50)], category)
+    expect(stateOf(skipped).final).toEqual({ phase: 'result', skipped: true, winners: [COUCH] })
+    expect(stateOf(undoStep(skipped))).toEqual(stateOf(category))
+    expect(stateOf(undoStep(bothBoards())).open).toMatchObject({ category: 5, row: 4 })
+  })
+
+  test('opening starts thirty seconds, and only showing the answer enables bets', () => {
+    const category = setHostPlaying(bothBoards(), true)
+    expect(takeStep(newGame(), startFinal)).toEqual(newGame())
+    expect(takeStep(category, show)).toBe(category)
+    const writing = play([startFinal], category)
+    expect(stateOf(writing)).toMatchObject({
+      scores: [300, 0, 0],
+      final: { phase: 'writing', endsAt: 31000, isHostPlaying: true },
+    })
+    expect(setHostPlaying(writing, false)).toBe(writing)
+    for (const step of [startFinal, countdown, bet(1), lock(MAYA), right(MAYA), correct(ROB, 100)]) {
+      expect(takeStep(writing, step)).toBe(writing)
+    }
+    const revealed = play([show], writing)
+    expect(stateOf(undoStep(revealed))).toEqual(stateOf(writing))
+    expect(stateOf(play([bet(0), wrong(MAYA)], revealed))).toMatchObject({
+      scores: [300, 0, 0], final: { phase: 'result', skipped: false, winners: [MAYA] },
+    })
+  })
+
+  test('marking follows the original scores even after a lead change, with bets and marks undone separately', () => {
+    const revealed = play([correct(ROB, 250), correct(COUCH, 280), startFinal, show], bothBoards())
+    for (const step of [bet(-1), bet(1.5), bet(251), wrong(ROB), show]) expect(takeStep(revealed, step)).toBe(revealed)
+    const wagered = play([bet(250)], revealed)
+    for (const step of [bet(0), right(MAYA), wrong(COUCH)]) expect(takeStep(wagered, step)).toBe(wagered)
+    const first = play([right(ROB)], wagered)
+    expect(stateOf(first).scores).toEqual([300, 500, 280])
+    expect(stateOf(undoStep(first))).toEqual(stateOf(wagered))
+    expect(stateOf(undoStep(wagered))).toEqual(stateOf(revealed))
+    const tie = play([bet(80), wrong(COUCH), bet(200), right(MAYA)], first)
+    expect(stateOf(tie)).toMatchObject({
+      scores: [500, 500, 200], final: { phase: 'result', skipped: false, winners: [MAYA, ROB] },
+    })
+    expect(takeStep(tie, bet(10))).toBe(tie)
+    expect(stateOf(play([wrong(MAYA)], undoStep(tie))).final).toMatchObject({ winners: [ROB] })
+  })
 })
 
 test('undo goes back through every kind of step to the start', () => {
@@ -252,6 +338,6 @@ test('undo goes back through every kind of step to the start', () => {
     game = undoStep(game)
     expect(stateOf(game)).toEqual(before.pop())
   }
-  expect(stateOf(game)).toEqual({ board: 0, scores: [0, 0, 0], picker: MAYA, played: [], open: null })
+  expect(stateOf(game)).toMatchObject({ board: 0, scores: [0, 0, 0], picker: MAYA, played: [], open: null, final: null })
   expect(undoStep(game)).toEqual(newGame())
 })

@@ -18,6 +18,12 @@ function categories(board: Board): Category[] {
 
 export const placeholderBoard = [categories(0), categories(1)] as const
 
+export const finalClue = {
+  title: 'Final category',
+  text: 'Placeholder final clue',
+  answer: 'Placeholder final answer',
+}
+
 export function clueAt({ board, category, row }: CluePosition & { board: Board }): Clue & { title: string } {
   const column = placeholderBoard[board][category]
   const clue = column?.clues[row]

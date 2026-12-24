@@ -1,6 +1,7 @@
 import { useRef } from 'react'
+import { Countdown } from '../Countdown.tsx'
 import { clueAt } from '../clues/placeholderBoard.ts'
-import { type OpenClue, type Step, canClose, clueValue } from '../game/game.ts'
+import { CLUE_SECONDS, type OpenClue, type Step, canClose, clueValue } from '../game/game.ts'
 import { money } from '../game/money.ts'
 import { LockInControls } from './LockInControls.tsx'
 import { MarkButtons } from './MarkButtons.tsx'
@@ -27,6 +28,15 @@ export function OpenClueControls({ players, open, step, onStep }: Props) {
           {title} <span>{money(clueValue(open))}</span>
         </h1>
         <p className="host-clue-text">{text}</p>
+        {!open.answerShown && (
+          <div className="host-clock">
+            {open.endsAt === null ? (
+              <button onClick={() => onStep({ type: 'countdown', startedAt: Date.now() })}>
+                Start {CLUE_SECONDS}-second countdown
+              </button>
+            ) : <Countdown endsAt={open.endsAt} />}
+          </div>
+        )}
         <div className="answer" role="status">
           {isAnswerHidden ? 'Answer hidden while you play' : (
             <>

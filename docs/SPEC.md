@@ -63,16 +63,16 @@ Whoever is first is decided by the people in the room. A right answer adds the c
 
 ### Final clue
 
-1. The category is shown. Only names with more than $0 take part, and each writes down a bet from $0 to their score.
-2. The host opens the clue and starts the countdown. Players write their answers.
+1. The category is shown. Only names with more than $0 take part, and each writes down a whole-dollar bet from $0 to their score. A score correction here updates who takes part.
+2. Opening the clue starts the 30-second countdown. Players write their answers.
 3. Once all papers are in, the host shows the answer. This is the same whether or not the host is playing, and the host window hides the answer until then if they are.
-4. The host enters each bet and marks it right or wrong, from the lowest score to the highest.
+4. The host records each bet and marks it right or wrong, from the lowest score to the highest going into the final. Equal scores go in setup order. A right answer adds the bet and a wrong one subtracts it. Recording a bet and marking the answer can be undone separately.
 
-The highest score wins, and a tie is a shared win *(delegated)*. If nobody has more than $0, the final clue is skipped.
+The highest score wins, and a tie is a shared win *(delegated)*. If nobody has more than $0, the final clue is skipped and the highest score still wins. Both windows show the result until the host undoes a step or chooses **Set up a new game**.
 
 ### Countdown
 
-The host can start a countdown of 10 seconds on a regular clue or Daily Double, or 30 seconds on the final clue. It appears on the board. When it runs out it says so but changes nothing else, so the host stays in charge.
+The host can start a 10-second countdown while a regular clue or Daily Double is visible and the answer hasn't been shown on the board. The final clue has a 30-second countdown. Both windows show the same countdown, including after a refresh. When it runs out it says so but changes nothing else, so the host stays in charge.
 
 ### Mistakes and interruptions
 

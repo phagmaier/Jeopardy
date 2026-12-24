@@ -4,20 +4,15 @@ Spec: [SPEC.md](SPEC.md)
 
 ## Status
 
-- Next: JEO-004
-- Last done: JEO-003 — Both boards and Daily Doubles. Verified the first-to-second board transition, betting in both host modes, undo and refresh in two Chromium windows at 1280×720.
+- Next: JEO-005
+- Last done: JEO-004 — Finish a game. Played all 60 board clues from setup in both host modes in paired 1280×720 Chromium windows. Verified sole and shared wins, no qualifiers, answer privacy, countdown expiry, refresh and undo. Types and 60 game and saved-game tests passed.
 - Waiting on the user: the board style, which blocks JEO-006
 
 ## M1 — A complete game with placeholder clues
 
-- [ ] JEO-004 — Finish a game
-  - Spec: Final clue, Countdown, Mistakes and interruptions · Depends on: JEO-003
-  - Replace the "Both boards complete!" screens in both windows with the final clue or the result if nobody qualifies.
-  - Done when: a placeholder game can be played from names to winner in both host modes. Tests cover who takes part, bets, ties and nobody being above $0. The countdown never changes a score, and a score correction can be undone.
-
 - [ ] JEO-005 — Load games from the clue bank
   - Spec: Clue bank, Setup · Depends on: JEO-004
-  - Replace `src/clues/placeholderBoard.ts` and record the game number in the saved game.
+  - Replace the boards and final clue in `src/clues/placeholderBoard.ts` and record the game number in the saved game. Include games that skip the final clue when marking finished games as played.
   - Define the file format, including topics, accepted wordings, sources, dates checked and picture credits. Add `pnpm bank` to check every rule a program can check. Show picture clues in both windows. Add the game list, the played marks and the picture credits page.
   - Done when: `pnpm bank` accepts a valid sample and names the file and clue for each kind of broken one. A finished game is marked as played, and the next one is suggested.
 
