@@ -1,36 +1,48 @@
 import { useRef } from 'react'
-import { clueAt } from '../clues/placeholderBoard.ts'
-import { type OpenClue, type Step, clueValue } from '../game/game.ts'
+import type { Clue } from '../bank/format.ts'
+import { CLUE_COUNTDOWN_SECONDS, type Game, type OpenClue, type Step } from '../game/game.ts'
 import { money } from '../game/money.ts'
+import { ClueDetails } from './ClueDetails.tsx'
+import { CountdownControl } from './CountdownControl.tsx'
 import { LockInControls } from './LockInControls.tsx'
 import { MarkControls } from './MarkControls.tsx'
 import { useFocusWhenLost } from './useFocusWhenLost.ts'
 
-type Props = { players: string[]; open: OpenClue; step: number; onStep: (step: Step) => void }
+type Props = {
+  title: string
+  clue: Clue
+  game: Game
+  open: OpenClue
+  stake: number
+  onStep: (step: Step) => void
+  onCountDown: () => void
+}
 
-export function OpenClueControls({ players, open, step, onStep }: Props) {
+export function OpenClueControls({ title, clue, game, open, stake, onStep, onCountDown }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   const nextButton = useRef<HTMLButtonElement>(null)
-  useFocusWhenLost(open.answerShown ? nextButton : heading, step)
-
-  const { title, text, answer } = clueAt(open)
-  const isAnswerHidden = open.isHostPlaying && !open.answerShown
+  useFocusWhenLost(open.answerShown ? nextButton : heading, game.steps.length)
   const Controls = open.isHostPlaying ? LockInControls : MarkControls
 
   return (
     <div className="host-clue">
       <section>
         <h1 ref={heading} tabIndex={-1}>
-          {title}, {money(clueValue(open.row))}
+          {title}, {open.bettor !== null && 'Daily Double for '}
+          {money(stake)}
         </h1>
-        <p className="host-clue-text">{text}</p>
-        <p>
-          Answer: {isAnswerHidden ? 'hidden while you play' : <strong>{answer}</strong>}
-        </p>
-        <p>{open.answerShown ? 'The board shows the answer.' : 'The board doesn’t show the answer yet.'}</p>
+        <ClueDetails
+          clue={clue}
+          gameNumber={game.gameNumber}
+          isAnswerHidden={open.isHostPlaying && !open.answerShown}
+          answerShown={open.answerShown}
+        />
       </section>
       <section>
-        <Controls players={players} open={open} nextButton={nextButton} onStep={onStep} />
+        <Controls players={game.players} open={open} stake={stake} nextButton={nextButton} onStep={onStep} />
+        {!open.answerShown && (
+          <CountdownControl countdown={game.countdown} seconds={CLUE_COUNTDOWN_SECONDS} onStart={onCountDown} />
+        )}
       </section>
     </div>
   )

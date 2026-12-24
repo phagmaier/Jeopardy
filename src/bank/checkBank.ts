@@ -1,4 +1,4 @@
-import { CATEGORY_COUNT, CLUE_VALUES } from '../game/game.ts'
+import { CATEGORY_COUNT, ROW_COUNT } from '../game/game.ts'
 import { FINAL_CLUE_PLACE, boardPlace, categoryPlace, cluePlace } from './cluePlace.ts'
 import {
   type Clue,
@@ -92,6 +92,7 @@ function checkPicture(value: unknown, report: Report): Picture | null {
   if (picture.license && !FREE_LICENSE.test(picture.license)) {
     report('the picture’s license has to be Public domain, CC0, CC BY or CC BY-SA, with the version for the last two')
   }
+  if (value.changes !== undefined && !isFilled(value.changes)) report('the picture’s changes are blank')
   if (picture.source && !isWebLink(picture.source)) report('the picture’s source isn’t an https link')
   return picture
 }
@@ -159,11 +160,11 @@ function checkGame({ folder, game, pictures }: BankFolder, today: string, proble
       return []
     }
     const list = Array.isArray(category.clues) ? category.clues : []
-    if (list.length !== CLUE_VALUES.length) {
-      reportAt(place)(`there are ${list.length} clues instead of ${CLUE_VALUES.length}`)
+    if (list.length !== ROW_COUNT) {
+      reportAt(place)(`there are ${list.length} clues instead of ${ROW_COUNT}`)
     }
     const ownClues = list
-      .slice(0, CLUE_VALUES.length)
+      .slice(0, ROW_COUNT)
       .flatMap((clue, row) => checkPlacedClue(clue, cluePlace(board, position, row)))
     checkTitle(category.title, place, ownClues)
     if (ownClues.filter(({ clue }) => clue.picture).length > 1) reportAt(place)('there is more than one picture clue')

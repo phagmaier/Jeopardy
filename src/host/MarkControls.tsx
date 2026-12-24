@@ -5,11 +5,12 @@ import { MarkButtons } from './MarkButtons.tsx'
 type Props = {
   players: string[]
   open: OpenClue
+  stake: number
   nextButton: RefObject<HTMLButtonElement | null>
   onStep: (step: Step) => void
 }
 
-export function MarkControls({ players, open, nextButton, onStep }: Props) {
+export function MarkControls({ players, open, stake, nextButton, onStep }: Props) {
   const outcome = (player: number) => {
     if (open.winner === player) return 'Right'
     if (open.missed.includes(player)) return 'Wrong'
@@ -18,19 +19,23 @@ export function MarkControls({ players, open, nextButton, onStep }: Props) {
 
   return (
     <>
-      {players.map((name, player) => (
-        <div key={name} className="host-player">
-          <span>{name}</span>
-          <span>{outcome(player)}</span>
-          <MarkButtons name={name} player={player} open={open} onStep={onStep} />
-        </div>
-      ))}
+      {players.map((name, player) =>
+        open.bettor === null || open.bettor === player ? (
+          <div key={name} className="host-player">
+            <span>{name}</span>
+            <span>{outcome(player)}</span>
+            <MarkButtons name={name} player={player} open={open} stake={stake} onStep={onStep} />
+          </div>
+        ) : null,
+      )}
       {open.answerShown ? (
-        <button ref={nextButton} onClick={() => onStep({ type: 'close' })}>
+        <button ref={nextButton} className="primary" onClick={() => onStep({ type: 'close' })}>
           Back to the board
         </button>
       ) : (
-        <button onClick={() => onStep({ type: 'nobody' })}>Nobody got it, show the answer</button>
+        open.bettor === null && (
+          <button onClick={() => onStep({ type: 'nobody' })}>Nobody got it, show the answer</button>
+        )
       )}
     </>
   )

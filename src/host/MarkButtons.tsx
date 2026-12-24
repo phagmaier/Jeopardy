@@ -1,34 +1,36 @@
 import type { RefObject } from 'react'
-import { type OpenClue, type Step, canMark, clueValue } from '../game/game.ts'
+import { type OpenClue, type Step, canMark } from '../game/game.ts'
 import { money } from '../game/money.ts'
 
 type Props = {
   name: string
   player: number
   open: OpenClue
+  stake: number
   rightButton?: RefObject<HTMLButtonElement | null>
   onStep: (step: Step) => void
 }
 
-export function MarkButtons({ name, player, open, rightButton, onStep }: Props) {
-  const value = clueValue(open.row)
+export function MarkButtons({ name, player, open, stake, rightButton, onStep }: Props) {
   const isDisabled = !canMark(open, player)
   return (
     <>
       <button
         ref={rightButton}
-        aria-label={`${name} is right, add ${money(value)}`}
+        className="right"
+        aria-label={`${name} is right, add ${money(stake)}`}
         disabled={isDisabled}
         onClick={() => onStep({ type: 'right', player })}
       >
-        Right +{money(value)}
+        Right +{money(stake)}
       </button>
       <button
-        aria-label={`${name} is wrong, subtract ${money(value)}`}
+        className="wrong"
+        aria-label={`${name} is wrong, subtract ${money(stake)}`}
         disabled={isDisabled}
         onClick={() => onStep({ type: 'wrong', player })}
       >
-        Wrong {money(-value)}
+        Wrong {money(-stake)}
       </button>
     </>
   )

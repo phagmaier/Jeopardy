@@ -1,10 +1,15 @@
 import { type FormEvent, useState } from 'react'
+import { gameNumbers } from '../bank/bank.ts'
+import { suggestedGame } from '../bank/playedGames.ts'
 import { type Game, MAX_PLAYERS, MIN_PLAYERS } from '../game/game.ts'
 import { MAX_NAME_LENGTH, createGame } from '../game/setup.ts'
 
-export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
+type Props = { playedGames: number[]; onStart: (game: Game) => void }
+
+export function SetupForm({ playedGames, onStart }: Props) {
   const [entries, setEntries] = useState(() => Array.from({ length: MAX_PLAYERS }, () => ''))
   const [starter, setStarter] = useState(0)
+  const [gameNumber, setGameNumber] = useState(() => suggestedGame(gameNumbers, playedGames) ?? 1)
   const [problem, setProblem] = useState<string | null>(null)
 
   const rename = (entry: number, name: string) =>
@@ -12,9 +17,10 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
 
   const start = (event: FormEvent) => {
     event.preventDefault()
-    const result = createGame(entries, starter)
-    if ('game' in result) onStart(result.game)
-    else setProblem(result.problem)
+    const result = createGame(entries, starter, gameNumber)
+    if ('problem' in result) return setProblem(result.problem)
+    const isReplay = playedGames.includes(gameNumber)
+    if (!isReplay || confirm(`Game ${gameNumber} has been played before. Play it again?`)) onStart(result.game)
   }
 
   return (
@@ -47,8 +53,19 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
             </label>
           </div>
         ))}
+        <label className="setup-game">
+          Game
+          <select value={gameNumber} onChange={event => setGameNumber(Number(event.target.value))}>
+            {gameNumbers.map(number => (
+              <option key={number} value={number}>
+                Game {number}
+                {playedGames.includes(number) && ' (played)'}
+              </option>
+            ))}
+          </select>
+        </label>
         {problem && <p role="alert">{problem}</p>}
-        <button type="submit">Start game</button>
+        <button type="submit" className="primary">Start game</button>
       </form>
     </main>
   )

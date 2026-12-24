@@ -7,11 +7,12 @@ const PLACES = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth']
 type Props = {
   players: string[]
   open: OpenClue
+  stake: number
   nextButton: RefObject<HTMLButtonElement | null>
   onStep: (step: Step) => void
 }
 
-export function LockInControls({ players, open, nextButton, onStep }: Props) {
+export function LockInControls({ players, open, stake, nextButton, onStep }: Props) {
   const next = nextToMark(open)
   const outcome = (player: number) => {
     if (open.winner === player) return ', right'
@@ -23,7 +24,8 @@ export function LockInControls({ players, open, nextButton, onStep }: Props) {
   return (
     <>
       {players.map((name, player) => {
-        const place = PLACES[open.locked.indexOf(player)]
+        if (open.bettor !== null && open.bettor !== player) return null
+        const place = open.bettor === null ? PLACES[open.locked.indexOf(player)] : undefined
         return (
           <div key={name} className="host-player locking">
             <span className="host-player-name">
@@ -35,7 +37,7 @@ export function LockInControls({ players, open, nextButton, onStep }: Props) {
                 </small>
               )}
             </span>
-            {!open.answerShown && (
+            {!open.answerShown && open.bettor === null && (
               <button
                 aria-label={`Lock in ${name}’s answer`}
                 disabled={!canLockIn(open, player)}
@@ -45,7 +47,14 @@ export function LockInControls({ players, open, nextButton, onStep }: Props) {
               </button>
             )}
             {player === next && (
-              <MarkButtons name={name} player={player} open={open} rightButton={nextButton} onStep={onStep} />
+              <MarkButtons
+                name={name}
+                player={player}
+                open={open}
+                stake={stake}
+                rightButton={nextButton}
+                onStep={onStep}
+              />
             )}
           </div>
         )
@@ -53,13 +62,14 @@ export function LockInControls({ players, open, nextButton, onStep }: Props) {
       {open.answerShown ? (
         <button
           ref={next === undefined ? nextButton : undefined}
+          className="primary"
           disabled={!canClose(open)}
           onClick={() => onStep({ type: 'close' })}
         >
           Back to the board
         </button>
       ) : (
-        <button onClick={() => onStep({ type: 'show' })}>Show the answer</button>
+        <button className="primary" onClick={() => onStep({ type: 'show' })}>Show the answer</button>
       )}
     </>
   )

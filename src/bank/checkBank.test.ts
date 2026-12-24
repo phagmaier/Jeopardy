@@ -116,6 +116,7 @@ describe('a broken picture is reported at its clue', () => {
   test.each<[string, Partial<Picture>, string]>([
     ['no author', { author: '' }, 'the picture has no author'],
     ['a non-commercial license', { license: 'CC BY-NC 4.0' }, LICENSE_PROBLEM],
+    ['blank changes', { changes: ' ' }, 'the picture’s changes are blank'],
     ['a license without a version', { license: 'CC BY' }, LICENSE_PROBLEM],
     ['a broken source', { source: 'Commons' }, 'the picture’s source isn’t an https link'],
     ['its answer in the description', { description: 'Reply xcbbc' }, 'the picture’s description contains the answer'],

@@ -1,7 +1,10 @@
-import { type Game, stateOf } from '../game/game.ts'
+import { useState } from 'react'
+import { loadPlayedGames } from '../bank/playedGames.ts'
+import { type Game, isClueOpen, stateOf } from '../game/game.ts'
 import type { HostSession, RunningHost } from '../windows/hostSession.ts'
 import { useObservable } from '../windows/observable.ts'
 import { GameControls } from './GameControls.tsx'
+import { PictureCredits } from './PictureCredits.tsx'
 import { SetupForm } from './SetupForm.tsx'
 
 const openBoardWindow = () => window.open('?board', 'trivia-night-board', 'popup,width=1280,height=720')
@@ -34,7 +37,7 @@ function RunningHostWindow({ session, view }: { session: HostSession; view: Runn
         </button>
         <span role="status">{isBoardConnected ? 'Board window is connected' : 'Board window is not open'}</span>
         {game && <HostPlayingOption game={game} onChoose={session.chooseHostPlaying} />}
-        {game && <button onClick={abandon}>Abandon game</button>}
+        {game && !stateOf(game).isFinished && <button onClick={abandon}>Abandon game</button>}
       </header>
       {!canSave && (
         <p role="alert" className="host-warning">
@@ -46,19 +49,34 @@ function RunningHostWindow({ session, view }: { session: HostSession; view: Runn
           There’s an unfinished game here that this version can’t read. Starting a new game replaces it.
         </p>
       )}
-      {game ? <GameControls game={game} session={session} /> : <SetupForm onStart={session.start} />}
+      {game ? <GameControls game={game} session={session} /> : <SetupScreen onStart={session.start} />}
     </div>
   )
 }
 
+function SetupScreen({ onStart }: { onStart: (game: Game) => void }) {
+  const [playedGames] = useState(loadPlayedGames)
+  const [isShowingCredits, setShowingCredits] = useState(false)
+  return (
+    <>
+      {isShowingCredits && <PictureCredits playedGames={playedGames} onClose={() => setShowingCredits(false)} />}
+      <div hidden={isShowingCredits}>
+        <SetupForm playedGames={playedGames} onStart={onStart} />
+        <button onClick={() => setShowingCredits(true)}>Picture credits</button>
+      </div>
+    </>
+  )
+}
+
 function HostPlayingOption({ game, onChoose }: { game: Game; onChoose: (isHostPlaying: boolean) => void }) {
-  const { open } = stateOf(game)
+  const state = stateOf(game)
+  const opened = state.open ?? (state.final?.isOpen ? state.final : null)
   return (
     <label>
       <input
         type="checkbox"
-        checked={open ? open.isHostPlaying : game.isHostPlaying}
-        disabled={open !== null}
+        checked={opened ? opened.isHostPlaying : game.isHostPlaying}
+        disabled={isClueOpen(state)}
         onChange={event => onChoose(event.target.checked)}
       />
       Host is playing too

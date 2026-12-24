@@ -42,6 +42,7 @@ export function PictureCredits({ playedGames, onClose }: Props) {
                   <strong>{sentenceCase(place)}</strong>
                   <span>
                     {picture.author}, {picture.license}
+                    {picture.changes && ` (${picture.changes})`}
                   </span>
                   <a href={picture.source} target="_blank" rel="noreferrer">
                     Source<span className="visually-hidden"> of the picture at {place}</span>

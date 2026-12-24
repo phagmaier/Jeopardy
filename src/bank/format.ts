@@ -21,6 +21,7 @@ export type Picture = {
   author: string
   license: string
   source: string
+  changes?: string
 }
 
 export type Clue = {
