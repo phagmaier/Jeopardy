@@ -16,7 +16,9 @@ Required in the first version:
 - An option for the host to play too.
 - A bank of 10 games (610 clues) written before play, with sources checked and some pictures.
 
-Out of scope: phones or hardware as buzzers, online play, solo play or computer opponents, a clue editor, clues generated during play, audio or video clues, sound effects, accounts, and hosting on the web.
+Out of scope: solo play or computer opponents, a clue editor, clues generated during play, audio or video clues, sound effects, and accounts.
+
+Planned for later: playing from separate devices, with buzzers and web hosting. See [Online play](#online-play).
 
 ## Behavior
 
@@ -126,7 +128,7 @@ Only public domain or freely licensed pictures. Each is stored with the game, is
 
 | Decision | Reason |
 | --- | --- |
-| Shared screen with a host; the room decides who was first | Simplest to run, with no server, phones or hardware |
+| In the local game, a shared screen with a host; the room decides who was first | Simplest to run, with no server, phones or hardware |
 | Two windows on one laptop | The host needs the answer so others can steal |
 | When the host plays, answers are locked in before the answer is shown | Keeps stealing possible without anyone seeing the answer early |
 | Prewritten, checked clues | Free, works offline, and nobody sees unchecked facts |
@@ -156,6 +158,99 @@ Only the host window saves. It sends the whole saved game to the board window af
 - Undoing every step returns all scores to $0 with the full board available.
 - An automated check confirms that every game in the bank meets the structure, size, source and picture rules.
 
+## Online play
+
+**Planned, not built.** The user asked for people to join from their own devices, connect to the game and buzz in. They haven't reviewed the details below, so every other choice in this section is *(delegated)*. Everything above still describes the local game, which stays as it is.
+
+### Goal
+
+Players open a link on a phone, tablet or laptop, join a game with a short code, see the board and buzz in. It works for people in the same room and for people on a call. Players still talk to each other in the room or on the call: the game doesn't carry voice or video.
+
+### Scope
+
+Required: joining by code or link, a buzzer, the board on every device, bets and final answers from devices, rejoining after a dropped connection, and free hosting.
+
+Out of scope: accounts, voice or video, public matchmaking, a game without a host, typed answers to regular clues, scoring by computer, chat, and more than six names.
+
+The local game must keep working with `pnpm start` and no internet connection, at the same address and with the same saved data.
+
+### Screens
+
+| Screen | Who has it | What it can do |
+| --- | --- | --- |
+| Host | One device, normally the laptop | Everything the host window does now, plus opening buzzers and managing who has joined |
+| Player | Each person who joined | Shows the board, clue, scores and whose turn it is, with a large buzzer and forms for the player's own bets and final answer |
+| Board | Any number, such as the TV | The current board window, joined by code. Takes no input |
+
+### Starting and joining
+
+1. The host enters the host password, picks a game, and gets a room with a five-character code, a link and a QR code. Codes leave out characters that are easily confused.
+2. A player opens the link or enters the code, then types a name or picks one the host has already entered. Several devices can share a name, for a team. The limits on names stay the same.
+3. The host sees who is connected, can add a name that has no device, rename or remove one, and picks who starts. Names are fixed once the game starts.
+4. After the start, a device can join only under an existing name. The host has to approve it if that name already has a device.
+
+Without the host password nobody can create a room, because whoever hosts can see the answers.
+
+### Buzzing in
+
+1. The host picks the clue the player asks for. It appears on every screen with the buzzers closed.
+2. The host reads it aloud and opens the buzzers. A press before that does nothing and has no penalty.
+3. The first press to reach the server wins. Every screen shows that name, and the other buzzers close.
+4. The host marks the answer. A right answer ends the clue. After a wrong one, the buzzers open again for the names that haven't answered.
+
+**When the host is playing,** each buzz locks that name in, in the order received, and the buzzers stay open until the host shows the answer. The host buzzes from the host window. Marking then works as it does now.
+
+A name without a device still plays: the host marks it or locks it in by hand, as in the local game. Only the picker answers a Daily Double, so its buzzers stay closed.
+
+### Bets and the final clue
+
+- The picker enters a Daily Double bet on their own device, within the same limits. The host can enter it for them.
+- For the final clue, players enter a bet before the clue opens, and an answer before the countdown ends. An unfinished answer is kept as typed when time runs out. Nobody else, including the host, sees a bet or an answer until that name is marked.
+- A name without a device uses paper, as in the local game.
+
+### Privacy
+
+A screen is sent only what it may show, and the server decides that, never the page:
+
+- Clue text and pictures are sent once the clue is visible. A Daily Double's position and clue are not sent early to any screen, including the host's.
+- Answers go to the host screen as soon as the host may see them, and to other screens when revealed. When the host is playing, the host's device doesn't receive the answer before it is shown.
+- The clue bank, its pictures and its source links are never part of the files the public site serves.
+- A device can act only for its own name, and only the host's device can run the game. The server checks every action against the rules.
+
+### Dropped connections
+
+- A device that refreshes or loses its connection rejoins under the same name and gets the current state. It shows clearly that it is disconnected, and its buzzer is off until it is back.
+- If the host's device drops, the game waits. The same browser gets control back by reopening the link, and another device can take over with the host password.
+- Undo covers every step, as in the local game. Undoing the winning buzz opens the buzzers again.
+- A room is deleted 24 hours after anyone last used it.
+- Games played online are marked as played in the host's browser, separately from local ones.
+
+### Public site
+
+The picture licenses require credit wherever the pictures are published. Once a clue's answer is revealed, its picture shows the author and license with a link to the source. A credit isn't shown earlier, because it can reveal the answer.
+
+### Decisions
+
+| Decision | Reason |
+| --- | --- |
+| The local two-window game stays | It works offline and doesn't depend on a service |
+| One Cloudflare Worker serves the site and the connections, with one Durable Object for each room | Free for this size, and each room gets one place that decides the order of buzzes |
+| The server runs the same rules as the local game, from `src/game/game.ts` | One set of rules. It has no browser dependencies |
+| The server's arrival order decides who was first | Times reported by devices can be faked. A slow connection is a small disadvantage |
+| The host opens the buzzers | Everyone gets to hear the clue, and guests on slow connections don't lose out while it loads |
+
+### Acceptance
+
+- A host and three phones, one of them on mobile data, play a whole game from joining to the winner, with and without the host playing.
+- When two devices buzz close together, every screen names the same winner.
+- After a wrong answer, that name can't buzz again on the clue and the others can.
+- An automated check reads everything sent to each kind of screen during a full game and finds no answer, unopened clue, Daily Double position, or other player's bet or final answer before it may be seen.
+- The files served by the public site contain no clue or answer.
+- A player's device can't mark answers, change a score, or act for another name, even by sending messages directly.
+- Refreshing any device in the middle of a clue brings back the same screen, and a dropped host doesn't lose the game.
+- `pnpm start` still runs the local game with no internet connection and finds its earlier saved game.
+
 ## Open questions
 
+- **Online play:** the user hasn't confirmed the delegated choices. The ones most worth showing them are the host opening the buzzers, arrival order deciding who was first, and the host password. None blocks starting.
 - **Name:** "Trivia night" is a placeholder. Doesn't block anything.

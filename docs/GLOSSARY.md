@@ -28,6 +28,14 @@ One entry on the scoreboard, either a person or a team.
 
 To record that a name has answered, before anyone knows whether it was right. Only happens when the host is playing.
 
+## Buzz
+
+In online play, a press that claims the chance to answer. When the host isn't playing, the first buzz wins. When the host is playing, each buzz is a lock-in.
+
+## Room
+
+One online session of a game, joined with a code. Not the physical room people sit in, which is what "the room decides" means for the local game.
+
 ## Game
 
 One numbered set of 61 clues in the bank. Playing it doesn't change it.
