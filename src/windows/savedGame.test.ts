@@ -25,6 +25,7 @@ test('games already saved on the laptop stay readable', () => {
   const restored = parseGame(saved)
   expect(restored?.isHostPlaying).toBe(false)
   expect(restored?.gameNumber).toBe(1)
+  expect(restored?.dailyDoubles.map(({ length }) => length)).toEqual([0, 2])
   expect(restored && stateOf(restored)).toMatchObject({
     scores: [100, 400],
     picker: 1,
@@ -39,7 +40,8 @@ test.each([
   ['another version', JSON.stringify({ ...game, version: 2 })],
   ['a missing starter', JSON.stringify({ ...game, starter: 2 })],
   ['a broken countdown', JSON.stringify({ ...game, countdown: {} })],
-  ['broken Daily Doubles', JSON.stringify({ ...game, dailyDoubles: null })],
+  ['broken Daily Doubles', JSON.stringify({ ...game, dailyDoubles: null, steps: [] })],
+  ['a starter saved as text', JSON.stringify({ ...game, starter: '1' })],
   ['steps that break the rules', JSON.stringify({ ...game, steps: [{ type: 'close' }] })],
 ])('%s is not restored', (_, text) => {
   expect(parseGame(text)).toBeNull()

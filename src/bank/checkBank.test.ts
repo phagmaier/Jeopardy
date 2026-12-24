@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { type BankFolder, checkBank, describeProblem } from './checkBank.ts'
+import { type BankFolder, checkBank, describeProblem, findDoubts } from './checkBank.ts'
 import type { BankGame, Category, Clue, Picture, Topic } from './format.ts'
 
 const TODAY = '2026-12-23'
@@ -42,11 +42,11 @@ function sampleFolder(number = 1) {
     ) as [Category[], Category[]],
     final: { topic: 'geography', title: `Last ${letters(number)}`, clue: sampleClue(`z${letters(number)}`) },
   }
-  const files = ['one.jpg', 'two.png', 'three.webp']
+  const files = ['board-1-category-1.jpg', 'board-1-category-2.png', 'board-1-category-3.webp']
   files.forEach((file, position) => {
     clueIn(game, 0, position, 1).picture = samplePicture(file)
   })
-  return { folder: `game-0${number}`, game, pictures: files.map(name => ({ name, bytes: 1000 })) }
+  return { folder: `game-0${number}`, game, pictures: files.map(name => ({ name, bytes: 1000, isImage: true })) }
 }
 
 const categoryIn = (game: BankGame, board: number, position: number) => game.boards[board]![position]!
@@ -124,6 +124,16 @@ describe('a broken picture is reported at its clue', () => {
     expect(changePicture(changes)).toEqual([`${PICTURE_CLUE}: ${message}`])
   })
 
+  test('a file name that isn’t its place', () => {
+    const renamed = problemsAfter(({ game, pictures }) => {
+      clueIn(game, 0, 0, 1).picture!.file = 'reply.jpg'
+      pictures[0]!.name = 'reply.jpg'
+    })
+    expect(renamed).toEqual([
+      `${PICTURE_CLUE}: the picture’s file has to be named after its place, such as board-1-category-3.jpg`,
+    ])
+  })
+
   test('a missing file', () => {
     expect(problemsAfter(({ pictures }) => void pictures.shift())).toEqual([
       `${PICTURE_CLUE}: the picture file doesn’t exist`,
@@ -196,20 +206,30 @@ describe('a broken game is reported', () => {
     [
       'two pictures in a category',
       ({ game, pictures }) => {
-        clueIn(game, 0, 0, 2).picture = samplePicture('four.jpg')
-        pictures.push({ name: 'four.jpg', bytes: 1000 })
+        clueIn(game, 0, 0, 2).picture = samplePicture('board-1-category-4.jpg')
+        pictures.push({ name: 'board-1-category-4.jpg', bytes: 1000, isImage: true })
       },
       [`${GAME}, board 1, category 1: there is more than one picture clue`],
     ],
     [
       'an unused file',
-      ({ pictures }) => void pictures.push({ name: 'notes.txt', bytes: 10 }),
+      ({ pictures }) => void pictures.push({ name: 'notes.txt', bytes: 10, isImage: true }),
       ['bank/game-01/notes.txt: no clue uses this file'],
     ],
     [
       'an empty picture',
       ({ pictures }) => void (pictures[0]!.bytes = 0),
-      ['bank/game-01/one.jpg: the picture is empty'],
+      ['bank/game-01/board-1-category-1.jpg: the picture is empty'],
+    ],
+    [
+      'a file that isn’t a picture',
+      ({ pictures }) => void (pictures[0]!.isImage = false),
+      ['bank/game-01/board-1-category-1.jpg: the file isn’t the kind of picture its name says'],
+    ],
+    [
+      'a picture over 1 MB',
+      ({ pictures }) => void (pictures[0]!.bytes = 1_000_001),
+      ['bank/game-01/board-1-category-1.jpg: the picture is over 1 MB'],
     ],
   ])('%s', (_, breakIt, expected) => {
     expect(problemsAfter(breakIt)).toEqual(expected)
@@ -271,5 +291,28 @@ describe('repeats and giveaways', () => {
     ['a very short title', 'It', 'It is a city'],
   ])('%s doesn’t give an answer away', (_, answer, text) => {
     expect(withAnswer(answer, game => void (clueIn(game, 1, 2, 1).text = text))).toEqual([])
+  })
+})
+
+describe('doubts for a person to judge', () => {
+  const doubtsAfter = (one: Partial<Clue>, other: Partial<Clue>) => {
+    const sample = sampleFolder()
+    Object.assign(clueIn(sample.game, 0, 0, 0), one)
+    Object.assign(clueIn(sample.game, 1, 2, 1), other)
+    expect(problemsIn([sample])).toEqual([])
+    return findDoubts([sample], TODAY).map(describeProblem)
+  }
+  const team = { answer: 'Springfield Otters', accept: ['Otters'] }
+
+  test('a short name in another clue', () => {
+    expect(doubtsAfter(team, { text: 'The Otters play here' })).toEqual([
+      `${CLUE}: the clue text may give away the answer at board 1, category 1, $200`,
+    ])
+  })
+
+  test('a wording accepted for two answers', () => {
+    expect(doubtsAfter(team, { answer: 'Shelbyville Otters', accept: ['Otters'] })).toEqual([
+      `${CLUE}: an accepted wording also fits ${GAME}, board 1, category 1, $200`,
+    ])
   })
 })

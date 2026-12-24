@@ -117,8 +117,8 @@ button:disabled {
 .host-totals ul {
   display: flex;
   flex-wrap: wrap;
+  flex: 1;
   gap: 0.25rem 1.5rem;
-  width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -164,7 +164,7 @@ button:disabled {
 .host-picture {
   display: block;
   max-width: 100%;
-  max-height: 190px;
+  max-height: 170px;
   margin-bottom: 1rem;
 }
 

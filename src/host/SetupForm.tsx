@@ -9,7 +9,7 @@ type Props = { playedGames: number[]; onStart: (game: Game) => void }
 export function SetupForm({ playedGames, onStart }: Props) {
   const [entries, setEntries] = useState(() => Array.from({ length: MAX_PLAYERS }, () => ''))
   const [starter, setStarter] = useState(0)
-  const [gameNumber, setGameNumber] = useState(() => suggestedGame(gameNumbers, playedGames) ?? 1)
+  const [gameNumber, setGameNumber] = useState(() => suggestedGame(gameNumbers, playedGames))
   const [problem, setProblem] = useState<string | null>(null)
 
   const rename = (entry: number, name: string) =>
@@ -17,6 +17,7 @@ export function SetupForm({ playedGames, onStart }: Props) {
 
   const start = (event: FormEvent) => {
     event.preventDefault()
+    if (gameNumber === undefined) return setProblem('There are no games in the clue bank yet.')
     const result = createGame(entries, starter, gameNumber)
     if ('problem' in result) return setProblem(result.problem)
     const isReplay = playedGames.includes(gameNumber)

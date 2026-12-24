@@ -81,7 +81,7 @@ export function createHostSession() {
       if (data.type === 'board-opened') sendGame()
     }
     const { game, isUnreadable } = loadGame()
-    view.set({ status: 'running', game, isBoardConnected: false, canSave: true, hasUnreadableSave: isUnreadable })
+    view.set({ status: 'running', game, isBoardConnected: false, canSave: !game || saveGame(game), hasUnreadableSave: isUnreadable })
     sendGame()
     send({ type: 'is-board-there' })
     setInterval(() => {

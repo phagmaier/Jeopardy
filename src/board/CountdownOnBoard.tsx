@@ -1,24 +1,11 @@
-import { useEffect, useState } from 'react'
 import type { Countdown } from '../game/game.ts'
-
-const TICK_MS = 100
+import { useSecondsLeft } from '../windows/useSecondsLeft.ts'
 
 export function CountdownOnBoard({ countdown }: { countdown: Countdown | undefined }) {
-  const [now, setNow] = useState(Date.now)
-  const endsAt = countdown?.endsAt
+  return countdown ? <TimeLeft countdown={countdown} /> : null
+}
 
-  useEffect(() => {
-    if (endsAt === undefined) return
-    const tick = () => {
-      setNow(Date.now())
-      if (Date.now() >= endsAt) clearInterval(timer)
-    }
-    const timer = setInterval(tick, TICK_MS)
-    tick()
-    return () => clearInterval(timer)
-  }, [endsAt])
-
-  if (!countdown) return null
-  const left = Math.min(countdown.seconds, Math.ceil((countdown.endsAt - now) / 1000))
-  return <p className="board-countdown">{left > 0 ? `${left} seconds` : 'Time’s up'}</p>
+function TimeLeft({ countdown }: { countdown: Countdown }) {
+  const seconds = useSecondsLeft(countdown)
+  return <p className="board-countdown">{seconds > 0 ? `${seconds} seconds` : 'Time’s up'}</p>
 }

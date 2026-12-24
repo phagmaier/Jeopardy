@@ -12,7 +12,7 @@ import {
 } from './format.ts'
 import { comparable, givesAwayAnotherAnswer, givesAwayOwnAnswer, otherNames } from './wording.ts'
 
-export type PictureFile = { name: string; bytes: number }
+export type PictureFile = { name: string; bytes: number; isImage: boolean }
 export type BankFolder = { folder: string; game: unknown; pictures: PictureFile[] }
 export type Problem = { file: string; place?: string; message: string }
 
@@ -20,7 +20,7 @@ const BOARD_COUNT = 2
 const MIN_PICTURES = 3
 const MAX_PICTURES = 5
 const MAX_PICTURE_BYTES = 1_000_000
-const PICTURE_NAME = /^[\w-]+\.(jpg|jpeg|png|webp)$/
+const PICTURE_NAME = /^(board-[12]-category-[1-6]|final-clue)\.(jpg|jpeg|png|webp)$/
 const FREE_LICENSE = /^(public domain|cc0( 1\.0)?|cc by(-sa)? \d\.\d( [a-z]{2,4})?)$/i
 
 const SPORTS: Topic[] = ['NBA', 'college basketball', 'college football', 'NFL']
@@ -87,7 +87,7 @@ function checkPicture(value: unknown, report: Report): Picture | null {
   }
   if (missing.length > 0) report(`the picture has no ${missing.join(', ')}`)
   if (picture.file && !PICTURE_NAME.test(picture.file)) {
-    report('the picture’s file has to be a plain .jpg, .jpeg, .png or .webp name')
+    report('the picture’s file has to be named after its place, such as board-1-category-3.jpg')
   }
   if (picture.license && !FREE_LICENSE.test(picture.license)) {
     report('the picture’s license has to be Public domain, CC0, CC BY or CC BY-SA, with the version for the last two')
@@ -222,10 +222,11 @@ function checkPictureFiles(
     if (!pictures.some(picture => picture.name === name)) reportAt(place)('the picture file doesn’t exist')
     if (listed.findIndex(other => other.name === name) < index) reportAt(place)('the picture is already used')
   })
-  pictures.forEach(({ name, bytes }) => {
+  pictures.forEach(({ name, bytes, isImage }) => {
     const file = `bank/${folder}/${name}`
     if (!listed.some(picture => picture.name === name)) problems.push({ file, message: 'no clue uses this file' })
     if (bytes === 0) problems.push({ file, message: 'the picture is empty' })
+    else if (!isImage) problems.push({ file, message: 'the file isn’t the kind of picture its name says' })
     if (bytes > MAX_PICTURE_BYTES) problems.push({ file, message: 'the picture is over 1 MB' })
   })
 }
@@ -243,9 +244,6 @@ function checkGiveaways({ titles, clues }: CheckedGame, problems: Problem[]) {
     if (isGivenAway(clue.text)) problems.push({ file, place, message: 'the clue text contains its own answer' })
     if (clue.picture && isGivenAway(clue.picture.description)) {
       problems.push({ file, place, message: 'the picture’s description contains the answer' })
-    }
-    if (clue.picture && isGivenAway(clue.picture.file.replaceAll('_', ' '))) {
-      problems.push({ file, place, message: 'the picture’s file name contains the answer' })
     }
     clues
       .filter(other => other !== own)
@@ -301,6 +299,29 @@ export function checkBank(folders: BankFolder[], today: string): Problem[] {
   games.forEach(game => checkGiveaways(game, problems))
   checkRepeats(games, problems)
   return problems
+}
+
+const allNames = ({ answer, accept }: Clue) => [answer, ...accept].map(comparable)
+
+export function findDoubts(folders: BankFolder[], today: string): Problem[] {
+  const games = folders.map(folder => checkGame(folder, today, []))
+  const giveaways = games.flatMap(({ clues }) =>
+    clues.flatMap(({ file, place, clue }) =>
+      clues
+        .filter(other => other.clue !== clue && !isGivenAwayElsewhereBy(clue.text)(other))
+        .filter(other => other.clue.accept.some(wording => givesAwayAnotherAnswer(clue.text, wording)))
+        .map(other => ({ file, place, message: `the clue text may give away the answer at ${other.place}` })),
+    ),
+  )
+  const clues = games.flatMap(game => game.clues)
+  const sharedNames = clues.flatMap(({ file, place, clue }, index) =>
+    clues
+      .slice(0, index)
+      .filter(other => !isSameAnswer(clue, other.clue))
+      .filter(other => allNames(clue).some(name => allNames(other.clue).includes(name)))
+      .map(other => ({ file, place, message: `an accepted wording also fits ${other.file}, ${other.place}` })),
+  )
+  return [...giveaways, ...sharedNames]
 }
 
 export const describeProblem = ({ file, place, message }: Problem) =>
