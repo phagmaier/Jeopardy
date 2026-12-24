@@ -171,7 +171,7 @@ const started = (...before: [key: string, action: Action][]) =>
   )
 
 const move = (room: RoomState, move: Move, key = HOST) =>
-  applyAction(room, key, { type: 'move', after: room.game?.steps.length ?? 0, move })
+  applyAction(room, key, { type: 'move', after: room.revision, move })
 
 function moveAll(room: RoomState, ...moves: Move[]): RoomState {
   return moves.reduce((before, next) => {
@@ -266,7 +266,7 @@ test.each<[string, Move]>([
 
 test('a player can’t mark, undo or end the game', () => {
   const opened = moveAll(started(), { type: 'open', ...positionWithoutDailyDouble(started()) })
-  const after = opened.game!.steps.length
+  const after = opened.revision
   expect(move(opened, { type: 'right', player: 0 }, 'phone-1')).toHaveProperty('problem')
   expect(problemOf(opened, 'phone-1', { type: 'undo', after })).not.toBeNull()
   expect(problemOf(opened, 'phone-1', { type: 'discard', after })).not.toBeNull()
@@ -288,6 +288,109 @@ test('a second click sent before the first one arrived changes nothing', () => {
   const opened = moveAll(room, { type: 'open', ...positionWithoutDailyDouble(room) })
   for (const type of ['undo', 'discard'] as const) expect(applyAction(opened, HOST, { type, after: 0 })).toBe(opened)
   expect(applyAction(opened, HOST, { type: 'move', after: 0, move: { type: 'nobody' } })).toBe(opened)
+})
+
+const place = (room: RoomState) => positionWithoutDailyDouble(room)
+const buzzFrom = (room: RoomState, key: string) =>
+  applyAction(room, key, { type: 'buzz', ...place(room) }) as RoomState
+
+const readyToBuzz = (...before: [key: string, action: Action][]) => {
+  const room = started(...before)
+  return moveAll(room, { type: 'open', ...place(room) }, { type: 'open-buzzers' })
+}
+
+const openClueIn = (room: RoomState) => hostView(room).game!.state.open!
+
+test('the first device to reach the server gets the clue, and the loser hears no complaint', () => {
+  const room = buzzFrom(readyToBuzz(), 'phone-2')
+  expect(openClueIn(room).buzzed).toBe(1)
+  expect(buzzFrom(room, 'phone-1')).toBe(room)
+})
+
+test('two devices sharing a name count as one', () => {
+  const shared: [string, Action] = ['phone-3', { type: 'share', player: 1 }]
+  const missed = moveAll(buzzFrom(readyToBuzz(shared), 'phone-1'), { type: 'wrong', player: 0 })
+  expect(buzzFrom(missed, 'phone-3')).toBe(missed)
+  expect(openClueIn(buzzFrom(missed, 'phone-2')).buzzed).toBe(1)
+
+  const locking = buzzFrom(readyToBuzz(shared, [HOST, { type: 'host-playing', isHostPlaying: true }]), 'phone-3')
+  expect(buzzFrom(locking, 'phone-1')).toBe(locking)
+  expect(openClueIn(locking).locked).toEqual([0])
+})
+
+test('a buzz does nothing while the buzzers are closed, from a device without a name, from the host, or for another clue', () => {
+  const room = started()
+  const reading = moveAll(room, { type: 'open', ...place(room) })
+  expect(buzzFrom(reading, 'phone-1')).toBe(reading)
+  const ready = readyToBuzz()
+  for (const key of ['phone-3', HOST]) expect(buzzFrom(ready, key)).toBe(ready)
+  expect(applyAction(ready, 'phone-1', { type: 'buzz', category: place(ready).category, row: 4 })).toBe(ready)
+  expect(buzzFrom(room, 'phone-1')).toBe(room)
+})
+
+test.each<[string, Move]>([
+  ['marking a name by hand', { type: 'wrong', player: 2 }],
+  ['starting the countdown', { type: 'countdown' }],
+])('%s still counts when a buzz lands just before it, and the buzz stands', (_, hostMove) => {
+  const ready = readyToBuzz()
+  const after = ready.revision
+  const result = applyAction(buzzFrom(ready, 'phone-1'), HOST, { type: 'move', after, move: hostMove }) as RoomState
+  expect(result.game!.steps).toHaveLength(ready.game!.steps.length + 2)
+  expect(openClueIn(result).buzzed).toBe(0)
+})
+
+test('the answer stays hidden when a buzz lands just before the host shows it', () => {
+  const ready = readyToBuzz()
+  const buzzed = buzzFrom(ready, 'phone-1')
+  expect(applyAction(buzzed, HOST, { type: 'move', after: ready.revision, move: { type: 'nobody' } })).toBe(buzzed)
+  expect(move(buzzed, { type: 'nobody' })).not.toHaveProperty('problem')
+
+  const locking = readyToBuzz([HOST, { type: 'host-playing', isHostPlaying: true }])
+  const locked = buzzFrom(locking, 'phone-1')
+  expect(applyAction(locked, HOST, { type: 'move', after: locking.revision, move: { type: 'show' } })).toBe(locked)
+})
+
+test('locking in a name whose own buzz has just landed changes nothing and isn’t a problem', () => {
+  const ready = readyToBuzz([HOST, { type: 'host-playing', isHostPlaying: true }])
+  const locked = buzzFrom(ready, 'phone-1')
+  expect(applyAction(locked, HOST, { type: 'move', after: ready.revision, move: { type: 'lock', player: 0 } })).toBe(locked)
+})
+
+test('locking in another name by hand puts it after a buzz that landed first', () => {
+  const ready = readyToBuzz([HOST, { type: 'host-playing', isHostPlaying: true }])
+  const lockLee: Action = { type: 'move', after: ready.revision, move: { type: 'lock', player: 2 } }
+  expect(openClueIn(applyAction(buzzFrom(ready, 'phone-1'), HOST, lockLee) as RoomState).locked).toEqual([0, 2])
+})
+
+test('a second click on Undo never removes a buzz the host hasn’t seen', () => {
+  const timed = moveAll(readyToBuzz(), { type: 'countdown' })
+  const undo: Action = { type: 'undo', after: timed.revision }
+  const kept = applyAction(buzzFrom(timed, 'phone-1'), HOST, undo) as RoomState
+  expect(openClueIn(kept)).toMatchObject({ buzzed: 0, endsAt: null })
+  expect(applyAction(kept, HOST, undo)).toBe(kept)
+
+  const buzzed = buzzFrom(readyToBuzz(), 'phone-1')
+  const undoBuzz: Action = { type: 'undo', after: buzzed.revision }
+  const rebuzzed = buzzFrom(applyAction(buzzed, HOST, undoBuzz) as RoomState, 'phone-2')
+  expect(applyAction(rebuzzed, HOST, undoBuzz)).toBe(rebuzzed)
+  expect(applyAction(rebuzzed, HOST, { type: 'move', after: buzzed.revision, move: { type: 'nobody' } })).toBe(rebuzzed)
+})
+
+test('a second click sent before the first one arrived is ignored even if a buzz follows the first', () => {
+  const buzzed = buzzFrom(readyToBuzz(), 'phone-1')
+  const after = buzzed.revision
+  const missed = buzzFrom(moveAll(buzzed, { type: 'wrong', player: 0 }), 'phone-2')
+  expect(applyAction(missed, HOST, { type: 'move', after, move: { type: 'right', player: 1 } })).toBe(missed)
+  expect(applyAction(missed, HOST, { type: 'undo', after })).toBe(missed)
+})
+
+test('undo and ending the game still work when a buzz lands just before them', () => {
+  const ready = readyToBuzz()
+  const after = ready.revision
+  const buzzed = buzzFrom(ready, 'phone-1')
+  const undone = applyAction(buzzed, HOST, { type: 'undo', after }) as RoomState
+  expect(openClueIn(undone)).toMatchObject({ buzzersOpened: false, buzzed: null })
+  expect(hostView(applyAction(buzzed, HOST, { type: 'discard', after }) as RoomState).game).toBeNull()
 })
 
 test('the server sets the clock and whether the host is playing, whatever the host’s page says', () => {

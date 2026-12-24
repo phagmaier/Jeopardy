@@ -4,6 +4,7 @@ import { CLUE_SECONDS, type OpenClue, type Move, canClose, clueValue } from '../
 import { money } from '../game/money.ts'
 import type { ClueContent } from '../game/view.ts'
 import { AnswerDetails } from './AnswerDetails.tsx'
+import { BuzzerControls } from './BuzzerControls.tsx'
 import { HostClue } from './HostClue.tsx'
 import { LockInControls } from './LockInControls.tsx'
 import { MarkButtons } from './MarkButtons.tsx'
@@ -16,16 +17,16 @@ type Props = {
   players: string[]
   open: OpenClue
   step: number
+  hasBuzzers: boolean
   onMove: (move: Move) => void
 }
 
-export function OpenClueControls({ title, content, players, open, step, onMove }: Props) {
+export function OpenClueControls({ title, content, players, open, step, hasBuzzers, onMove }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   const nextButton = useRef<HTMLButtonElement>(null)
   useFocusWhenLost(open.answerShown ? nextButton : heading, step)
 
   const isAnswerHidden = open.isHostPlaying && !open.answerShown
-  const Controls = open.isHostPlaying ? LockInControls : MarkControls
   const player = open.dailyDouble?.player
   const marked = canClose(open)
 
@@ -38,6 +39,7 @@ export function OpenClueControls({ title, content, players, open, step, onMove }
         <HostClue content={content} />
         {!open.answerShown && (
           <div className="host-clock">
+            {hasBuzzers && !open.dailyDouble && <BuzzerControls players={players} open={open} onMove={onMove} />}
             {open.endsAt === null ? (
               <button onClick={() => onMove({ type: 'countdown' })}>
                 Start {CLUE_SECONDS}-second countdown
@@ -58,7 +60,15 @@ export function OpenClueControls({ title, content, players, open, step, onMove }
         {player === undefined ? (
           <>
             <h2>{isAnswerHidden ? 'Lock in answers in order' : 'Score answers'}</h2>
-            <Controls players={players} open={open} nextButton={nextButton} onMove={onMove} />
+            {open.isHostPlaying ? (
+              <LockInControls
+                players={players}
+                open={open}
+                isWaitingForBuzzers={hasBuzzers && !open.buzzersOpened}
+                nextButton={nextButton}
+                onMove={onMove}
+              />
+            ) : <MarkControls players={players} open={open} nextButton={nextButton} onMove={onMove} />}
           </>
         ) : (
           <>

@@ -9,9 +9,9 @@ import { OpenClueControls } from './OpenClueControls.tsx'
 import { ScoreCorrection } from './ScoreCorrection.tsx'
 import type { HostControls } from './hostControls.ts'
 
-type Props = { gameNumber: number; view: GameView; controls: HostControls }
+type Props = { gameNumber: number; view: GameView; controls: HostControls; hasBuzzers?: boolean }
 
-export function GameControls({ gameNumber, view, controls }: Props) {
+export function GameControls({ gameNumber, view, controls, hasBuzzers = false }: Props) {
   const { players, state, clue } = view
   const { open, final } = state
   const finished = final?.phase === 'result'
@@ -36,6 +36,7 @@ export function GameControls({ gameNumber, view, controls }: Props) {
             players={players}
             open={open}
             step={view.step}
+            hasBuzzers={hasBuzzers}
             onMove={controls.take}
           />
         ) : final ? (

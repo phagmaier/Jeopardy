@@ -28,7 +28,7 @@ export function HostGame({ room, game, problem, controls, act }: Props) {
           />
         )}
       </div>
-      <GameControls gameNumber={room.gameNumber} view={game} controls={controls} />
+      <GameControls gameNumber={room.gameNumber} view={game} controls={controls} hasBuzzers />
     </>
   )
 }

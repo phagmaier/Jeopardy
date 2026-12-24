@@ -61,10 +61,11 @@
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-.board-pictured { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3vw; min-height: 0; }
-.board-pictured img { justify-self: center; max-width: 100%; max-height: 50vh; border-radius: 1vw; }
+.board-pictured { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); align-items: center; gap: 3vw; min-height: 0; max-height: 50vh; }
+.board-pictured img { justify-self: center; max-width: 100%; max-height: min(50vh, 100%); border-radius: 1vw; }
 .board-clue .board-pictured h1 { font-size: min(3.6vw, 6.5vh); }
 .board-clue .board-answer { color: #ffe178; font-weight: 800; }
+.board-buzzers { color: var(--gold); font-size: min(2.6vw, 4.8vh); font-weight: 800; }
 .board .countdown {
   padding: .35em .8em;
   border-radius: 2em;

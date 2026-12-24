@@ -13,13 +13,14 @@ export function MarkControls({ players, open, nextButton, onMove }: Props) {
   const outcome = (player: number) => {
     if (open.winner === player) return 'Right'
     if (open.missed.includes(player)) return 'Wrong'
+    if (open.buzzed === player) return 'Buzzed in'
     return ''
   }
 
   return (
     <>
       {players.map((name, player) => (
-        <div key={name} className="host-player">
+        <div key={name} className={open.buzzed === player ? 'host-player buzzed' : 'host-player'}>
           <span>{name}</span>
           <span>{outcome(player)}</span>
           <MarkButtons name={name} player={player} open={open} onMove={onMove} />

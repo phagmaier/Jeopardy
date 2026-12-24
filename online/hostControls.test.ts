@@ -18,6 +18,7 @@ const game: GameView = {
 }
 const room: HostRoomView = {
   role: 'host', gameNumber: 1, starterId: 1, isHostPlaying: false, requests: [], players: [], hasStarted: true, game,
+  revision: 0, hostRevision: 0,
 }
 
 function hostPage() {
@@ -25,7 +26,7 @@ function hostPage() {
   const sent: Action[] = []
   const act = (action: Action) => sent.push(action) > 0
   const controls = createHostControls({ view, act })
-  const receive = (changes: Partial<GameView>) => view.set({ ...view.get(), room: { ...room, game: { ...game, ...changes } } })
+  const receive = (changes: Partial<HostRoomView>) => view.set({ ...view.get(), room: { ...room, ...changes } })
   receive({})
   vi.advanceTimersByTime(1000)
   return { controls, sent, receive }
@@ -37,7 +38,7 @@ afterEach(() => void vi.useRealTimers())
 test('the second click of a double-click doesn’t switch “Host is playing too” back', () => {
   const { controls, sent, receive } = hostPage()
   controls.chooseHostPlaying(true)
-  receive({ isHostPlaying: true })
+  receive({ game: { ...game, isHostPlaying: true } })
   controls.chooseHostPlaying(false)
   expect(sent).toEqual([{ type: 'host-playing', isHostPlaying: true }])
 })
@@ -45,7 +46,26 @@ test('the second click of a double-click doesn’t switch “Host is playing too
 test('the second click of a double-click doesn’t act on the screen the first one brought up', () => {
   const { controls, sent, receive } = hostPage()
   expect(controls.take({ type: 'open', category: 0, row: 0 })).toBe(true)
-  receive({ step: 1 })
+  receive({ revision: 1, hostRevision: 1 })
   expect(controls.take({ type: 'show' })).toBe(false)
+  expect(sent).toHaveLength(1)
+})
+
+test('right after a buzz the host can still mark a name, but can’t show the answer by accident', () => {
+  const { controls, sent, receive } = hostPage()
+  receive({ revision: 3, hostRevision: 3 })
+  vi.advanceTimersByTime(1000)
+  receive({ revision: 4, hostRevision: 3 })
+  for (const type of ['nobody', 'show'] as const) expect(controls.take({ type })).toBe(false)
+  expect(controls.take({ type: 'wrong', player: 1 })).toBe(true)
+  expect(sent).toEqual([{ type: 'move', after: 4, move: { type: 'wrong', player: 1 } }])
+  vi.advanceTimersByTime(1000)
+  expect(controls.take({ type: 'nobody' })).toBe(true)
+})
+
+test('a playing host can lock in their own name as soon as the buzzers open', () => {
+  const { controls, sent, receive } = hostPage()
+  receive({ revision: 2, hostRevision: 2 })
+  expect(controls.take({ type: 'lock', player: 0 })).toBe(true)
   expect(sent).toHaveLength(1)
 })

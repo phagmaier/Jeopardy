@@ -1,10 +1,17 @@
 import { Fragment } from 'react'
 import { Countdown } from '../Countdown.tsx'
 import { Result } from '../Result.tsx'
-import { CLUE_VALUES, type Final, MIN_BET, type OpenClue, clueValue, isPlayed } from '../game/game.ts'
+import { CLUE_VALUES, type Final, MIN_BET, type OpenClue, areBuzzersOpen, clueValue, isPlayed } from '../game/game.ts'
 import { money } from '../game/money.ts'
+import { PLACES } from '../game/places.ts'
 import type { ClueView, GameView } from '../game/view.ts'
 import { ClueText } from './ClueText.tsx'
+
+function answeringLabel({ buzzersOpened, buzzed, locked }: OpenClue, player: number) {
+  if (buzzed === player) return 'Buzzed in'
+  const place = buzzersOpened && PLACES[locked.indexOf(player)]
+  return place ? `Locked in ${place}` : ''
+}
 
 export function GameOnBoard({ view }: { view: GameView }) {
   const { players, state, categories, clue } = view
@@ -12,7 +19,7 @@ export function GameOnBoard({ view }: { view: GameView }) {
   return (
     <main className="board">
       {open && clue ? (
-        <ClueOnBoard clue={clue} open={open} picker={players[state.picker] ?? ''} />
+        <ClueOnBoard clue={clue} open={open} players={players} />
       ) : final?.phase === 'result' ? (
         <Result final={final} players={players} scores={state.scores} />
       ) : final && clue ? (
@@ -35,7 +42,7 @@ export function GameOnBoard({ view }: { view: GameView }) {
       )}
       <ul className="board-scores">
         {players.map((name, player) => {
-          let label = ''
+          let label = open ? answeringLabel(open, player) : ''
           if (!open && !final && player === state.picker) label = 'Picks the clue'
           if (final?.phase === 'category' && final.order.includes(player)) label = 'In the final'
           if (final?.phase === 'marking' && final.order[0] === player) label = 'Scoring now'
@@ -85,8 +92,11 @@ function FinalOnBoard({ clue: { title, content }, final, players }: FinalProps) 
   )
 }
 
-function ClueOnBoard({ clue: { title, content }, open, picker }: { clue: ClueView; open: OpenClue; picker: string }) {
-  const { dailyDouble } = open
+type ClueProps = { clue: ClueView; open: OpenClue; players: string[] }
+
+function ClueOnBoard({ clue: { title, content }, open, players }: ClueProps) {
+  const { dailyDouble, buzzed } = open
+  const picker = dailyDouble && players[dailyDouble.player]
   if (!content) {
     return (
       <section className="board-clue">
@@ -100,6 +110,9 @@ function ClueOnBoard({ clue: { title, content }, open, picker }: { clue: ClueVie
     <section className="board-clue">
       <p>{title} {dailyDouble && `· ${picker} bets`} <strong>{money(clueValue(open))}</strong></p>
       <ClueText content={content} />
+      {(buzzed !== null || areBuzzersOpen(open)) && (
+        <p className="board-buzzers">{buzzed === null ? 'Buzzers open' : `${players[buzzed]} buzzed in`}</p>
+      )}
       {!open.answerShown && open.endsAt !== null && <Countdown endsAt={open.endsAt} />}
       {content.answer && <p className="board-answer">{content.answer.text}</p>}
     </section>

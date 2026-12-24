@@ -1,10 +1,11 @@
-import type { Move } from '../../src/game/game.ts'
+import type { CluePosition, Move } from '../../src/game/game.ts'
 import type { RoomView } from './room.ts'
 
 export type Action =
   | { type: 'join'; name: string }
   | { type: 'share'; player: number }
   | { type: 'leave' }
+  | ({ type: 'buzz' } & CluePosition)
   | { type: 'add'; name: string }
   | { type: 'rename'; player: number; name: string }
   | { type: 'remove'; player: number }
@@ -48,6 +49,7 @@ function parseMove(value: unknown): Move | null {
   switch (type) {
     case 'countdown':
     case 'final':
+    case 'open-buzzers':
     case 'show':
     case 'nobody':
     case 'close':
@@ -68,7 +70,8 @@ function parseMove(value: unknown): Move | null {
 }
 
 export function parseClientMessage(text: string): ClientMessage | null {
-  const { type, key, isBoard, name, player, gameNumber, isHostPlaying, request, after, move } = readJson(text)
+  const { type, key, isBoard, name, player, gameNumber, isHostPlaying, request, after, move, category, row } =
+    readJson(text)
   switch (type) {
     case 'hello':
       return isDeviceKey(key) ? { type, key, isBoard: isBoard === true } : null
@@ -84,6 +87,8 @@ export function parseClientMessage(text: string): ClientMessage | null {
       return isNumber(player) ? { type, player } : null
     case 'rename':
       return isNumber(player) && typeof name === 'string' ? { type, player, name } : null
+    case 'buzz':
+      return isNumber(category) && isNumber(row) ? { type, category, row } : null
     case 'choose-game':
       return isNumber(gameNumber) ? { type, gameNumber } : null
     case 'host-playing':

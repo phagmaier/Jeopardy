@@ -94,10 +94,12 @@
 .host-player > span:first-child { overflow-wrap: anywhere; font-weight: 800; line-height: 1.12; }
 .host-player small { display: block; font-weight: 500; }
 .host-player button { font-size: 15px; padding: 6px 12px; min-height: 36px; box-shadow: 1px 2px var(--ink); }
+.host-player.buzzed { margin: 0 -10px; padding: 0 10px; border-radius: 11px; background: #ffe894; }
+.host-clock strong { color: #ffeb94; font-size: 21px; overflow-wrap: anywhere; }
 .host-player .right { background: #95eed0; }
 .host-player .wrong { background: #ffc9d6; }
 .host-player button:disabled { opacity: .6; box-shadow: none; }
-.host-clock { margin-bottom: 18px; color: var(--ink); }
+.host-clock { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; min-height: 42px; margin-bottom: 18px; color: var(--ink); }
 .host-clock button, .host-clock .countdown { background: var(--gold); }
 .host-clock .countdown { display: inline-block; padding: 6px 16px; border-radius: 24px; font-size: 21px; font-weight: 800; }
 .finished, .finished .result { display: grid; justify-items: center; gap: 24px; text-align: center; }

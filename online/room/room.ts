@@ -1,5 +1,7 @@
 import type { BankGame } from '../../src/bank/format.ts'
-import { type Game, MAX_PLAYERS, makeMove, setHostPlaying, undoStep } from '../../src/game/game.ts'
+import {
+  type CluePosition, type Game, MAX_PLAYERS, makeMove, revealsAnswer, setHostPlaying, stateOf, takeStep, undoSeenStep,
+} from '../../src/game/game.ts'
 import { MAX_NAME_LENGTH, comparableName, createGame } from '../../src/game/setup.ts'
 import { type GameView, viewOf } from '../../src/game/view.ts'
 import type { Action } from './messages.ts'
@@ -16,6 +18,8 @@ export type RoomState = {
   requests: DeviceRequest[]
   game: Game | null
   gameId: number
+  revision: number
+  hostRevision: number
   nextId: number
 }
 
@@ -32,6 +36,8 @@ export type HostRoomView = SharedView & {
   isHostPlaying: boolean
   requests: { id: number; player: number }[]
   game: GameView | null
+  revision: number
+  hostRevision: number
 }
 export type PlayerRoomView = SharedView & { role: 'player'; you: number; game: GameView | null }
 export type VisitorRoomView = SharedView & { role: 'visitor'; request: { player: number; isRefused: boolean } | null }
@@ -54,6 +60,8 @@ export const newRoom = (hostKey: string, gameNumber: number): RoomState => ({
   requests: [],
   game: null,
   gameId: 0,
+  revision: 0,
+  hostRevision: 0,
   nextId: 1,
 })
 
@@ -113,6 +121,14 @@ function rename(room: RoomState, renamed: RoomPlayer, name: string): RoomState |
   return problem ? { problem } : changePlayer(room, renamed.id, { name: name.trim() })
 }
 
+function buzz(room: RoomState, player: RoomPlayer, { category, row }: CluePosition): RoomState {
+  const { game, players } = room
+  const open = game && stateOf(game).open
+  if (!open || open.category !== category || open.row !== row) return room
+  const buzzed = takeStep(game, { type: 'buzz', player: players.indexOf(player) })
+  return buzzed === game ? room : { ...room, game: buzzed, revision: room.revision + 1 }
+}
+
 function applyGuestAction(room: RoomState, key: string, action: Action): RoomState | Problem {
   const current = playerWith(room, key)
   switch (action.type) {
@@ -127,6 +143,8 @@ function applyGuestAction(room: RoomState, key: string, action: Action): RoomSta
     case 'leave':
       if (!current) return withoutRequest(room, key)
       return changePlayer(room, current.id, { devices: current.devices.filter(device => device !== key) })
+    case 'buzz':
+      return current ? buzz(room, current, action) : room
     default:
       return HOST_ONLY
   }
@@ -154,13 +172,22 @@ function answerRequest(room: RoomState, id: number, isAdmitted: boolean): RoomSt
 
 type GameAction = Extract<Action, { after: number }>
 
+function withHostChange(room: RoomState, game: Game | null): RoomState {
+  const revision = room.revision + 1
+  return { ...room, game, revision, hostRevision: revision }
+}
+
 function applyGameAction(room: RoomState, action: GameAction, now: number): RoomState | Problem {
-  const { game } = room
+  const { game, revision, hostRevision } = room
   if (!game) return NOT_NOW
-  if (game.steps.length !== action.after) return room
-  if (action.type === 'discard') return { ...room, game: null, requests: [] }
-  const changed = action.type === 'undo' ? undoStep(game) : makeMove(game, action.move, now)
-  return changed === game ? NOT_NOW : { ...room, game: changed }
+  if (action.after > revision || action.after < hostRevision) return room
+  const unseenBuzzes = revision - action.after
+  if (action.type === 'discard') return { ...withHostChange(room, null), requests: [] }
+  if (action.type === 'undo') return withHostChange(room, undoSeenStep(game, game.steps.length - unseenBuzzes))
+  if (unseenBuzzes > 0 && revealsAnswer(action.move)) return room
+  const changed = makeMove(game, action.move, now)
+  if (changed !== game) return withHostChange(room, changed)
+  return unseenBuzzes > 0 ? room : NOT_NOW
 }
 
 type Context = { now: number; gameNumbers: number[] }
@@ -170,6 +197,7 @@ function applyHostAction(room: RoomState, action: Action, { now, gameNumbers }: 
     case 'join':
     case 'share':
     case 'leave':
+    case 'buzz':
       return room
     case 'host-playing':
       return chooseHostPlaying(room, action.isHostPlaying)
@@ -206,7 +234,7 @@ type Surroundings = { bank: BankGame; connectedKeys: Set<string>; urlOf: (pictur
 
 export function viewFor(room: RoomState, { key, isBoard }: Viewer, surroundings: Surroundings): RoomView {
   const { bank, connectedKeys, urlOf } = surroundings
-  const { game, gameNumber, starterId, isHostPlaying } = room
+  const { game, gameNumber, starterId, isHostPlaying, revision, hostRevision } = room
   const shared: SharedView = {
     hasStarted: game !== null,
     players: room.players.map(({ id, name, devices }) => ({
@@ -222,7 +250,7 @@ export function viewFor(room: RoomState, { key, isBoard }: Viewer, surroundings:
       .filter(request => !request.isRefused && connectedKeys.has(request.key))
       .map(({ id, player }) => ({ id, player }))
     const hostGame = game && viewOf(game, bank, 'host', urlOf)
-    return { ...shared, role: 'host', gameNumber, starterId, isHostPlaying, requests, game: hostGame }
+    return { ...shared, role: 'host', gameNumber, starterId, isHostPlaying, requests, game: hostGame, revision, hostRevision }
   }
   const current = playerWith(room, key)
   if (current) return { ...shared, role: 'player', you: current.id, game: game && viewOf(game, bank, 'board', urlOf) }

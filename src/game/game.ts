@@ -17,6 +17,8 @@ export type Step =
   | { type: 'countdown'; startedAt: number }
   | { type: 'final'; startedAt: number; isHostPlaying: boolean }
   | { type: 'bet'; amount: number }
+  | { type: 'open-buzzers' }
+  | { type: 'buzz'; player: number }
   | { type: 'lock'; player: number }
   | { type: 'show' }
   | { type: 'right'; player: number }
@@ -29,7 +31,7 @@ export type Move =
   | ({ type: 'open' } & CluePosition)
   | { type: 'countdown' }
   | { type: 'final' }
-  | Exclude<Step, { type: 'open' | 'countdown' | 'final' }>
+  | Exclude<Step, { type: 'open' | 'countdown' | 'final' | 'buzz' }>
 
 export type Game = {
   version: 1
@@ -45,6 +47,8 @@ export type OpenClue = CluePosition & {
   board: Board
   dailyDouble: { player: number; maximum: number; bet: number | null } | null
   isHostPlaying: boolean
+  buzzersOpened: boolean
+  buzzed: number | null
   locked: number[]
   missed: number[]
   winner: number | null
@@ -104,6 +108,11 @@ export function canMark(open: OpenClue, player: number) {
   return !open.dailyDouble || (open.dailyDouble.bet !== null && open.dailyDouble.player === player)
 }
 
+export const areBuzzersOpen = (open: OpenClue) => open.buzzersOpened && open.buzzed === null && !open.answerShown
+
+export const canBuzz = (open: OpenClue, player: number) =>
+  areBuzzersOpen(open) && (open.isHostPlaying ? canLockIn(open, player) : canMark(open, player))
+
 export const canClose = (open: OpenClue) => open.answerShown && nextToMark(open) === undefined
 
 const isIndexBelow = (index: number, limit: number) =>
@@ -131,6 +140,10 @@ function isAllowed(state: GameState, step: Step): boolean {
         return final.bet === null && step.amount >= 0 && step.amount <= state.scores[final.order[0]!]!
       }
       return open?.dailyDouble?.bet === null && step.amount >= MIN_BET && step.amount <= open.dailyDouble.maximum
+    case 'open-buzzers':
+      return open !== null && !open.dailyDouble && !open.buzzersOpened && !open.answerShown
+    case 'buzz':
+      return open !== null && isPlayer(step.player) && canBuzz(open, step.player)
     case 'lock':
       return open !== null && isPlayer(step.player) && canLockIn(open, step.player)
     case 'show':
@@ -169,8 +182,8 @@ function apply(state: GameState, step: Step, dailyDoubles: Game['dailyDoubles'])
     return {
       ...state,
       open: {
-        board, category, row, dailyDouble, isHostPlaying, locked: [], missed: [],
-        winner: null, answerShown: false, endsAt: null,
+        board, category, row, dailyDouble, isHostPlaying, buzzersOpened: false, buzzed: null,
+        locked: [], missed: [], winner: null, answerShown: false, endsAt: null,
       },
     }
   }
@@ -199,26 +212,33 @@ function apply(state: GameState, step: Step, dailyDoubles: Game['dailyDoubles'])
     case 'bet':
       if (!open.dailyDouble) return state
       return { ...state, open: { ...open, dailyDouble: { ...open.dailyDouble, bet: step.amount } } }
+    case 'open-buzzers':
+      return { ...state, open: { ...open, buzzersOpened: true } }
+    case 'buzz':
     case 'lock':
-      return { ...state, open: { ...open, locked: [...open.locked, step.player] } }
+      return {
+        ...state,
+        open: open.isHostPlaying ? { ...open, locked: [...open.locked, step.player] } : { ...open, buzzed: step.player },
+      }
     case 'right':
       return {
         ...state,
         scores: withScore(state.scores, step.player, score => score + clueValue(open)),
-        open: { ...open, winner: step.player, answerShown: true },
+        open: { ...open, winner: step.player, buzzed: null, answerShown: true },
       }
     case 'wrong': {
       const missed = [...open.missed, step.player]
+      const buzzed = open.buzzed === step.player ? null : open.buzzed
       const answerShown = open.answerShown || open.dailyDouble !== null || missed.length === state.scores.length
       return {
         ...state,
         scores: withScore(state.scores, step.player, score => score - clueValue(open)),
-        open: { ...open, missed, answerShown },
+        open: { ...open, missed, buzzed, answerShown },
       }
     }
     case 'show':
     case 'nobody':
-      return { ...state, open: { ...open, answerShown: true } }
+      return { ...state, open: { ...open, buzzed: null, answerShown: true } }
     case 'close': {
       const last = state.played.length === BOARD_SIZE - 1
       const advance = board === 0 && last
@@ -276,6 +296,14 @@ export function undoStep(game: Game): Game {
   }
   return { ...game, steps }
 }
+
+export function undoSeenStep(game: Game, seenSteps: number): Game {
+  const buzzesSince = game.steps.slice(seenSteps)
+  const undone = undoStep({ ...game, steps: game.steps.slice(0, seenSteps) })
+  return buzzesSince.reduce((earlier, buzz) => takeStep(earlier, buzz), undone)
+}
+
+export const revealsAnswer = ({ type }: Move) => type === 'show' || type === 'nobody'
 
 export const setHostPlaying = (game: Game, isHostPlaying: boolean): Game =>
   betweenClues(stateOf(game)) ? { ...game, isHostPlaying } : game

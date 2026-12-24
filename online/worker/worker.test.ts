@@ -173,6 +173,7 @@ const BANK = join(import.meta.dirname, '../../bank')
 const readGame = (number: number): BankGame => JSON.parse(readFileSync(join(BANK, gameFolder(number), 'game.json'), 'utf8'))
 
 const gameOn = (room: RoomView): GameView | null => ('game' in room ? room.game : null)
+const revisionIn = (room: RoomView) => (room.role === 'host' ? room.revision : 0)
 
 async function startRecordedGame(isHostPlaying: boolean) {
   const game = readGame(1)
@@ -205,10 +206,15 @@ async function startRecordedGame(isHostPlaying: boolean) {
   await open({ type: 'start' }, room => room.hasStarted)
 
   const view = () => gameOn(host.room()!)!
-  const move = async (next: Move) => {
-    const after = view().step
-    host.send({ type: 'move', after, move: next })
-    await Promise.all(gameScreens.map(screen => screen.waitFor(room => gameOn(room)?.step === after + 1)))
+  const takesStep = async (act: () => void) => {
+    const next = view().step + 1
+    act()
+    await Promise.all(gameScreens.map(screen => screen.waitFor(room => gameOn(room)?.step === next)))
+  }
+  const move = (next: Move) => takesStep(() => host.send({ type: 'move', after: revisionIn(host.room()!), move: next }))
+  const buzz = () => {
+    const { category, row } = view().state.open!
+    return takesStep(() => player.send({ type: 'buzz', category, row }))
   }
   const allow = (place: string, ...kinds: Secret['kind'][]) => gameScreens.forEach(screen => screen.allow(place, ...kinds))
   const showClue = (place: string) => {
@@ -220,13 +226,13 @@ async function startRecordedGame(isHostPlaying: boolean) {
     host.allow(place, 'source')
   }
   const close = () => Object.values(screens).forEach(screen => screen.close())
-  return { game, secrets, screens, gameScreens, view, move, allow, showClue, showAnswer, checkNothingEarly, close }
+  return { game, secrets, screens, gameScreens, view, move, buzz, allow, showClue, showAnswer, checkNothingEarly, close }
 }
 
 type RecordedGame = Awaited<ReturnType<typeof startRecordedGame>>
 
 async function playClue(played: RecordedGame, isHostPlaying: boolean, place: string, category: number, row: number) {
-  const { view, move, gameScreens, showClue, showAnswer, checkNothingEarly } = played
+  const { view, move, buzz, gameScreens, showClue, showAnswer, checkNothingEarly } = played
   gameScreens.forEach(screen => screen.allowPosition(category, row))
   await move({ type: 'open', category, row })
   const { dailyDouble } = view().state.open!
@@ -236,9 +242,10 @@ async function playClue(played: RecordedGame, isHostPlaying: boolean, place: str
   }
   showClue(place)
   checkNothingEarly()
-  if (isHostPlaying && !dailyDouble) {
-    await move({ type: 'lock', player: 0 })
-    await move({ type: 'lock', player: 1 })
+  if (!dailyDouble) {
+    await move({ type: 'open-buzzers' })
+    await buzz()
+    if (isHostPlaying) await move({ type: 'lock', player: 1 })
     checkNothingEarly()
   }
   if (isHostPlaying) {
@@ -298,6 +305,46 @@ test.each([
   expect(screens.host.placesReceived('source')).toEqual(placesWith('source'))
   close()
 }, 60_000)
+
+test('when two devices buzz together, every screen names the same one', async () => {
+  const [hostKey, mayaKey, robKey] = [newDeviceKey(), newDeviceKey(), newDeviceKey()]
+  const code = await createRoom(hostKey)
+  const host = await connect(code, hostKey)
+  const maya = await connect(code, mayaKey)
+  const rob = await connect(code, robKey)
+  const board = await connect(code, hostKey, { isBoard: true })
+  const screens = [host, maya, rob, board]
+  maya.send({ type: 'join', name: 'Maya' })
+  await host.waitFor(room => room.players.length === 1)
+  rob.send({ type: 'join', name: 'Rob' })
+  await host.waitFor(room => room.players.length === 2)
+  host.send({ type: 'start' })
+
+  const stepIs = (step: number) => Promise.all(screens.map(screen => screen.waitFor(room => gameOn(room)?.step === step)))
+  const openClueOn = ({ room }: typeof host) => gameOn(room()!)!.state.open!
+  let step = 0
+  const move = async (next: Move) => {
+    host.send({ type: 'move', after: revisionIn(host.room()!), move: next })
+    step += 1
+    await stepIs(step)
+  }
+  await stepIs(0)
+  for (const [round, pair] of [[maya, rob], [rob, maya], [maya, rob]].entries()) {
+    const position = { category: round, row: 0 }
+    await move({ type: 'open', ...position })
+    await move({ type: 'open-buzzers' })
+    for (const device of pair) device.send({ type: 'buzz', ...position })
+    step += 1
+    await stepIs(step)
+    const winner = openClueOn(host).buzzed!
+    expect([0, 1]).toContain(winner)
+    for (const screen of screens) expect(openClueOn(screen).buzzed).toBe(winner)
+    await move({ type: 'right', player: winner })
+    await move({ type: 'close' })
+  }
+  for (const device of [maya, rob]) expect(device.received.filter(({ type }) => type === 'problem')).toEqual([])
+  for (const screen of screens) screen.close()
+})
 
 test('a picture is served only while its clue is on show', async () => {
   const played = await startRecordedGame(true)

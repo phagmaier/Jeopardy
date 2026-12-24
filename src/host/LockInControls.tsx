@@ -1,17 +1,17 @@
 import type { RefObject } from 'react'
 import { type OpenClue, type Move, canClose, canLockIn, nextToMark } from '../game/game.ts'
+import { PLACES } from '../game/places.ts'
 import { MarkButtons } from './MarkButtons.tsx'
-
-const PLACES = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth']
 
 type Props = {
   players: string[]
   open: OpenClue
+  isWaitingForBuzzers: boolean
   nextButton: RefObject<HTMLButtonElement | null>
   onMove: (move: Move) => void
 }
 
-export function LockInControls({ players, open, nextButton, onMove }: Props) {
+export function LockInControls({ players, open, isWaitingForBuzzers, nextButton, onMove }: Props) {
   const next = nextToMark(open)
   const outcome = (player: number) => {
     if (open.winner === player) return ', right'
@@ -38,7 +38,7 @@ export function LockInControls({ players, open, nextButton, onMove }: Props) {
             {!open.answerShown && (
               <button
                 aria-label={`Lock in ${name}’s answer`}
-                disabled={!canLockIn(open, player)}
+                disabled={isWaitingForBuzzers || !canLockIn(open, player)}
                 onClick={() => onMove({ type: 'lock', player })}
               >
                 Lock in answer
