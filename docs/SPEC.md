@@ -37,6 +37,8 @@ Out of scope: phones or hardware as buzzers, online play, solo play or computer 
 
 Clues are worth $200 to $1,000 on the first board and $400 to $2,000 on the second. The player who last answered correctly picks next, and the board shows who that is. If nobody answers correctly, the same player picks again. The host opens the clue.
 
+Closing the last clue on the first board takes both windows straight to the second board. Scores and who picks next carry over. Undo returns to the last clue on the first board.
+
 Whoever is first is decided by the people in the room. A right answer adds the clue's value, and a wrong one subtracts it. Scores can go below zero. Each name gets one answer per clue. The game doesn't enforce "What is…" phrasing.
 
 **When the host isn't playing,** the host window shows the answer as soon as the clue opens:
@@ -55,8 +57,9 @@ Whoever is first is decided by the people in the room. A right answer adds the c
 ### Daily Doubles
 
 - One on the first board and two on the second, in different categories. They are placed at random when the game starts, never in the cheapest row *(delegated)*. Neither window reveals where they are before they are opened.
-- Only the player who picked it answers. Before seeing the clue, they bet from $5 up to their score or the board's top value, whichever is higher.
-- When the host is playing, the answer stays hidden until the player has answered and the host shows it.
+- Only the player who picked it answers. Both windows show the category and bet range before the clue. The host enters a whole-dollar bet from $5 up to the player's score or the board's top value, whichever is higher.
+- When the host is playing, the answer stays hidden until the player has answered and the host shows it. There are no other names to lock in or mark.
+- A right answer adds the bet and a wrong one subtracts it. Nobody can steal. The same player picks again either way.
 
 ### Final clue
 
@@ -135,7 +138,11 @@ Only public domain or freely licensed pictures. Each is stored with the game and
 
 ## Saved game
 
-A saved game holds the names, who starts, whether the host is playing, and every step taken in order. The step that opens a clue also records whether the host was playing, so changing the option later doesn't affect it. Scores, played clues and who picks next are never saved. They are worked out by replaying the steps through the rules in `src/game/game.ts`, so undo removes the last step and resuming replays them all. Changing the rules or the shape of a step can therefore make an unfinished game unreadable. A step has to record anything decided by chance or by an option, such as a random placement.
+A saved game holds the names, who starts, whether the host is playing, the Daily Double positions for both boards, and every step taken in order. The step that opens a clue also records whether the host was playing, so changing the option later doesn't affect it. A bet is a separate step. Undoing it hides the clue again without moving the Daily Double.
+
+The current board, scores, played clues and who picks next are worked out by replaying the steps through the rules in `src/game/game.ts`. Undo removes the last step and resuming replays them all. Changing the rules or the shape of a step can therefore make an unfinished game unreadable.
+
+When resuming a game saved before Daily Doubles were added, the host assigns and saves positions among unopened clues. If none qualify on the first board, the first eligible clue made available by undo becomes its Daily Double.
 
 Only the host window saves. It sends the whole saved game to the board window after each change, and holds a browser lock that keeps a second host window out.
 

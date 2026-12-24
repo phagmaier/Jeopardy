@@ -1,8 +1,9 @@
 import { useRef } from 'react'
 import { clueAt } from '../clues/placeholderBoard.ts'
-import { type OpenClue, type Step, clueValue } from '../game/game.ts'
+import { type OpenClue, type Step, canClose, clueValue } from '../game/game.ts'
 import { money } from '../game/money.ts'
 import { LockInControls } from './LockInControls.tsx'
+import { MarkButtons } from './MarkButtons.tsx'
 import { MarkControls } from './MarkControls.tsx'
 import { useFocusWhenLost } from './useFocusWhenLost.ts'
 
@@ -16,12 +17,14 @@ export function OpenClueControls({ players, open, step, onStep }: Props) {
   const { title, text, answer } = clueAt(open)
   const isAnswerHidden = open.isHostPlaying && !open.answerShown
   const Controls = open.isHostPlaying ? LockInControls : MarkControls
+  const player = open.dailyDouble?.player
+  const marked = canClose(open)
 
   return (
     <div className="host-clue">
       <section className="panel prompt">
         <h1 ref={heading} tabIndex={-1}>
-          {title} <span>{money(clueValue(open.row))}</span>
+          {title} <span>{money(clueValue(open))}</span>
         </h1>
         <p className="host-clue-text">{text}</p>
         <div className="answer" role="status">
@@ -34,8 +37,30 @@ export function OpenClueControls({ players, open, step, onStep }: Props) {
         </div>
       </section>
       <section className="panel scoring">
-        <h2>{open.isHostPlaying && !open.answerShown ? 'Lock in answers in order' : 'Score answers'}</h2>
-        <Controls players={players} open={open} nextButton={nextButton} onStep={onStep} />
+        {player === undefined ? (
+          <>
+            <h2>{isAnswerHidden ? 'Lock in answers in order' : 'Score answers'}</h2>
+            <Controls players={players} open={open} nextButton={nextButton} onStep={onStep} />
+          </>
+        ) : (
+          <>
+            <h2>Daily Double</h2>
+            <div className="host-player locking">
+              <span>{players[player]}</span>
+              {marked ? (
+                <strong>{open.winner === player ? 'Right' : 'Wrong'}</strong>
+              ) : !isAnswerHidden && (
+                <MarkButtons name={players[player] ?? ''} player={player} open={open} rightButton={nextButton} onStep={onStep} />
+              )}
+            </div>
+            {isAnswerHidden && (
+              <button onClick={() => onStep({ type: 'show' })}>Show the answer after {players[player]} answers</button>
+            )}
+            {marked && (
+              <button ref={nextButton} onClick={() => onStep({ type: 'close' })}>Back to the board</button>
+            )}
+          </>
+        )}
       </section>
     </div>
   )

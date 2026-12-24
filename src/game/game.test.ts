@@ -10,6 +10,7 @@ const newGame = (): Game => ({
   players: ['Maya', 'Rob', 'The Couch'],
   starter: MAYA,
   isHostPlaying: false,
+  dailyDoubles: [[{ category: 4, row: 1 }], [{ category: 1, row: 2 }, { category: 4, row: 4 }]],
   steps: [],
 })
 
@@ -23,6 +24,7 @@ const play = (steps: Step[], from = newGame()) =>
 const open = (category: number, row: number): Step => ({ type: 'open', category, row })
 const openAsPlayer = (category: number, row: number): Step => ({ type: 'open', category, row, isHostPlaying: true })
 const lock = (player: number): Step => ({ type: 'lock', player })
+const bet = (amount: number): Step => ({ type: 'bet', amount })
 const show: Step = { type: 'show' }
 const right = (player: number): Step => ({ type: 'right', player })
 const wrong = (player: number): Step => ({ type: 'wrong', player })
@@ -151,16 +153,85 @@ describe('steps that are refused', () => {
   })
 })
 
-test('the board is finished after its 30th clue is closed', () => {
+describe('Daily Doubles', () => {
+  test.each([
+    [-300, 1000],
+    [200, 1000],
+    [2500, 2500],
+  ])('with a score of $%i the picker can bet $5 through $%i', (score, maximum) => {
+    const game = play([correct(MAYA, score), open(4, 1)])
+    for (const amount of [4, 5.5, maximum + 1]) expect(takeStep(game, bet(amount))).toBe(game)
+    expect(stateOf(play([bet(5), wrong(MAYA)], game)).scores).toEqual([score - 5, 0, 0])
+    expect(stateOf(play([bet(maximum), right(MAYA)], game)).scores).toEqual([score + maximum, 0, 0])
+  })
+
+  test('only the picker answers, and a miss costs the bet without a steal', () => {
+    const picked = play([open(0, 0), right(ROB), close, open(4, 1)])
+    for (const step of [right(ROB), wrong(ROB), nobody, close]) expect(takeStep(picked, step)).toBe(picked)
+    const wagered = play([bet(750)], picked)
+    for (const step of [bet(5), right(MAYA), wrong(COUCH), nobody]) expect(takeStep(wagered, step)).toBe(wagered)
+    const missed = play([wrong(ROB)], wagered)
+    expect(stateOf(missed).open?.answerShown).toBe(true)
+    expect(takeStep(missed, right(MAYA))).toBe(missed)
+    expect(stateOf(play([close], missed))).toMatchObject({ scores: [0, -550, 0], picker: ROB })
+  })
+
+  test('a playing host reveals after the bet and must mark just the picker', () => {
+    const picked = play([openAsPlayer(4, 1)])
+    expect(takeStep(picked, show)).toBe(picked)
+    const wagered = play([bet(625)], picked)
+    expect(stateOf(wagered).open?.answerShown).toBe(false)
+    for (const step of [lock(ROB), lock(MAYA), right(MAYA), wrong(MAYA)]) expect(takeStep(wagered, step)).toBe(wagered)
+    const revealed = play([show], wagered)
+    expect(takeStep(revealed, close)).toBe(revealed)
+    expect(takeStep(revealed, right(ROB))).toBe(revealed)
+    expect(stateOf(play([right(MAYA), close], revealed)).scores).toEqual([625, 0, 0])
+    expect(stateOf(play([wrong(MAYA), close], revealed)).scores).toEqual([-625, 0, 0])
+  })
+
+  test('undoing a bet hides the clue again and allows a different bet', () => {
+    const picked = play([open(4, 1)])
+    const undone = undoStep(play([bet(500)], picked))
+    expect(stateOf(undone).open?.dailyDouble?.bet).toBeNull()
+    expect(takeStep(undone, right(MAYA))).toBe(undone)
+    expect(stateOf(play([bet(100), right(MAYA)], undone)).scores).toEqual([100, 0, 0])
+    expect(takeStep(play([open(0, 1)]), bet(100)).steps).toEqual([open(0, 1)])
+  })
+})
+
+test('closing the first board opens a fresh doubled board with the same scores and picker', () => {
   let game = newGame()
   for (let category = 0; category < 6; category++) {
     for (let row = 0; row < 5; row++) {
-      expect(isBoardFinished(stateOf(game))).toBe(false)
-      game = play([open(category, row), right(ROB), close], game)
+      game = play([open(category, row)], game)
+      if (category === 4 && row === 1) game = play([bet(400)], game)
+      game = play([right(ROB), close], game)
+    }
+  }
+  expect(stateOf(game)).toMatchObject({ board: 1, played: [], picker: ROB, scores: [0, 18000, 0] })
+  const previous = stateOf(undoStep(game))
+  expect(previous.board).toBe(0)
+  expect(previous.played).toHaveLength(29)
+  expect(previous.open).toMatchObject({ category: 5, row: 4, winner: ROB })
+
+  game = play([correct(ROB, -100)], game)
+  for (let category = 0; category < 6; category++) {
+    for (let row = 0; row < 5; row++) {
+      game = play([open(category, row)], game)
+      const isDouble = (category === 1 && row === 2) || (category === 4 && row === 4)
+      if (isDouble) {
+        expect(takeStep(game, bet(2001))).toBe(game)
+        game = play([bet(2000)], game)
+      }
+      const before = stateOf(game).scores[ROB]!
+      game = play([wrong(ROB)], game)
+      expect(stateOf(game).scores[ROB]).toBe(before - (isDouble ? 2000 : (row + 1) * 400))
+      if (!isDouble) game = play([nobody], game)
+      game = play([close], game)
     }
   }
   expect(isBoardFinished(stateOf(game))).toBe(true)
-  expect(stateOf(game).scores).toEqual([0, 18000, 0])
+  expect(stateOf(game).scores).toEqual([0, -36900, 0])
 })
 
 test('undo goes back through every kind of step to the start', () => {
@@ -181,6 +252,6 @@ test('undo goes back through every kind of step to the start', () => {
     game = undoStep(game)
     expect(stateOf(game)).toEqual(before.pop())
   }
-  expect(stateOf(game)).toEqual({ scores: [0, 0, 0], picker: MAYA, played: [], open: null })
+  expect(stateOf(game)).toEqual({ board: 0, scores: [0, 0, 0], picker: MAYA, played: [], open: null })
   expect(undoStep(game)).toEqual(newGame())
 })

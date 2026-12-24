@@ -11,7 +11,7 @@ type Props = {
 }
 
 export function MarkButtons({ name, player, open, rightButton, onStep }: Props) {
-  const value = clueValue(open.row)
+  const value = clueValue(open)
   const isDisabled = !canMark(open, player)
   return (
     <>

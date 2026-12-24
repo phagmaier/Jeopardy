@@ -4,19 +4,15 @@ Spec: [SPEC.md](SPEC.md)
 
 ## Status
 
-- Next: JEO-003
-- Last done: JEO-002
+- Next: JEO-004
+- Last done: JEO-003 — Both boards and Daily Doubles. Verified the first-to-second board transition, betting in both host modes, undo and refresh in two Chromium windows at 1280×720.
 - Waiting on the user: the board style, which blocks JEO-006
 
 ## M1 — A complete game with placeholder clues
 
-- [ ] JEO-003 — Add the second board and Daily Doubles
-  - Spec: Daily Doubles
-  - Replace the "board is finished" screens in both windows, which stand in for the second board.
-  - Done when: tests cover the number and placement of Daily Doubles, bet limits with negative, low and high scores, and undoing a bet. Finishing the first board leads to the second, with doubled values.
-
 - [ ] JEO-004 — Finish a game
   - Spec: Final clue, Countdown, Mistakes and interruptions · Depends on: JEO-003
+  - Replace the "Both boards complete!" screens in both windows with the final clue or the result if nobody qualifies.
   - Done when: a placeholder game can be played from names to winner in both host modes. Tests cover who takes part, bets, ties and nobody being above $0. The countdown never changes a score, and a score correction can be undone.
 
 - [ ] JEO-005 — Load games from the clue bank

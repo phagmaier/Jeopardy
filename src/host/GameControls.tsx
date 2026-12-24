@@ -3,6 +3,7 @@ import { money } from '../game/money.ts'
 import { PlayerFace } from '../PlayerFace.tsx'
 import type { HostSession } from '../windows/hostSession.ts'
 import { CluePicker } from './CluePicker.tsx'
+import { DailyDoubleBet } from './DailyDoubleBet.tsx'
 import { OpenClueControls } from './OpenClueControls.tsx'
 import { ScoreCorrection } from './ScoreCorrection.tsx'
 
@@ -18,11 +19,18 @@ export function GameControls({ game, session }: Props) {
   return (
     <>
       <main className="round">
-        {open ? (
+        {open?.dailyDouble?.bet === null ? (
+          <DailyDoubleBet
+            open={open}
+            picker={game.players[state.picker] ?? ''}
+            maximum={open.dailyDouble.maximum}
+            onStep={session.take}
+          />
+        ) : open ? (
           <OpenClueControls players={game.players} open={open} step={game.steps.length} onStep={session.take} />
         ) : finished ? (
           <div className="finished">
-            <h1>Board complete!</h1>
+            <h1>Both boards complete!</h1>
             <button className="primary" onClick={session.discard}>Set up a new game</button>
           </div>
         ) : (

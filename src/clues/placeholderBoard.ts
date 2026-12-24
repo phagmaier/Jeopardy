@@ -1,18 +1,25 @@
-import { CATEGORY_COUNT, CLUE_VALUES, type CluePosition } from '../game/game.ts'
+import { type Board, CATEGORY_COUNT, CLUE_VALUES, type CluePosition } from '../game/game.ts'
 
 export type Clue = { text: string; answer: string }
 export type Category = { title: string; clues: Clue[] }
 
-export const placeholderBoard: Category[] = Array.from({ length: CATEGORY_COUNT }, (_, category) => ({
-  title: `Category ${category + 1}`,
-  clues: CLUE_VALUES.map(value => ({
-    text: `Placeholder clue ${category + 1}-${value}`,
-    answer: `Placeholder answer ${category + 1}-${value}`,
-  })),
-}))
+function categories(board: Board): Category[] {
+  return Array.from({ length: CATEGORY_COUNT }, (_, category) => {
+    const number = board * CATEGORY_COUNT + category + 1
+    return {
+      title: `Category ${number}`,
+      clues: CLUE_VALUES[board].map(value => ({
+        text: `Placeholder clue ${number}-${value}`,
+        answer: `Placeholder answer ${number}-${value}`,
+      })),
+    }
+  })
+}
 
-export function clueAt({ category, row }: CluePosition): Clue & { title: string } {
-  const column = placeholderBoard[category]
+export const placeholderBoard = [categories(0), categories(1)] as const
+
+export function clueAt({ board, category, row }: CluePosition & { board: Board }): Clue & { title: string } {
+  const column = placeholderBoard[board][category]
   const clue = column?.clues[row]
   if (!column || !clue) throw new Error(`No clue at category ${category}, row ${row}`)
   return { title: column.title, ...clue }

@@ -62,10 +62,14 @@
 .host-clue .prompt { display: flex; flex-direction: column; background: var(--purple); color: white; }
 .prompt h1 span { color: var(--ink); }
 .host-clue-text { margin: auto 0; padding: 24px 0; font-size: clamp(24px, 2.6vw, 42px); line-height: 1.14; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; }
-.answer { padding-top: 18px; border-top: 1px solid #ffffff73; }
+.answer { padding-top: 18px; border-top: 1px solid #ffffff73; overflow-wrap: anywhere; }
 .answer strong { display: block; color: #ffeb94; font-size: 26px; overflow-wrap: anywhere; }
+.bet-form { display: grid; align-content: center; gap: 16px; }
+.bet-form label { font-weight: 800; font-size: 20px; }
+.bet-form input { width: 100%; min-width: 0; padding: 10px 14px; font-size: 24px; border: var(--line); border-radius: 11px; }
+.bet-form .problem { margin: 0; }
 .scoring h2 { margin-bottom: 12px; }
-.scoring > button { margin-top: 14px; width: 100%; min-height: 46px; }
+.scoring > button { margin-top: 14px; width: 100%; min-height: 46px; overflow-wrap: anywhere; }
 .host-player {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto auto;

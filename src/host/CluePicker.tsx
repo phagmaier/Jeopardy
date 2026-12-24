@@ -13,21 +13,23 @@ type Props = {
 }
 
 export function CluePicker({ picker, isHostPlaying, state, step, onStep }: Props) {
+  const categories = placeholderBoard[state.board]
+  const values = CLUE_VALUES[state.board]
   const heading = useRef<HTMLHeadingElement>(null)
   useFocusWhenLost(heading, step)
   return (
     <>
       <div className="round-title">
         <h1 ref={heading} tabIndex={-1}>{picker} picks a clue</h1>
-        <span>{placeholderBoard.length * CLUE_VALUES.length - state.played.length} left</span>
+        <span>Board {state.board + 1} · {categories.length * values.length - state.played.length} left</span>
       </div>
       <div className="host-grid">
-        {placeholderBoard.map(({ title }) => (
+        {categories.map(({ title }) => (
           <h2 key={title}>{title}</h2>
         ))}
-        {CLUE_VALUES.map((value, row) => (
+        {values.map((value, row) => (
           <Fragment key={value}>
-            {placeholderBoard.map(({ title }, category) => (
+            {categories.map(({ title }, category) => (
               <button
                 key={title}
                 aria-label={`${title}, ${money(value)}`}
