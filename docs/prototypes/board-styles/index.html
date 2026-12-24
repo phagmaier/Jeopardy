@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board style demo</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+
+html.board{font-size:min(1vw,1.7778vh);height:100%;overflow:hidden}
+html.board body{height:100%;overflow:hidden}
+.stage{position:relative;width:100vw;height:100vh;overflow:hidden;display:grid}
+.grid{display:grid;min-height:0;min-width:0}
+.cell,.title{display:flex;min-width:0;min-height:0}
+.clue{position:absolute;display:flex;overflow:hidden}
+.clue[hidden]{display:none}
+.clue-text{text-wrap:balance}
+.clue img{display:block;object-fit:cover;object-position:50% 20%}
+.answer{visibility:hidden}
+.revealed .answer{visibility:visible}
+.scores{display:flex;padding:0;list-style:none}
+.score .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score .amount{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+[data-style=studio]{--gold:#f7c948;background:#070a2b;color:#fff;grid-template-rows:1fr 9.6rem;font-family:'Domine',serif}
+[data-style=studio] .grid{grid-template:8.4rem repeat(5,1fr)/repeat(6,1fr);gap:.45rem;padding:.8rem .8rem .5rem}
+[data-style=studio] .title{grid-column:calc(var(--c) + 1);grid-row:1;align-items:center;justify-content:center;text-align:center;background:#2a2fb8;padding:.6rem;font-size:1.85rem;line-height:1.15}
+[data-style=studio] .cell{grid-column:calc(var(--c) + 1);grid-row:calc(var(--r) + 2);align-items:center;justify-content:center;background:#2a2fb8;color:var(--gold);font-family:'League Gothic';font-size:5.8rem;line-height:1}
+[data-style=studio] .cell.used{background:#12164f}
+[data-style=studio] .scores{gap:.45rem;padding:0 .8rem .8rem}
+[data-style=studio] .score{flex:1;min-width:0;background:#12164f;border-top:.35rem solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 1rem}
+[data-style=studio] .name{font-size:1.7rem;max-width:100%}
+[data-style=studio] .amount{font-family:'League Gothic';font-size:4.2rem;line-height:1.05}
+[data-style=studio] .negative .amount{color:#ff9d8a}
+[data-style=studio] .clue{inset:.8rem .8rem 10.1rem;background:#2a2fb8;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;padding:3rem 6rem;text-align:center;transform-origin:var(--ox) var(--oy)}
+[data-style=studio] .clue-meta{color:var(--gold);font-size:1.9rem}
+[data-style=studio] .clue-text{font-size:4.5rem;line-height:1.25}
+[data-style=studio] .answer{color:var(--gold);font-size:4rem;line-height:1.2}
+[data-style=studio] .clue.picture{display:grid;grid-template:auto 1fr auto/30rem 1fr;gap:1.5rem 4rem;padding:2.4rem 4rem}
+[data-style=studio] .clue.picture img{grid-row:1/4;width:30rem;height:39rem}
+[data-style=studio] .clue.picture .clue-meta{align-self:end}
+[data-style=studio] .clue.picture .clue-text{align-self:center}
+[data-style=studio] .clue.entering{animation:grow .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes grow{from{transform:scale(.16)}}
+
+[data-style=scoreboard]{--paint:#f4f2e6;--yellow:#f5c62f;background:#1d4a3b;color:var(--paint);grid-template-columns:1fr 24rem;gap:1.4rem;padding:1.4rem;font-family:'Barlow Condensed',sans-serif}
+[data-style=scoreboard] .grid{grid-template:repeat(6,1fr)/1fr repeat(5,8.9rem);gap:.7rem .6rem;border:.25rem solid var(--paint);padding:1rem}
+[data-style=scoreboard] .title{grid-row:calc(var(--c) + 1);grid-column:1;align-items:center;font-family:'Big Shoulders Display';font-size:3.3rem;line-height:1;text-transform:uppercase;padding-right:1rem}
+[data-style=scoreboard] .cell{grid-row:calc(var(--c) + 1);grid-column:calc(var(--r) + 2);align-items:center;justify-content:center;background:#0f2a21;color:var(--yellow);font-family:'Big Shoulders Display';font-size:3.6rem}
+[data-style=scoreboard] .cell.used{background:#1a4134}
+[data-style=scoreboard] .scores{flex-direction:column;gap:1rem;border:.25rem solid var(--paint);padding:1rem}
+[data-style=scoreboard] .score{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.3rem}
+[data-style=scoreboard] .name{font-size:2.5rem;line-height:1.1}
+[data-style=scoreboard] .amount{background:#0f2a21;font-family:'Big Shoulders Display';font-size:4.6rem;line-height:1.25;text-align:right;padding:0 1rem}
+[data-style=scoreboard] .crowded .name{font-size:2.1rem}
+[data-style=scoreboard] .crowded .amount{font-size:3.5rem;line-height:1.2}
+[data-style=scoreboard] .negative .amount{color:#ffb09c}
+[data-style=scoreboard] .clue{inset:1.4rem 26.8rem 1.4rem 1.4rem;background:#0f2a21;border:.25rem solid var(--paint);flex-direction:column;padding:2.6rem 3.4rem;gap:1.6rem}
+[data-style=scoreboard] .clue-meta{font-family:'Big Shoulders Display';font-size:3rem;line-height:1;color:var(--yellow);text-transform:uppercase}
+[data-style=scoreboard] .clue-text{font-size:5.4rem;line-height:1.12;margin:auto 0;text-wrap:pretty}
+[data-style=scoreboard] .answer{border-top:.25rem solid var(--paint);padding-top:1.4rem;font-family:'Big Shoulders Display';font-size:5rem;line-height:1;color:var(--yellow)}
+[data-style=scoreboard] .clue.picture{display:grid;grid-template:auto 1fr auto/1fr 27rem;gap:1.6rem 2.6rem}
+[data-style=scoreboard] .clue.picture img{grid-column:2;grid-row:1/3;width:27rem;height:36rem}
+[data-style=scoreboard] .clue.picture .answer{grid-column:1/3}
+[data-style=scoreboard] .clue.entering{animation:flip .4s ease-out;transform-origin:50% 0}
+@keyframes flip{from{transform:perspective(120rem) rotateX(-88deg)}}
+
+[data-style=poster]{background:#fff;color:#17171a;grid-template-rows:1fr 9rem;font-family:'Bricolage Grotesque',sans-serif;font-weight:800}
+[data-style=poster] .grid{grid-template:10.5rem repeat(5,1fr)/repeat(6,1fr)}
+[data-style=poster] .c0{--bg:#d83a20;--fg:#fff}
+[data-style=poster] .c1{--bg:#f5b417;--fg:#17171a}
+[data-style=poster] .c2{--bg:#1c7d54;--fg:#fff}
+[data-style=poster] .c3{--bg:#2450b8;--fg:#fff}
+[data-style=poster] .c4{--bg:#f49ab9;--fg:#17171a}
+[data-style=poster] .c5{--bg:#5b2a86;--fg:#fff}
+[data-style=poster] .title,[data-style=poster] .cell{background:var(--bg);color:var(--fg);grid-column:calc(var(--c) + 1);padding:0 1.3rem}
+[data-style=poster] .title{grid-row:1;align-items:flex-start;padding-top:1.4rem;font-size:2.45rem;line-height:1.05}
+[data-style=poster] .cell{grid-row:calc(var(--r) + 2);align-items:center;font-size:4.9rem;line-height:1;letter-spacing:-.03em}
+[data-style=poster] .scores{gap:0}
+[data-style=poster] .score{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.2rem;padding:0 1.3rem;border-left:.15rem solid #17171a}
+[data-style=poster] .score:first-child{border-left:0}
+[data-style=poster] .name{font-size:2rem;line-height:1.2;font-weight:500}
+[data-style=poster] .amount{font-size:3.7rem;line-height:1.1;letter-spacing:-.02em}
+[data-style=poster] .negative .amount{color:#c22a12}
+[data-style=poster] .clue{inset:0 0 9rem;background:var(--bg);color:var(--fg);flex-direction:column;padding:3rem 4rem 3.2rem}
+[data-style=poster] .clue-meta{font-size:2.4rem;font-weight:500}
+[data-style=poster] .clue-text{font-size:6rem;line-height:1.08;letter-spacing:-.02em;margin:auto 0;max-width:86rem;text-wrap:pretty}
+[data-style=poster] .answer{font-size:4.6rem;line-height:1.1;background:var(--fg);color:var(--bg);padding:.7rem 1.4rem;align-self:flex-start;justify-self:start}
+[data-style=poster] .clue.picture{display:grid;grid-template:auto 1fr auto/1fr 37rem;gap:1.5rem 4rem;padding:3rem 0 3.2rem 4rem;}
+[data-style=poster] .clue.picture img{grid-column:2;grid-row:1/4;width:37rem;height:47.25rem;margin:-3rem 0 -3.2rem}
+[data-style=poster] .clue.picture .clue-text{font-size:4.8rem}
+[data-style=poster] .clue.entering{animation:wipe .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes wipe{from{clip-path:inset(0 var(--wipe-right) 0 var(--wipe-left))}to{clip-path:inset(0)}}
+@media (prefers-reduced-motion:reduce){.clue.entering{animation:none!important}}
+
+html.host body{min-height:100vh;background:#eceef1;color:#1b1d22;font:500 16px/1.4 Inter,system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr auto}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:12px 20px;background:#fff;border-bottom:1px solid #cfd3da}
+.bar .status{margin-left:auto}
+.status::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#b3261e}
+.status.on::before{background:#1d7a46}
+.styles{border:0;padding:0;display:flex;align-items:center;gap:4px 14px}
+.styles legend{float:left;margin-right:12px;padding:0;color:#555b66}
+.styles label{display:flex;align-items:center;gap:6px;min-height:40px;cursor:pointer}
+.btn{min-height:44px;padding:8px 16px;border:1px solid #8b919c;border-radius:6px;background:#fff;font-weight:600}
+.btn:hover{background:#f1f3f6}
+.btn.primary{background:#1f3fae;border-color:#1f3fae;color:#fff}
+.btn.primary:hover{background:#18338f}
+.btn.right{background:#176b3c;border-color:#176b3c;color:#fff}
+.btn.right:hover{background:#115430}
+.btn.wrong{border-color:#b3261e;color:#9c1f18}
+.btn:disabled{background:#e4e6ea;border-color:#cfd3da;color:#6b717c;cursor:default}
+:focus-visible{outline:3px solid #f08a00;outline-offset:2px}
+.work{padding:20px;min-height:0;display:grid}
+.picker{display:grid;grid-template:auto repeat(5,minmax(56px,1fr))/repeat(6,1fr);gap:8px}
+.picker h2{font-size:15px;line-height:1.25;align-self:end;padding-bottom:4px}
+.picker button{border:1px solid #aab0bb;border-radius:6px;background:#fff;font-size:20px;font-weight:600}
+.picker button:hover:enabled{background:#e5ebff;border-color:#1f3fae}
+.picker button:disabled{border-color:transparent;background:#dfe2e7;color:#858b96;cursor:default}
+.current{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(400px,1fr);gap:32px;align-content:start}
+.current .meta{color:#555b66;font-size:18px;outline:none}
+.current .read{font-size:30px;line-height:1.3;margin:8px 0 28px}
+.current .key{background:#fff;border:2px solid #1b1d22;border-radius:6px;padding:14px 18px}
+.current .key span{display:block;color:#555b66}
+.current .key strong{font-size:34px;line-height:1.2}
+.current img{height:150px;display:block;margin-bottom:20px}
+.judge{display:grid;gap:10px;align-content:start}
+.judge .row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center}
+.judge .row b{font-size:19px}
+.judge .place{color:#555b66;font-weight:500;margin-left:8px;font-size:16px}
+.toggle{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+.toggle:has(:disabled){color:#6b717c;cursor:default}
+.judge .after{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.totals{display:flex;flex-wrap:wrap;align-items:center;gap:10px 32px;padding:14px 20px;background:#fff;border-top:1px solid #cfd3da}
+.totals b{margin-left:8px;font-size:19px;font-variant-numeric:tabular-nums}
+.totals .btn{margin-left:auto}
+</style>
+</head>
+<body>
+<script>
+const STYLES = { studio: 'Studio', scoreboard: 'Scoreboard', poster: 'Poster' }
+const VALUES = [200, 400, 600, 800, 1000]
+const CATEGORIES = [
+  { title: 'NBA Nicknames', clues: [
+    ['Fans called this Chicago Bulls guard “Air”', 'Michael Jordan'],
+    ['“King James” was drafted first overall in 2003 by this team, close to his hometown of Akron', 'The Cleveland Cavaliers'],
+    ['This giant Lakers center declared himself “The Big Aristotle”', 'Shaquille O’Neal'],
+    ['“The Greek Freak” led this team to the 2021 championship', 'The Milwaukee Bucks'],
+    ['Karl Malone always delivered, so he was known by this job title', 'The Mailman'],
+  ] },
+  { title: 'What’s on the Menu', clues: [
+    ['The Whopper is this chain’s signature burger', 'Burger King'],
+    ['Its Bloomin’ Onion sounds Australian, but this steakhouse chain started in Tampa, Florida', 'Outback Steakhouse'],
+    ['Cows beg you to eat more chicken in ads for this chain, which closes on Sundays', 'Chick-fil-A'],
+    ['Cheddar Bay Biscuits arrive before the meal at this seafood chain', 'Red Lobster'],
+    ['Emergency officials informally judge a storm’s severity by whether this 24-hour breakfast chain is still open', 'Waffle House'],
+  ] },
+  { title: 'Oval Office Firsts', clues: [
+    ['He was the first president, and his face is on the quarter', 'George Washington'],
+    ['Elected in 2008, he was the first Black president', 'Barack Obama'],
+    ['The teddy bear is named after this president, the first American to win a Nobel Prize', 'Theodore Roosevelt', 'roosevelt.jpg'],
+    ['In 1974 he became the first president to resign', 'Richard Nixon'],
+    ['He was the first president to live in the White House, moving in in 1800', 'John Adams'],
+  ] },
+  { title: 'Name That Movie', clues: [
+    ['“May the Force be with you” was first heard in this 1977 film', 'Star Wars'],
+    ['Tom Hanks compares life to a box of chocolates in this 1994 film', 'Forrest Gump'],
+    ['One look at the shark prompts the line “You’re gonna need a bigger boat” in this 1975 thriller', 'Jaws'],
+    ['Humphrey Bogart says “Here’s looking at you, kid” to Ingrid Bergman in this wartime romance', 'Casablanca'],
+    ['Jack Nicholson shouts “You can’t handle the truth!” in this 1992 courtroom drama', 'A Few Good Men'],
+  ] },
+  { title: 'Capital Cities', clues: [
+    ['The Eiffel Tower stands beside the Seine in this capital', 'Paris'],
+    ['Visitors often guess Sydney, but this is Australia’s capital', 'Canberra'],
+    ['Canada’s capital, it sits just across the river from Quebec', 'Ottawa'],
+    ['The Great Pyramid of Giza is just outside this capital, the largest city in the Arab world', 'Cairo'],
+    ['The tango was born along the Río de la Plata, in Montevideo and this other capital', 'Buenos Aires'],
+  ] },
+  { title: 'One-Name Singers', clues: [
+    ['“Hello” and “Someone Like You” are hits by this British singer', 'Adele'],
+    ['She released the album “Lemonade” in 2016', 'Beyoncé'],
+    ['“Purple Rain” was a 1984 smash for this Minneapolis star', 'Prince'],
+    ['She asked “Do you believe in life after love?” in 1998', 'Cher'],
+    ['This Icelandic singer wore a dress shaped like a swan to the 2001 Oscars', 'Björk'],
+  ] },
+]
+const STORAGE_KEY = 'board-style-demo'
+const EXTRA_PLAYERS = [{ name: 'Priya', score: 0 }, { name: 'Kitchen Crew', score: 11400 }]
+const freshState = (style, sixPlayers = false, hostPlays = false) => ({
+  style,
+  hostPlays,
+  used: ['0-0', '1-0', '1-1', '3-0', '4-0', '4-1'],
+  open: null,
+  players: [
+    { name: 'Maya', score: 1800 },
+    { name: 'The Couch', score: -400 },
+    { name: 'Jordan & Lee', score: 2600 },
+    { name: 'Uncle Rob', score: 1000 },
+  ].concat(sixPlayers ? EXTRA_PLAYERS : []),
+  undo: null,
+})
+
+const isBoard = new URLSearchParams(location.search).has('board')
+const channel = new BroadcastChannel(STORAGE_KEY)
+const hashStyle = () => STYLES[location.hash.slice(1)] ? location.hash.slice(1) : null
+const readSaved = () => {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) } catch { return null }
+}
+const money = n => (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US')
+const el = (tag, className, text) => {
+  const node = document.createElement(tag)
+  if (className) node.className = className
+  if (text !== undefined) node.textContent = text
+  return node
+}
+const clueAt = open => {
+  const [text, answer, picture] = CATEGORIES[open.c].clues[open.r]
+  return { title: CATEGORIES[open.c].title, value: VALUES[open.r], text, answer, picture }
+}
+
+let state = readSaved() ?? freshState('studio')
+if (hashStyle()) state.style = hashStyle()
+document.documentElement.classList.add(isBoard ? 'board' : 'host')
+isBoard ? startBoard() : startHost()
+
+function startBoard() {
+  document.title = 'Players’ board'
+  let shownClue = null
+  const stage = el('main', 'stage')
+  document.body.append(stage)
+
+  const render = () => {
+    stage.dataset.style = state.style
+    const grid = el('section', 'grid')
+    CATEGORIES.forEach((category, c) => {
+      const title = el('div', `title c${c}`, category.title)
+      title.style.setProperty('--c', c)
+      grid.append(title)
+      VALUES.forEach((value, r) => {
+        const used = state.used.includes(`${c}-${r}`)
+        const cell = el('div', `cell c${c}${used ? ' used' : ''}`, used ? '' : `$${value}`)
+        cell.style.setProperty('--c', c)
+        cell.style.setProperty('--r', r)
+        grid.append(cell)
+      })
+    })
+    const scores = el('ul', `scores${state.players.length > 4 ? ' crowded' : ''}`)
+    state.players.forEach(player => {
+      const item = el('li', `score${player.score < 0 ? ' negative' : ''}`)
+      item.append(el('div', 'name', player.name), el('div', 'amount', money(player.score)))
+      scores.append(item)
+    })
+    const parts = [grid, scores]
+    const clueKey = state.open && `${state.open.c}-${state.open.r}`
+    if (state.open) parts.push(renderClue(clueKey !== shownClue))
+    shownClue = clueKey
+    stage.replaceChildren(...parts)
+  }
+
+  const renderClue = entering => {
+    const { c, r, revealed } = state.open
+    const clue = clueAt(state.open)
+    const panel = el('section', ['clue', `c${c}`, clue.picture && 'picture', entering && 'entering', revealed && 'revealed'].filter(Boolean).join(' '))
+    panel.style.setProperty('--ox', `${(c + .5) / 6 * 100}%`)
+    panel.style.setProperty('--oy', `${(r + 1.5) / 6 * 100}%`)
+    panel.style.setProperty('--wipe-left', `${c / 6 * 100}%`)
+    panel.style.setProperty('--wipe-right', `${(5 - c) / 6 * 100}%`)
+    if (clue.picture) {
+      const image = el('img')
+      image.src = clue.picture
+      image.alt = ''
+      panel.append(image)
+    }
+    panel.append(el('p', 'clue-meta', `${clue.title}, $${clue.value}`), el('p', 'clue-text', clue.text), el('p', 'answer', clue.answer))
+    return panel
+  }
+
+  channel.onmessage = ({ data }) => {
+    if (data.type === 'state') { state = data.state; render() }
+    if (data.type === 'who') channel.postMessage({ type: 'hello' })
+  }
+  addEventListener('pagehide', () => channel.postMessage({ type: 'bye' }))
+  addEventListener('keydown', event => {
+    if (event.key.toLowerCase() !== 'f') return
+    document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
+  })
+  render()
+  channel.postMessage({ type: 'hello' })
+}
+
+function startHost() {
+  document.title = 'Host window'
+  let connected = false
+  const bar = el('header', 'bar')
+  const work = el('main', 'work')
+  const totals = el('footer', 'totals')
+  document.body.append(bar, work, totals)
+
+  const publish = () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+    channel.postMessage({ type: 'state', state })
+  }
+  const update = (change, focusSelector) => {
+    change()
+    publish()
+    render()
+    if (focusSelector) document.querySelector(focusSelector)?.focus()
+  }
+  const button = (label, className, onClick, disabled = false) => {
+    const node = el('button', `btn ${className}`, label)
+    node.disabled = disabled
+    node.onclick = onClick
+    return node
+  }
+  const rememberForUndo = () => {
+    const { undo, ...rest } = state
+    state.undo = JSON.stringify(rest)
+  }
+
+  const renderBar = () => {
+    const styles = el('fieldset', 'styles')
+    styles.append(el('legend', '', 'Board style'))
+    Object.entries(STYLES).forEach(([key, name]) => {
+      const label = el('label')
+      const input = el('input')
+      input.type = 'radio'
+      input.name = 'style'
+      input.id = `style-${key}`
+      input.checked = state.style === key
+      input.onchange = () => {
+        history.replaceState(null, '', `#${key}`)
+        update(() => { state.style = key }, `#style-${key}`)
+      }
+      label.append(input, name)
+      styles.append(label)
+    })
+    const hostPlays = el('label', 'toggle')
+    const hostPlaysInput = el('input')
+    hostPlaysInput.type = 'checkbox'
+    hostPlaysInput.id = 'host-plays'
+    hostPlaysInput.checked = Boolean(state.hostPlays)
+    hostPlaysInput.disabled = Boolean(state.open)
+    hostPlaysInput.onchange = () => update(() => { state.hostPlays = hostPlaysInput.checked }, '#host-plays')
+    hostPlays.append(hostPlaysInput, 'Host is playing too')
+    const status = el('span', `status${connected ? ' on' : ''}`, connected ? 'Board window is connected' : 'Board window is not open')
+    status.setAttribute('role', 'status')
+    bar.replaceChildren(
+      button('Open board window', connected ? '' : 'primary', () => window.open('?board', 'players-board', 'popup,width=1280,height=720')),
+      styles,
+      hostPlays,
+      status,
+      button(state.players.length === 6 ? 'Restart with 4 players' : 'Restart with 6 players', '', () => update(() => { state = freshState(state.style, state.players.length !== 6, state.hostPlays) })),
+      button('Reset demo', '', () => update(() => { state = freshState(state.style, state.players.length === 6, state.hostPlays) })),
+    )
+  }
+
+  const renderPicker = () => {
+    const picker = el('div', 'picker')
+    CATEGORIES.forEach(category => picker.append(el('h2', '', category.title)))
+    VALUES.forEach((value, r) => CATEGORIES.forEach((category, c) => {
+      const tile = el('button', '', `$${value}`)
+      tile.id = `tile-${c}-${r}`
+      tile.setAttribute('aria-label', `${category.title}, $${value}`)
+      tile.disabled = state.used.includes(`${c}-${r}`)
+      tile.onclick = () => update(() => {
+        rememberForUndo()
+        state.open = { c, r, revealed: false, wrong: [], locked: [], winner: null }
+      }, '.meta')
+      picker.append(tile)
+    }))
+    work.replaceChildren(picker)
+  }
+
+  const renderCurrent = () => {
+    const clue = clueAt(state.open)
+    const { revealed } = state.open
+    const view = el('div', 'current')
+    const reading = el('section')
+    const meta = el('p', 'meta', `${clue.title}, $${clue.value}`)
+    meta.tabIndex = -1
+    const key = el('p', 'key')
+    key.append(el('span', '', 'Answer'), el('strong', '', state.hostPlays && !revealed ? 'Hidden while you play' : clue.answer))
+    reading.append(meta, el('p', 'read', clue.text))
+    if (clue.picture) {
+      const image = el('img')
+      image.src = clue.picture
+      image.alt = 'Picture shown on the board'
+      reading.append(image)
+    }
+    reading.append(key)
+
+    const judge = state.hostPlays ? renderLockIns(clue) : renderHostJudging(clue)
+    view.append(reading, judge)
+    work.replaceChildren(view)
+  }
+
+  const backButton = (disabled = false) => {
+    const back = button('Back to the board', 'primary', () => {
+      const { c, r } = state.open
+      update(() => {
+        rememberForUndo()
+        state.used.push(`${c}-${r}`)
+        state.open = null
+      }, '.picker button:enabled')
+    }, disabled)
+    back.id = 'back'
+    return back
+  }
+
+  const renderHostJudging = clue => {
+    const { revealed, wrong } = state.open
+    const judge = el('section', 'judge')
+    state.players.forEach((player, index) => {
+      const row = el('div', 'row')
+      const closed = revealed || wrong.includes(index)
+      const right = button(`Right +$${clue.value}`, 'right', () => update(() => {
+        rememberForUndo()
+        state.players[index].score += clue.value
+        state.open.revealed = true
+      }, '#back'), closed)
+      right.setAttribute('aria-label', `${player.name} right, add $${clue.value}`)
+      const miss = button(`Wrong −$${clue.value}`, 'wrong', () => update(() => {
+        rememberForUndo()
+        state.players[index].score -= clue.value
+        state.open.wrong.push(index)
+        state.open.revealed = state.open.wrong.length === state.players.length
+      }, '.meta'), closed)
+      miss.setAttribute('aria-label', `${player.name} wrong, subtract $${clue.value}`)
+      row.append(el('b', '', player.name), right, miss)
+      judge.append(row)
+    })
+    const after = el('div', 'after')
+    after.append(revealed ? backButton() : button('Nobody got it, show the answer', '', () => update(() => {
+      rememberForUndo()
+      state.open.revealed = true
+    }, '#back')))
+    judge.append(after)
+    return judge
+  }
+
+  const renderLockIns = clue => {
+    const { revealed, wrong, locked, winner } = state.open
+    const nextToJudge = revealed && winner === null ? locked.find(index => !wrong.includes(index)) : undefined
+    const judge = el('section', 'judge')
+    state.players.forEach((player, index) => {
+      const row = el('div', 'row')
+      const name = el('b', '', player.name)
+      const place = locked.indexOf(index)
+      const outcome = winner === index ? ', right' : wrong.includes(index) ? ', wrong' : ''
+      if (place >= 0) name.append(el('span', 'place', `answered ${['first', 'second', 'third', 'fourth', 'fifth', 'sixth'][place]}${outcome}`))
+      row.append(name)
+      if (!revealed) {
+        const lock = button('Lock in answer', '', () => update(() => {
+          rememberForUndo()
+          state.open.locked.push(index)
+        }, '#show-answer'), place >= 0)
+        lock.setAttribute('aria-label', `Lock in ${player.name}’s answer`)
+        row.append(lock)
+      }
+      if (index === nextToJudge) {
+        row.append(
+          button(`Right +$${clue.value}`, 'right', () => update(() => {
+            rememberForUndo()
+            state.players[index].score += clue.value
+            state.open.winner = index
+          }, '#back')),
+          button(`Wrong −$${clue.value}`, 'wrong', () => update(() => {
+            rememberForUndo()
+            state.players[index].score -= clue.value
+            state.open.wrong.push(index)
+          }, '.judge .right, #back')),
+        )
+      }
+      judge.append(row)
+    })
+    const after = el('div', 'after')
+    const show = button('Show the answer', 'primary', () => update(() => {
+      rememberForUndo()
+      state.open.revealed = true
+    }, '.judge .right, #back'))
+    show.id = 'show-answer'
+    after.append(revealed ? backButton(nextToJudge !== undefined) : show)
+    judge.append(after)
+    return judge
+  }
+
+  const renderTotals = () => {
+    totals.replaceChildren(...state.players.map(player => {
+      const item = el('span', '', player.name)
+      item.append(el('b', '', money(player.score)))
+      return item
+    }), button('Undo last step', '', () => update(() => {
+      const { style } = state
+      state = { ...JSON.parse(state.undo), style, undo: null }
+    }), !state.undo))
+  }
+
+  const render = () => {
+    renderBar()
+    state.open ? renderCurrent() : renderPicker()
+    renderTotals()
+  }
+
+  channel.onmessage = ({ data }) => {
+    if (data.type === 'hello') { connected = true; renderBar(); publish() }
+    if (data.type === 'bye') { connected = false; renderBar(); setTimeout(() => channel.postMessage({ type: 'who' }), 500) }
+  }
+  render()
+  publish()
+  channel.postMessage({ type: 'who' })
+}
+</script>
+</body>
+</html>

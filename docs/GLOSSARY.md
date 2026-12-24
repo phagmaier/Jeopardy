@@ -1,0 +1,33 @@
+# Project terminology
+
+## Topic
+
+One of the 12 fixed subjects, such as NBA. Every game uses each topic once.
+
+## Category
+
+One column of five clues in a game, with a themed title such as "NBA Nicknames". It belongs to one topic. Players only see the category title.
+
+## Clue and answer
+
+The clue is the text players see, and the answer is what they say. The TV show describes these the other way around, calling the clue an "answer" and the reply a "question". Don't use that wording.
+
+## Board
+
+The 6 by 5 grid of clues. A game has two. The **board window** is the players' screen on the TV, which also shows clues, scores and the final.
+
+## Host
+
+The person running the host window. A playing host is also one of the names in the game, but the software doesn't need to know which one.
+
+## Name
+
+One entry on the scoreboard, either a person or a team.
+
+## Lock in
+
+To record that a name has answered, before anyone knows whether it was right. Only happens when the host is playing.
+
+## Game
+
+One numbered set of 61 clues in the bank. Playing it doesn't change it.
