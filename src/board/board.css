@@ -1,0 +1,90 @@
+.board {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 2vh;
+  height: 100dvh;
+  padding: 2.5vh 2vw;
+  color: white;
+  background: #211939;
+  line-height: 1.06;
+  text-align: center;
+}
+.board-message, .board-clue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4vw;
+}
+.board.board-message { background: var(--dots), var(--paper); color: var(--ink); }
+.board-message img { width: min(43vw, 78vh); }
+.board-message h1 { font-size: 4vw; }
+.board-message p { font-size: 2vw; margin-top: 2vh; }
+.board-message kbd { display: inline-block; padding: .2em .45em; font: inherit; background: var(--gold); border: .15vw solid var(--ink); border-radius: .5vw; box-shadow: .12vw .2vw var(--ink); }
+:fullscreen .fullscreen-hint { display: none; }
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: 1.2fr repeat(5, minmax(0, 1fr));
+  gap: min(.7vw, 1.3vh);
+}
+.board-grid h2, .board-cell {
+  display: grid;
+  place-items: center;
+  padding: 0 .4vw;
+  border-radius: .9vw;
+  font-size: min(1.85vw, 3.4vh);
+  color: var(--ink);
+  background: #fffaf0;
+  text-wrap: balance;
+}
+.board-cell {
+  background: #6341db;
+  color: #ffdf69;
+  box-shadow: inset 0 -.38vw #4729a8;
+  font-size: min(3.85vw, 7.2vh);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  text-shadow: .12vw .15vw var(--ink);
+}
+.board-cell:empty { background: #33294f; box-shadow: none; }
+.board-clue {
+  flex-direction: column;
+  gap: 4vh;
+  padding: 2vh 5vw;
+  border-radius: 1.5vw;
+  background: #5634cb;
+  font-size: 2.1vw;
+}
+.board-clue strong { color: var(--gold); margin-left: 1vw; }
+.board-clue h1, .board-clue .board-answer {
+  font-size: min(4.1vw, 7.5vh);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.board-clue .board-answer { color: #ffe178; font-weight: 800; }
+.board-scores {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: .7vw;
+  padding: 0;
+  list-style: none;
+}
+.board-scores li {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  align-items: end;
+  justify-items: center;
+  row-gap: .55vh;
+  padding: 1vh .4vw;
+  background: #392e5c;
+  border-radius: .9vw;
+  font-size: min(1.55vw, 2.9vh);
+  overflow-wrap: anywhere;
+}
+.board-scores li.picking { color: var(--ink); background: var(--gold); }
+.board-scores strong { font-size: min(2.7vw, 5vh); line-height: 1.15; letter-spacing: -.04em; }
+.picker-label { font-size: 1.25vw; font-weight: 800; }
+.picker-label:empty { display: none; }

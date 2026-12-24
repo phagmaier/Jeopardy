@@ -17,9 +17,10 @@ export function CluePicker({ picker, isHostPlaying, state, step, onStep }: Props
   useFocusWhenLost(heading, step)
   return (
     <>
-      <h1 ref={heading} tabIndex={-1}>
-        {picker} picks a clue
-      </h1>
+      <div className="round-title">
+        <h1 ref={heading} tabIndex={-1}>{picker} picks a clue</h1>
+        <span>{placeholderBoard.length * CLUE_VALUES.length - state.played.length} left</span>
+      </div>
       <div className="host-grid">
         {placeholderBoard.map(({ title }) => (
           <h2 key={title}>{title}</h2>

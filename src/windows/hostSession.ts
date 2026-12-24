@@ -39,16 +39,16 @@ export function createHostSession() {
 
   const updateGame = (update: (game: Game) => Game) => {
     const current = view.get()
-    if (current.status !== 'running' || !current.game) return
+    if (current.status !== 'running' || !current.game) return false
     const updated = update(current.game)
-    if (updated !== current.game) setGame(updated)
+    if (updated === current.game) return false
+    setGame(updated)
+    return true
   }
 
   const start = (game: Game) => setGame(game)
   const undo = () => updateGame(undoStep)
-  const take = (step: Step) => {
-    if (!isSecondClick()) updateGame(game => takeStep(game, step))
-  }
+  const take = (step: Step) => !isSecondClick() && updateGame(game => takeStep(game, step))
   const chooseHostPlaying = (isHostPlaying: boolean) => {
     if (!isSecondClick()) updateGame(game => setHostPlaying(game, isHostPlaying))
   }

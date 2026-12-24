@@ -10,12 +10,12 @@ export const hasValidPlayers = (players: string[]) =>
   players.every(name => name.trim() !== '') &&
   new Set(players.map(comparable)).size === players.length
 
-export function createGame(entries: string[], starterEntry: number): { game: Game } | { problem: string } {
+export function createGame(entries: string[], starterEntry: number, isHostPlaying = false): { game: Game } | { problem: string } {
   const names = entries.map(entry => entry.trim())
   const players = names.filter(name => name !== '')
   if (players.length < MIN_PLAYERS) return { problem: `Enter at least ${MIN_PLAYERS} names.` }
   if (!hasValidPlayers(players)) return { problem: 'Each name has to be different.' }
   if (!names[starterEntry]) return { problem: 'Pick who starts from the names you entered.' }
   const starter = names.slice(0, starterEntry).filter(name => name !== '').length
-  return { game: { version: 1, players, starter, isHostPlaying: false, steps: [] } }
+  return { game: { version: 1, players, starter, isHostPlaying, steps: [] } }
 }

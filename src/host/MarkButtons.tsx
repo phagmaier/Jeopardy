@@ -16,6 +16,7 @@ export function MarkButtons({ name, player, open, rightButton, onStep }: Props) 
   return (
     <>
       <button
+        className="right"
         ref={rightButton}
         aria-label={`${name} is right, add ${money(value)}`}
         disabled={isDisabled}
@@ -24,6 +25,7 @@ export function MarkButtons({ name, player, open, rightButton, onStep }: Props) 
         Right +{money(value)}
       </button>
       <button
+        className="wrong"
         aria-label={`${name} is wrong, subtract ${money(value)}`}
         disabled={isDisabled}
         onClick={() => onStep({ type: 'wrong', player })}

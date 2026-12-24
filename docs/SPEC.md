@@ -22,9 +22,9 @@ Out of scope: phones or hardware as buzzers, online play, solo play or computer 
 
 ### Setup
 
-- The host enters 2 to 6 different names, each up to 20 characters *(delegated)*, and picks who starts.
+- The host enters 2 to 6 different names, each up to 20 characters *(delegated)*. Use **Add player** for more than two and select the star beside the name that starts.
 - The next unplayed game is suggested. Games appear only as numbers, so the list gives nothing away. A finished game is marked as played and can be replayed after a warning.
-- "Host is playing too" is off at first. It can be changed between clues, but not while a clue is open.
+- "Host is playing too" is off at first. It can be changed during setup and between clues, but not while a clue is open.
 
 ### Two windows
 
@@ -80,7 +80,7 @@ The host can start a countdown of 10 seconds on a regular clue or Daily Double, 
 
 ### Look
 
-The board style is **not chosen yet**: see [Open questions](#open-questions). The options are in the [board style demo](prototypes/board-styles/index.html), which also shows a proposed host window. The demo is a reference, not code to ship.
+The current look pairs a paper-colored host console with a purple board and gold values. The final board style is **not chosen yet**: see [Open questions](#open-questions). The [board style demo](prototypes/board-styles/index.html) is a reference, not code to ship.
 
 Whichever style is chosen:
 

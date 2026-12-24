@@ -7,6 +7,11 @@ test('blank rows are dropped and the starter follows its name', () => {
   })
 })
 
+test('the host can join before the first pick', () => {
+  const result = createGame(['Maya', 'Rob'], 0, true)
+  expect(result).toMatchObject({ game: { isHostPlaying: true } })
+})
+
 test.each([
   ['fewer than two names', ['Maya', ' '], 0],
   ['the same name in different case', ['Maya', 'maya '], 0],

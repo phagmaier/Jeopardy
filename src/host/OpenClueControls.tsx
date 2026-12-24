@@ -19,17 +19,22 @@ export function OpenClueControls({ players, open, step, onStep }: Props) {
 
   return (
     <div className="host-clue">
-      <section>
+      <section className="panel prompt">
         <h1 ref={heading} tabIndex={-1}>
-          {title}, {money(clueValue(open.row))}
+          {title} <span>{money(clueValue(open.row))}</span>
         </h1>
         <p className="host-clue-text">{text}</p>
-        <p>
-          Answer: {isAnswerHidden ? 'hidden while you play' : <strong>{answer}</strong>}
-        </p>
-        <p>{open.answerShown ? 'The board shows the answer.' : 'The board doesn’t show the answer yet.'}</p>
+        <div className="answer" role="status">
+          {isAnswerHidden ? 'Answer hidden while you play' : (
+            <>
+              {open.answerShown ? 'Answer revealed' : 'Answer · Host only'}
+              <strong>{answer}</strong>
+            </>
+          )}
+        </div>
       </section>
-      <section>
+      <section className="panel scoring">
+        <h2>{open.isHostPlaying && !open.answerShown ? 'Lock in answers in order' : 'Score answers'}</h2>
         <Controls players={players} open={open} nextButton={nextButton} onStep={onStep} />
       </section>
     </div>
