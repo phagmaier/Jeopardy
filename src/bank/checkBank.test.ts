@@ -1,0 +1,274 @@
+import { describe, expect, test } from 'vitest'
+import { type BankFolder, checkBank, describeProblem } from './checkBank.ts'
+import type { BankGame, Category, Clue, Picture, Topic } from './format.ts'
+
+const TODAY = '2026-12-23'
+
+const BOARD_TOPICS: [Topic[], Topic[]] = [
+  ['NBA', 'college football', 'chain restaurants', 'music', 'movies', 'history'],
+  ['NFL', 'college basketball', 'geography', 'celebrities', 'US presidents', 'famous people from history'],
+]
+
+const letters = (number: number) =>
+  String(number).replace(/\d/g, digit => 'bcdfghjklm'.charAt(Number(digit)))
+
+const sampleClue = (id: string): Clue => ({
+  text: `Sample text ${id}`,
+  answer: `Reply ${id}`,
+  accept: [],
+  source: 'https://example.org/article',
+  checked: '2026-12-01',
+})
+
+const samplePicture = (file: string): Picture => ({
+  file,
+  description: 'A grey square',
+  author: 'A. Photographer',
+  license: 'CC BY-SA 4.0',
+  source: 'https://example.org/picture',
+})
+
+const sampleCategory = (topic: Topic, id: string): Category => ({
+  topic,
+  title: `Theme ${id}`,
+  clues: Array.from({ length: 5 }, (_, row) => sampleClue(`${id}${letters(row)}`)),
+})
+
+function sampleFolder(number = 1) {
+  const game: BankGame = {
+    number,
+    boards: BOARD_TOPICS.map((topics, board) =>
+      topics.map((topic, position) => sampleCategory(topic, `x${letters(number * 100 + board * 10 + position)}`)),
+    ) as [Category[], Category[]],
+    final: { topic: 'geography', title: `Last ${letters(number)}`, clue: sampleClue(`z${letters(number)}`) },
+  }
+  const files = ['one.jpg', 'two.png', 'three.webp']
+  files.forEach((file, position) => {
+    clueIn(game, 0, position, 1).picture = samplePicture(file)
+  })
+  return { folder: `game-0${number}`, game, pictures: files.map(name => ({ name, bytes: 1000 })) }
+}
+
+const categoryIn = (game: BankGame, board: number, position: number) => game.boards[board]![position]!
+const clueIn = (game: BankGame, board: number, position: number, row: number) =>
+  categoryIn(game, board, position).clues[row]!
+
+const problemsIn = (folders: BankFolder[]) => checkBank(folders, TODAY).map(describeProblem)
+
+type Sample = ReturnType<typeof sampleFolder>
+
+const problemsAfter = (breakIt: (sample: Sample) => void) => {
+  const sample = sampleFolder()
+  breakIt(sample)
+  return problemsIn([sample])
+}
+
+test('a valid bank has no problems', () => {
+  expect(problemsIn([sampleFolder(1), sampleFolder(2)])).toEqual([])
+})
+
+test('an empty bank is a problem', () => {
+  expect(problemsIn([])).toEqual(['bank: there are no games'])
+})
+
+const GAME = 'bank/game-01/game.json'
+const CLUE = `${GAME}, board 2, category 3, $800`
+
+describe('a broken clue is reported at its place', () => {
+  const changeClue = (changes: Record<string, unknown>) =>
+    problemsAfter(({ game }) => Object.assign(clueIn(game, 1, 2, 1), changes))
+
+  test.each<[string, Record<string, unknown>, string]>([
+    ['no text', { text: ' ' }, 'the clue text is missing'],
+    ['long text', { text: 'x'.repeat(111) }, 'the clue text is 111 characters, over the limit of 110'],
+    ['no answer', { answer: undefined }, 'the answer is missing'],
+    ['a long answer', { answer: 'x'.repeat(31) }, 'the answer is 31 characters, over the limit of 30'],
+    ['an answer of punctuation', { answer: '?!' }, 'the answer has no letters or digits'],
+    ['no accepted wordings', { accept: undefined }, 'the accepted wordings aren’t a list of texts'],
+    ['a source without https', { source: 'http://example.org' }, 'the source isn’t an https link'],
+    ['no source', { source: '' }, 'the source isn’t an https link'],
+    ['an impossible date', { checked: '2026-02-30' }, 'the checked date isn’t a real date written as YYYY-MM-DD'],
+    ['a future date', { checked: '2026-12-24' }, 'the checked date is in the future'],
+    ['its answer in the text', { text: 'Tokyo is a city', answer: 'Tokyo' }, 'the clue text contains its own answer'],
+    [
+      'an accepted wording in the text',
+      { text: 'JFK was one', answer: 'John Kennedy', accept: ['JFK'] },
+      'the clue text contains its own answer',
+    ],
+  ])('%s', (_, changes, message) => {
+    expect(changeClue(changes)).toEqual([`${CLUE}: ${message}`])
+  })
+
+  test('missing entirely', () => {
+    expect(problemsAfter(({ game }) => Object.assign(categoryIn(game, 1, 2).clues, { 1: null }))).toEqual([
+      `${CLUE}: the clue is missing`,
+    ])
+  })
+})
+
+describe('a broken picture is reported at its clue', () => {
+  const PICTURE_CLUE = `${GAME}, board 1, category 1, $400`
+  const changePicture = (changes: Partial<Picture>) =>
+    problemsAfter(({ game }) => Object.assign(clueIn(game, 0, 0, 1).picture!, changes))
+  const LICENSE_PROBLEM =
+    'the picture’s license has to be Public domain, CC0, CC BY or CC BY-SA, with the version for the last two'
+
+  test.each<[string, Partial<Picture>, string]>([
+    ['no author', { author: '' }, 'the picture has no author'],
+    ['a non-commercial license', { license: 'CC BY-NC 4.0' }, LICENSE_PROBLEM],
+    ['a license without a version', { license: 'CC BY' }, LICENSE_PROBLEM],
+    ['a broken source', { source: 'Commons' }, 'the picture’s source isn’t an https link'],
+    ['its answer in the description', { description: 'Reply xcbbc' }, 'the picture’s description contains the answer'],
+  ])('%s', (_, changes, message) => {
+    expect(changePicture(changes)).toEqual([`${PICTURE_CLUE}: ${message}`])
+  })
+
+  test('a missing file', () => {
+    expect(problemsAfter(({ pictures }) => void pictures.shift())).toEqual([
+      `${PICTURE_CLUE}: the picture file doesn’t exist`,
+    ])
+  })
+
+  test('text over the limit for a picture clue', () => {
+    expect(problemsAfter(({ game }) => Object.assign(clueIn(game, 0, 0, 1), { text: 'x'.repeat(86) }))).toEqual([
+      `${PICTURE_CLUE}: the clue text is 86 characters, over the limit of 85`,
+    ])
+  })
+})
+
+describe('a broken game is reported', () => {
+  test.each<[string, (sample: Sample) => void, string[]]>([
+    ['unreadable file', sample => Object.assign(sample, { game: undefined }), [`${GAME}: the file is missing or isn’t valid JSON`]],
+    ['another folder’s number', ({ game }) => void (game.number = 2), [`${GAME}: the game number doesn’t match the folder name`]],
+    [
+      'a missing clue',
+      ({ game }) => void categoryIn(game, 0, 5).clues.pop(),
+      [`${GAME}, board 1, category 6: there are 4 clues instead of 5`],
+    ],
+    [
+      'a long title',
+      ({ game }) => void (categoryIn(game, 0, 5).title = 'x'.repeat(21)),
+      [`${GAME}, board 1, category 6: the title is 21 characters, over the limit of 20`],
+    ],
+    [
+      'a repeated topic',
+      ({ game }) => void (categoryIn(game, 0, 0).topic = 'college football'),
+      [
+        `${GAME}: the topic NBA is used 0 times instead of once`,
+        `${GAME}: the topic college football is used 2 times instead of once`,
+      ],
+    ],
+    [
+      'topics unevenly split between boards',
+      ({ game }) => {
+        categoryIn(game, 0, 0).topic = 'US presidents'
+        categoryIn(game, 0, 3).topic = 'famous people from history'
+        categoryIn(game, 1, 4).topic = 'NBA'
+        categoryIn(game, 1, 5).topic = 'music'
+      },
+      [
+        `${GAME}, board 1: there have to be two of the four sports`,
+        `${GAME}, board 1: there are more than two history topics`,
+        `${GAME}, board 2: there have to be two of the four sports`,
+      ],
+    ],
+    [
+      'geography and chain restaurants on one board',
+      ({ game }) => {
+        categoryIn(game, 0, 3).topic = 'geography'
+        categoryIn(game, 1, 2).topic = 'music'
+      },
+      [
+        `${GAME}, board 1: there has to be one of geography or chain restaurants`,
+        `${GAME}, board 2: there has to be one of geography or chain restaurants`,
+      ],
+    ],
+    ['no final clue', ({ game }) => void Reflect.deleteProperty(game, 'final'), [`${GAME}, final clue: the final clue is missing`]],
+    [
+      'too few pictures',
+      ({ game, pictures }) => {
+        delete clueIn(game, 0, 0, 1).picture
+        pictures.shift()
+      },
+      [`${GAME}: there are 2 picture clues, and a game has 3 to 5`],
+    ],
+    [
+      'two pictures in a category',
+      ({ game, pictures }) => {
+        clueIn(game, 0, 0, 2).picture = samplePicture('four.jpg')
+        pictures.push({ name: 'four.jpg', bytes: 1000 })
+      },
+      [`${GAME}, board 1, category 1: there is more than one picture clue`],
+    ],
+    [
+      'an unused file',
+      ({ pictures }) => void pictures.push({ name: 'notes.txt', bytes: 10 }),
+      ['bank/game-01/notes.txt: no clue uses this file'],
+    ],
+    [
+      'an empty picture',
+      ({ pictures }) => void (pictures[0]!.bytes = 0),
+      ['bank/game-01/one.jpg: the picture is empty'],
+    ],
+  ])('%s', (_, breakIt, expected) => {
+    expect(problemsAfter(breakIt)).toEqual(expected)
+  })
+})
+
+describe('repeats and giveaways', () => {
+  const answerTwice = (one: Partial<Clue>, other: Partial<Clue>) => {
+    const games = [sampleFolder(1), sampleFolder(2)] as const
+    Object.assign(clueIn(games[0].game, 0, 0, 0), one)
+    Object.assign(clueIn(games[1].game, 1, 5, 4), other)
+    return problemsIn([...games])
+  }
+  const REPEATED = [
+    'bank/game-02/game.json, board 2, category 6, $2,000: the answer repeats bank/game-01/game.json, board 1, category 1, $200',
+  ]
+
+  test.each<[string, Partial<Clue>, Partial<Clue>]>([
+    ['with other punctuation and an article', { answer: 'The Beatles!' }, { answer: 'beatles' }],
+    ['with other accents', { answer: 'Beyoncé' }, { answer: 'Beyonce' }],
+    ['as another accepted name', { answer: 'John Kennedy', accept: ['JFK'] }, { answer: 'JFK' }],
+  ])('an answer repeats %s', (_, one, other) => {
+    expect(answerTwice(one, other)).toEqual(REPEATED)
+  })
+
+  test('a shared surname isn’t a repeat', () => {
+    expect(answerTwice({ answer: 'George Washington', accept: ['Washington'] }, { answer: 'Washington' })).toEqual([])
+  })
+
+  test('a title can’t repeat in another game', () => {
+    const games = [sampleFolder(1), sampleFolder(2)] as const
+    categoryIn(games[1].game, 0, 0).title = categoryIn(games[0].game, 0, 1).title.toUpperCase()
+    expect(problemsIn([...games])).toEqual([
+      'bank/game-02/game.json, board 1, category 1: the title repeats bank/game-01/game.json, board 1, category 2',
+    ])
+  })
+
+  const withAnswer = (answer: string, changes: (game: BankGame) => void) =>
+    problemsAfter(({ game }) => {
+      clueIn(game, 0, 0, 0).answer = answer
+      changes(game)
+    })
+
+  test('a clue can’t contain another answer in the game', () => {
+    expect(withAnswer('Paris', game => void (clueIn(game, 1, 2, 1).text = 'It is north of Paris'))).toEqual([
+      `${CLUE}: the clue text gives away the answer at board 1, category 1, $200`,
+    ])
+  })
+
+  test('a title can’t contain an answer', () => {
+    expect(withAnswer('The Moon', game => void (categoryIn(game, 0, 0).title = 'To the Moon'))).toEqual([
+      `${GAME}, board 1, category 1: the title gives away the answer at board 1, category 1, $200`,
+    ])
+  })
+
+  test.each([
+    ['a longer word', 'Cars', 'Carson lives here'],
+    ['an ordinary word with the same spelling', 'Prince', 'He was a prince of Denmark'],
+    ['a very short title', 'It', 'It is a city'],
+  ])('%s doesn’t give an answer away', (_, answer, text) => {
+    expect(withAnswer(answer, game => void (clueIn(game, 1, 2, 1).text = text))).toEqual([])
+  })
+})

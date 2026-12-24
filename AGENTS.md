@@ -10,4 +10,4 @@ Read [docs/SPEC.md](docs/SPEC.md) for behavior and [docs/TASKS.md](docs/TASKS.md
 - Don't change the port or the names used for saved data, because either one loses the owner's unfinished game and played marks.
 - Use `pnpm dev` while changing the game. It runs on its own port, so its saved games are separate from the owner's.
 
-Commands: `pnpm start` (builds and opens the game on port 4747), `pnpm dev` (port 4748), `pnpm test`, `pnpm check` (types).
+Commands: `pnpm start` (builds and opens the game on port 4747), `pnpm dev` (port 4748), `pnpm test`, `pnpm check` (types), `pnpm bank` (checks the clue files in `bank/`).
