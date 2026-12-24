@@ -80,12 +80,10 @@ The host can start a countdown of 10 seconds on a regular clue or Daily Double, 
 
 ### Look
 
-The board style is **not chosen yet**: see [Open questions](#open-questions). The options are in the [board style demo](prototypes/board-styles/index.html), which also shows a proposed host window. The demo is a reference, not code to ship.
-
-Whichever style is chosen:
+The board looks like a painted gym scoreboard: green with cream lines and yellow numbers, categories as rows, and the scores down the right side. The agent picked this style at the user's request *(delegated)*. The [board style demo](prototypes/board-styles/index.html) shows it with a proposed host window, and is a reference, not code to ship.
 
 - The board fits 16:9 without scrolling, and everything on it is readable from across a room.
-- Six names, five-figure scores and negative scores fit without being cut off.
+- Six names, five-figure scores and negative scores fit without being cut off. An unusually wide name or title is shown smaller instead.
 - Meaning never depends on color alone, and animation respects the reduced motion setting.
 - The host window works by keyboard and fits a 1280 by 720 laptop screen.
 - The name and look are original and don't use the show's name, logo or music.
@@ -115,7 +113,7 @@ For a casual party with mixed interests. Nearly everyone should know the cheapes
 
 ### Size limits *(delegated)*
 
-Based on what fits every demo style: 110 characters for a clue, 85 for a clue with a picture, 20 for a title and 30 for an answer. They can be raised after checking the chosen style.
+Measured on the board with six names: 110 characters for a clue, 85 for a clue with a picture, 20 for a title and 30 for an answer.
 
 ### Pictures
 
@@ -129,6 +127,7 @@ Only public domain or freely licensed pictures. Each is stored with the game and
 | Two windows on one laptop | The host needs the answer so others can steal |
 | When the host plays, answers are locked in before the answer is shown | Keeps stealing possible without anyone seeing the answer early |
 | Prewritten, checked clues | Free, works offline, and nobody sees unchecked facts |
+| Scoreboard as the board style *(delegated)* | It holds six long names, suits a dim room and looks least like the show |
 | One trial game before the other nine | A difficulty mistake is fixed once instead of ten times |
 | Web app in TypeScript, React and Vite, using pnpm *(delegated)* | Same tools as the user's geography golf project |
 | Windows share state through the browser, and the app always runs at the same local address *(delegated)* | Both sharing and saved games depend on the address. The demo confirmed that two windows stay in sync without a server |
@@ -151,5 +150,4 @@ Only the host window saves. It sends the whole saved game to the board window af
 
 ## Open questions
 
-- **Board style:** Studio, Scoreboard, Poster, or a mix. Blocks only the final look (JEO-006).
 - **Name:** "Trivia night" is a placeholder. Doesn't block anything.
