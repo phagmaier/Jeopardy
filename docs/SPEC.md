@@ -22,7 +22,7 @@ Out of scope: phones or hardware as buzzers, online play, solo play or computer 
 
 ### Setup
 
-- The host enters 2 to 6 different names and picks who starts.
+- The host enters 2 to 6 different names, each up to 20 characters *(delegated)*, and picks who starts.
 - The next unplayed game is suggested. Games appear only as numbers, so the list gives nothing away. A finished game is marked as played and can be replayed after a warning.
 - "Host is playing too" is off at first. It can be changed between clues, but not while a clue is open.
 
@@ -31,7 +31,7 @@ Out of scope: phones or hardware as buzzers, online play, solo play or computer 
 - The host window opens the board window, which the host drags to the TV and makes full screen. The TV must extend the laptop's display, because a mirrored TV would show the host window.
 - The host window shows whether the board window is connected. If the board window is closed or refreshed, reopening it shows the current state.
 - The board window never shows an answer before it is revealed, and takes no input except the full screen key.
-- If a second host window is opened, it says the game is already being run elsewhere and doesn't change it *(delegated)*.
+- If a second host window is opened, it says the game is already being run elsewhere and doesn't change it *(delegated)*. Once the first one is closed, "Try again" continues the game in the second.
 
 ### Regular clues
 
@@ -73,9 +73,9 @@ The host can start a countdown of 10 seconds on a regular clue or Daily Double, 
 
 ### Mistakes and interruptions
 
-- Every step can be undone, one at a time, back to the start of the game. This covers opening, locking in, showing, marking, bets and score corrections.
+- Every step can be undone, one at a time, back to the start of the game. This covers opening, locking in, showing, marking, bets and score corrections. Apart from undo, a click within half a second of the last change is ignored, so a double-click can't show an answer early *(delegated)*.
 - The host can correct any score directly between clues.
-- Refreshing or closing either window, or restarting the laptop, loses nothing. The host can resume or abandon the unfinished game.
+- Refreshing or closing either window, or restarting the laptop, loses nothing. An unfinished game resumes by itself when the host window opens, and the host can abandon it after a warning *(delegated)*. If a newer version can't read it, the host window says so and keeps it until a new game starts.
 - If the browser can't save, the game still works and the host window says it won't survive a refresh.
 
 ### Look
@@ -132,6 +132,12 @@ Only public domain or freely licensed pictures. Each is stored with the game and
 | One trial game before the other nine | A difficulty mistake is fixed once instead of ten times |
 | Web app in TypeScript, React and Vite, using pnpm *(delegated)* | Same tools as the user's geography golf project |
 | Windows share state through the browser, and the app always runs at the same local address *(delegated)* | Both sharing and saved games depend on the address. The demo confirmed that two windows stay in sync without a server |
+
+## Saved game
+
+A saved game holds the names, who starts, and every step taken in order. Scores, played clues and who picks next are never saved. They are worked out by replaying the steps through the rules in `src/game/game.ts`, so undo removes the last step and resuming replays them all. Changing the rules or the shape of a step can therefore make an unfinished game unreadable. A step has to record anything decided by chance or by an option, such as a random placement.
+
+Only the host window saves. It sends the whole saved game to the board window after each change, and holds a browser lock that keeps a second host window out.
 
 ## Acceptance
 

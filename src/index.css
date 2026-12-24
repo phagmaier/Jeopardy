@@ -1,0 +1,218 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #16181d;
+  background: #fff;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  padding: 0.4rem 0.75rem;
+}
+
+:focus-visible {
+  outline: 3px solid #1a5fd0;
+  outline-offset: 2px;
+}
+
+.host,
+.host-elsewhere {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.host h1 {
+  font-size: 1.5rem;
+  margin: 1rem 0;
+}
+
+.host-bar,
+.host-totals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.host-bar > :last-child,
+.host-totals > :last-child {
+  margin-left: auto;
+}
+
+.host-warning {
+  padding: 0.75rem;
+  border: 2px solid #a33;
+}
+
+.host-totals {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #aaa;
+}
+
+.host-totals ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.host-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+}
+
+.host-grid h2 {
+  margin: 0;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.host-grid button {
+  min-height: 3.5rem;
+}
+
+.host-clue {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.host-clue-text {
+  font-size: 1.5rem;
+}
+
+.host-player {
+  display: grid;
+  grid-template-columns: 1fr 4rem auto auto;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.setup-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.board {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 1.5vh;
+  height: 100vh;
+  padding: 2vh 2vw;
+  overflow: hidden;
+  color: #fff;
+  background: #16181d;
+}
+
+.board-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5vw;
+}
+
+.board-message p {
+  margin: 1vh 0;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  gap: 0.5vw;
+}
+
+.board-grid h2,
+.board-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  text-align: center;
+  background: #2c313c;
+}
+
+.board-grid h2 {
+  font-size: 1.8vw;
+}
+
+.board-cell {
+  font-size: 3vw;
+  font-weight: 700;
+}
+
+.board-clue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3vh;
+  text-align: center;
+  font-size: 2vw;
+}
+
+.board-clue h1,
+.board-clue p {
+  margin: 0;
+}
+
+.board-clue h1 {
+  font-size: 4vw;
+}
+
+.board-clue .board-answer {
+  font-size: 4vw;
+  font-weight: 700;
+  color: #ffd766;
+}
+
+.board-scores {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.5vw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board-scores li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75vh 0.5vw;
+  border: 0.25vw solid transparent;
+  font-size: 1.6vw;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.board-scores li.picking {
+  border-color: #ffd766;
+}
+
+.board-scores strong {
+  font-size: 2.6vw;
+}
+
+.board-scores .picker-label {
+  min-height: 1.2em;
+  margin-top: auto;
+  font-size: 1.2vw;
+}

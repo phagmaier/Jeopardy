@@ -4,25 +4,20 @@ Spec: [SPEC.md](SPEC.md)
 
 ## Status
 
-- Next: JEO-001
-- Last done: none
+- Next: JEO-002
+- Last done: JEO-001
 - Waiting on the user: the board style, which blocks JEO-006
 
 ## M1 — A complete game with placeholder clues
 
-- [ ] JEO-001 — Play one board across two windows
-  - Spec: Setup, Two windows, Regular clues (host not playing), Mistakes and interruptions
-  - Set up the project and `pnpm start` on a fixed port. Enter names, open the board window, play regular clues, mark answers and undo. Use placeholder clues in a plain layout.
-  - Keep the rules separate from the screens so they can be tested directly. Undo and resume both depend on how game state is stored, so settle that here.
-  - Done when: tests cover scoring, stealing, who picks next and undo back to the start. In a browser, refreshing either window during a clue restores it, and a second host window can't change the game.
-
 - [ ] JEO-002 — Let the host play
-  - Spec: Regular clues (host playing) · Depends on: JEO-001
-  - The demo shows this flow.
+  - Spec: Regular clues (host playing)
+  - The demo shows this flow. Record in the step that opens a clue whether the host is playing, so undo and resume keep the option the clue was opened with.
   - Done when: tests cover the $600 example in Acceptance, nobody locking in, and everyone being wrong. In a browser, the answer isn't in the host window's page before it is shown, and the option can't be changed while a clue is open.
 
 - [ ] JEO-003 — Add the second board and Daily Doubles
   - Spec: Daily Doubles · Depends on: JEO-002
+  - Replace the "board is finished" screens in both windows, which stand in for the second board.
   - Done when: tests cover the number and placement of Daily Doubles, bet limits with negative, low and high scores, and undoing a bet. Finishing the first board leads to the second, with doubled values.
 
 - [ ] JEO-004 — Finish a game
@@ -31,6 +26,7 @@ Spec: [SPEC.md](SPEC.md)
 
 - [ ] JEO-005 — Load games from the clue bank
   - Spec: Clue bank, Setup · Depends on: JEO-004
+  - Replace `src/clues/placeholderBoard.ts` and record the game number in the saved game.
   - Define the file format, including topics, accepted wordings, sources, dates checked and picture credits. Add `pnpm bank` to check every rule a program can check. Show picture clues in both windows. Add the game list, the played marks and the picture credits page.
   - Done when: `pnpm bank` accepts a valid sample and names the file and clue for each kind of broken one. A finished game is marked as played, and the next one is suggested.
 
