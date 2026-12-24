@@ -1,0 +1,696 @@
+{
+  "number": 1,
+  "boards": [
+    [
+      {
+        "topic": "NBA",
+        "title": "NBA Name Origins",
+        "clues": [
+          {
+            "text": "This team’s name honors the year the Declaration of Independence was signed",
+            "answer": "The Philadelphia 76ers",
+            "accept": [
+              "76ers",
+              "Sixers",
+              "Philadelphia",
+              "Philly"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Philadelphia_76ers",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Its 1970s logo was a bearded miner, but this Colorado team’s name also sounds like a chicken order",
+            "answer": "The Denver Nuggets",
+            "accept": [
+              "Nuggets",
+              "Denver"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Denver_Nuggets",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Its name made perfect sense in New Orleans, but this team moved to Salt Lake City in 1979",
+            "answer": "The Utah Jazz",
+            "accept": [
+              "Jazz",
+              "Utah"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Utah_Jazz",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The full version of this team’s name also means baggy, knee-length pants",
+            "answer": "The New York Knicks",
+            "accept": [
+              "Knicks",
+              "Knickerbockers",
+              "New York Knickerbockers",
+              "New York"
+            ],
+            "source": "https://www.history.com/articles/knickerbocker-knicks-fashion-new-york",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Harness racing and the cars that lead the field at the Indy 500 both inspired this team’s name",
+            "answer": "The Indiana Pacers",
+            "accept": [
+              "Pacers",
+              "Indiana"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Indiana_Pacers",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "chain restaurants",
+        "title": "What’s in a Name?",
+        "clues": [
+          {
+            "text": "This burger chain’s founder named it after his daughter, the girl in red braids in its logo",
+            "answer": "Wendy’s",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Wendy_Thomas",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This Mexican-inspired chain opened in 1962, and its founder Glen had a last name you can ring",
+            "answer": "Taco Bell",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Taco_Bell",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Jerry Murrell and four of his sons gave this burger chain its name; a fifth son came later",
+            "answer": "Five Guys",
+            "accept": [
+              "Five Guys Burgers and Fries",
+              "5 Guys"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Five_Guys",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Say the initials of the founding Raffel Brothers out loud to get this roast beef chain",
+            "answer": "Arby’s",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Arby%27s",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This fried chicken chain’s founder said he named it for a detective in “The French Connection”",
+            "answer": "Popeyes",
+            "accept": [
+              "Popeyes Louisiana Kitchen",
+              "Popeyes Chicken"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Popeyes",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "music",
+        "title": "Colorful Songs",
+        "clues": [
+          {
+            "text": "Ringo Starr sings lead on this 1966 Beatles song about life aboard an underwater vessel",
+            "answer": "Yellow Submarine",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Yellow_Submarine_(song)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Elvis Presley opened his 1956 debut album with this song about fancy footwear",
+            "answer": "Blue Suede Shoes",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Blue_Suede_Shoes",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A Tennessee woman leaves home to dance at a West Hollywood nightspot in this Chappell Roan song",
+            "answer": "Pink Pony Club",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Pink_Pony_Club",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Neil Diamond wrote this song about a drink, but UB40 took a reggae version to number one",
+            "answer": "Red Red Wine",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Red_Red_Wine",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Booker T. & the M.G.’s had a 1962 instrumental hit with this song that sounds like a grocery item",
+            "answer": "Green Onions",
+            "accept": [
+              "Green Onion"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Green_Onions",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "history",
+        "title": "That Ship Has Sailed",
+        "clues": [
+          {
+            "text": "The Pilgrims crossed the Atlantic to Massachusetts aboard this ship in 1620",
+            "answer": "The Mayflower",
+            "accept": [
+              "Mayflower"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mayflower",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Columbus sailed in 1492 with the Niña, the Pinta and this ship, the largest of the three",
+            "answer": "The Santa María",
+            "accept": [
+              "Santa María",
+              "Santa Maria"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Santa_Mar%C3%ADa_(ship)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Sunk at Pearl Harbor in 1941, this battleship shares its name with the Grand Canyon State",
+            "answer": "USS Arizona",
+            "accept": [
+              "Arizona",
+              "The Arizona"
+            ],
+            "source": "https://en.wikipedia.org/wiki/USS_Arizona_(BB-39)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Fletcher Christian led a 1789 mutiny on this British ship, which shares its name with a paper towel",
+            "answer": "HMS Bounty",
+            "accept": [
+              "Bounty",
+              "The Bounty"
+            ],
+            "source": "https://en.wikipedia.org/wiki/HMS_Bounty",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Called “Old Ironsides” since the War of 1812, this ship shares its name with a founding document",
+            "answer": "USS Constitution",
+            "accept": [
+              "Constitution",
+              "The Constitution"
+            ],
+            "source": "https://en.wikipedia.org/wiki/USS_Constitution",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "college football",
+        "title": "Saturday Traditions",
+        "clues": [
+          {
+            "text": "“Roll Tide!” is the battle cry of football fans at this Southern state’s university",
+            "answer": "Alabama",
+            "accept": [
+              "University of Alabama",
+              "Bama",
+              "Crimson Tide",
+              "Alabama Crimson Tide"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Roll_Tide",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Players touch a “Play Like a Champion Today” sign on game days at this Catholic university in Indiana",
+            "answer": "Notre Dame",
+            "accept": [
+              "University of Notre Dame",
+              "Fighting Irish",
+              "Notre Dame Fighting Irish"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Play_Like_a_Champion_Today",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Cadets cheer for one side and midshipmen for the other in this annual rivalry game",
+            "answer": "The Army–Navy Game",
+            "accept": [
+              "Army–Navy",
+              "Army vs. Navy",
+              "Army and Navy",
+              "Navy–Army"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Army%E2%80%93Navy_Game",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This character joins the band at football games. Name the California school",
+            "answer": "Stanford",
+            "accept": [
+              "Stanford University",
+              "Stanford Cardinal"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Stanford_Tree",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-1-category-5.jpg",
+              "description": "A performer in a tall palm tree costume with big round eyes dances on a football field in front of a marching band in red jackets",
+              "author": "Daniel Hartwig",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Stanford_vs._Army_(15044640640).jpg",
+              "changes": "cropped"
+            }
+          },
+          {
+            "text": "Before the fourth quarter, House of Pain’s “Jump Around” shakes this Big Ten school’s stadium in Madison",
+            "answer": "Wisconsin",
+            "accept": [
+              "University of Wisconsin",
+              "University of Wisconsin–Madison",
+              "UW–Madison",
+              "Wisconsin Badgers"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Camp_Randall_Stadium",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "movies",
+        "title": "Made-Up Movie Places",
+        "clues": [
+          {
+            "text": "T’Challa is crowned king of the African nation of Wakanda in this 2018 superhero film",
+            "answer": "Black Panther",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Black_Panther_(film)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Dinosaurs run loose among the visitors on the island of Isla Nublar in this 1993 film",
+            "answer": "Jurassic Park",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A writer takes a winter job at the remote Overlook Hotel and loses his mind in this 1980 horror film",
+            "answer": "The Shining",
+            "accept": [
+              "Shining"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Shining_(film)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "An angel shows George Bailey what Bedford Falls would be like without him in this 1946 film",
+            "answer": "It’s a Wonderful Life",
+            "accept": [
+              "Wonderful Life"
+            ],
+            "source": "https://en.wikipedia.org/wiki/It%27s_a_Wonderful_Life",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The hero’s hometown, Seahaven, is secretly a giant TV set in this 1998 film",
+            "answer": "The Truman Show",
+            "accept": [
+              "Truman Show"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Truman_Show",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "NFL",
+        "title": "Super Bowl Sunday",
+        "clues": [
+          {
+            "text": "Betty White gets tackled into the mud in a 2010 Super Bowl ad for this peanut-packed candy bar",
+            "answer": "Snickers",
+            "accept": [
+              "A Snickers bar"
+            ],
+            "source": "https://www.ispot.tv/events/top-super-bowl-commercials/snickers-tackle-football",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The winning team lifts a silver trophy named for this Green Bay Packers coach",
+            "answer": "Vince Lombardi",
+            "accept": [
+              "Lombardi"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Vince_Lombardi_Trophy",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The 50th Super Bowl skipped Roman numerals, which would have labeled it with just this letter",
+            "answer": "L",
+            "accept": [
+              "The letter L"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Super_Bowl_50",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "William Perry, a huge Chicago Bear who scored in Super Bowl XX, was nicknamed for this appliance",
+            "answer": "The Refrigerator",
+            "accept": [
+              "Refrigerator",
+              "Fridge",
+              "The Fridge"
+            ],
+            "source": "https://en.wikipedia.org/wiki/William_Perry_(American_football)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Nicknamed for Broadway, this Jets quarterback guaranteed his underdogs would win Super Bowl III",
+            "answer": "Joe Namath",
+            "accept": [
+              "Namath",
+              "Broadway Joe"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Joe_Namath",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "geography",
+        "title": "Island Hopping",
+        "clues": [
+          {
+            "text": "New York’s Central Park, Times Square and Wall Street are all on this island",
+            "answer": "Manhattan",
+            "accept": [
+              "Manhattan Island"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Manhattan",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "As little as two miles of water separates this island from the toe of Italy’s “boot”",
+            "answer": "Sicily",
+            "accept": [
+              "Sicilia"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Calabria",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "These stone giants stand watch on this remote island in the Pacific Ocean",
+            "answer": "Easter Island",
+            "accept": [
+              "Rapa Nui",
+              "Isla de Pascua"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Easter_Island",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-2-category-2.jpg",
+              "description": "A row of fifteen tall carved stone figures with long faces, standing on a platform by the sea",
+              "author": "Bjørn Christian Tørrissen",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Ahu-Tongariki-2013.jpg"
+            }
+          },
+          {
+            "text": "Wild lemurs are native to this huge island, the largest off the coast of Africa",
+            "answer": "Madagascar",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Lemur",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Known for its spices, this island off Tanzania is the birthplace of Queen singer Freddie Mercury",
+            "answer": "Zanzibar",
+            "accept": [
+              "Unguja",
+              "Zanzibar Island"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Freddie_Mercury",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "US presidents",
+        "title": "Presidents’ Day Jobs",
+        "clues": [
+          {
+            "text": "This Hollywood movie actor went into politics and was elected president in 1980",
+            "answer": "Ronald Reagan",
+            "accept": [
+              "Reagan"
+            ],
+            "source": "https://millercenter.org/president/reagan",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "After serving in the Navy, he ran his family’s peanut farm in Plains, Georgia",
+            "answer": "Jimmy Carter",
+            "accept": [
+              "Carter"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Jimmy_Carter",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "His men’s store in Kansas City failed; in 1945 he made the decision to drop atomic bombs on Japan",
+            "answer": "Harry S. Truman",
+            "accept": [
+              "Truman",
+              "Harry Truman"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Harry_S._Truman",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This mining engineer worked in Australia and China; a dam on the Colorado River carries his name",
+            "answer": "Herbert Hoover",
+            "accept": [
+              "Hoover"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Herbert_Hoover",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Once a tailor in Tennessee, he became president when Lincoln was assassinated in 1865",
+            "answer": "Andrew Johnson",
+            "accept": [
+              "Johnson"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Andrew_Johnson",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "college basketball",
+        "title": "March Madness",
+        "clues": [
+          {
+            "text": "Fans try to predict every winner in the NCAA tournament by filling out one of these charts",
+            "answer": "A bracket",
+            "accept": [
+              "Brackets",
+              "Tournament bracket",
+              "March Madness bracket"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bracket_(tournament)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "After winning a title, players and coaches climb a ladder to snip off this part of the basket as a souvenir",
+            "answer": "The net",
+            "accept": [
+              "Net",
+              "Nets",
+              "Basketball net"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Cutting_down_the_nets",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“Coach K” won five national titles with the Blue Devils of this Durham, North Carolina, school",
+            "answer": "Duke",
+            "accept": [
+              "Duke University",
+              "Duke Blue Devils"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Duke_Blue_Devils_men%27s_basketball",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "In the 1979 final, Magic Johnson led this Big Ten school past Larry Bird’s Sycamores",
+            "answer": "Michigan State",
+            "accept": [
+              "Michigan State University",
+              "MSU",
+              "Michigan State Spartans"
+            ],
+            "source": "https://en.wikipedia.org/wiki/1979_NCAA_Division_I_basketball_championship_game",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Sister Jean, a 98-year-old nun, became a star as this Illinois school’s team made the 2018 Final Four",
+            "answer": "Loyola Chicago",
+            "accept": [
+              "Loyola",
+              "Loyola University Chicago",
+              "Loyola University",
+              "Loyola Ramblers",
+              "Ramblers"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Jean_Dolores_Schmidt",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "celebrities",
+        "title": "TV Catchphrases",
+        "clues": [
+          {
+            "text": "“You get a car!” comes from her 2004 giveaway to everyone in her talk show’s studio audience",
+            "answer": "Oprah Winfrey",
+            "accept": [
+              "Oprah",
+              "Winfrey"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Oprah_Winfrey_Show",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“Crikey!” was the cry of this khaki-clad Australian, known on TV as “The Crocodile Hunter”",
+            "answer": "Steve Irwin",
+            "accept": [
+              "Irwin"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Steve_Irwin",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Name this TV chef, whose catchphrase sounds like a comic-book punch",
+            "answer": "Emeril Lagasse",
+            "accept": [
+              "Emeril",
+              "Lagasse"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Emeril_Lagasse",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-2-category-5.jpg",
+              "description": "A dark-haired man in a white chef’s jacket, wearing a headset microphone",
+              "author": "U.S. Air Force photo by Staff Sgt. Stephen J. Otero",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Emeril_Lagasse_in_2010.jpg",
+              "changes": "cropped"
+            }
+          },
+          {
+            "text": "“Is that your final answer?” asked this original U.S. host of “Who Wants to Be a Millionaire”",
+            "answer": "Regis Philbin",
+            "accept": [
+              "Regis",
+              "Philbin"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Regis_Philbin",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“Make it work” is the catchphrase of this dapper mentor from the fashion contest “Project Runway”",
+            "answer": "Tim Gunn",
+            "accept": [
+              "Gunn"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tim_Gunn",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "famous people from history",
+        "title": "Bright Ideas",
+        "clues": [
+          {
+            "text": "“Mr. Watson, come here,” this inventor told his assistant by telephone in 1876",
+            "answer": "Alexander Graham Bell",
+            "accept": [
+              "Bell",
+              "Alexander Bell"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Alexander_Graham_Bell",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Name this German-born physicist, who moved to Princeton, New Jersey, in 1933",
+            "answer": "Albert Einstein",
+            "accept": [
+              "Einstein"
+            ],
+            "source": "https://history.aip.org/exhibits/einstein/public2_text.htm",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-2-category-6.jpg",
+              "description": "Black-and-white portrait of an older man with wild white hair and a mustache, wearing a tweed coat",
+              "author": "Orren Jack Turner",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head.jpg"
+            }
+          },
+          {
+            "text": "An electric car company founded in 2003 was named in honor of this inventor of an AC motor",
+            "answer": "Nikola Tesla",
+            "accept": [
+              "Tesla"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tesla,_Inc.",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "She won Nobel Prizes in both physics and chemistry, and even her cookbooks are radioactive",
+            "answer": "Marie Curie",
+            "accept": [
+              "Curie",
+              "Madame Curie",
+              "Marie Skłodowska-Curie"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Marie_Curie",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The daughter of the poet Lord Byron, she is often called the first computer programmer",
+            "answer": "Ada Lovelace",
+            "accept": [
+              "Lovelace",
+              "Ada Byron",
+              "Ada"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "geography",
+    "title": "State Capitals",
+    "clue": {
+      "text": "In 1873, a railroad seeking German investors gave this future US state capital a German leader’s name",
+      "answer": "Bismarck",
+      "accept": [
+        "Bismarck, North Dakota"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Bismarck,_North_Dakota",
+      "checked": "2026-12-23"
+    }
+  }
+}

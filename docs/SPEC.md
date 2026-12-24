@@ -54,7 +54,7 @@ Whoever is first is decided by the people in the room. A right answer adds the c
 
 ### Daily Doubles
 
-- One on the first board and two on the second, in different categories. They are placed at random when the game starts, never in the cheapest row *(delegated)*. Neither window reveals where they are before they are opened.
+- One on the first board and two on the second, in different categories. They are placed at random when the game starts, never in the cheapest row *(delegated)*. Neither window reveals where they are before they are opened, and neither shows the clue until the bet is placed. A game saved before Daily Doubles existed gets them on the second board only.
 - Only the player who picked it answers. Before seeing the clue, they bet from $5 up to their score or the board's top value, whichever is higher.
 - When the host is playing, the answer stays hidden until the player has answered and the host shows it.
 
@@ -74,7 +74,7 @@ The host can start a countdown of 10 seconds on a regular clue or Daily Double, 
 ### Mistakes and interruptions
 
 - Every step can be undone, one at a time, back to the start of the game. This covers opening, locking in, showing, marking, bets and score corrections. Apart from undo, a click within half a second of the last change is ignored, so a double-click can't show an answer early *(delegated)*.
-- The host can correct any score directly between clues.
+- The host can correct any score directly between clues, and after the winner is shown, but not during the final clue *(delegated)*.
 - Refreshing or closing either window, or restarting the laptop, loses nothing. An unfinished game resumes by itself when the host window opens, and the host can abandon it after a warning *(delegated)*. If a newer version can't read it, the host window says so and keeps it until a new game starts.
 - If the browser can't save, the game still works and the host window says it won't survive a refresh.
 
@@ -117,7 +117,7 @@ Measured on the board with six names: 110 characters for a clue, 85 for a clue w
 
 ### Pictures
 
-Only public domain or freely licensed pictures. Each is stored with the game and records its author, license and source page. The host window has a page of picture credits. A picture must not show its answer in text.
+Only public domain or freely licensed pictures. Each is stored with the game, is named after its place on the board so the name can't give the answer away, and records its author, license, source page and any changes made to it. The setup screen links to a page of picture credits, which lists a game's credits only once it has been played, because they can reveal answers *(delegated)*. A picture must not show its answer in text.
 
 ## Decisions
 
@@ -134,7 +134,7 @@ Only public domain or freely licensed pictures. Each is stored with the game and
 
 ## Saved game
 
-A saved game holds the names, who starts, whether the host is playing, and every step taken in order. The step that opens a clue also records whether the host was playing, so changing the option later doesn't affect it. Scores, played clues and who picks next are never saved. They are worked out by replaying the steps through the rules in `src/game/game.ts`, so undo removes the last step and resuming replays them all. Changing the rules or the shape of a step can therefore make an unfinished game unreadable. A step has to record anything decided by chance or by an option, such as a random placement.
+A saved game holds the names, who starts, whether the host is playing, the number of the bank game, where the Daily Doubles are, any running countdown, and every step taken in order. The countdown isn't a step, so undo doesn't count it. The step that opens a clue also records whether the host was playing, so changing the option later doesn't affect it. Scores, played clues and who picks next are never saved. They are worked out by replaying the steps through the rules in `src/game/game.ts`, so undo removes the last step and resuming replays them all. Changing the rules or the shape of a step can therefore make an unfinished game unreadable. A step has to record anything decided by chance or by an option, such as a random placement.
 
 Only the host window saves. It sends the whole saved game to the board window after each change, and holds a browser lock that keeps a second host window out.
 
