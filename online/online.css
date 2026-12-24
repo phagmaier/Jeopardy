@@ -1,0 +1,45 @@
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+a.brand { align-self: center; color: inherit; text-decoration: none; }
+
+.online-screen { flex: 1; width: min(100%, 520px); margin: 0 auto; padding: 20px 0 44px; }
+.online-screen:has(.host-lobby) { width: 100%; padding: 0; }
+.online-aside { margin-top: 22px; color: var(--muted); }
+
+.online-form, .online-form fieldset { display: grid; gap: 18px; }
+.online-form { margin-top: 24px; }
+.online-form label { display: grid; gap: 6px; font-weight: 800; }
+.online-form :is(input, select), .add-name input {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 8px 14px;
+  border: var(--line);
+  border-radius: 11px;
+  background: white;
+  font-size: 20px;
+}
+.online-form .problem, .online-form .start { margin: 0; }
+.code-input { font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+
+.name-choices { margin-top: 28px; }
+.name-choices h2 { font-size: 18px; letter-spacing: -.01em; }
+.name-choices ul { display: grid; gap: 10px; margin-top: 12px; padding: 0; list-style: none; }
+.name-choices button { width: 100%; justify-content: start; min-height: 52px; text-align: left; }
+.name-choices span, .roster-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 800; }
+.name-choices small, .setup-row small { flex: none; color: var(--muted); font-size: 14px; font-weight: 500; }
+ul.roster { padding: 0; list-style: none; }
+.roster-name { padding: 14px 0; }
+:disabled .roster small { visibility: hidden; }
+
+.host-lobby { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 3vw, 44px); }
+.invite { display: grid; justify-items: center; gap: 14px; text-align: center; }
+.invite h2 { font-size: 20px; letter-spacing: -.02em; }
+.room-code { font-size: clamp(44px, 5vw, 66px); line-height: 1; letter-spacing: .08em; margin-right: -.08em; }
+.qr { width: min(100%, 230px); background: white; border-radius: 11px; }
+.room-link { max-width: 100%; overflow-wrap: anywhere; user-select: all; }
+.add-name { display: flex; gap: 12px; margin-top: 18px; }
+.add-name input { flex: 1; min-height: 46px; font-size: 18px; }
+
+@media (max-width: 800px) {
+  .host-lobby { grid-template-columns: 100%; }
+}

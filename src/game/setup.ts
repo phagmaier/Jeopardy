@@ -27,13 +27,13 @@ export function hasValidDailyDoubles({ dailyDoubles, steps }: Game) {
   return first.length === 1 && first.every(position => includesClue(eligible, position))
 }
 
-const comparable = (name: string) => name.toLocaleLowerCase()
+export const comparableName = (name: string) => name.toLocaleLowerCase()
 
 export const hasValidPlayers = (players: string[]) =>
   players.length >= MIN_PLAYERS &&
   players.length <= MAX_PLAYERS &&
   players.every(name => name.trim() !== '') &&
-  new Set(players.map(comparable)).size === players.length
+  new Set(players.map(comparableName)).size === players.length
 
 export function createGame(
   entries: string[],

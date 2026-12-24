@@ -6,19 +6,25 @@
   "scripts": {
     "start": "vite build && vite preview --open",
     "dev": "vite",
+    "dev:online": "vite online",
     "check": "tsc -b",
     "bank": "node scripts/checkBank.ts",
     "test": "vitest run"
   },
   "dependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "uqr": "^0.1.3"
   },
   "devDependencies": {
+    "@cloudflare/test-server": "^0.3.2",
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "cf": "^1.3.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"

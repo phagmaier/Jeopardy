@@ -4,6 +4,7 @@ import { loadPlayedGames, suggestedGame } from '../bank/playedGames.ts'
 import { type Game, MAX_PLAYERS, MIN_PLAYERS } from '../game/game.ts'
 import { MAX_NAME_LENGTH, createGame } from '../game/setup.ts'
 import { PlayerFace } from '../PlayerFace.tsx'
+import { StarterChoice } from '../StarterChoice.tsx'
 import artwork from '../spotlight.svg'
 import { PictureCredits } from './PictureCredits.tsx'
 
@@ -71,19 +72,7 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
                   ref={field => { if (field) fields.current[entry] = field }}
                   onChange={event => setEntries(entries.map((value, index) => index === entry ? event.target.value : value))}
                 />
-                <label className="starter" title={`${label} goes first`}>
-                  <input
-                    type="radio"
-                    name="starter"
-                    aria-label={`${label} starts`}
-                    checked={starter === entry}
-                    onChange={() => setStarter(entry)}
-                  />
-                  <svg aria-hidden="true" viewBox="0 0 28 28" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-                    <path d="m14 2 3.9 7.8 8.6 1.3-6.3 6.1 1.5 8.6-7.7-4.1-7.7 4.1 1.5-8.6-6.3-6.1 8.6-1.3Z" />
-                  </svg>
-                  {entry === starter && <span>Starts</span>}
-                </label>
+                <StarterChoice label={label} isStarter={starter === entry} onChoose={() => setStarter(entry)} />
                 {entries.length > MIN_PLAYERS && (
                   <button type="button" className="remove" aria-label={`Remove ${label}`} onClick={() => remove(entry)}>×</button>
                 )}

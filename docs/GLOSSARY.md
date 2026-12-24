@@ -36,6 +36,10 @@ In online play, a press that claims the chance to answer. When the host isn't pl
 
 One online session of a game, joined with a code. Not the physical room people sit in, which is what "the room decides" means for the local game.
 
+## Device
+
+One browser that has joined a room. Several can share a name, and a name can have none.
+
 ## Game
 
 One numbered set of 61 clues in the bank. Playing it doesn't change it.

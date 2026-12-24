@@ -9,6 +9,6 @@ export default defineConfig({
   server: { port: DEVELOPMENT_PORT, strictPort: true },
   preview: { port: GAME_PORT, strictPort: true },
   test: {
-    include: ['src/**/*.test.ts'],
+    include: ['{src,online}/**/*.test.ts'],
   },
 })
