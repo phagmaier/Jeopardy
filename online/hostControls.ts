@@ -5,12 +5,15 @@ import { createDoubleClickGuard } from '../src/windows/doubleClickGuard.ts'
 import type { Action } from './room/messages.ts'
 import type { RoomConnection } from './roomConnection.ts'
 
-export function createHostControls({ view, act }: RoomConnection): HostControls {
-  const sinceHostChange = createDoubleClickGuard()
+export type OnlineHostControls = HostControls & { showEntry: () => void }
+
+export function createHostControls({ view, act }: RoomConnection): OnlineHostControls {
+  const sinceScreenReplaced = createDoubleClickGuard()
   const sinceAnyChange = createDoubleClickGuard()
   let seenRevision: number | undefined
   let seenHostRevision: number | undefined
   let seenHostPlaying: boolean | undefined
+  let seenBet: number | null | undefined
 
   const hostRoom = () => {
     const { room } = view.get()
@@ -27,29 +30,34 @@ export function createHostControls({ view, act }: RoomConnection): HostControls 
     if (room?.game?.state.final?.phase === 'result') markGamePlayed(room.gameNumber, ONLINE_KEY)
     const { revision, hostRevision, game } = room ?? {}
     const isHostPlaying = game?.isHostPlaying
-    const hasHostChange = seenHostRevision !== hostRevision || seenHostPlaying !== isHostPlaying
-    if (seenRevision === revision && !hasHostChange) return
+    const bet = game?.state.open?.dailyDouble?.bet
+    const isScreenReplaced = seenHostRevision !== hostRevision || seenHostPlaying !== isHostPlaying || seenBet !== bet
+    if (seenRevision === revision && !isScreenReplaced) return
     seenRevision = revision
     seenHostRevision = hostRevision
     seenHostPlaying = isHostPlaying
+    seenBet = bet
     sinceAnyChange.noteChange()
-    if (hasHostChange) sinceHostChange.noteChange()
+    if (isScreenReplaced) sinceScreenReplaced.noteChange()
   })
 
   return {
     take: move => {
-      const { isSecondClick } = revealsAnswer(move) ? sinceAnyChange : sinceHostChange
+      const { isSecondClick } = revealsAnswer(move) ? sinceAnyChange : sinceScreenReplaced
       if (move.type !== 'lock' && isSecondClick()) return false
       return actOnGame(after => ({ type: 'move', after, move }))
+    },
+    showEntry: () => {
+      if (!sinceScreenReplaced.isSecondClick()) actOnGame(after => ({ type: 'show-entry', after }))
     },
     undo: () => {
       actOnGame(after => ({ type: 'undo', after }))
     },
     chooseHostPlaying: isHostPlaying => {
-      if (!sinceHostChange.isSecondClick()) act({ type: 'host-playing', isHostPlaying })
+      if (!sinceScreenReplaced.isSecondClick()) act({ type: 'host-playing', isHostPlaying })
     },
     discard: () => {
-      if (!sinceHostChange.isSecondClick()) actOnGame(after => ({ type: 'discard', after }))
+      if (!sinceScreenReplaced.isSecondClick()) actOnGame(after => ({ type: 'discard', after }))
     },
   }
 }

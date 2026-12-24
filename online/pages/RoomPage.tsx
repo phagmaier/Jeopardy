@@ -1,5 +1,5 @@
-import type { HostControls } from '../../src/host/hostControls.ts'
 import { useObservable } from '../../src/windows/observable.ts'
+import type { OnlineHostControls } from '../hostControls.ts'
 import type { RoomConnection } from '../roomConnection.ts'
 import { BoardScreen } from './BoardScreen.tsx'
 import { CodeForm } from './CodeForm.tsx'
@@ -11,7 +11,7 @@ import { Page } from './Page.tsx'
 import { PlayerGame } from './PlayerGame.tsx'
 import { PlayerLobby } from './PlayerLobby.tsx'
 
-type Props = { code: string; connection: RoomConnection; controls: HostControls }
+type Props = { code: string; connection: RoomConnection; controls: OnlineHostControls }
 
 export function RoomPage({ code, connection, controls }: Props) {
   const { status, room, problem } = useObservable(connection.view)

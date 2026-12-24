@@ -160,7 +160,7 @@ Only the host window saves. It sends the whole saved game to the board window af
 
 ## Online play
 
-**Partly built.** Creating a room, joining it, buzzing in and playing a whole game with the host marking answers work locally. Bets and final answers from devices, recovery from dropped connections and the public site are planned. The user asked for people to join from their own devices, connect to the game and buzz in. They haven't reviewed the details below, so every other choice in this section is *(delegated)*. Everything above still describes the local game, which stays as it is.
+**Partly built.** Creating a room, joining it, buzzing in, betting, answering the final and playing a whole game with the host marking answers work locally. Recovery from dropped connections and the public site are planned. The user asked for people to join from their own devices, connect to the game and buzz in. They haven't reviewed the details below, so every other choice in this section is *(delegated)*. Everything above still describes the local game, which stays as it is.
 
 ### Goal
 
@@ -186,7 +186,7 @@ The local game must keep working with `pnpm start` and no internet connection, a
 
 1. The host enters the host password, picks a game, and gets a room with a five-character code, a link and a QR code. Codes leave out characters that are easily confused.
 2. A player opens the link or enters the code, then types a name or picks one the host has already entered. Several devices can share a name, for a team, but only by picking it: typing a name that already has a device is refused, so two people called Sam don't end up as one player by accident. The limits on names stay the same.
-3. The host sees who is connected, can add a name that has no device, rename or remove one, and picks who starts. The first name starts unless the host picks another. A player can go back and use another name, and the old one stays until the host removes it. That button is hidden while the buzzer is showing, so a stray press can't take a player out in the middle of a clue. Names are fixed once the game starts.
+3. The host sees who is connected, can add a name that has no device, rename or remove one, and picks who starts. The first name starts unless the host picks another. A player can go back and use another name, and the old one stays until the host removes it. That button is hidden while the buzzer, a bet form or the final answer is showing, so a stray press can't take a player out in the middle of a clue. Names are fixed once the game starts.
 4. After the start, a device can join only under an existing name. The host has to approve it if that name already has a device. A refused device is told, and can ask again.
 5. **Set up a new game** and **Abandon game** return everyone to the lobby with the same names and code, where the host can pick another game.
 
@@ -207,7 +207,7 @@ A name without a device still plays: the host marks it or locks it in by hand, a
 
 The buzzer counts a touch as soon as it lands, and Space works anywhere on the page. A press names its clue, so one that arrives late can't count on another clue. Devices that share a name count as one.
 
-A buzz can land just as the host clicks something:
+A buzz can land just as the host clicks something. A Daily Double bet from a device follows the same rules:
 
 - Marking, locking in by hand, starting the countdown and abandoning the game still count, and the buzz stands if the clue is still open.
 - Showing the answer doesn't count until the host has seen the buzz, because that name is owed a chance to answer. For half a second after a buzz appears, a click to show the answer is ignored.
@@ -215,9 +215,16 @@ A buzz can land just as the host clicks something:
 
 ### Bets and the final clue
 
-- The picker enters a Daily Double bet on their own device, within the same limits. The host can enter it for them.
-- For the final clue, players enter a bet before the clue opens, and an answer before the countdown ends. An unfinished answer is kept as typed when time runs out. Nobody else, including the host, sees a bet or an answer until that name is marked.
-- A name without a device uses paper, as in the local game.
+**Daily Double.** The picker enters the bet on their own device, within the same limits, or the host enters it for them. The first bet to arrive counts, and every screen then shows it with the clue. For half a second after the picker's bet arrives, the host's clicks are ignored except undo, because the bet form has just been replaced by the marking buttons.
+
+**Final clue:**
+
+1. While the category is showing, each name in the final can bet on its device and change the bet until the host opens the clue. If the host undoes that, bets can change again. A bet that arrives after that doesn't count, and neither does one that a score correction has left above the name's score.
+2. While the countdown runs, each name types an answer of up to 60 characters. Every change is sent as it is typed, and sent again after a reconnection if it didn't arrive, so an unfinished answer is kept as typed when time runs out. **Done** tells the host that the name has finished, and the answer can still be changed until then. Showing the answer early stops the typing.
+3. The host sees who has bet and who has finished, but not the bets or answers.
+4. When a name's turn comes to be marked, the host selects **Show … bet and answer**. The bet and the typed answer then appear on every screen, and the host marks it. Showing and marking can be undone separately.
+
+A name without a device uses paper, as in the local game, and so does the host when playing. If a name with a device didn't bet in time, the host asks for the bet and enters it, and the typed answer appears with it. Devices that share a name share one bet and one answer, and the latest change counts.
 
 ### Privacy
 
@@ -228,7 +235,7 @@ A screen is sent only what it may show, and the server decides that, never the p
 - Answers go to the host screen as soon as the host may see them, and to other screens when revealed. When the host is playing, the host's device doesn't receive the answer before it is shown.
 - The clue bank, its pictures and its source links are never part of the files the public site serves.
 - A device can act only for its own name, and only the host's device can run the game. The server checks every action against the rules, and sets the clock and whether the host is playing itself.
-- An action the host's page sent before it saw the latest step is ignored, so a double-click can't act twice. A step that is only a buzz is the exception, described under Buzzing in.
+- An action the host's page sent before it saw the latest step is ignored, so a double-click can't act twice. A buzz or a Daily Double bet from a device is the exception, described under Buzzing in.
 
 ### Dropped connections
 
@@ -265,5 +272,5 @@ The picture licenses require credit wherever the pictures are published. Once a 
 
 ## Open questions
 
-- **Online play:** the user hasn't confirmed the delegated choices. The ones most worth showing them are the host opening the buzzers, arrival order deciding who was first, and the host password. None blocks starting.
+- **Online play:** the user hasn't confirmed the delegated choices. The ones most worth showing them are the host opening the buzzers, arrival order deciding who was first, the host showing each final bet and answer in turn, and the host password. None blocks starting.
 - **Name:** "Trivia night" is a placeholder. Doesn't block anything.

@@ -1,7 +1,8 @@
 import { FINAL_CLUE_PLACE, boardPlace, cluePlace } from '../../src/bank/cluePlace.ts'
 import type { BankGame, Clue } from '../../src/bank/format.ts'
 
-export type Secret = { place: string; kind: 'title' | 'clue' | 'answer' | 'source' | 'credit'; texts: string[] }
+type SecretKind = 'title' | 'clue' | 'answer' | 'source' | 'credit' | 'bet' | 'written answer'
+export type Secret = { place: string; kind: SecretKind; texts: string[] }
 
 const clueSecrets = (place: string, { text, answer, accept, source, picture }: Clue): Secret[] => [
   { place, kind: 'clue', texts: [text, ...(picture ? [picture.file, picture.description] : [])] },
@@ -21,15 +22,24 @@ export const secretsOf = ({ boards, final }: BankGame): Secret[] => [
   ...clueSecrets(FINAL_CLUE_PLACE, final.clue),
 ]
 
-type Contents = { texts: string[]; positions: string[] }
+export type SampleEntry = { player: number; place: string; bet: number; draft: string; answer: string }
+
+export const entrySecrets = ({ place, bet, draft, answer }: SampleEntry): Secret[] => [
+  { place, kind: 'bet', texts: [String(bet), bet.toLocaleString('en-US')] },
+  { place, kind: 'written answer', texts: [answer, draft] },
+]
+
+type Contents = { texts: string[]; numbers: string[]; positions: string[] }
 
 function contentsOf(value: unknown): Contents {
-  if (typeof value === 'string') return { texts: [value], positions: [] }
-  if (typeof value !== 'object' || value === null) return { texts: [], positions: [] }
+  if (typeof value === 'string') return { texts: [value], numbers: [], positions: [] }
+  if (typeof value === 'number') return { texts: [], numbers: [String(value)], positions: [] }
+  if (typeof value !== 'object' || value === null) return { texts: [], numbers: [], positions: [] }
   const { category, row } = value as Record<string, unknown>
   const inside = Object.values(value).map(contentsOf)
   return {
     texts: inside.flatMap(({ texts }) => texts),
+    numbers: inside.flatMap(({ numbers }) => numbers),
     positions: [
       ...(typeof category === 'number' ? [`${category}-${row}`] : []),
       ...inside.flatMap(({ positions }) => positions),
@@ -65,13 +75,17 @@ export function createScreenRecord(secrets: Secret[]) {
     startNextBoard: () => openedPositions.clear(),
     takeEarly(): string[] {
       const early = unchecked.flatMap(message => {
-        const { texts, positions } = contentsOf(JSON.parse(message))
+        const { texts, numbers, positions } = contentsOf(JSON.parse(message))
         texts.forEach(text => received.add(text))
         const unexplained = [...new Set(texts)].filter(text => !allowedTexts.has(text))
+        const isDisclosed = ({ secret, words }: (typeof patterns)[number]) => {
+          const candidates = secret.kind === 'bet' ? [...unexplained, ...numbers] : unexplained
+          return words.some(word => candidates.some(text => word.test(text)))
+        }
         return [
           ...positions.filter(position => !openedPositions.has(position)).map(() => 'an unopened position'),
           ...patterns
-            .filter(({ secret, words }) => !allowed.has(secret) && words.some(word => unexplained.some(text => word.test(text))))
+            .filter(pattern => !allowed.has(pattern.secret) && isDisclosed(pattern))
             .map(({ secret }) => `${secret.place}: ${secret.kind}`),
         ]
       })

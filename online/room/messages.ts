@@ -1,4 +1,5 @@
 import type { CluePosition, Move } from '../../src/game/game.ts'
+import type { WrittenAnswer } from './finalEntries.ts'
 import type { RoomView } from './room.ts'
 
 export type Action =
@@ -6,6 +7,9 @@ export type Action =
   | { type: 'share'; player: number }
   | { type: 'leave' }
   | ({ type: 'buzz' } & CluePosition)
+  | ({ type: 'daily-double-bet'; amount: number } & CluePosition)
+  | { type: 'final-bet'; amount: number }
+  | ({ type: 'final-answer' } & WrittenAnswer)
   | { type: 'add'; name: string }
   | { type: 'rename'; player: number; name: string }
   | { type: 'remove'; player: number }
@@ -16,6 +20,7 @@ export type Action =
   | { type: 'admit'; request: number }
   | { type: 'refuse'; request: number }
   | { type: 'move'; after: number; move: Move }
+  | { type: 'show-entry'; after: number }
   | { type: 'undo'; after: number }
   | { type: 'discard'; after: number }
 
@@ -70,8 +75,9 @@ function parseMove(value: unknown): Move | null {
 }
 
 export function parseClientMessage(text: string): ClientMessage | null {
-  const { type, key, isBoard, name, player, gameNumber, isHostPlaying, request, after, move, category, row } =
-    readJson(text)
+  const {
+    type, key, isBoard, name, player, gameNumber, isHostPlaying, request, after, move, category, row, amount, text: answer, isDone, edit,
+  } = readJson(text)
   switch (type) {
     case 'hello':
       return isDeviceKey(key) ? { type, key, isBoard: isBoard === true } : null
@@ -89,6 +95,12 @@ export function parseClientMessage(text: string): ClientMessage | null {
       return isNumber(player) && typeof name === 'string' ? { type, player, name } : null
     case 'buzz':
       return isNumber(category) && isNumber(row) ? { type, category, row } : null
+    case 'daily-double-bet':
+      return isNumber(category) && isNumber(row) && isNumber(amount) ? { type, category, row, amount } : null
+    case 'final-bet':
+      return isNumber(amount) ? { type, amount } : null
+    case 'final-answer':
+      return typeof answer === 'string' && typeof isDone === 'boolean' && isNumber(edit) ? { type, text: answer, isDone, edit } : null
     case 'choose-game':
       return isNumber(gameNumber) ? { type, gameNumber } : null
     case 'host-playing':
@@ -96,6 +108,7 @@ export function parseClientMessage(text: string): ClientMessage | null {
     case 'admit':
     case 'refuse':
       return isNumber(request) ? { type, request } : null
+    case 'show-entry':
     case 'undo':
     case 'discard':
       return isNumber(after) ? { type, after } : null

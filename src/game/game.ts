@@ -298,9 +298,9 @@ export function undoStep(game: Game): Game {
 }
 
 export function undoSeenStep(game: Game, seenSteps: number): Game {
-  const buzzesSince = game.steps.slice(seenSteps)
+  const stepsSince = game.steps.slice(seenSteps)
   const undone = undoStep({ ...game, steps: game.steps.slice(0, seenSteps) })
-  return buzzesSince.reduce((earlier, buzz) => takeStep(earlier, buzz), undone)
+  return stepsSince.reduce((earlier, step) => takeStep(earlier, step), undone)
 }
 
 export const revealsAnswer = ({ type }: Move) => type === 'show' || type === 'nobody'

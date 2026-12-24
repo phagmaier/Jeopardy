@@ -1,6 +1,7 @@
 import { GameControls } from '../../src/host/GameControls.tsx'
-import type { HostControls } from '../../src/host/hostControls.ts'
+import type { DeviceStatus } from '../../src/host/onlineGame.ts'
 import type { GameView } from '../../src/game/view.ts'
+import type { OnlineHostControls } from '../hostControls.ts'
 import type { Action } from '../room/messages.ts'
 import type { HostRoomView } from '../room/room.ts'
 import { DeviceRequest } from './DeviceRequest.tsx'
@@ -9,9 +10,15 @@ type Props = {
   room: HostRoomView
   game: GameView
   problem: string | null
-  controls: HostControls
+  controls: OnlineHostControls
   act: (action: Action) => void
 }
+
+const deviceStatuses = ({ players, finalEntries }: HostRoomView): DeviceStatus[] =>
+  finalEntries.map((entry, player) => {
+    const { devices = 0, connected = 0 } = players[player] ?? {}
+    return { ...entry, presence: connected > 0 ? 'connected' : devices > 0 ? 'lost' : 'none' }
+  })
 
 export function HostGame({ room, game, problem, controls, act }: Props) {
   const [request] = room.requests
@@ -28,7 +35,7 @@ export function HostGame({ room, game, problem, controls, act }: Props) {
           />
         )}
       </div>
-      <GameControls gameNumber={room.gameNumber} view={game} controls={controls} hasBuzzers />
+      <GameControls gameNumber={room.gameNumber} view={game} controls={controls} online={{ devices: deviceStatuses(room), showEntry: controls.showEntry }} />
     </>
   )
 }

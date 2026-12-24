@@ -9,8 +9,8 @@ import { type BankGame, gameFolder } from '../../src/bank/format.ts'
 import type { Move } from '../../src/game/game.ts'
 import type { GameView } from '../../src/game/view.ts'
 import { type ClientMessage, NO_ROOM_CLOSE_CODE, type ServerMessage, newDeviceKey } from '../room/messages.ts'
-import type { RoomView } from '../room/room.ts'
-import { type Secret, createScreenRecord, secretsOf } from './disclosures.ts'
+import type { HostRoomView, RoomView } from '../room/room.ts'
+import { type Secret, createScreenRecord, entrySecrets, secretsOf } from './disclosures.ts'
 
 const PASSWORD = 'correct horse'
 const serverWithPassword = (password: string) =>
@@ -175,9 +175,14 @@ const readGame = (number: number): BankGame => JSON.parse(readFileSync(join(BANK
 const gameOn = (room: RoomView): GameView | null => ('game' in room ? room.game : null)
 const revisionIn = (room: RoomView) => (room.role === 'host' ? room.revision : 0)
 
+const PAPER_PLAYER = 1
+const PLAYER_ENTRY = { player: 0, place: 'the player’s final', bet: 5003, draft: 'Plonkif', answer: 'Plonkifer' }
+const RIVAL_ENTRY = { player: 2, place: 'the rival’s final', bet: 3571, draft: 'Grumbletw', answer: 'Grumbletwist' }
+const ENTRIES = [PLAYER_ENTRY, RIVAL_ENTRY]
+
 async function startRecordedGame(isHostPlaying: boolean) {
   const game = readGame(1)
-  const secrets = secretsOf(game)
+  const secrets = [...secretsOf(game), ...ENTRIES.flatMap(entrySecrets)]
   const hostKey = newDeviceKey()
   const code = await createRoom(hostKey)
   const join = async (key: string, isBoard = false) => {
@@ -186,10 +191,11 @@ async function startRecordedGame(isHostPlaying: boolean) {
   }
   const host = await join(hostKey)
   const player = await join(newDeviceKey())
+  const rival = await join(newDeviceKey())
   const board = await join(hostKey, true)
   const visitor = await join(newDeviceKey())
-  const screens = { host, player, board, visitor }
-  const gameScreens = [host, player, board]
+  const screens = { host, player, rival, board, visitor }
+  const gameScreens = [host, player, rival, board]
 
   const checkNothingEarly = () => {
     for (const [name, screen] of Object.entries(screens)) expect(screen.takeEarly(), `sent early to the ${name}`).toEqual([])
@@ -201,6 +207,8 @@ async function startRecordedGame(isHostPlaying: boolean) {
   player.send({ type: 'join', name: 'Qwrtz' })
   await host.waitFor(room => room.players.length === 1)
   await open({ type: 'add', name: 'Zxcvb' }, room => room.players.length === 2)
+  rival.send({ type: 'join', name: 'Vbnmk' })
+  await host.waitFor(room => room.players.length === 3)
   host.send({ type: 'host-playing', isHostPlaying })
   gameScreens.forEach(screen => screen.allow('board 1', 'title'))
   await open({ type: 'start' }, room => room.hasStarted)
@@ -216,6 +224,12 @@ async function startRecordedGame(isHostPlaying: boolean) {
     const { category, row } = view().state.open!
     return takesStep(() => player.send({ type: 'buzz', category, row }))
   }
+  const betOnDailyDouble = (amount: number) => {
+    const { category, row, dailyDouble } = view().state.open!
+    if (dailyDouble!.player === PAPER_PLAYER) return move({ type: 'bet', amount })
+    return takesStep(() => player.send({ type: 'daily-double-bet', category, row, amount }))
+  }
+  const showEntry = () => takesStep(() => host.send({ type: 'show-entry', after: revisionIn(host.room()!) }))
   const allow = (place: string, ...kinds: Secret['kind'][]) => gameScreens.forEach(screen => screen.allow(place, ...kinds))
   const showClue = (place: string) => {
     allow(place, 'clue')
@@ -226,19 +240,58 @@ async function startRecordedGame(isHostPlaying: boolean) {
     host.allow(place, 'source')
   }
   const close = () => Object.values(screens).forEach(screen => screen.close())
-  return { game, secrets, screens, gameScreens, view, move, buzz, allow, showClue, showAnswer, checkNothingEarly, close }
+  return { game, secrets, screens, gameScreens, view, move, buzz, betOnDailyDouble, showEntry, allow, showClue, showAnswer, checkNothingEarly, close }
 }
 
 type RecordedGame = Awaited<ReturnType<typeof startRecordedGame>>
 
+async function playFinal({ screens, view, move, showEntry, allow, showClue, showAnswer, checkNothingEarly }: RecordedGame) {
+  const { host, player, rival } = screens
+  const devices = [{ ...PLAYER_ENTRY, screen: player }, { ...RIVAL_ENTRY, screen: rival }]
+  const hostSees = (isReady: (entry: HostRoomView['finalEntries'][number]) => boolean) =>
+    host.waitFor(room => room.role === 'host' && ENTRIES.every(entry => isReady(room.finalEntries[entry.player]!)))
+
+  await move({ type: 'correct', player: RIVAL_ENTRY.player, score: 9000 })
+  for (const { screen, place, bet } of devices) {
+    screen.allow(place, 'bet')
+    screen.send({ type: 'final-bet', amount: bet })
+  }
+  await hostSees(({ hasBet }) => hasBet)
+  await move({ type: 'final' })
+  showClue('final clue')
+  checkNothingEarly()
+
+  for (const { screen, place, draft, answer } of devices) {
+    screen.allow(place, 'written answer')
+    screen.send({ type: 'final-answer', text: draft, isDone: false, edit: 1 })
+    screen.send({ type: 'final-answer', text: answer, isDone: true, edit: 2 })
+  }
+  await hostSees(({ isAnswerDone }) => isAnswerDone)
+  await move({ type: 'show' })
+  showAnswer('final clue')
+  checkNothingEarly()
+
+  for (const _ of view().players) {
+    const { order } = view().state.final as { order: number[] }
+    const entry = ENTRIES.find(({ player }) => player === order[0])
+    if (entry) allow(entry.place, 'bet', 'written answer')
+    await (entry ? showEntry() : move({ type: 'bet', amount: 0 }))
+    expect(view().state.final).toMatchObject({ bet: entry?.bet ?? 0 })
+    expect(view().writtenAnswer).toBe(entry?.answer ?? null)
+    checkNothingEarly()
+    await move({ type: 'right', player: order[0]! })
+    checkNothingEarly()
+  }
+}
+
 async function playClue(played: RecordedGame, isHostPlaying: boolean, place: string, category: number, row: number) {
-  const { view, move, buzz, gameScreens, showClue, showAnswer, checkNothingEarly } = played
+  const { view, move, buzz, betOnDailyDouble, gameScreens, showClue, showAnswer, checkNothingEarly } = played
   gameScreens.forEach(screen => screen.allowPosition(category, row))
   await move({ type: 'open', category, row })
   const { dailyDouble } = view().state.open!
   if (dailyDouble) {
     checkNothingEarly()
-    await move({ type: 'bet', amount: 5 })
+    await betOnDailyDouble(5)
   }
   showClue(place)
   checkNothingEarly()
@@ -266,7 +319,7 @@ test.each([
   ['playing too', true],
 ])('with the host %s, a full game sends nothing to any screen early', async (_, isHostPlaying) => {
   const played = await startRecordedGame(isHostPlaying)
-  const { game, secrets, screens, gameScreens, view, move, allow, showClue, showAnswer, checkNothingEarly, close } = played
+  const { game, secrets, screens, gameScreens, view, move, allow, checkNothingEarly, close } = played
   checkNothingEarly()
   let dailyDoubles = 0
   for (const [board, categories] of game.boards.entries()) {
@@ -284,23 +337,12 @@ test.each([
   }
   expect(dailyDoubles).toBe(3)
 
-  await move({ type: 'final' })
-  showClue('final clue')
-  checkNothingEarly()
-  await move({ type: 'show' })
-  showAnswer('final clue')
-  checkNothingEarly()
-  while (view().state.final!.phase === 'marking') {
-    const [player] = (view().state.final as { order: number[] }).order
-    await move({ type: 'bet', amount: 0 })
-    await move({ type: 'right', player: player! })
-  }
-  checkNothingEarly()
+  await playFinal(played)
   expect(view().state.final).toMatchObject({ phase: 'result', skipped: false })
 
   const placesWith = (kind: Secret['kind']) => secrets.filter(secret => secret.kind === kind).map(({ place }) => place)
   for (const screen of gameScreens) {
-    for (const kind of ['title', 'clue', 'answer'] as const) expect(screen.placesReceived(kind)).toEqual(placesWith(kind))
+    for (const kind of ['title', 'clue', 'answer', 'written answer'] as const) expect(screen.placesReceived(kind)).toEqual(placesWith(kind))
   }
   expect(screens.host.placesReceived('source')).toEqual(placesWith('source'))
   close()

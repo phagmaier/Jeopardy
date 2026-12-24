@@ -32,6 +32,10 @@ To record that a name has answered, before anyone knows whether it was right. On
 
 In online play, a press that claims the chance to answer. When the host isn't playing, the first buzz wins. When the host is playing, each buzz is a lock-in.
 
+## Entry
+
+In online play, a name's bet and typed answer for the final clue, sent from its device. Nobody else sees it until the host shows it.
+
 ## Room
 
 One online session of a game, joined with a code. Not the physical room people sit in, which is what "the room decides" means for the local game.

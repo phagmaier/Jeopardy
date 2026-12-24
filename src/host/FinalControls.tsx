@@ -9,14 +9,15 @@ import { BetForm } from './BetForm.tsx'
 import { HostClue } from './HostClue.tsx'
 import type { HostControls } from './hostControls.ts'
 import { MarkButtons } from './MarkButtons.tsx'
+import { type OnlineGame, answerLabel, betLabel } from './onlineGame.ts'
 import { useFocusWhenLost } from './useFocusWhenLost.ts'
 
-type Props = { gameNumber: number; view: GameView; final: Final; controls: HostControls }
+type Props = { gameNumber: number; view: GameView; final: Final; controls: HostControls; online?: OnlineGame }
 
-export function FinalControls({ gameNumber, view, final, controls }: Props) {
+export function FinalControls({ gameNumber, view, final, controls, online }: Props) {
   const button = useRef<HTMLButtonElement>(null)
   useFocusWhenLost(button, view.step)
-  const { players, clue, state: { scores } } = view
+  const { players, clue, writtenAnswer, state: { scores } } = view
   const { take, discard } = controls
 
   if (final.phase === 'result') {
@@ -35,13 +36,21 @@ export function FinalControls({ gameNumber, view, final, controls }: Props) {
         <section className="panel prompt">
           <h1>Final clue</h1>
           <p className="host-clue-text">{clue?.title}</p>
-          <p className="answer">Write down a bet from $0 to your score before the clue opens.</p>
+          <p className="answer">
+            {online
+              ? 'Names on devices bet there. Everyone else writes down a bet before the clue opens.'
+              : 'Write down a bet from $0 to your score before the clue opens.'}
+          </p>
         </section>
         <section className="panel scoring">
-          <h2>Collect bets on paper</h2>
+          <h2>{online ? 'Collect bets' : 'Collect bets on paper'}</h2>
           {final.order.map(player => (
             <div className="host-player locking" key={player}>
-              <span>{players[player]}</span><strong>$0 to {money(scores[player]!)}</strong>
+              <span>
+                {players[player]}
+                {online && <small>{betLabel(online.devices[player]!)}</small>}
+              </span>
+              <strong>$0 to {money(scores[player]!)}</strong>
             </div>
           ))}
           <button ref={button} onClick={() => take({ type: 'final' })}>
@@ -55,6 +64,7 @@ export function FinalControls({ gameNumber, view, final, controls }: Props) {
   const { title, content } = clue
   const player = final.order[0]!
   const name = players[player]!
+  const device = online?.devices[player]
   return (
     <div className="host-clue">
       <section className="panel prompt">
@@ -72,14 +82,38 @@ export function FinalControls({ gameNumber, view, final, controls }: Props) {
       {final.phase === 'writing' ? (
         <section className="panel scoring">
           <h2>Collect written answers</h2>
-          <p>Wait until all papers are in before revealing the answer.</p>
+          {online && final.order.map(writer => (
+            <div className="host-player locking" key={writer}>
+              <span>{players[writer]}</span><span>{answerLabel(online.devices[writer]!)}</span>
+            </div>
+          ))}
+          <p>
+            {online
+              ? 'Showing the answer stops anyone still typing. Collect any papers first.'
+              : 'Wait until all papers are in before revealing the answer.'}
+          </p>
           <button ref={button} onClick={() => take({ type: 'show' })}>Show the answer</button>
         </section>
+      ) : final.bet === null && online && device?.hasBet ? (
+        <section className="panel scoring">
+          <h2>{name}</h2>
+          <p>Nobody else has seen this bet and answer yet. They’ll appear on every screen.</p>
+          <button ref={button} onClick={online.showEntry}>Show {name}’s bet and answer</button>
+        </section>
       ) : final.bet === null ? (
-        <BetForm name={name} minimum={0} maximum={scores[player]!} onMove={take} />
+        <BetForm
+          name={name}
+          note={device && device.presence !== 'none' ? `${name} didn’t bet on their device. Ask for their bet.` : undefined}
+          minimum={0}
+          maximum={scores[player]!}
+          submitLabel="Record bet"
+          onBet={amount => take({ type: 'bet', amount })}
+        />
       ) : (
         <section className="panel scoring">
           <h2>Score the final clue</h2>
+          {writtenAnswer && <p className="written-answer">{name} wrote <strong>{writtenAnswer}</strong></p>}
+          {!writtenAnswer && device?.hasBet && <p className="written-answer">{name} didn’t type an answer.</p>}
           <div className="host-player locking">
             <span>{name}</span>
             <MarkButtons name={name} player={player} bet={final.bet} rightButton={button} onMove={take} />

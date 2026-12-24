@@ -2,7 +2,9 @@ import { expect, test } from 'vitest'
 import type { BankGame, Category, Clue } from '../../src/bank/format.ts'
 import type { Move } from '../../src/game/game.ts'
 import type { Action } from './messages.ts'
-import { type HostRoomView, type RoomState, applyAction as applyActionIn, newRoom, viewFor as viewForViewer } from './room.ts'
+import {
+  type HostRoomView, type PlayerRoomView, type RoomState, applyAction as applyActionIn, newRoom, viewFor as viewForViewer,
+} from './room.ts'
 
 const HOST = 'host-key'
 const everyone = new Set([HOST, 'phone-1', 'phone-2', 'phone-3'])
@@ -21,11 +23,12 @@ const bank: BankGame = {
 }
 
 const NOW = 1_000_000
-const applyAction = (room: RoomState, key: string, action: Action) =>
-  applyActionIn(room, key, action, { now: NOW, gameNumbers: [3, 4] })
+const applyAction = (room: RoomState, key: string, action: Action, now = NOW) =>
+  applyActionIn(room, key, action, { now, gameNumbers: [3, 4] })
 const viewFor = (room: RoomState, key: string, connectedKeys: Set<string>) =>
   viewForViewer(room, { key, isBoard: false }, { bank, connectedKeys, urlOf: file => file })
 const hostView = (room: RoomState) => viewFor(room, HOST, everyone) as HostRoomView
+const ownEntry = (room: RoomState, key: string) => (viewFor(room, key, everyone) as PlayerRoomView).finalEntry!
 
 function play(...turns: [key: string, action: Action][]): RoomState {
   return turns.reduce((room, [key, action]) => {
@@ -391,6 +394,190 @@ test('undo and ending the game still work when a buzz lands just before them', (
   const undone = applyAction(buzzed, HOST, { type: 'undo', after }) as RoomState
   expect(openClueIn(undone)).toMatchObject({ buzzersOpened: false, buzzed: null })
   expect(hostView(applyAction(buzzed, HOST, { type: 'discard', after }) as RoomState).game).toBeNull()
+})
+
+const MAYA = 0
+const ROB = 1
+const LEE = 2
+
+const dailyDoubleFor = (room: RoomState) => room.game!.dailyDoubles[0][0]!
+const pickedDailyDouble = () => {
+  const room = started()
+  return moveAll(room, { type: 'open', ...dailyDoubleFor(room) })
+}
+const betFrom = (room: RoomState, key: string, amount: number, position = dailyDoubleFor(room)) =>
+  applyAction(room, key, { type: 'daily-double-bet', ...position, amount }) as RoomState
+
+test('the picker’s own bet opens the Daily Double on every screen', () => {
+  const room = betFrom(pickedDailyDouble(), 'phone-1', 700)
+  for (const key of [HOST, 'phone-1', 'phone-2']) {
+    expect(viewFor(room, key, everyone)).toMatchObject({
+      game: { state: { open: { dailyDouble: { player: MAYA, bet: 700 } } }, clue: { content: { picture: null } } },
+    })
+  }
+})
+
+test('a Daily Double bet from another name, outside the limits, for another clue or before one is picked does nothing', () => {
+  const picked = pickedDailyDouble()
+  for (const key of ['phone-2', 'phone-3', HOST]) expect(betFrom(picked, key, 700)).toBe(picked)
+  for (const amount of [4, 5.5, 1001, NaN]) expect(betFrom(picked, 'phone-1', amount)).toBe(picked)
+  expect(betFrom(picked, 'phone-1', 700, place(picked))).toBe(picked)
+  expect(betFrom(started(), 'phone-1', 700, dailyDoubleFor(picked))).toMatchObject({ game: { steps: [] } })
+})
+
+test('when the picker and the host both enter a Daily Double bet, the first to arrive counts', () => {
+  const picked = pickedDailyDouble()
+  const hostBet: Action = { type: 'move', after: picked.revision, move: { type: 'bet', amount: 50 } }
+  const byPicker = betFrom(picked, 'phone-1', 700)
+  expect(applyAction(byPicker, HOST, hostBet)).toBe(byPicker)
+  const byHost = applyAction(picked, HOST, hostBet) as RoomState
+  expect(betFrom(byHost, 'phone-1', 700)).toBe(byHost)
+  expect(openClueIn(byHost).dailyDouble!.bet).toBe(50)
+})
+
+test('undo and ending the game still work when a Daily Double bet lands just before them', () => {
+  const picked = pickedDailyDouble()
+  const bet = betFrom(picked, 'phone-1', 700)
+  expect(applyAction(bet, HOST, { type: 'undo', after: picked.revision })).toMatchObject({ game: { steps: [] } })
+  expect(applyAction(bet, HOST, { type: 'discard', after: picked.revision })).toMatchObject({ game: null })
+  const undone = applyAction(bet, HOST, { type: 'undo', after: bet.revision }) as RoomState
+  expect(openClueIn(undone).dailyDouble!.bet).toBeNull()
+  expect(openClueIn(betFrom(undone, 'phone-1', 5)).dailyDouble!.bet).toBe(5)
+})
+
+function finalWithScores(scores: number[]): RoomState {
+  let room = started()
+  for (const doubles of room.game!.dailyDoubles) {
+    for (let category = 0; category < 6; category++) {
+      for (let row = 0; row < 5; row++) {
+        const isDouble = doubles.some(double => double.category === category && double.row === row)
+        const answered: Move[] = isDouble ? [{ type: 'bet', amount: 5 }, { type: 'wrong', player: MAYA }] : [{ type: 'nobody' }]
+        room = moveAll(room, { type: 'open', category, row }, ...answered, { type: 'close' })
+      }
+    }
+  }
+  const current = hostView(room).game!.state.scores
+  const changed = [LEE, ROB, MAYA].filter(player => scores[player] !== current[player])
+  return moveAll(room, ...changed.map((player): Move => ({ type: 'correct', player, score: scores[player]! })))
+}
+
+const finalBet = (room: RoomState, key: string, amount: number) =>
+  applyAction(room, key, { type: 'final-bet', amount }) as RoomState
+const finalAnswer = (room: RoomState, key: string, text: string, { isDone = false, edit = 1, now = NOW } = {}) =>
+  applyAction(room, key, { type: 'final-answer', text, isDone, edit }, now) as RoomState
+const showEntry = (room: RoomState) => applyAction(room, HOST, { type: 'show-entry', after: room.revision })
+const finalIn = (room: RoomState) => hostView(room).game!.state.final
+
+test('a final clue is played with two names on devices and one on paper, and each bet and answer shows only on its turn', () => {
+  const BET = 1234
+  const ANSWER = 'Wrong guess'
+  const seesEntry = (room: RoomState, key: string) => {
+    const message = JSON.stringify(viewFor(room, key, everyone))
+    return message.includes(String(BET)) || message.includes(ANSWER)
+  }
+  const others = [HOST, 'phone-2', 'phone-3']
+
+  let room = finalBet(finalWithScores([3000, 1000, 2000]), 'phone-1', BET)
+  expect(hostView(room).finalEntries).toMatchObject([{ hasBet: true }, { hasBet: false }, { hasBet: false }])
+  room = moveAll(finalBet(room, 'phone-2', 900), { type: 'final' })
+  room = finalAnswer(room, 'phone-1', 'Wrong gue')
+  room = finalAnswer(room, 'phone-1', ` ${ANSWER} `, { isDone: true })
+  room = finalAnswer(room, 'phone-2', 'Answer fin')
+  expect(hostView(room).finalEntries).toMatchObject([{ isAnswerDone: true }, { isAnswerDone: false }, { isAnswerDone: false }])
+  expect(ownEntry(room, 'phone-1')).toMatchObject({ bet: BET, isAnswerDone: true })
+  room = moveAll(room, { type: 'show' })
+
+  expect(finalIn(room)).toEqual({ phase: 'marking', order: [ROB, LEE, MAYA], bet: null })
+  expect(hostView(room).game!.writtenAnswer).toBeNull()
+  room = showEntry(room) as RoomState
+  for (const key of [HOST, 'phone-1', 'phone-2']) {
+    expect(viewFor(room, key, everyone)).toMatchObject({ game: { writtenAnswer: 'Answer fin', state: { final: { bet: 900 } } } })
+  }
+  room = moveAll(room, { type: 'right', player: ROB }, { type: 'bet', amount: 500 })
+  expect(hostView(room).game!.writtenAnswer).toBeNull()
+  room = moveAll(room, { type: 'wrong', player: LEE })
+  for (const key of others) expect(seesEntry(room, key)).toBe(false)
+
+  room = showEntry(room) as RoomState
+  for (const key of [HOST, 'phone-2']) expect(seesEntry(room, key)).toBe(true)
+  expect(hostView(room).game!.writtenAnswer).toBe(ANSWER)
+  room = moveAll(room, { type: 'wrong', player: MAYA })
+  expect(hostView(room).game!.state).toMatchObject({ scores: [1766, 1900, 1500], final: { phase: 'result', winners: [ROB] } })
+})
+
+test('a final bet can change until the clue opens, and one that arrives later doesn’t count', () => {
+  const category = finalWithScores([3000, 1000, 0])
+  const changed = finalBet(finalBet(category, 'phone-1', 100), 'phone-1', 0)
+  expect(ownEntry(changed, 'phone-1').bet).toBe(0)
+  const writing = moveAll(changed, { type: 'final' })
+  for (const key of ['phone-1', 'phone-2']) expect(finalBet(writing, key, 500)).toBe(writing)
+})
+
+test('a final bet outside the limits, or from a name that isn’t in the final, does nothing', () => {
+  const category = finalWithScores([3000, 1000, 0])
+  for (const amount of [-1, 1.5, 3001, NaN]) expect(finalBet(category, 'phone-1', amount)).toBe(category)
+  const joined = applyAction(category, 'phone-3', { type: 'share', player: idOf(category, 'Lee') }) as RoomState
+  expect(finalBet(joined, 'phone-3', 0)).toBe(joined)
+  expect(finalBet(category, HOST, 0)).toBe(category)
+  const opened = moveAll(category, { type: 'final' })
+  expect(finalAnswer(opened, HOST, 'Nope')).toBe(opened)
+})
+
+test('a final bet stops counting when a score correction leaves it too high', () => {
+  const room = moveAll(finalBet(finalWithScores([3000, 1000, 0]), 'phone-1', 2000), { type: 'correct', player: MAYA, score: 1500 })
+  expect(hostView(room).finalEntries[MAYA]).toMatchObject({ hasBet: false })
+  expect(ownEntry(room, 'phone-1').bet).toBeNull()
+  const marking = moveAll(room, { type: 'final' }, { type: 'show' }, { type: 'bet', amount: 0 }, { type: 'right', player: ROB })
+  expect(showEntry(marking)).toHaveProperty('problem')
+})
+
+test('an answer is kept as typed when time runs out, and later typing is ignored', () => {
+  const writing = moveAll(finalWithScores([3000, 1000, 0]), { type: 'final' })
+  const endsAt = NOW + 30_000
+  const typed = finalAnswer(writing, 'phone-1', 'Pari', { now: endsAt - 1 })
+  const inFlight = finalAnswer(typed, 'phone-1', 'Paris', { now: endsAt + 500 })
+  expect(ownEntry(inFlight, 'phone-1').answer).toBe('Paris')
+  expect(finalAnswer(inFlight, 'phone-1', 'London', { now: endsAt + 5000 })).toBe(inFlight)
+  const shown = moveAll(inFlight, { type: 'show' })
+  expect(finalAnswer(shown, 'phone-1', 'London')).toBe(shown)
+  expect(finalAnswer(writing, 'phone-1', 'x'.repeat(61))).toBe(writing)
+})
+
+test('devices sharing a name share its answer, and each can tell whether its own latest change arrived', () => {
+  const category = finalWithScores([3000, 0, 0])
+  const [request, admit] = [{ type: 'share', player: idOf(category, 'Maya') }, 'admit'] as const
+  const asked = applyAction(category, 'phone-3', request) as RoomState
+  const shared = applyAction(asked, HOST, { type: admit, request: hostView(asked).requests[0]!.id }) as RoomState
+  const first = finalAnswer(moveAll(shared, { type: 'final' }), 'phone-1', 'Pari', { edit: 11 })
+  const second = finalAnswer(first, 'phone-3', 'Paris', { edit: 22, isDone: true })
+  for (const key of ['phone-1', 'phone-3']) {
+    expect(ownEntry(first, key)).toMatchObject({ answer: 'Pari', answerEdit: 11 })
+    expect(ownEntry(second, key)).toMatchObject({ answer: 'Paris', isAnswerDone: true, answerEdit: 22 })
+  }
+})
+
+test('a name that typed an answer without betting has its bet entered by the host, and then its answer shows', () => {
+  const writing = moveAll(finalWithScores([3000, 0, 0]), { type: 'final' })
+  const marking = moveAll(finalAnswer(writing, 'phone-1', 'Paris'), { type: 'show' })
+  expect(showEntry(marking)).toHaveProperty('problem')
+  expect(hostView(marking).game!.writtenAnswer).toBeNull()
+  expect(hostView(moveAll(marking, { type: 'bet', amount: 10 })).game!.writtenAnswer).toBe('Paris')
+})
+
+test('typing in the final never makes the host’s next click look out of date', () => {
+  const writing = moveAll(finalWithScores([3000, 1000, 0]), { type: 'final' })
+  const typed = finalAnswer(writing, 'phone-1', 'Paris')
+  expect(applyAction(typed, HOST, { type: 'move', after: writing.revision, move: { type: 'show' } })).toMatchObject({
+    revision: writing.revision + 1,
+  })
+})
+
+test('only the host can show a bet and answer, and a new game starts without the last one’s', () => {
+  const marking = moveAll(finalBet(finalWithScores([3000, 0, 0]), 'phone-1', 100), { type: 'final' }, { type: 'show' })
+  expect(problemOf(marking, 'phone-1', { type: 'show-entry', after: marking.revision })).not.toBeNull()
+  const ended = applyAction(marking, HOST, { type: 'discard', after: marking.revision }) as RoomState
+  const restarted = applyAction(ended, HOST, { type: 'start' }) as RoomState
+  expect(ownEntry(restarted, 'phone-1')).toEqual({ bet: null, answer: '', isAnswerDone: false, answerEdit: null })
 })
 
 test('the server sets the clock and whether the host is playing, whatever the host’s page says', () => {

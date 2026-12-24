@@ -8,10 +8,11 @@ import { FinalControls } from './FinalControls.tsx'
 import { OpenClueControls } from './OpenClueControls.tsx'
 import { ScoreCorrection } from './ScoreCorrection.tsx'
 import type { HostControls } from './hostControls.ts'
+import type { OnlineGame } from './onlineGame.ts'
 
-type Props = { gameNumber: number; view: GameView; controls: HostControls; hasBuzzers?: boolean }
+type Props = { gameNumber: number; view: GameView; controls: HostControls; online?: OnlineGame }
 
-export function GameControls({ gameNumber, view, controls, hasBuzzers = false }: Props) {
+export function GameControls({ gameNumber, view, controls, online }: Props) {
   const { players, state, clue } = view
   const { open, final } = state
   const finished = final?.phase === 'result'
@@ -27,6 +28,7 @@ export function GameControls({ gameNumber, view, controls, hasBuzzers = false }:
             title={clue.title}
             picker={players[state.picker] ?? ''}
             maximum={open.dailyDouble.maximum}
+            isPickerConnected={online?.devices[state.picker]?.presence === 'connected'}
             onMove={controls.take}
           />
         ) : open && clue?.content ? (
@@ -36,11 +38,11 @@ export function GameControls({ gameNumber, view, controls, hasBuzzers = false }:
             players={players}
             open={open}
             step={view.step}
-            hasBuzzers={hasBuzzers}
+            hasBuzzers={online !== undefined}
             onMove={controls.take}
           />
         ) : final ? (
-          <FinalControls gameNumber={gameNumber} view={view} final={final} controls={controls} />
+          <FinalControls gameNumber={gameNumber} view={view} final={final} controls={controls} online={online} />
         ) : (
           <CluePicker view={view} onMove={controls.take} />
         )}

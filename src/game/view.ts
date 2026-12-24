@@ -15,6 +15,7 @@ export type GameView = {
   state: GameState
   categories: string[]
   clue: ClueView | null
+  writtenAnswer: string | null
 }
 
 type CurrentClue = { title: string; clue: Clue; isReadable: boolean; isRevealed: boolean; isHostPlaying: boolean }
@@ -45,11 +46,21 @@ function answerFor(audience: Audience, { clue, isRevealed, isHostPlaying }: Curr
   return { text: answer, notes: audience === 'host' ? { accept, source, checked } : null }
 }
 
-export function viewOf(game: Game, bank: BankGame, audience: Audience, urlOf: (pictureFile: string) => string): GameView {
+const playerOnShow = ({ final }: GameState) =>
+  final?.phase === 'marking' && final.bet !== null ? final.order[0] : undefined
+
+export function viewOf(
+  game: Game,
+  bank: BankGame,
+  audience: Audience,
+  urlOf: (pictureFile: string) => string,
+  writtenAnswerBy: (player: number) => string | null = () => null,
+): GameView {
   const { players, isHostPlaying, steps } = game
   const state = stateOf(game)
   const current = currentClue(state, bank)
   const picture = current?.clue.picture
+  const onShow = playerOnShow(state)
   return {
     players,
     isHostPlaying,
@@ -66,6 +77,7 @@ export function viewOf(game: Game, bank: BankGame, audience: Audience, urlOf: (p
           }
         : null,
     },
+    writtenAnswer: onShow === undefined ? null : writtenAnswerBy(onShow),
   }
 }
 

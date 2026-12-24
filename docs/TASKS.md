@@ -4,9 +4,9 @@ Spec: [SPEC.md](SPEC.md)
 
 ## Status
 
-- Next: JEO-013, or JEO-008 once the user has played game 1. Neither depends on the other
-- Last done: JEO-012 — Buzz in. Tests cover close buzzes over real connections, closed buzzers, reopening after a miss, shared names, lock-in order, undo, and a buzz landing just as the host clicks. The full-game disclosure check now plays with buzzers. In separate browsers with six 20-character names, touch, Space and Enter all buzzed, and the longest text clue in game 6 and a picture clue fit a 360 by 640 phone with the buzzer. An independent review found three minor defects, all fixed.
-- Waiting on the user: the trial game, a look at the join, buzzer, host and board screens (`pnpm dev:online`), and a free Cloudflare account before JEO-015
+- Next: JEO-014, or JEO-008 once the user has played game 1. Neither depends on the other
+- Last done: JEO-013 — Bet and answer from devices. Tests cover Daily Double bets from the picker, the host and other names, bets landing just as the host clicks, final bets and answers by phase, limits, corrections and time, and a new game after an old one. The full-game disclosure check now has two names on devices and one on paper, and failed for each of three leaks planted in it. In separate browsers, a Daily Double and the longest final clue in the bank were played through to a winner, and the bet, answer and buzzer screens fit seven sizes from 360 by 640 to 1920 by 1080. An on-screen keyboard wasn't tested. An independent review found two minor defects in resending an answer after a reconnection, both fixed.
+- Waiting on the user: the trial game, a look at the join, buzzer, betting, host and board screens (`pnpm dev:online`), and a free Cloudflare account before JEO-015
 
 ## M3 — Trial game
 
@@ -18,13 +18,8 @@ Spec: [SPEC.md](SPEC.md)
 
 Goal: people join from their own devices and buzz in. Spec: Online play. The user asked for this but hasn't reviewed the delegated choices, so show them the join and buzzer screens as soon as they work.
 
-- [ ] JEO-013 — Bet and answer from devices
-  - Spec: Bets and the final clue
-  - Extend `online/worker/disclosures.ts` with bets and final answers. While the final is marked, every screen is now sent the current name's bet and who is still to be marked.
-  - Done when: a Daily Double and a final clue can be played with some names on devices and one on paper, and the disclosure check shows that no bet or final answer reaches another screen before its name is marked.
-
 - [ ] JEO-014 — Survive dropped connections
-  - Spec: Dropped connections · Depends on: JEO-013
+  - Spec: Dropped connections
   - Done when: tests cover each device dropping and returning in every phase, host takeover with the password, a restarted server object resuming the same game, and an unused room being deleted.
 
 - [ ] JEO-015 — Put it online
@@ -46,8 +41,8 @@ Checked on 2026-12-23. Check again before relying on them.
 - `online/worker/worker.test.ts` runs the built Worker with `@cloudflare/test-server`. Its `evictDurableObject` puts a room to sleep or drops its connections, which suits JEO-014.
 - Locally, a socket accepted for hibernation never delivers a close sent before the upgrade response returns. `Room.ts` refuses with a standard `accept()` instead. Closing a hibernating socket later works.
 - A room learns that a device has gone only when its connection closes, so a phone that loses signal can look connected for a while. JEO-014 needs a heartbeat for that.
-- A room's `revision` goes up with every change to the game, and `hostRevision` is the revision of the host's last change. Host actions carry the revision the page had seen, and `applyGameAction` in `online/room/room.ts` ignores one sent before `hostRevision`. Only buzzes raise `revision` alone. When devices can bet, JEO-013 has to decide what happens to a bet that lands as the host clicks. Don't go back to counting steps: after an undo the count can match an old one.
-- `online/pages/PlayerGame.tsx` shows the buzzer once a clue can be read. A Daily Double waiting for its bet shows nothing there yet, which leaves the space for the picker's bet form.
+- A room's `revision` goes up with every change to the game, and `hostRevision` is the revision of the host's last change. Host actions carry the revision the page had seen, and `applyGameAction` in `online/room/room.ts` ignores one sent before `hostRevision`. Only buzzes and Daily Double bets from devices raise `revision` alone. Final bets and answers are kept in `finalEntries`, outside the game's steps, and raise neither, so undo never touches them. Don't go back to counting steps: after an undo the count can match an old one.
+- `online/pages/AnswerForm.tsx` keeps each change until the server sends its edit number back, and sends it again when the connection returns. Matching on the text instead would bring back a letter that was typed and quickly deleted. If a phone loses signal and doesn't notice before time runs out, the last letters are still lost, so JEO-014's heartbeat should notice well within 30 seconds.
 - A deploy that changes the rules can make a running room unreadable, because `stateOf` throws on its saved steps. JEO-014 should decide what the room shows then.
 
 ## When changing clues

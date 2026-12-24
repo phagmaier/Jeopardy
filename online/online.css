@@ -66,7 +66,7 @@ ul.roster { padding: 0; list-style: none; }
 .host-lobby .host-option { margin-top: 12px; }
 
 .player-game { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100dvh; color: white; background: #211939; }
-.player-game .board-buzzers { display: none; }
+.player-game :is(.board-buzzers, .board-write) { display: none; }
 .player-game :focus-visible { outline-color: white; }
 .buzzer-area { display: grid; min-width: 0; padding: 0 2vw 2.5vh 0; }
 .buzzer {
@@ -87,6 +87,10 @@ ul.roster { padding: 0; list-style: none; }
 .buzzer:disabled { background: #33294f; border-color: #ffffff66; color: white; font-size: clamp(18px, 2vw, 32px); opacity: 1; }
 .buzzer.answering { background: #95eed0; border-color: var(--ink); color: var(--ink); }
 .buzzer .key-hint { font-size: 15px; font-weight: 500; }
+.entry-area { display: grid; align-content: center; min-width: 0; padding: 0 2vw 2.5vh 0; color: var(--ink); }
+.entry-area .bet-form { gap: 12px; padding: 18px; border-radius: 18px; box-shadow: none; }
+.entry-area .bet-form label { font-size: 18px; }
+.entry-area p { overflow-wrap: anywhere; }
 .player-bar { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px max(2vw, 10px) 0; }
 .player-bar h1 { flex: 1; min-width: 0; font-size: 20px; }
 .player-bar button { min-height: 34px; padding: 4px 12px; border-color: #ffffff80; background: transparent; box-shadow: none; font-size: 14px; }
@@ -111,6 +115,12 @@ ul.roster { padding: 0; list-style: none; }
   .player-bar { grid-column: 1 / -1; }
   .player-game .board:last-child { grid-column: 1 / -1; }
   .buzzer-area { width: clamp(150px, 22vw, 360px); padding-top: 10px; }
+  .entry-area { width: clamp(250px, 30vw, 440px); padding-top: 10px; }
+  .player-game:has(.buzzer-area, .entry-area) .board-scores strong { font-size: min(1.8vw, 5vh); }
+}
+
+@media (max-aspect-ratio: 1/1), (max-height: 480px) {
+  .player-game:has(.answer-form) .board-scores { display: none; }
 }
 
 @media (hover: none) {
@@ -118,7 +128,10 @@ ul.roster { padding: 0; list-style: none; }
 }
 
 @media (max-aspect-ratio: 1/1) {
-  .buzzer-area { padding: 0 10px 10px; }
+  .buzzer-area, .entry-area { padding: 0 10px 10px; }
+  .entry-area { align-content: start; }
+  .player-game:has(.answer-form) { grid-template-rows: auto auto minmax(0, 1fr); }
+  .player-game:has(.answer-form) .board { grid-template-rows: auto; }
   .buzzer { min-height: max(96px, 17dvh); border-radius: 18px; font-size: clamp(40px, 13vw, 80px); }
   .buzzer:disabled { font-size: clamp(20px, 6vw, 38px); }
   .player-game .board { gap: 10px; padding: 10px; }

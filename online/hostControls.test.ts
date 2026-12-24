@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { stateOf } from '../src/game/game.ts'
+import { type Step, stateOf } from '../src/game/game.ts'
 import type { GameView } from '../src/game/view.ts'
 import { createObservable } from '../src/windows/observable.ts'
 import { createHostControls } from './hostControls.ts'
@@ -8,17 +8,21 @@ import type { HostRoomView } from './room/room.ts'
 import type { ConnectionView } from './roomConnection.ts'
 
 const players = ['Maya', 'Rob']
+const dailyDouble = { category: 0, row: 1 }
+const stateAfter = (...steps: Step[]) =>
+  stateOf({ version: 1, gameNumber: 1, players, starter: 0, isHostPlaying: false, dailyDoubles: [[dailyDouble], []], steps })
 const game: GameView = {
   players,
   isHostPlaying: false,
   step: 0,
-  state: stateOf({ version: 1, gameNumber: 1, players, starter: 0, isHostPlaying: false, dailyDoubles: [[], []], steps: [] }),
+  state: stateAfter(),
   categories: [],
   clue: null,
+  writtenAnswer: null,
 }
 const room: HostRoomView = {
   role: 'host', gameNumber: 1, starterId: 1, isHostPlaying: false, requests: [], players: [], hasStarted: true, game,
-  revision: 0, hostRevision: 0,
+  revision: 0, hostRevision: 0, finalEntries: [],
 }
 
 function hostPage() {
@@ -68,4 +72,27 @@ test('a playing host can lock in their own name as soon as the buzzers open', ()
   receive({ revision: 2, hostRevision: 2 })
   expect(controls.take({ type: 'lock', player: 0 })).toBe(true)
   expect(sent).toHaveLength(1)
+})
+
+test('a click meant for the Daily Double bet form doesn’t mark the picker when their own bet lands first', () => {
+  const { controls, sent, receive } = hostPage()
+  const picked: Step = { type: 'open', ...dailyDouble }
+  receive({ revision: 1, hostRevision: 1, game: { ...game, state: stateAfter(picked) } })
+  vi.advanceTimersByTime(1000)
+  receive({ revision: 2, hostRevision: 1, game: { ...game, state: stateAfter(picked, { type: 'bet', amount: 500 }) } })
+  expect(controls.take({ type: 'right', player: 0 })).toBe(false)
+  vi.advanceTimersByTime(1000)
+  expect(controls.take({ type: 'right', player: 0 })).toBe(true)
+  expect(sent).toHaveLength(1)
+})
+
+test('the second click of a double-click doesn’t show the next name’s bet and answer', () => {
+  const { controls, sent, receive } = hostPage()
+  controls.take({ type: 'right', player: 0 })
+  receive({ revision: 1, hostRevision: 1 })
+  controls.showEntry()
+  expect(sent).toHaveLength(1)
+  vi.advanceTimersByTime(1000)
+  controls.showEntry()
+  expect(sent.at(-1)).toEqual({ type: 'show-entry', after: 1 })
 })

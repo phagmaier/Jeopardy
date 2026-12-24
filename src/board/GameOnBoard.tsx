@@ -14,7 +14,7 @@ function answeringLabel({ buzzersOpened, buzzed, locked }: OpenClue, player: num
 }
 
 export function GameOnBoard({ view }: { view: GameView }) {
-  const { players, state, categories, clue } = view
+  const { players, state, categories, clue, writtenAnswer } = view
   const { open, final } = state
   return (
     <main className="board">
@@ -23,7 +23,7 @@ export function GameOnBoard({ view }: { view: GameView }) {
       ) : final?.phase === 'result' ? (
         <Result final={final} players={players} scores={state.scores} />
       ) : final && clue ? (
-        <FinalOnBoard clue={clue} final={final} players={players} />
+        <FinalOnBoard clue={clue} final={final} players={players} writtenAnswer={writtenAnswer} />
       ) : (
         <section className="board-grid" aria-label={`Board ${state.board + 1}`}>
           {categories.map(title => (
@@ -60,16 +60,21 @@ export function GameOnBoard({ view }: { view: GameView }) {
   )
 }
 
-type FinalProps = { clue: ClueView; final: Exclude<Final, { phase: 'result' }>; players: string[] }
+type FinalProps = {
+  clue: ClueView
+  final: Exclude<Final, { phase: 'result' }>
+  players: string[]
+  writtenAnswer: string | null
+}
 
-function FinalOnBoard({ clue: { title, content }, final, players }: FinalProps) {
+function FinalOnBoard({ clue: { title, content }, final, players, writtenAnswer }: FinalProps) {
   return (
     <section className="board-clue">
       {final.phase === 'category' || !content ? (
         <>
           <p>Final clue</p>
           <h1>{title}</h1>
-          <p>In the final? Write down a bet from $0 to your score.</p>
+          <p>In the final? Bet from $0 to your score.</p>
         </>
       ) : (
         <>
@@ -77,13 +82,18 @@ function FinalOnBoard({ clue: { title, content }, final, players }: FinalProps) 
           <ClueText content={content} />
           {final.phase === 'writing' ? (
             <>
-              <p>Write down your answer.</p>
+              <p className="board-write">Write your answer.</p>
               <Countdown endsAt={final.endsAt} />
             </>
           ) : (
             <>
               <p className="board-answer">{content.answer?.text}</p>
-              {final.bet !== null && <p>{players[final.order[0]!]} bets <strong>{money(final.bet)}</strong></p>}
+              {final.bet !== null && (
+                <p>
+                  {players[final.order[0]!]} {writtenAnswer && `wrote “${writtenAnswer}” and `}
+                  bets <strong>{money(final.bet)}</strong>
+                </p>
+              )}
             </>
           )}
         </>
