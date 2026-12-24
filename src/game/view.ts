@@ -1,8 +1,9 @@
-import type { BankGame, Clue } from '../bank/format.ts'
+import type { BankGame, Clue, Picture } from '../bank/format.ts'
 import { type Game, type GameState, stateOf } from './game.ts'
 
 export type Audience = 'host' | 'board'
-export type PictureView = { url: string; description: string }
+export type PictureCredit = Pick<Picture, 'author' | 'license' | 'source' | 'changes'>
+export type PictureView = { url: string; description: string; credit: PictureCredit | null }
 export type AnswerNotes = Pick<Clue, 'accept' | 'source' | 'checked'>
 export type AnswerView = { text: string; notes: AnswerNotes | null }
 export type ClueContent = { text: string; picture: PictureView | null; answer: AnswerView | null }
@@ -53,7 +54,7 @@ export function viewOf(
   game: Game,
   bank: BankGame,
   audience: Audience,
-  urlOf: (pictureFile: string) => string,
+  showPicture: (picture: Picture, isRevealed: boolean) => PictureView,
   writtenAnswerBy: (player: number) => string | null = () => null,
 ): GameView {
   const { players, isHostPlaying, steps } = game
@@ -72,7 +73,7 @@ export function viewOf(
       content: current.isReadable
         ? {
             text: current.clue.text,
-            picture: picture ? { url: urlOf(picture.file), description: picture.description } : null,
+            picture: picture ? showPicture(picture, current.isRevealed) : null,
             answer: answerFor(audience, current),
           }
         : null,

@@ -65,6 +65,7 @@
 .host-clue-body.pictured { grid-template-columns: 1fr 1fr; align-items: center; }
 .host-clue-body.pictured .host-clue-text { font-size: clamp(22px, 1.95vw, 30px); }
 .host-clue-body img { justify-self: center; max-width: 100%; max-height: 32vh; border-radius: 11px; }
+.host-clue-body .picture-credit { grid-column: 2; text-align: center; }
 .host-clue-text { font-size: clamp(24px, 2.6vw, 42px); line-height: 1.14; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .prompt > .host-clue-text { margin: auto 0; padding: 24px 0; }
 .answer { padding-top: 18px; border-top: 1px solid #ffffff73; overflow-wrap: anywhere; }

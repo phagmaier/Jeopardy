@@ -24,9 +24,15 @@ export type Action =
   | { type: 'undo'; after: number }
   | { type: 'discard'; after: number }
 
-export type ClientMessage = { type: 'hello'; key: string; isBoard: boolean } | Action
-export type ServerMessage = { type: 'room'; room: RoomView; sentAt: number } | { type: 'problem'; problem: string }
+export type Hello = { type: 'hello'; key: string; isBoard: boolean; page: string; attempt: number }
+export type ClientMessage = Hello | Action
+export type ServerMessage =
+  | { type: 'room'; room: RoomView; sentAt: number }
+  | { type: 'problem'; problem: string }
+  | { type: 'pong' }
 
+export const PING = JSON.stringify({ type: 'ping' })
+export const PONG = JSON.stringify({ type: 'pong' } satisfies ServerMessage)
 export const NO_ROOM_CLOSE_CODE = 4404
 
 const keyPattern = /^[0-9a-f]{32}$/
@@ -76,11 +82,11 @@ function parseMove(value: unknown): Move | null {
 
 export function parseClientMessage(text: string): ClientMessage | null {
   const {
-    type, key, isBoard, name, player, gameNumber, isHostPlaying, request, after, move, category, row, amount, text: answer, isDone, edit,
+    type, key, isBoard, page, attempt, name, player, gameNumber, isHostPlaying, request, after, move, category, row, amount, text: answer, isDone, edit,
   } = readJson(text)
   switch (type) {
     case 'hello':
-      return isDeviceKey(key) ? { type, key, isBoard: isBoard === true } : null
+      return isDeviceKey(key) && isDeviceKey(page) && isNumber(attempt) ? { type, key, isBoard: isBoard === true, page, attempt } : null
     case 'leave':
     case 'start':
       return { type }

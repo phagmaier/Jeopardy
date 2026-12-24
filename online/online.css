@@ -46,6 +46,7 @@ ul.roster { padding: 0; list-style: none; }
 
 .online-screen:has(.round) { display: flex; flex-direction: column; width: 100%; padding: 0; }
 .online-notice { margin-top: 18px; padding: 12px 14px; border: var(--line); border-radius: 11px; background: #fff1bb; font-weight: 800; }
+.online-screen > .host-gone { margin-bottom: 18px; padding: 12px 14px; border: var(--line); border-radius: 11px; background: #fff1bb; font-weight: 800; }
 .host-notices { position: fixed; inset: 8px 0 auto; z-index: 1; display: grid; gap: 6px; width: min(92%, 640px); margin: 0 auto; }
 .host-notices > * { box-shadow: 3px 4px var(--ink); }
 .online-request {
@@ -94,7 +95,9 @@ ul.roster { padding: 0; list-style: none; }
 .player-bar { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px max(2vw, 10px) 0; }
 .player-bar h1 { flex: 1; min-width: 0; font-size: 20px; }
 .player-bar button { min-height: 34px; padding: 4px 12px; border-color: #ffffff80; background: transparent; box-shadow: none; font-size: 14px; }
-.player-bar [role=alert], .board-offline { color: var(--gold); font-size: 15px; }
+.player-bar :is([role=alert], .host-gone), .board-offline { color: var(--gold); font-size: 15px; }
+.player-bar .host-gone { flex: 0 1 auto; min-width: 0; font-weight: 800; line-height: 1.15; }
+.player-bar a { color: inherit; }
 .player-game .board { height: auto; min-height: 0; padding-top: 10px; }
 .board-offline {
   position: fixed;
@@ -128,6 +131,8 @@ ul.roster { padding: 0; list-style: none; }
 }
 
 @media (max-aspect-ratio: 1/1) {
+  .player-bar { flex-wrap: wrap; }
+  .player-bar .host-gone { order: 1; flex-basis: 100%; }
   .buzzer-area, .entry-area { padding: 0 10px 10px; }
   .entry-area { align-content: start; }
   .player-game:has(.answer-form) { grid-template-rows: auto auto minmax(0, 1fr); }
@@ -151,6 +156,7 @@ ul.roster { padding: 0; list-style: none; }
   .player-game .board-pictured { grid-template-rows: auto minmax(0, 30dvh); grid-template-columns: 100%; gap: 12px; max-height: none; }
   .player-game .board-pictured h1 { font-size: clamp(20px, 5.6vw, 40px); }
   .player-game .board-pictured img { max-height: min(30dvh, 100%); border-radius: 8px; }
+  .player-game .board-pictured .picture-credit { grid-column: 1; }
   .player-game .countdown { font-size: 22px; }
   .player-game .result { gap: 14px; border-radius: 12px; font-size: 18px; }
   .player-game .result h1 { font-size: clamp(26px, 8vw, 54px); }

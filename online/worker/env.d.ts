@@ -1,6 +1,9 @@
 declare namespace Cloudflare {
   interface Env {
     HOST_PASSWORD?: string
+    PASSWORD_GUESSES: RateLimit
+    SILENCE_LIMIT_SECONDS: string
+    UNUSED_ROOM_SECONDS: string
   }
 
   interface GlobalProps {

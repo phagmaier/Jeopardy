@@ -25,5 +25,9 @@ export function localView(game: Game, audience: Audience): GameView {
   const { gameNumber } = game
   const bank = bankGame(gameNumber)
   if (!bank) throw new Error(`The bank has no game ${gameNumber}`)
-  return viewOf(game, bank, audience, file => pictureUrl(gameNumber, file))
+  return viewOf(game, bank, audience, ({ file, description }) => ({
+    url: pictureUrl(gameNumber, file),
+    description,
+    credit: null,
+  }))
 }

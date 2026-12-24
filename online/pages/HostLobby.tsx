@@ -20,7 +20,7 @@ export function HostLobby({ code, room, problem, act }: Props) {
   useFocusWhenLost(heading, room.players.length)
   const { gameNumbers } = useGameNumbers()
   const [playedGames] = useState(() => loadPlayedGames(ONLINE_KEY))
-  const { players, gameNumber, starterId, isHostPlaying } = room
+  const { players, gameNumber, starterId, isHostPlaying, hasLostGame } = room
   const [renameProblems, setRenameProblems] = useState<Record<number, string | null>>({})
   const renameProblem = players.map(({ id }) => renameProblems[id]).find(Boolean)
 
@@ -55,6 +55,11 @@ export function HostLobby({ code, room, problem, act }: Props) {
           </label>
         </div>
         <p>Names appear as people join. Add anyone who has no device.</p>
+        {hasLostGame && (
+          <p className="online-notice" role="status">
+            The game that was running can’t continue, because the site has been updated since it started. You can start a new one.
+          </p>
+        )}
         {players.length > 0 && (
           <ul className="roster" aria-label="Names">
             {players.map((player, index) => (

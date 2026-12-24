@@ -19,5 +19,5 @@
     "noFallthroughCasesInSwitch": true
   },
   "include": ["online/worker"],
-  "exclude": ["online/worker/**/*.test.ts"]
+  "exclude": ["online/worker/server", "online/worker/**/*.test.ts"]
 }

@@ -5,6 +5,7 @@ import { BoardScreen } from './BoardScreen.tsx'
 import { CodeForm } from './CodeForm.tsx'
 import { HostGame } from './HostGame.tsx'
 import { HostGameHeader } from './HostGameHeader.tsx'
+import { HostGone } from './HostGone.tsx'
 import { HostLobby } from './HostLobby.tsx'
 import { NameForm } from './NameForm.tsx'
 import { Page } from './Page.tsx'
@@ -36,7 +37,7 @@ export function RoomPage({ code, connection, controls }: Props) {
   const { act } = connection
   if (room.role === 'board') return <BoardScreen code={code} room={room} isConnected={isConnected} />
   if (room.role === 'player' && room.game) {
-    return <PlayerGame room={room} game={room.game} isConnected={isConnected} act={act} />
+    return <PlayerGame code={code} room={room} game={room.game} isConnected={isConnected} act={act} />
   }
 
   const isHosting = room.role === 'host' && room.hasStarted
@@ -44,6 +45,7 @@ export function RoomPage({ code, connection, controls }: Props) {
     <Page header={isHosting && <HostGameHeader code={code} players={room.players} />}>
       {!isConnected && <p className="host-warning" role="alert">You’re disconnected. Trying to get back in…</p>}
       <fieldset className="online-screen" disabled={!isConnected}>
+        {isConnected && room.role !== 'host' && !room.isHostConnected && <HostGone code={code} />}
         {room.role === 'player' && <PlayerLobby room={room} act={act} />}
         {room.role === 'visitor' && <NameForm code={code} room={room} problem={problem} act={act} />}
         {room.role === 'host' && (room.game ? (

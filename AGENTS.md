@@ -10,4 +10,4 @@ Read [docs/SPEC.md](docs/SPEC.md) for behavior and [docs/TASKS.md](docs/TASKS.md
 - Don't change the port or the names used for saved data, because either one loses the owner's unfinished game and played marks.
 - Use `pnpm dev` while changing the game. It runs on its own port, so its saved games are separate from the owner's.
 
-Commands: `pnpm start` (builds and opens the game on port 4747), `pnpm dev` (port 4748), `pnpm dev:online` (online rooms on port 4749, needs `HOST_PASSWORD="..."` in `online/.dev.vars`), `pnpm test`, `pnpm check` (types), `pnpm bank` (checks the clue files in `bank/`).
+Commands: `pnpm start` (builds and opens the game on port 4747), `pnpm dev` (port 4748), `pnpm dev:online` (online rooms on port 4749, needs `HOST_PASSWORD="..."` in `online/.dev.vars`), `pnpm deploy:online` (publishes the online game, so run it only when the owner asks; see [docs/HOSTING.md](docs/HOSTING.md)), `pnpm test`, `pnpm check` (types), `pnpm bank` (checks the clue files in `bank/`).

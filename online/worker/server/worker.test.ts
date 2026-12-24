@@ -1,73 +1,18 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { createTestServer } from '@cloudflare/test-server'
-import { bindings } from 'cf/config'
-import { createBuilder } from 'vite'
-import { afterAll, beforeAll, expect, test } from 'vitest'
-import { cluePlace } from '../../src/bank/cluePlace.ts'
-import { type BankGame, gameFolder } from '../../src/bank/format.ts'
-import type { Move } from '../../src/game/game.ts'
-import type { GameView } from '../../src/game/view.ts'
-import { type ClientMessage, NO_ROOM_CLOSE_CODE, type ServerMessage, newDeviceKey } from '../room/messages.ts'
-import type { HostRoomView, RoomView } from '../room/room.ts'
-import { type Secret, createScreenRecord, entrySecrets, secretsOf } from './disclosures.ts'
+import { afterAll, expect, test } from 'vitest'
+import { cluePlace } from '../../../src/bank/cluePlace.ts'
+import { type BankGame, gameFolder } from '../../../src/bank/format.ts'
+import type { Move } from '../../../src/game/game.ts'
+import type { GameView } from '../../../src/game/view.ts'
+import { type ClientMessage, NO_ROOM_CLOSE_CODE, newDeviceKey } from '../../room/messages.ts'
+import type { HostRoomView, RoomView } from '../../room/room.ts'
+import { type Secret, createScreenRecord, entrySecrets, secretsOf } from '../disclosures.ts'
+import { PASSWORD, startServer } from './testServer.ts'
 
-const PASSWORD = 'correct horse'
-const serverWithPassword = (password: string) =>
-  createTestServer({ workers: [{ projectDir: 'online', envOverrides: { HOST_PASSWORD: bindings.text(password) } }] })
-const server = serverWithPassword(PASSWORD)
-
-beforeAll(async () => {
-  const builder = await createBuilder({ root: 'online', logLevel: 'error' })
-  await builder.buildApp()
-  await server.listen()
-}, 60_000)
+const { server, requestRoom, createRoom, openSocket, connect } = startServer()
 
 afterAll(() => server.close())
-
-const requestRoom = (body: unknown) =>
-  server.fetch('/api/rooms', { method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body) })
-
-async function createRoom(key: string): Promise<string> {
-  const response = await requestRoom({ password: PASSWORD, gameNumber: 1, key })
-  expect(response.status).toBe(201)
-  return ((await response.json()) as { code: string }).code
-}
-
-async function openSocket(code: string) {
-  const { url } = await server.listen()
-  return new WebSocket(new URL(`/api/rooms/${code}/connect`, url).href.replace('http', 'ws'))
-}
-
-async function connect(code: string, key: string, { isBoard = false, onMessage = (_text: string) => {} } = {}) {
-  const socket = await openSocket(code)
-  const received: ServerMessage[] = []
-  const send = (message: ClientMessage) => socket.send(JSON.stringify(message))
-  let noteMessage = () => {}
-  socket.onmessage = ({ data }) => {
-    onMessage(String(data))
-    received.push(JSON.parse(String(data)))
-    noteMessage()
-  }
-  await new Promise(resolve => { socket.onopen = resolve })
-  send({ type: 'hello', key, isBoard })
-  const room = () => received.findLast(message => message.type === 'room')?.room
-  return {
-    send,
-    received,
-    close: () => socket.close(),
-    waitFor: (isReady: (room: RoomView) => boolean) =>
-      new Promise<void>(resolve => {
-        noteMessage = () => {
-          const latest = room()
-          if (latest && isReady(latest)) resolve()
-        }
-        noteMessage()
-      }),
-    names: () => room()?.players.map(({ name }) => name),
-    room,
-  }
-}
 
 test.each([
   ['a wrong password', { password: 'correct', gameNumber: 1, key: newDeviceKey() }, 403],
@@ -82,15 +27,13 @@ test.each([
 })
 
 test('nobody can host on a site without a host password', async () => {
-  const unconfigured = serverWithPassword('')
+  const unconfigured = startServer({ password: '' })
   try {
-    await unconfigured.listen()
-    const body = JSON.stringify({ password: '', gameNumber: 1, key: newDeviceKey() })
-    const response = await unconfigured.fetch('/api/rooms', { method: 'POST', body })
+    const response = await unconfigured.requestRoom({ password: '', gameNumber: 1, key: newDeviceKey() })
     expect(response.status).toBe(500)
     expect(await response.json()).not.toHaveProperty('code')
   } finally {
-    await unconfigured.close()
+    await unconfigured.server.close()
   }
 })
 
@@ -161,7 +104,7 @@ test('a connection does nothing before it says who it is, and can’t become ano
   const player = await connect(code, newDeviceKey())
   player.send({ type: 'join', name: 'Maya' })
   await player.waitFor(room => room.role === 'player')
-  player.send({ type: 'hello', key: hostKey, isBoard: false })
+  player.send({ type: 'hello', key: hostKey, isBoard: false, page: newDeviceKey(), attempt: 1 })
   player.send({ type: 'add', name: 'Lee' })
   await expect.poll(() => player.received.some(message => message.type === 'problem')).toBe(true)
   expect(player.room()).toMatchObject({ role: 'player', players: [{ name: 'Maya' }] })
@@ -169,7 +112,7 @@ test('a connection does nothing before it says who it is, and can’t become ano
   player.close()
 })
 
-const BANK = join(import.meta.dirname, '../../bank')
+const BANK = join(import.meta.dirname, '../../../bank')
 const readGame = (number: number): BankGame => JSON.parse(readFileSync(join(BANK, gameFolder(number), 'game.json'), 'utf8'))
 
 const gameOn = (room: RoomView): GameView | null => ('game' in room ? room.game : null)
@@ -236,7 +179,7 @@ async function startRecordedGame(isHostPlaying: boolean) {
     if (!isHostPlaying) host.allow(place, 'answer', 'source')
   }
   const showAnswer = (place: string) => {
-    allow(place, 'answer')
+    allow(place, 'answer', 'credit')
     host.allow(place, 'source')
   }
   const close = () => Object.values(screens).forEach(screen => screen.close())
@@ -340,9 +283,9 @@ test.each([
   await playFinal(played)
   expect(view().state.final).toMatchObject({ phase: 'result', skipped: false })
 
-  const placesWith = (kind: Secret['kind']) => secrets.filter(secret => secret.kind === kind).map(({ place }) => place)
+  const placesWith = (kind: Secret['kind']) => secrets.filter(secret => secret.kind === kind && secret.texts.length).map(({ place }) => place)
   for (const screen of gameScreens) {
-    for (const kind of ['title', 'clue', 'answer', 'written answer'] as const) expect(screen.placesReceived(kind)).toEqual(placesWith(kind))
+    for (const kind of ['title', 'clue', 'answer', 'credit', 'written answer'] as const) expect(screen.placesReceived(kind)).toEqual(placesWith(kind))
   }
   expect(screens.host.placesReceived('source')).toEqual(placesWith('source'))
   close()
@@ -426,7 +369,7 @@ test('a board opened in the host’s browser can’t run the game', async () => 
   board.close()
 })
 
-const BUILD = join(import.meta.dirname, '../.cloudflare/output/v1/workers/default')
+const BUILD = join(import.meta.dirname, '../../.cloudflare/output/v1/workers/default')
 const filesIn = (folder: string) =>
   readdirSync(join(BUILD, folder), { recursive: true, withFileTypes: true })
     .filter(entry => entry.isFile())

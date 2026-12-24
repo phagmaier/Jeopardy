@@ -57,6 +57,7 @@ export function NameForm({ code, room, problem, act }: Props) {
         </section>
       )}
       <p className="online-aside">Setting up the TV? <a href={`/${code}/board`}>Show only the board</a></p>
+      <p className="online-aside">Host’s device not working? <a href={`/${code}/host`}>Take over as host</a></p>
     </main>
   )
 }

@@ -9,6 +9,9 @@ export default defineConfig({
   server: { port: DEVELOPMENT_PORT, strictPort: true },
   preview: { port: GAME_PORT, strictPort: true },
   test: {
-    include: ['{src,online}/**/*.test.ts'],
+    projects: [
+      { extends: true, test: { name: 'rules', include: ['{src,online}/**/*.test.ts'], exclude: ['online/worker/server/**'] } },
+      { extends: true, test: { name: 'server', include: ['online/worker/server/**/*.test.ts'], globalSetup: 'online/worker/server/buildOnline.ts' } },
+    ],
   },
 })

@@ -22,7 +22,7 @@ const game: GameView = {
 }
 const room: HostRoomView = {
   role: 'host', gameNumber: 1, starterId: 1, isHostPlaying: false, requests: [], players: [], hasStarted: true, game,
-  revision: 0, hostRevision: 0, finalEntries: [],
+  revision: 0, hostRevision: 0, finalEntries: [], isHostConnected: true, hasLostGame: false,
 }
 
 function hostPage() {

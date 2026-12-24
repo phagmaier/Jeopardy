@@ -11,10 +11,11 @@ import type { Action } from '../room/messages.ts'
 import type { PlayerRoomView } from '../room/room.ts'
 import { AnswerForm } from './AnswerForm.tsx'
 import { Buzzer } from './Buzzer.tsx'
+import { HostGone } from './HostGone.tsx'
 
-type Props = { room: PlayerRoomView; game: GameView; isConnected: boolean; act: (action: Action) => boolean }
+type Props = { code: string; room: PlayerRoomView; game: GameView; isConnected: boolean; act: (action: Action) => boolean }
 
-export function PlayerGame({ room, game, isConnected, act }: Props) {
+export function PlayerGame({ code, room, game, isConnected, act }: Props) {
   const player = room.players.findIndex(({ id }) => id === room.you)
   const { open, final, scores } = game.state
   const { category, row } = open ?? {}
@@ -34,6 +35,7 @@ export function PlayerGame({ room, game, isConnected, act }: Props) {
         <PlayerFace player={player} />
         <h1>{room.players[player]?.name}</h1>
         {!isConnected && <strong role="alert">Disconnected. Trying to get back in…</strong>}
+        {isConnected && !room.isHostConnected && <HostGone code={code} />}
         {isConnected && !canAnswer && !isBetting && !isInFinal && (
           <button type="button" onClick={() => act({ type: 'leave' })}>Use another name</button>
         )}

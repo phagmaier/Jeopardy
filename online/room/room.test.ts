@@ -3,7 +3,8 @@ import type { BankGame, Category, Clue } from '../../src/bank/format.ts'
 import type { Move } from '../../src/game/game.ts'
 import type { Action } from './messages.ts'
 import {
-  type HostRoomView, type PlayerRoomView, type RoomState, applyAction as applyActionIn, newRoom, viewFor as viewForViewer,
+  type HostRoomView, MAX_DEVICES, type PlayerRoomView, type RoomState, applyAction as applyActionIn, changeHost, newRoom, resumeRoom,
+  viewFor as viewForViewer,
 } from './room.ts'
 
 const HOST = 'host-key'
@@ -23,10 +24,11 @@ const bank: BankGame = {
 }
 
 const NOW = 1_000_000
-const applyAction = (room: RoomState, key: string, action: Action, now = NOW) =>
-  applyActionIn(room, key, action, { now, gameNumbers: [3, 4] })
+const everyKey = { has: () => true } as unknown as Set<string>
+const applyAction = (room: RoomState, key: string, action: Action, now = NOW, connectedKeys = everyKey) =>
+  applyActionIn(room, key, action, { now, gameNumbers: [3, 4], connectedKeys })
 const viewFor = (room: RoomState, key: string, connectedKeys: Set<string>) =>
-  viewForViewer(room, { key, isBoard: false }, { bank, connectedKeys, urlOf: file => file })
+  viewForViewer(room, { key, isBoard: false }, { bankGame: () => bank, connectedKeys, urlOf: file => file })
 const hostView = (room: RoomState) => viewFor(room, HOST, everyone) as HostRoomView
 const ownEntry = (room: RoomState, key: string) => (viewFor(room, key, everyone) as PlayerRoomView).finalEntry!
 
@@ -593,4 +595,78 @@ test('ending a game returns everyone to the lobby with the same names', () => {
   expect(hostView(ended)).toMatchObject({ hasStarted: false, game: null, starterId: 2 })
   expect(namesIn(ended, 'phone-1')).toEqual(['Maya', 'Rob', 'Lee'])
   expect(problemOf(ended, HOST, { type: 'add', name: 'Sam' })).toBeNull()
+})
+
+test('taking over as host moves control to the new device and leaves the game as it was', () => {
+  const buzzed = buzzFrom(readyToBuzz(), 'phone-2')
+  const taken = changeHost(buzzed, 'phone-3')
+  expect(viewFor(taken, 'phone-3', everyone)).toEqual(viewFor(buzzed, HOST, everyone))
+  expect(viewFor(taken, HOST, everyone).role).toBe('visitor')
+  expect(move(taken, { type: 'right', player: ROB })).toHaveProperty('problem')
+  expect(move(taken, { type: 'right', player: ROB }, 'phone-3')).not.toHaveProperty('problem')
+  expect(changeHost(taken, 'phone-3')).toBe(taken)
+})
+
+test('every screen knows whether the host is connected', () => {
+  const room = started()
+  for (const key of ['phone-1', 'phone-3']) {
+    expect(viewFor(room, key, everyone).isHostConnected).toBe(true)
+    expect(viewFor(room, key, new Set(['phone-1', 'phone-3'])).isHostConnected).toBe(false)
+  }
+})
+
+test('a game this version can’t read sends everyone back to the lobby with their names, and tells the host', () => {
+  const room = started()
+  const broken = { ...room, game: { ...room.game!, steps: [{ type: 'close' } as const] } }
+  const resumed = resumeRoom(broken, [3, 4])
+  expect(hostView(resumed)).toMatchObject({ hasStarted: false, game: null, gameNumber: 3, hasLostGame: true })
+  expect(viewFor(resumed, 'phone-1', everyone)).toMatchObject({ role: 'player', game: null })
+  expect(namesIn(resumed, 'phone-1')).toEqual(['Maya', 'Rob', 'Lee'])
+  expect(hostView(applyAction(resumed, HOST, { type: 'start' }) as RoomState)).toMatchObject({ hasStarted: true, hasLostGame: false })
+})
+
+test('a readable game resumes unchanged, and a room whose game left the bank falls back to one that exists', () => {
+  const room = started()
+  expect(resumeRoom(room, [3, 4])).toBe(room)
+  expect(resumeRoom(room, [4, 5])).toMatchObject({ gameNumber: 4, game: null, hasLostGame: true })
+  expect(resumeRoom(twoPlayers(), [4, 5])).toMatchObject({ gameNumber: 4, hasLostGame: false })
+})
+
+test('a room stops storing devices at its limit, forgets refused ones first, and still serves the ones it has', () => {
+  const room = started()
+  const share: Action = { type: 'share', player: idOf(room, 'Maya') }
+  const ask = (before: RoomState, count: number, prefix: string) =>
+    Array.from({ length: count }, (_, index) => `${prefix}-${index}`)
+      .reduce((asked, key) => applyAction(asked, key, share) as RoomState, before)
+  const full = ask(room, MAX_DEVICES - 2, 'stranger')
+  expect(problemOf(full, 'late', share)).toContain('Too many')
+  expect(problemOf(full, 'late', { type: 'share', player: idOf(room, 'Lee') })).toContain('Too many')
+  expect(problemOf(full, 'stranger-0', share)).toBeNull()
+
+  const refused = applyAction(full, HOST, { type: 'refuse', request: full.requests[0]!.id }) as RoomState
+  const joined = applyAction(refused, 'late', share) as RoomState
+  expect(joined.requests).toHaveLength(MAX_DEVICES - 2)
+  expect(viewFor(joined, 'late', everyone)).toMatchObject({ request: { isRefused: false } })
+
+  const afterStrangersLeft = applyAction(full, 'late', share, NOW, new Set([HOST, 'phone-1', 'late'])) as RoomState
+  expect(afterStrangersLeft.requests).toMatchObject([{ key: 'late' }])
+})
+
+test('a picture’s credit reaches every screen with the answer, and no screen before it', () => {
+  const picture = { file: 'a.jpg', description: 'A picture', author: 'Ann Photographer', license: 'CC BY 4.0', source: 'https://pictures.example/a' }
+  const room = started()
+  const { category, row } = place(room)
+  const pictured = structuredClone(bank)
+  pictured.boards[0][category]!.clues[row]!.picture = picture
+  const pictureOn = (current: RoomState, key: string) => {
+    const view = viewForViewer(current, { key, isBoard: false }, { bankGame: () => pictured, connectedKeys: everyone, urlOf: file => file })
+    return (view as HostRoomView).game!.clue!.content!.picture
+  }
+  const opened = moveAll(room, { type: 'open', category, row })
+  const shown = moveAll(opened, { type: 'nobody' })
+  const { author, license, source } = picture
+  for (const key of [HOST, 'phone-1']) {
+    expect(pictureOn(opened, key)).toEqual({ url: 'a.jpg', description: 'A picture', credit: null })
+    expect(pictureOn(shown, key)).toMatchObject({ credit: { author, license, source } })
+  }
 })

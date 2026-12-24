@@ -160,7 +160,7 @@ Only the host window saves. It sends the whole saved game to the board window af
 
 ## Online play
 
-**Partly built.** Creating a room, joining it, buzzing in, betting, answering the final and playing a whole game with the host marking answers work locally. Recovery from dropped connections and the public site are planned. The user asked for people to join from their own devices, connect to the game and buzz in. They haven't reviewed the details below, so every other choice in this section is *(delegated)*. Everything above still describes the local game, which stays as it is.
+**Built, but not on the internet yet.** Everything below works locally. [HOSTING.md](HOSTING.md) covers putting it online and running a game. The user asked for people to join from their own devices, connect to the game and buzz in. They haven't reviewed the details below, so every other choice in this section is *(delegated)*. Everything above still describes the local game, which stays as it is.
 
 ### Goal
 
@@ -192,7 +192,7 @@ The local game must keep working with `pnpm start` and no internet connection, a
 
 A device is one browser. It keeps a random key, and the room recognizes the host and each player by that key, so opening the link again brings back the same screen.
 
-Without the host password nobody can create a room, because whoever hosts can see the answers.
+Without the host password nobody can create a room, because whoever hosts can see the answers. Password tries are limited to about 10 a minute from one network. A room stores up to 40 devices, so a stranger with the code can't fill it without end.
 
 ### Buzzing in
 
@@ -239,15 +239,17 @@ A screen is sent only what it may show, and the server decides that, never the p
 
 ### Dropped connections
 
-- A device that refreshes or loses its connection rejoins under the same name and gets the current state. It shows clearly that it is disconnected, and its buzzer is off until it is back.
-- If the host's device drops, the game waits. The same browser gets control back by reopening the link, and another device can take over with the host password.
+- A device that refreshes or loses its connection rejoins under the same name and gets the current state. It shows clearly that it is disconnected, and its buzzer is off until it is back. A device that loses signal without its connection closing notices within 10 seconds, and the host sees it as disconnected within about 15.
+- If the host's device drops, the game waits, and after 3 seconds every other screen says so. The same browser gets control back by reopening the link. Another device can take over with the host password at any time, from **Take over as host**. The old host's device then joins like any other, and a player who takes over leaves their name in the game without a device.
+- When a page reconnects, its earlier connection is closed and ignored, so nothing it still had to send can overwrite newer typing.
 - Undo covers every step, as in the local game. Undoing the winning buzz opens the buzzers again.
-- A room is deleted 24 hours after anyone last used it.
+- A room is deleted 24 hours after anyone last used it. Joining, opening the page and any action count as use, and a screen left open doesn't.
+- If the site is updated and can no longer read a running game, everyone returns to the lobby with the same names and code, and the host is told why. The game's scores are lost.
 - Games played online are marked as played in the host's browser, separately from local ones.
 
 ### Public site
 
-The picture licenses require credit wherever the pictures are published. Once a clue's answer is revealed, its picture shows the author and license with a link to the source. A credit isn't shown earlier, because it can reveal the answer.
+The picture licenses require credit wherever the pictures are published. Once a clue's answer is revealed, its picture shows the author, the license and any changes made, with a link to the source, on every screen. A credit isn't sent to any screen earlier, including the host's, because it can reveal the answer.
 
 ### Decisions
 
