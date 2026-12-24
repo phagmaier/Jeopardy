@@ -7,6 +7,9 @@ const game: Game = {
   players: ['Maya', 'Rob'],
   starter: 1,
   isHostPlaying: true,
+  gameNumber: 2,
+  dailyDoubles: [[{ category: 1, row: 2 }], [{ category: 3, row: 4 }, { category: 0, row: 1 }]],
+  countdown: { seconds: 10, endsAt: 1000 },
   steps: [{ type: 'open', category: 0, row: 0, isHostPlaying: true }, { type: 'lock', player: 0 }],
 }
 
@@ -21,7 +24,8 @@ test('games already saved on the laptop stay readable', () => {
     '{"type":"correct","player":0,"score":100},{"type":"open","category":5,"row":4},{"type":"nobody"}]}'
   const restored = parseGame(saved)
   expect(restored?.isHostPlaying).toBe(false)
-  expect(restored && stateOf(restored)).toEqual({
+  expect(restored?.gameNumber).toBe(1)
+  expect(restored && stateOf(restored)).toMatchObject({
     scores: [100, 400],
     picker: 1,
     played: [{ category: 0, row: 1 }],
@@ -34,6 +38,8 @@ test.each([
   ['broken text', '{'],
   ['another version', JSON.stringify({ ...game, version: 2 })],
   ['a missing starter', JSON.stringify({ ...game, starter: 2 })],
+  ['a broken countdown', JSON.stringify({ ...game, countdown: {} })],
+  ['broken Daily Doubles', JSON.stringify({ ...game, dailyDoubles: null })],
   ['steps that break the rules', JSON.stringify({ ...game, steps: [{ type: 'close' }] })],
 ])('%s is not restored', (_, text) => {
   expect(parseGame(text)).toBeNull()
