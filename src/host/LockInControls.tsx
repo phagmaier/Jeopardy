@@ -1,5 +1,5 @@
 import type { RefObject } from 'react'
-import { type OpenClue, type Step, canClose, canLockIn, nextToMark } from '../game/game.ts'
+import { type OpenClue, type Move, canClose, canLockIn, nextToMark } from '../game/game.ts'
 import { MarkButtons } from './MarkButtons.tsx'
 
 const PLACES = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth']
@@ -8,10 +8,10 @@ type Props = {
   players: string[]
   open: OpenClue
   nextButton: RefObject<HTMLButtonElement | null>
-  onStep: (step: Step) => void
+  onMove: (move: Move) => void
 }
 
-export function LockInControls({ players, open, nextButton, onStep }: Props) {
+export function LockInControls({ players, open, nextButton, onMove }: Props) {
   const next = nextToMark(open)
   const outcome = (player: number) => {
     if (open.winner === player) return ', right'
@@ -39,13 +39,13 @@ export function LockInControls({ players, open, nextButton, onStep }: Props) {
               <button
                 aria-label={`Lock in ${name}’s answer`}
                 disabled={!canLockIn(open, player)}
-                onClick={() => onStep({ type: 'lock', player })}
+                onClick={() => onMove({ type: 'lock', player })}
               >
                 Lock in answer
               </button>
             )}
             {player === next && (
-              <MarkButtons name={name} player={player} open={open} rightButton={nextButton} onStep={onStep} />
+              <MarkButtons name={name} player={player} open={open} rightButton={nextButton} onMove={onMove} />
             )}
           </div>
         )
@@ -54,12 +54,12 @@ export function LockInControls({ players, open, nextButton, onStep }: Props) {
         <button
           ref={next === undefined ? nextButton : undefined}
           disabled={!canClose(open)}
-          onClick={() => onStep({ type: 'close' })}
+          onClick={() => onMove({ type: 'close' })}
         >
           Back to the board
         </button>
       ) : (
-        <button onClick={() => onStep({ type: 'show' })}>Show the answer</button>
+        <button onClick={() => onMove({ type: 'show' })}>Show the answer</button>
       )}
     </>
   )

@@ -1,4 +1,5 @@
-const STORAGE_KEY = 'trivia-night:played-games'
+const LOCAL_KEY = 'trivia-night:played-games'
+export const ONLINE_KEY = 'trivia-night-online:played-games'
 
 export function parsePlayedGames(text: string | null): number[] {
   if (text === null) return []
@@ -10,19 +11,19 @@ export function parsePlayedGames(text: string | null): number[] {
   }
 }
 
-export function loadPlayedGames(): number[] {
+export function loadPlayedGames(storageKey = LOCAL_KEY): number[] {
   try {
-    return parsePlayedGames(localStorage.getItem(STORAGE_KEY))
+    return parsePlayedGames(localStorage.getItem(storageKey))
   } catch {
     return []
   }
 }
 
-export function markGamePlayed(number: number): boolean {
-  const played = loadPlayedGames()
+export function markGamePlayed(number: number, storageKey = LOCAL_KEY): boolean {
+  const played = loadPlayedGames(storageKey)
   if (played.includes(number)) return true
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...played, number]))
+    localStorage.setItem(storageKey, JSON.stringify([...played, number]))
     return true
   } catch {
     return false

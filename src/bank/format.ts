@@ -39,6 +39,8 @@ export type FinalClue = { topic: Topic; title: string; clue: Clue }
 
 export type BankGame = { number: number; boards: [Category[], Category[]]; final: FinalClue }
 
+export const gameFolder = (number: number) => `game-${String(number).padStart(2, '0')}`
+
 export const MAX_CLUE_LENGTH = 110
 export const MAX_PICTURE_CLUE_LENGTH = 85
 export const MAX_TITLE_LENGTH = 20

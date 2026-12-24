@@ -43,3 +43,85 @@ ul.roster { padding: 0; list-style: none; }
 @media (max-width: 800px) {
   .host-lobby { grid-template-columns: 100%; }
 }
+
+.online-screen:has(.round) { display: flex; flex-direction: column; width: 100%; padding: 0; }
+.online-notice { margin-top: 18px; padding: 12px 14px; border: var(--line); border-radius: 11px; background: #fff1bb; font-weight: 800; }
+.host-notices { position: fixed; inset: 8px 0 auto; z-index: 1; display: grid; gap: 6px; width: min(92%, 640px); margin: 0 auto; }
+.host-notices > * { box-shadow: 3px 4px var(--ink); }
+.online-request {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 6px 14px;
+  border: var(--line);
+  border-radius: 11px;
+  background: #fff1bb;
+  font-weight: 800;
+}
+.online-request span { flex: 1 1 240px; overflow-wrap: anywhere; }
+.online-request button { min-height: 34px; padding: 4px 14px; }
+.header-code { font-size: 20px; letter-spacing: .08em; }
+.invite .actions { justify-content: center; }
+.host-lobby .host-option { margin-top: 12px; }
+
+.player-game { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; color: white; background: #211939; }
+.player-bar { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px max(2vw, 10px) 0; }
+.player-bar h1 { flex: 1; min-width: 0; font-size: 20px; }
+.player-bar button { min-height: 34px; padding: 4px 12px; border-color: #ffffff80; background: transparent; box-shadow: none; font-size: 14px; }
+.player-bar [role=alert], .board-offline { color: var(--gold); font-size: 15px; }
+.player-game .board { height: auto; min-height: 0; padding-top: 10px; }
+.board-offline {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1;
+  padding: 1vh;
+  background: #a52445;
+  color: white;
+  text-align: center;
+  font-size: max(16px, 1.6vw);
+  font-weight: 800;
+}
+.board-message .qr { flex: none; width: min(34vw, 62vh); border: .2vw solid var(--ink); }
+.board-message p { overflow-wrap: anywhere; }
+
+@media (max-aspect-ratio: 1/1) {
+  .player-game .board { gap: 10px; padding: 10px; }
+  .player-game .board-grid {
+    grid-auto-flow: column;
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 2.1fr) repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .player-game :is(.board-grid h2, .board-cell) { padding: 0 3px; border-radius: 7px; }
+  .player-game .board-grid h2 { font-size: clamp(13px, 3.6vw, 24px); letter-spacing: -.02em; }
+  .player-game .board-cell { padding: 0; font-size: clamp(12px, 3.4vw, 28px); text-shadow: none; box-shadow: inset 0 -3px #4729a8; }
+  .player-game .board-cell:empty { box-shadow: none; }
+  .player-game .board-clue { gap: 14px; padding: 14px; border-radius: 12px; font-size: clamp(16px, 4.4vw, 28px); }
+  .player-game .board-clue strong { margin-left: 4px; }
+  .player-game .board-clue :is(h1, .board-answer) { font-size: clamp(22px, 6.6vw, 46px); }
+  .player-game .board-pictured { grid-template-columns: 100%; gap: 12px; }
+  .player-game .board-pictured h1 { font-size: clamp(20px, 5.6vw, 40px); }
+  .player-game .board-pictured img { max-height: 30dvh; border-radius: 8px; }
+  .player-game .countdown { font-size: 22px; }
+  .player-game .result { gap: 14px; border-radius: 12px; font-size: 18px; }
+  .player-game .result h1 { font-size: clamp(26px, 8vw, 54px); }
+  .player-game .board-scores {
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .player-game .board-scores li { grid-row: auto; grid-template-rows: auto; row-gap: 2px; padding: 6px 4px; border-radius: 8px; font-size: 13px; }
+  .player-game .board-scores strong { font-size: 18px; }
+  .player-game .picker-label { font-size: 12px; }
+  .board-message { flex-direction: column; }
+  .board-message .qr { width: min(70vw, 45vh); }
+  .board-message h1 { font-size: 7vw; }
+  .board-message p { font-size: 4vw; }
+}
+
+@media (max-width: 620px) {
+  .host-bar > span:not([role]) { grid-column: 1; font-size: 13px; }
+  .host-bar .header-code { font-size: 15px; }
+}

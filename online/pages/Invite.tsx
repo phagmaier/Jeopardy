@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { OpenBoardButton } from './OpenBoardButton.tsx'
 import { QrCode } from './QrCode.tsx'
 
 export function Invite({ code }: { code: string }) {
@@ -20,7 +21,10 @@ export function Invite({ code }: { code: string }) {
       <strong className="room-code">{code}</strong>
       <QrCode text={link} label={`QR code for ${link}`} />
       <p className="room-link">{link}</p>
-      <button type="button" onClick={() => void copyLink()}>{copyLabel}</button>
+      <div className="actions">
+        <button type="button" onClick={() => void copyLink()}>{copyLabel}</button>
+        <OpenBoardButton code={code} />
+      </div>
     </section>
   )
 }

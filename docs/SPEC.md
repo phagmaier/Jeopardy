@@ -160,7 +160,7 @@ Only the host window saves. It sends the whole saved game to the board window af
 
 ## Online play
 
-**Partly built.** Creating a room and joining it before the start work locally. Everything from starting the game onwards is planned. The user asked for people to join from their own devices, connect to the game and buzz in. They haven't reviewed the details below, so every other choice in this section is *(delegated)*. Everything above still describes the local game, which stays as it is.
+**Partly built.** Creating a room, joining it and playing a whole game with the host marking answers work locally. Buzzers, bets and final answers from devices, recovery from dropped connections and the public site are planned. The user asked for people to join from their own devices, connect to the game and buzz in. They haven't reviewed the details below, so every other choice in this section is *(delegated)*. Everything above still describes the local game, which stays as it is.
 
 ### Goal
 
@@ -180,14 +180,15 @@ The local game must keep working with `pnpm start` and no internet connection, a
 | --- | --- | --- |
 | Host | One device, normally the laptop | Everything the host window does now, plus opening buzzers and managing who has joined |
 | Player | Each person who joined | Shows the board, clue, scores and whose turn it is, with a large buzzer and forms for the player's own bets and final answer |
-| Board | Any number, such as the TV | The current board window, joined by code. Takes no input |
+| Board | Any number, such as the TV | The current board window, joined by code. Takes no input, even in the host's browser. Before the start it shows the code, link and QR code |
 
 ### Starting and joining
 
 1. The host enters the host password, picks a game, and gets a room with a five-character code, a link and a QR code. Codes leave out characters that are easily confused.
 2. A player opens the link or enters the code, then types a name or picks one the host has already entered. Several devices can share a name, for a team, but only by picking it: typing a name that already has a device is refused, so two people called Sam don't end up as one player by accident. The limits on names stay the same.
 3. The host sees who is connected, can add a name that has no device, rename or remove one, and picks who starts. The first name starts unless the host picks another. A player can go back and use another name, and the old one stays until the host removes it. Names are fixed once the game starts.
-4. After the start, a device can join only under an existing name. The host has to approve it if that name already has a device.
+4. After the start, a device can join only under an existing name. The host has to approve it if that name already has a device. A refused device is told, and can ask again.
+5. **Set up a new game** and **Abandon game** return everyone to the lobby with the same names and code, where the host can pick another game.
 
 A device is one browser. It keeps a random key, and the room recognizes the host and each player by that key, so opening the link again brings back the same screen.
 
@@ -214,10 +215,12 @@ A name without a device still plays: the host marks it or locks it in by hand, a
 
 A screen is sent only what it may show, and the server decides that, never the page:
 
-- Clue text and pictures are sent once the clue is visible. A Daily Double's position and clue are not sent early to any screen, including the host's.
+- Clue text and pictures are sent once the clue is visible. A Daily Double's position and clue are not sent early to any screen, including the host's. Category titles are sent with their board, and the final's title when the final begins.
+- A device that hasn't got a name yet is sent only the names.
 - Answers go to the host screen as soon as the host may see them, and to other screens when revealed. When the host is playing, the host's device doesn't receive the answer before it is shown.
 - The clue bank, its pictures and its source links are never part of the files the public site serves.
-- A device can act only for its own name, and only the host's device can run the game. The server checks every action against the rules.
+- A device can act only for its own name, and only the host's device can run the game. The server checks every action against the rules, and sets the clock and whether the host is playing itself.
+- An action the host's page sent before it saw the latest step is ignored, so a double-click can't act twice.
 
 ### Dropped connections
 

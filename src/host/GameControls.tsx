@@ -1,58 +1,52 @@
-import { type Game, betweenClues, stateOf } from '../game/game.ts'
+import { betweenClues } from '../game/game.ts'
 import { money } from '../game/money.ts'
+import type { GameView } from '../game/view.ts'
 import { PlayerFace } from '../PlayerFace.tsx'
-import type { HostSession } from '../windows/hostSession.ts'
 import { CluePicker } from './CluePicker.tsx'
 import { DailyDoubleBet } from './DailyDoubleBet.tsx'
 import { FinalControls } from './FinalControls.tsx'
 import { OpenClueControls } from './OpenClueControls.tsx'
 import { ScoreCorrection } from './ScoreCorrection.tsx'
+import type { HostControls } from './hostControls.ts'
 
-type Props = { game: Game; session: HostSession }
+type Props = { gameNumber: number; view: GameView; controls: HostControls }
 
-export function GameControls({ game, session }: Props) {
-  const state = stateOf(game)
+export function GameControls({ gameNumber, view, controls }: Props) {
+  const { players, state, clue } = view
   const { open, final } = state
   const finished = final?.phase === 'result'
   const between = betweenClues(state)
   const abandon = () => {
-    if (confirm('Abandon this game? The scores will be lost, and this can’t be undone.')) session.discard()
+    if (confirm('Abandon this game? The scores will be lost, and this can’t be undone.')) controls.discard()
   }
   return (
     <>
       <main className="round">
-        {open?.dailyDouble?.bet === null ? (
+        {open?.dailyDouble && clue && !clue.content ? (
           <DailyDoubleBet
-            gameNumber={game.gameNumber}
-            open={open}
-            picker={game.players[state.picker] ?? ''}
+            title={clue.title}
+            picker={players[state.picker] ?? ''}
             maximum={open.dailyDouble.maximum}
-            onStep={session.take}
+            onMove={controls.take}
           />
-        ) : open ? (
+        ) : open && clue?.content ? (
           <OpenClueControls
-            gameNumber={game.gameNumber}
-            players={game.players}
+            title={clue.title}
+            content={clue.content}
+            players={players}
             open={open}
-            step={game.steps.length}
-            onStep={session.take}
+            step={view.step}
+            onMove={controls.take}
           />
         ) : final ? (
-          <FinalControls game={game} final={final} scores={state.scores} session={session} />
+          <FinalControls gameNumber={gameNumber} view={view} final={final} controls={controls} />
         ) : (
-          <CluePicker
-            gameNumber={game.gameNumber}
-            picker={game.players[state.picker] ?? ''}
-            isHostPlaying={game.isHostPlaying}
-            state={state}
-            step={game.steps.length}
-            onStep={session.take}
-          />
+          <CluePicker view={view} onMove={controls.take} />
         )}
       </main>
       <footer className="host-totals">
         <ul aria-label="Scores" aria-live="polite">
-          {game.players.map((name, player) => (
+          {players.map((name, player) => (
             <li key={name} className={(!open && !final && state.picker === player) || (finished && final.winners.includes(player)) ? 'picking' : undefined}>
               <PlayerFace player={player} />
               <span>{name}</span>
@@ -61,9 +55,9 @@ export function GameControls({ game, session }: Props) {
           ))}
         </ul>
         <div className="actions">
-          <button onClick={session.undo} disabled={game.steps.length === 0}>Undo last step</button>
+          <button onClick={controls.undo} disabled={view.step === 0}>Undo last step</button>
           {(between || (finished && final.skipped)) && (
-            <ScoreCorrection players={game.players} scores={state.scores} onStep={session.take} />
+            <ScoreCorrection players={players} scores={state.scores} onMove={controls.take} />
           )}
           {!finished && (
             <>
@@ -73,9 +67,9 @@ export function GameControls({ game, session }: Props) {
                   className="switch"
                   type="checkbox"
                   role="switch"
-                  checked={open?.isHostPlaying ?? (final?.phase === 'writing' ? final.isHostPlaying : game.isHostPlaying)}
+                  checked={open?.isHostPlaying ?? (final?.phase === 'writing' ? final.isHostPlaying : view.isHostPlaying)}
                   disabled={!between}
-                  onChange={event => session.chooseHostPlaying(event.target.checked)}
+                  onChange={event => controls.chooseHostPlaying(event.target.checked)}
                 />
               </label>
               <button className="abandon" onClick={abandon}>Abandon game</button>

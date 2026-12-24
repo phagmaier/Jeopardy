@@ -1,3 +1,4 @@
+import type { Move } from '../../src/game/game.ts'
 import type { RoomView } from './room.ts'
 
 export type Action =
@@ -8,9 +9,17 @@ export type Action =
   | { type: 'rename'; player: number; name: string }
   | { type: 'remove'; player: number }
   | { type: 'starter'; player: number }
+  | { type: 'choose-game'; gameNumber: number }
+  | { type: 'host-playing'; isHostPlaying: boolean }
+  | { type: 'start' }
+  | { type: 'admit'; request: number }
+  | { type: 'refuse'; request: number }
+  | { type: 'move'; after: number; move: Move }
+  | { type: 'undo'; after: number }
+  | { type: 'discard'; after: number }
 
-export type ClientMessage = { type: 'hello'; key: string } | Action
-export type ServerMessage = { type: 'room'; room: RoomView } | { type: 'problem'; problem: string }
+export type ClientMessage = { type: 'hello'; key: string; isBoard: boolean } | Action
+export type ServerMessage = { type: 'room'; room: RoomView; sentAt: number } | { type: 'problem'; problem: string }
 
 export const NO_ROOM_CLOSE_CODE = 4404
 
@@ -21,23 +30,75 @@ export const newDeviceKey = () =>
 
 export const isDeviceKey = (value: unknown): value is string => typeof value === 'string' && keyPattern.test(value)
 
+const fieldsOf = (value: unknown): Record<string, unknown> =>
+  typeof value === 'object' && value !== null ? { ...value } : {}
+
 function readJson(text: string): Record<string, unknown> {
   try {
-    const value: unknown = JSON.parse(text)
-    return typeof value === 'object' && value !== null ? { ...value } : {}
+    return fieldsOf(JSON.parse(text))
   } catch {
     return {}
   }
 }
 
+const isNumber = (value: unknown) => typeof value === 'number'
+
+function parseMove(value: unknown): Move | null {
+  const { type, category, row, player, amount, score } = fieldsOf(value)
+  switch (type) {
+    case 'countdown':
+    case 'final':
+    case 'show':
+    case 'nobody':
+    case 'close':
+      return { type }
+    case 'open':
+      return isNumber(category) && isNumber(row) ? { type, category, row } : null
+    case 'lock':
+    case 'right':
+    case 'wrong':
+      return isNumber(player) ? { type, player } : null
+    case 'bet':
+      return isNumber(amount) ? { type, amount } : null
+    case 'correct':
+      return isNumber(player) && isNumber(score) ? { type, player, score } : null
+    default:
+      return null
+  }
+}
+
 export function parseClientMessage(text: string): ClientMessage | null {
-  const { type, key, name, player } = readJson(text)
-  const hasName = typeof name === 'string'
-  const hasPlayer = typeof player === 'number'
-  if (type === 'hello' && isDeviceKey(key)) return { type, key }
-  if ((type === 'join' || type === 'add') && hasName) return { type, name }
-  if ((type === 'share' || type === 'remove' || type === 'starter') && hasPlayer) return { type, player }
-  if (type === 'rename' && hasPlayer && hasName) return { type, player, name }
-  if (type === 'leave') return { type }
-  return null
+  const { type, key, isBoard, name, player, gameNumber, isHostPlaying, request, after, move } = readJson(text)
+  switch (type) {
+    case 'hello':
+      return isDeviceKey(key) ? { type, key, isBoard: isBoard === true } : null
+    case 'leave':
+    case 'start':
+      return { type }
+    case 'join':
+    case 'add':
+      return typeof name === 'string' ? { type, name } : null
+    case 'share':
+    case 'remove':
+    case 'starter':
+      return isNumber(player) ? { type, player } : null
+    case 'rename':
+      return isNumber(player) && typeof name === 'string' ? { type, player, name } : null
+    case 'choose-game':
+      return isNumber(gameNumber) ? { type, gameNumber } : null
+    case 'host-playing':
+      return typeof isHostPlaying === 'boolean' ? { type, isHostPlaying } : null
+    case 'admit':
+    case 'refuse':
+      return isNumber(request) ? { type, request } : null
+    case 'undo':
+    case 'discard':
+      return isNumber(after) ? { type, after } : null
+    case 'move': {
+      const parsed = parseMove(move)
+      return isNumber(after) && parsed ? { type, after, move: parsed } : null
+    }
+    default:
+      return null
+  }
 }

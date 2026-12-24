@@ -25,6 +25,12 @@ export type Step =
   | { type: 'close' }
   | { type: 'correct'; player: number; score: number }
 
+export type Move =
+  | ({ type: 'open' } & CluePosition)
+  | { type: 'countdown' }
+  | { type: 'final' }
+  | Exclude<Step, { type: 'open' | 'countdown' | 'final' }>
+
 export type Game = {
   version: 1
   gameNumber: number
@@ -245,6 +251,21 @@ export function stateOf(game: Game): GameState {
 
 export const takeStep = (game: Game, step: Step): Game =>
   isAllowed(stateOf(game), step) ? { ...game, steps: [...game.steps, step] } : game
+
+function stepFor({ isHostPlaying }: Game, move: Move, now: number): Step {
+  switch (move.type) {
+    case 'open':
+      return { ...move, isHostPlaying }
+    case 'countdown':
+      return { type: 'countdown', startedAt: now }
+    case 'final':
+      return { type: 'final', startedAt: now, isHostPlaying }
+    default:
+      return move
+  }
+}
+
+export const makeMove = (game: Game, move: Move, now: number): Game => takeStep(game, stepFor(game, move, now))
 
 export function undoStep(game: Game): Game {
   const last = game.steps.at(-1)

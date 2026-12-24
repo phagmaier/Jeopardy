@@ -1,0 +1,87 @@
+import type { BankGame, Clue } from '../bank/format.ts'
+import { type Game, type GameState, stateOf } from './game.ts'
+
+export type Audience = 'host' | 'board'
+export type PictureView = { url: string; description: string }
+export type AnswerNotes = Pick<Clue, 'accept' | 'source' | 'checked'>
+export type AnswerView = { text: string; notes: AnswerNotes | null }
+export type ClueContent = { text: string; picture: PictureView | null; answer: AnswerView | null }
+export type ClueView = { title: string; content: ClueContent | null }
+
+export type GameView = {
+  players: string[]
+  isHostPlaying: boolean
+  step: number
+  state: GameState
+  categories: string[]
+  clue: ClueView | null
+}
+
+type CurrentClue = { title: string; clue: Clue; isReadable: boolean; isRevealed: boolean; isHostPlaying: boolean }
+
+function currentClue({ open, final }: GameState, bank: BankGame): CurrentClue | null {
+  if (open) {
+    const { title, clues } = bank.boards[open.board][open.category]!
+    return {
+      title,
+      clue: clues[open.row]!,
+      isReadable: open.dailyDouble?.bet !== null,
+      isRevealed: open.answerShown,
+      isHostPlaying: open.isHostPlaying,
+    }
+  }
+  if (!final || final.phase === 'result') return null
+  return {
+    ...bank.final,
+    isReadable: final.phase !== 'category',
+    isRevealed: final.phase === 'marking',
+    isHostPlaying: final.phase === 'writing' && final.isHostPlaying,
+  }
+}
+
+function answerFor(audience: Audience, { clue, isRevealed, isHostPlaying }: CurrentClue): AnswerView | null {
+  if (!isRevealed && (audience !== 'host' || isHostPlaying)) return null
+  const { answer, accept, source, checked } = clue
+  return { text: answer, notes: audience === 'host' ? { accept, source, checked } : null }
+}
+
+export function viewOf(game: Game, bank: BankGame, audience: Audience, urlOf: (pictureFile: string) => string): GameView {
+  const { players, isHostPlaying, steps } = game
+  const state = stateOf(game)
+  const current = currentClue(state, bank)
+  const picture = current?.clue.picture
+  return {
+    players,
+    isHostPlaying,
+    step: steps.length,
+    state,
+    categories: bank.boards[state.board].map(({ title }) => title),
+    clue: current && {
+      title: current.title,
+      content: current.isReadable
+        ? {
+            text: current.clue.text,
+            picture: picture ? { url: urlOf(picture.file), description: picture.description } : null,
+            answer: answerFor(audience, current),
+          }
+        : null,
+    },
+  }
+}
+
+export function pictureOnShow(game: Game, bank: BankGame): string | null {
+  const current = currentClue(stateOf(game), bank)
+  return (current?.isReadable && current.clue.picture?.file) || null
+}
+
+export function onDeviceClock(view: GameView, aheadOfServer: number): GameView {
+  const { open, final } = view.state
+  return {
+    ...view,
+    state: {
+      ...view.state,
+      open: open && { ...open, endsAt: open.endsAt === null ? null : open.endsAt + aheadOfServer },
+      final: final?.phase === 'writing' ? { ...final, endsAt: final.endsAt + aheadOfServer } : final,
+    },
+  }
+}

@@ -1,10 +1,8 @@
 import { newCode, parseCode } from '../room/code.ts'
 import { isDeviceKey } from '../room/messages.ts'
+import { gameNumbers } from './bank.ts'
 
 export { Room } from './Room.ts'
-
-const bankNumbers = import.meta.glob<number>('../../bank/*/game.json', { eager: true, import: 'number' })
-const gameNumbers = Object.values(bankNumbers).sort((one, other) => one - other)
 
 type Rooms = Cloudflare.Exports['Room']
 
@@ -36,8 +34,7 @@ export default {
     const { pathname } = new URL(request.url)
     if (pathname === '/api/games') return Response.json(gameNumbers)
     if (pathname === '/api/rooms' && request.method === 'POST') return createRoom(request, env.HOST_PASSWORD, rooms)
-    const code = parseCode(/^\/api\/rooms\/(\w+)\/connect$/.exec(pathname)?.[1] ?? '')
-    if (code && request.headers.get('Upgrade') === 'websocket') return rooms.getByName(code).fetch(request)
-    return new Response(null, { status: 404 })
+    const code = parseCode(/^\/api\/rooms\/(\w+)\/(?:connect|pictures\/.+)$/.exec(pathname)?.[1] ?? '')
+    return code ? rooms.getByName(code).fetch(request) : new Response(null, { status: 404 })
   },
 } satisfies ExportedHandler<Cloudflare.Env>

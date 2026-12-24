@@ -1,16 +1,16 @@
 import { type SubmitEventHandler, useRef, useState } from 'react'
-import type { Step } from '../game/game.ts'
+import type { Move } from '../game/game.ts'
 import { money } from '../game/money.ts'
 
-type Props = { name?: string; minimum: number; maximum: number; onStep: (step: Step) => boolean }
+type Props = { name?: string; minimum: number; maximum: number; onMove: (move: Move) => boolean }
 
-export function BetForm({ name, minimum, maximum, onStep }: Props) {
+export function BetForm({ name, minimum, maximum, onMove }: Props) {
   const input = useRef<HTMLInputElement>(null)
   const [tooQuick, setTooQuick] = useState(false)
 
   const placeBet: SubmitEventHandler<HTMLFormElement> = event => {
     event.preventDefault()
-    if (input.current && !onStep({ type: 'bet', amount: input.current.valueAsNumber })) setTooQuick(true)
+    if (input.current && !onMove({ type: 'bet', amount: input.current.valueAsNumber })) setTooQuick(true)
   }
 
   return (

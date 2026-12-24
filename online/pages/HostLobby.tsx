@@ -1,20 +1,42 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
+import { ONLINE_KEY, loadPlayedGames } from '../../src/bank/playedGames.ts'
 import { MAX_PLAYERS } from '../../src/game/game.ts'
 import { useFocusWhenLost } from '../../src/host/useFocusWhenLost.ts'
 import { StarterChoice } from '../../src/StarterChoice.tsx'
 import { PlayerFace } from '../../src/PlayerFace.tsx'
 import type { Action } from '../room/messages.ts'
-import type { RoomView } from '../room/room.ts'
+import { type HostRoomView, nameProblem } from '../room/room.ts'
 import { AddNameForm } from './AddNameForm.tsx'
+import { GameChoice } from './GameChoice.tsx'
 import { Invite } from './Invite.tsx'
 import { NameField } from './NameField.tsx'
 import { connectionLabel } from './connectionLabel.ts'
+import { useGameNumbers } from './useGameNumbers.ts'
 
-type Props = { code: string; room: RoomView; problem: string | null; act: (action: Action) => void }
+type Props = { code: string; room: HostRoomView; problem: string | null; act: (action: Action) => void }
 
 export function HostLobby({ code, room, problem, act }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   useFocusWhenLost(heading, room.players.length)
+  const { gameNumbers } = useGameNumbers()
+  const [playedGames] = useState(() => loadPlayedGames(ONLINE_KEY))
+  const { players, gameNumber, starterId, isHostPlaying } = room
+  const [renameProblems, setRenameProblems] = useState<Record<number, string | null>>({})
+  const renameProblem = players.map(({ id }) => renameProblems[id]).find(Boolean)
+
+  const noteRename = (player: number, found: string | null) => setRenameProblems(noted => ({ ...noted, [player]: found }))
+  const rename = (player: number, name: string) => {
+    const found = nameProblem(players.filter(({ id }) => id !== player), name)
+    noteRename(player, found)
+    if (!found) act({ type: 'rename', player, name })
+    return !found
+  }
+
+  const start = () => {
+    if (renameProblem) return
+    const isReplay = playedGames.includes(gameNumber)
+    if (!isReplay || confirm(`Game ${gameNumber} has been played before. Play it again?`)) act({ type: 'start' })
+  }
 
   return (
     <main className="lobby host-lobby">
@@ -22,19 +44,31 @@ export function HostLobby({ code, room, problem, act }: Props) {
       <section className="panel setup">
         <div className="setup-heading">
           <h1 ref={heading} tabIndex={-1}>Who’s playing?</h1>
-          <strong>Game {room.gameNumber}</strong>
+          <label className="game-choice">
+            <strong>Game</strong>
+            <GameChoice
+              gameNumbers={gameNumbers.length ? gameNumbers : [gameNumber]}
+              playedGames={playedGames}
+              chosen={gameNumber}
+              onChoose={number => act({ type: 'choose-game', gameNumber: number })}
+            />
+          </label>
         </div>
         <p>Names appear as people join. Add anyone who has no device.</p>
-        {room.players.length > 0 && (
+        {players.length > 0 && (
           <ul className="roster" aria-label="Names">
-            {room.players.map((player, index) => (
+            {players.map((player, index) => (
               <li key={player.id} className="setup-row">
                 <PlayerFace player={index} />
-                <NameField name={player.name} onRename={name => act({ type: 'rename', player: player.id, name })} />
+                <NameField
+                  name={player.name}
+                  onRename={name => rename(player.id, name)}
+                  onEdit={() => noteRename(player.id, null)}
+                />
                 <small>{connectionLabel(player)}</small>
                 <StarterChoice
                   label={player.name}
-                  isStarter={player.id === room.starterId}
+                  isStarter={player.id === starterId}
                   onChoose={() => act({ type: 'starter', player: player.id })}
                 />
                 <button
@@ -47,10 +81,19 @@ export function HostLobby({ code, room, problem, act }: Props) {
             ))}
           </ul>
         )}
-        {room.players.length < MAX_PLAYERS && (
-          <AddNameForm players={room.players} onAdd={name => act({ type: 'add', name })} />
-        )}
-        {problem && <p className="problem" role="alert">{problem}</p>}
+        {players.length < MAX_PLAYERS && <AddNameForm players={players} onAdd={name => act({ type: 'add', name })} />}
+        <label className="host-option">
+          <span><strong>Host is playing too</strong><small>Keep answers hidden until you reveal them.</small></span>
+          <input
+            className="switch"
+            type="checkbox"
+            role="switch"
+            checked={isHostPlaying}
+            onChange={event => act({ type: 'host-playing', isHostPlaying: event.target.checked })}
+          />
+        </label>
+        {(renameProblem || problem) && <p className="problem" role="alert">{renameProblem || problem}</p>}
+        <button type="button" className="primary start" onClick={start}>Start game</button>
       </section>
     </main>
   )

@@ -1,13 +1,13 @@
 import { markGamePlayed } from '../bank/playedGames.ts'
-import { type Game, type Step, setHostPlaying, stateOf, takeStep, undoStep } from '../game/game.ts'
+import { type Game, type Move, makeMove, setHostPlaying, stateOf, undoStep } from '../game/game.ts'
 import { type BoardMessage, type HostMessage, openChannel } from './channel.ts'
+import { createDoubleClickGuard } from './doubleClickGuard.ts'
 import { createObservable } from './observable.ts'
 import { loadGame, saveGame } from './savedGame.ts'
 
 const HOST_LOCK = 'trivia-night:host'
 const REFRESH_GRACE_MS = 1000
 const BOARD_CHECK_MS = 1000
-const DOUBLE_CLICK_MS = 500
 
 export type RunningHost = {
   status: 'running'
@@ -22,7 +22,7 @@ export type HostView = { status: 'checking' } | { status: 'elsewhere' } | Runnin
 export function createHostSession() {
   const view = createObservable<HostView>({ status: 'checking' })
   let send: (message: HostMessage) => void = () => {}
-  let changedAt = -Infinity
+  const { noteChange, isSecondClick } = createDoubleClickGuard()
 
   const change = (changes: Partial<RunningHost>) => {
     const current = view.get()
@@ -31,15 +31,13 @@ export function createHostSession() {
 
   const setGame = (game: Game | null) => {
     if (view.get().status !== 'running') return
-    changedAt = performance.now()
+    noteChange()
     const isGameSaved = saveGame(game)
     const isFinished = game !== null && stateOf(game).final?.phase === 'result'
     const isPlayedMarkSaved = !isFinished || markGamePlayed(game.gameNumber)
     change({ game, canSave: isGameSaved && isPlayedMarkSaved, hasUnreadableSave: false })
     send({ type: 'game', game })
   }
-
-  const isSecondClick = () => performance.now() - changedAt < DOUBLE_CLICK_MS
 
   const updateGame = (update: (game: Game) => Game) => {
     const current = view.get()
@@ -52,7 +50,7 @@ export function createHostSession() {
 
   const start = (game: Game) => setGame(game)
   const undo = () => updateGame(undoStep)
-  const take = (step: Step) => !isSecondClick() && updateGame(game => takeStep(game, step))
+  const take = (move: Move) => !isSecondClick() && updateGame(game => makeMove(game, move, Date.now()))
   const chooseHostPlaying = (isHostPlaying: boolean) => {
     if (!isSecondClick()) updateGame(game => setHostPlaying(game, isHostPlaying))
   }

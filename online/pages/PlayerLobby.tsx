@@ -2,10 +2,10 @@ import { useRef } from 'react'
 import { useFocusWhenLost } from '../../src/host/useFocusWhenLost.ts'
 import { PlayerFace } from '../../src/PlayerFace.tsx'
 import type { Action } from '../room/messages.ts'
-import type { RoomView } from '../room/room.ts'
+import type { PlayerRoomView } from '../room/room.ts'
 import { connectionLabel } from './connectionLabel.ts'
 
-type Props = { room: RoomView; act: (action: Action) => void }
+type Props = { room: PlayerRoomView; act: (action: Action) => void }
 
 export function PlayerLobby({ room, act }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)

@@ -1,9 +1,16 @@
+import { readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
 import { createTestServer } from '@cloudflare/test-server'
 import { bindings } from 'cf/config'
 import { createBuilder } from 'vite'
 import { afterAll, beforeAll, expect, test } from 'vitest'
+import { cluePlace } from '../../src/bank/cluePlace.ts'
+import { type BankGame, gameFolder } from '../../src/bank/format.ts'
+import type { Move } from '../../src/game/game.ts'
+import type { GameView } from '../../src/game/view.ts'
 import { type ClientMessage, NO_ROOM_CLOSE_CODE, type ServerMessage, newDeviceKey } from '../room/messages.ts'
 import type { RoomView } from '../room/room.ts'
+import { type Secret, createScreenRecord, secretsOf } from './disclosures.ts'
 
 const PASSWORD = 'correct horse'
 const serverWithPassword = (password: string) =>
@@ -32,20 +39,31 @@ async function openSocket(code: string) {
   return new WebSocket(new URL(`/api/rooms/${code}/connect`, url).href.replace('http', 'ws'))
 }
 
-async function connect(code: string, key: string) {
+async function connect(code: string, key: string, { isBoard = false, onMessage = (_text: string) => {} } = {}) {
   const socket = await openSocket(code)
   const received: ServerMessage[] = []
   const send = (message: ClientMessage) => socket.send(JSON.stringify(message))
-  socket.onmessage = ({ data }) => received.push(JSON.parse(String(data)))
+  let noteMessage = () => {}
+  socket.onmessage = ({ data }) => {
+    onMessage(String(data))
+    received.push(JSON.parse(String(data)))
+    noteMessage()
+  }
   await new Promise(resolve => { socket.onopen = resolve })
-  send({ type: 'hello', key })
+  send({ type: 'hello', key, isBoard })
   const room = () => received.findLast(message => message.type === 'room')?.room
   return {
     send,
     received,
     close: () => socket.close(),
     waitFor: (isReady: (room: RoomView) => boolean) =>
-      expect.poll(() => { const latest = room(); return latest !== undefined && isReady(latest) }).toBe(true),
+      new Promise<void>(resolve => {
+        noteMessage = () => {
+          const latest = room()
+          if (latest && isReady(latest)) resolve()
+        }
+        noteMessage()
+      }),
     names: () => room()?.players.map(({ name }) => name),
     room,
   }
@@ -143,10 +161,225 @@ test('a connection does nothing before it says who it is, and can’t become ano
   const player = await connect(code, newDeviceKey())
   player.send({ type: 'join', name: 'Maya' })
   await player.waitFor(room => room.role === 'player')
-  player.send({ type: 'hello', key: hostKey })
+  player.send({ type: 'hello', key: hostKey, isBoard: false })
   player.send({ type: 'add', name: 'Lee' })
   await expect.poll(() => player.received.some(message => message.type === 'problem')).toBe(true)
   expect(player.room()).toMatchObject({ role: 'player', players: [{ name: 'Maya' }] })
   stranger.close()
   player.close()
 })
+
+const BANK = join(import.meta.dirname, '../../bank')
+const readGame = (number: number): BankGame => JSON.parse(readFileSync(join(BANK, gameFolder(number), 'game.json'), 'utf8'))
+
+const gameOn = (room: RoomView): GameView | null => ('game' in room ? room.game : null)
+
+async function startRecordedGame(isHostPlaying: boolean) {
+  const game = readGame(1)
+  const secrets = secretsOf(game)
+  const hostKey = newDeviceKey()
+  const code = await createRoom(hostKey)
+  const join = async (key: string, isBoard = false) => {
+    const record = createScreenRecord(secrets)
+    return { ...(await connect(code, key, { isBoard, onMessage: record.record })), ...record }
+  }
+  const host = await join(hostKey)
+  const player = await join(newDeviceKey())
+  const board = await join(hostKey, true)
+  const visitor = await join(newDeviceKey())
+  const screens = { host, player, board, visitor }
+  const gameScreens = [host, player, board]
+
+  const checkNothingEarly = () => {
+    for (const [name, screen] of Object.entries(screens)) expect(screen.takeEarly(), `sent early to the ${name}`).toEqual([])
+  }
+  const open = async (action: ClientMessage, isReady: (room: RoomView) => boolean) => {
+    host.send(action)
+    await Promise.all(Object.values(screens).map(screen => screen.waitFor(isReady)))
+  }
+  player.send({ type: 'join', name: 'Qwrtz' })
+  await host.waitFor(room => room.players.length === 1)
+  await open({ type: 'add', name: 'Zxcvb' }, room => room.players.length === 2)
+  host.send({ type: 'host-playing', isHostPlaying })
+  gameScreens.forEach(screen => screen.allow('board 1', 'title'))
+  await open({ type: 'start' }, room => room.hasStarted)
+
+  const view = () => gameOn(host.room()!)!
+  const move = async (next: Move) => {
+    const after = view().step
+    host.send({ type: 'move', after, move: next })
+    await Promise.all(gameScreens.map(screen => screen.waitFor(room => gameOn(room)?.step === after + 1)))
+  }
+  const allow = (place: string, ...kinds: Secret['kind'][]) => gameScreens.forEach(screen => screen.allow(place, ...kinds))
+  const showClue = (place: string) => {
+    allow(place, 'clue')
+    if (!isHostPlaying) host.allow(place, 'answer', 'source')
+  }
+  const showAnswer = (place: string) => {
+    allow(place, 'answer')
+    host.allow(place, 'source')
+  }
+  const close = () => Object.values(screens).forEach(screen => screen.close())
+  return { game, secrets, screens, gameScreens, view, move, allow, showClue, showAnswer, checkNothingEarly, close }
+}
+
+type RecordedGame = Awaited<ReturnType<typeof startRecordedGame>>
+
+async function playClue(played: RecordedGame, isHostPlaying: boolean, place: string, category: number, row: number) {
+  const { view, move, gameScreens, showClue, showAnswer, checkNothingEarly } = played
+  gameScreens.forEach(screen => screen.allowPosition(category, row))
+  await move({ type: 'open', category, row })
+  const { dailyDouble } = view().state.open!
+  if (dailyDouble) {
+    checkNothingEarly()
+    await move({ type: 'bet', amount: 5 })
+  }
+  showClue(place)
+  checkNothingEarly()
+  if (isHostPlaying && !dailyDouble) {
+    await move({ type: 'lock', player: 0 })
+    await move({ type: 'lock', player: 1 })
+    checkNothingEarly()
+  }
+  if (isHostPlaying) {
+    await move({ type: 'show' })
+    showAnswer(place)
+  }
+  const isFirstRight = row % 2 === 0
+  if (!dailyDouble && !isFirstRight) await move({ type: 'wrong', player: 0 })
+  checkNothingEarly()
+  await move({ type: 'right', player: dailyDouble?.player ?? (isFirstRight ? 0 : 1) })
+  showAnswer(place)
+  checkNothingEarly()
+  return dailyDouble !== null
+}
+
+test.each([
+  ['only running the game', false],
+  ['playing too', true],
+])('with the host %s, a full game sends nothing to any screen early', async (_, isHostPlaying) => {
+  const played = await startRecordedGame(isHostPlaying)
+  const { game, secrets, screens, gameScreens, view, move, allow, showClue, showAnswer, checkNothingEarly, close } = played
+  checkNothingEarly()
+  let dailyDoubles = 0
+  for (const [board, categories] of game.boards.entries()) {
+    for (const [category, { clues }] of categories.entries()) {
+      for (const row of clues.keys()) {
+        const isDailyDouble = await playClue(played, isHostPlaying, cluePlace(board, category, row), category, row)
+        if (isDailyDouble) dailyDoubles += 1
+        const isLast = category === categories.length - 1 && row === clues.length - 1
+        if (isLast) allow(board === 0 ? 'board 2' : 'final clue', 'title')
+        if (isLast && board === 0) gameScreens.forEach(screen => screen.startNextBoard())
+        await move({ type: 'close' })
+        checkNothingEarly()
+      }
+    }
+  }
+  expect(dailyDoubles).toBe(3)
+
+  await move({ type: 'final' })
+  showClue('final clue')
+  checkNothingEarly()
+  await move({ type: 'show' })
+  showAnswer('final clue')
+  checkNothingEarly()
+  while (view().state.final!.phase === 'marking') {
+    const [player] = (view().state.final as { order: number[] }).order
+    await move({ type: 'bet', amount: 0 })
+    await move({ type: 'right', player: player! })
+  }
+  checkNothingEarly()
+  expect(view().state.final).toMatchObject({ phase: 'result', skipped: false })
+
+  const placesWith = (kind: Secret['kind']) => secrets.filter(secret => secret.kind === kind).map(({ place }) => place)
+  for (const screen of gameScreens) {
+    for (const kind of ['title', 'clue', 'answer'] as const) expect(screen.placesReceived(kind)).toEqual(placesWith(kind))
+  }
+  expect(screens.host.placesReceived('source')).toEqual(placesWith('source'))
+  close()
+}, 60_000)
+
+test('a picture is served only while its clue is on show', async () => {
+  const played = await startRecordedGame(true)
+  const { game, view, move, close } = played
+  const [firstBoard, secondBoard] = game.boards.map(categories =>
+    categories.flatMap(({ clues }, category) =>
+      clues.flatMap(({ picture }, row) => (picture ? [{ category, row, file: picture.file }] : [])),
+    ),
+  )
+  const [shown] = firstBoard!
+  const [unopened] = secondBoard!
+  await move({ type: 'open', category: shown!.category, row: shown!.row })
+  if (view().state.open!.dailyDouble) await move({ type: 'bet', amount: 5 })
+  const url = view().clue!.content!.picture!.url
+
+  const response = await server.fetch(url)
+  expect(response.headers.get('Content-Type')).toBe('image/jpeg')
+  const file = readFileSync(join(BANK, gameFolder(1), shown!.file))
+  expect(Buffer.from(await response.arrayBuffer()).equals(file)).toBe(true)
+  expect((await server.fetch(url.replace(shown!.file, unopened!.file))).status).toBe(404)
+
+  await move({ type: 'show' })
+  if (view().state.open!.dailyDouble) await move({ type: 'right', player: 0 })
+  await move({ type: 'close' })
+  expect((await server.fetch(url)).status).toBe(404)
+  close()
+})
+
+test('a board opened in the host’s browser can’t run the game', async () => {
+  const hostKey = newDeviceKey()
+  const code = await createRoom(hostKey)
+  const board = await connect(code, hostKey, { isBoard: true })
+  await board.waitFor(room => room.role === 'board')
+  board.send({ type: 'add', name: 'Lee' })
+  await expect.poll(() => board.received.some(message => message.type === 'problem')).toBe(true)
+  expect(board.names()).toEqual([])
+  board.close()
+})
+
+const BUILD = join(import.meta.dirname, '../.cloudflare/output/v1/workers/default')
+const filesIn = (folder: string) =>
+  readdirSync(join(BUILD, folder), { recursive: true, withFileTypes: true })
+    .filter(entry => entry.isFile())
+    .map(entry => ({ name: entry.name, content: readFileSync(join(entry.parentPath, entry.name)) }))
+
+const RECOGNIZABLE_LENGTH = 3
+
+const lettersOf = (text: string) =>
+  text
+    .replace(/\\u\{?([0-9a-f]{4,5})\}?/gi, (_, digits: string) => String.fromCodePoint(parseInt(digits, 16)))
+    .replace(/[^\p{L}\p{N}]/gu, '')
+
+function bankContentIn(folder: string) {
+  const files = filesIn(folder)
+  const contents = files.map(({ content }) => content.toString('utf8'))
+  const letters = contents.map(lettersOf)
+  const games = readdirSync(BANK).map((_, index) => readGame(index + 1))
+  const secrets = games
+    .flatMap(game => secretsOf(game).map(secret => ({ ...secret, place: `game ${game.number}, ${secret.place}` })))
+    .filter(({ kind, texts }) => kind === 'clue' || kind === 'source' || (kind === 'answer' && texts[0]!.length >= RECOGNIZABLE_LENGTH))
+  const pictures = readdirSync(BANK, { recursive: true, withFileTypes: true }).filter(entry => entry.name.endsWith('.jpg'))
+  const isPresent = ({ kind, texts }: Secret) => {
+    if (kind === 'clue') return letters.some(text => text.includes(lettersOf(texts[0]!)))
+    if (kind === 'source') return contents.some(text => text.includes(texts[0]!))
+    return contents.some(text => ['"', "'", '`'].some(quote => text.includes(quote + texts[0] + quote)))
+  }
+  const isPicturePresent = (picture: Buffer) => {
+    const middle = Math.floor(picture.length / 6) * 3
+    const encoded = picture.subarray(middle, middle + 60).toString('base64')
+    return files.some(({ content }) => content.equals(picture)) || contents.some(text => text.includes(encoded))
+  }
+  const describe = ({ place, kind }: Secret) => `${place}: ${kind}`
+  return {
+    texts: secrets.filter(isPresent).map(describe),
+    pictures: pictures.map(entry => join(entry.parentPath, entry.name)).filter(path => isPicturePresent(readFileSync(path))),
+    missingTexts: secrets.filter(secret => !isPresent(secret)).map(describe),
+  }
+}
+
+test('the public files hold nothing from the clue bank, and the Worker holds all of it', () => {
+  expect(bankContentIn('assets')).toMatchObject({ texts: [], pictures: [] })
+  const inWorker = bankContentIn('bundle')
+  expect(inWorker.missingTexts).toEqual([])
+  expect(inWorker.pictures).toHaveLength(40)
+}, 30_000)

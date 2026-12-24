@@ -1,12 +1,11 @@
-import type { Clue } from '../bank/format.ts'
+import type { AnswerView } from '../game/view.ts'
 
-export function AnswerDetails({ clue }: { clue: Clue }) {
-  const { answer, accept, source, checked } = clue
+export function AnswerDetails({ answer: { text, notes } }: { answer: AnswerView }) {
   return (
     <>
-      <strong>{answer}</strong>
-      {accept.length > 0 && <span className="accepted">Also accept: {accept.join(', ')}</span>}
-      <a href={source} target="_blank" rel="noreferrer">Source, checked {checked}</a>
+      <strong>{text}</strong>
+      {notes && notes.accept.length > 0 && <span className="accepted">Also accept: {notes.accept.join(', ')}</span>}
+      {notes && <a href={notes.source} target="_blank" rel="noreferrer">Source, checked {notes.checked}</a>}
     </>
   )
 }

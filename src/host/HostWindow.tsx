@@ -1,8 +1,10 @@
-import { type KeyboardEvent, useState } from 'react'
+import { useState } from 'react'
+import { localView } from '../bank/bank.ts'
 import type { HostSession, RunningHost } from '../windows/hostSession.ts'
 import { useObservable } from '../windows/observable.ts'
 import { GameControls } from './GameControls.tsx'
 import { SetupForm } from './SetupForm.tsx'
+import { ignoreHeldEnter } from './ignoreHeldEnter.ts'
 
 export function HostWindow({ session }: { session: HostSession }) {
   const view = useObservable(session.view)
@@ -17,10 +19,6 @@ export function HostWindow({ session }: { session: HostSession }) {
     )
   }
   return <RunningHostWindow session={session} view={view} />
-}
-
-const ignoreHeldEnter = (event: KeyboardEvent) => {
-  if (event.key === 'Enter' && event.repeat) event.preventDefault()
 }
 
 function RunningHostWindow({ session, view }: { session: HostSession; view: RunningHost }) {
@@ -58,7 +56,9 @@ function RunningHostWindow({ session, view }: { session: HostSession; view: Runn
           There’s an unfinished game here that this version can’t read. Starting a new game replaces it.
         </p>
       )}
-      {game ? <GameControls game={game} session={session} /> : <SetupForm onStart={session.start} />}
+      {game ? (
+        <GameControls gameNumber={game.gameNumber} view={localView(game, 'host')} controls={session} />
+      ) : <SetupForm onStart={session.start} />}
     </div>
   )
 }

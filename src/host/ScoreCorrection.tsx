@@ -1,10 +1,10 @@
 import { type FormEvent, useRef, useState } from 'react'
-import type { Step } from '../game/game.ts'
+import type { Move } from '../game/game.ts'
 import { money } from '../game/money.ts'
 
-type Props = { players: string[]; scores: number[]; onStep: (step: Step) => boolean }
+type Props = { players: string[]; scores: number[]; onMove: (move: Move) => boolean }
 
-export function ScoreCorrection({ players, scores, onStep }: Props) {
+export function ScoreCorrection({ players, scores, onMove }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [player, setPlayer] = useState(0)
   const [entry, setEntry] = useState('')
@@ -14,7 +14,7 @@ export function ScoreCorrection({ players, scores, onStep }: Props) {
     event.preventDefault()
     const score = Number(entry)
     if (score === scores[player]) setProblem('Enter a different score.')
-    else if (onStep({ type: 'correct', player, score })) dialog.current?.close()
+    else if (onMove({ type: 'correct', player, score })) dialog.current?.close()
     else setProblem('That change was too quick. Save again.')
   }
 
