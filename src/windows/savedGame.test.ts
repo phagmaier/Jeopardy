@@ -6,7 +6,8 @@ const game: Game = {
   version: 1,
   players: ['Maya', 'Rob'],
   starter: 1,
-  steps: [{ type: 'open', category: 0, row: 0 }, { type: 'wrong', player: 0 }],
+  isHostPlaying: true,
+  steps: [{ type: 'open', category: 0, row: 0, isHostPlaying: true }, { type: 'lock', player: 0 }],
 }
 
 test('a game in the middle of a clue survives saving', () => {
@@ -19,11 +20,12 @@ test('games already saved on the laptop stay readable', () => {
     '{"type":"open","category":0,"row":1},{"type":"wrong","player":0},{"type":"right","player":1},{"type":"close"},' +
     '{"type":"correct","player":0,"score":100},{"type":"open","category":5,"row":4},{"type":"nobody"}]}'
   const restored = parseGame(saved)
+  expect(restored?.isHostPlaying).toBe(false)
   expect(restored && stateOf(restored)).toEqual({
     scores: [100, 400],
     picker: 1,
     played: [{ category: 0, row: 1 }],
-    open: { category: 5, row: 4, missed: [], winner: null, answerShown: true },
+    open: { category: 5, row: 4, isHostPlaying: false, locked: [], missed: [], winner: null, answerShown: true },
   })
 })
 

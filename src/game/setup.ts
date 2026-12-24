@@ -17,5 +17,5 @@ export function createGame(entries: string[], starterEntry: number): { game: Gam
   if (!hasValidPlayers(players)) return { problem: 'Each name has to be different.' }
   if (!names[starterEntry]) return { problem: 'Pick who starts from the names you entered.' }
   const starter = names.slice(0, starterEntry).filter(name => name !== '').length
-  return { game: { version: 1, players, starter, steps: [] } }
+  return { game: { version: 1, players, starter, isHostPlaying: false, steps: [] } }
 }

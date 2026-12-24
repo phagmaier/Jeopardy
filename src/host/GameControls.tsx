@@ -13,14 +13,20 @@ export function GameControls({ game, session }: Props) {
     <>
       <main>
         {state.open ? (
-          <OpenClueControls players={game.players} state={state} open={state.open} step={game.steps.length} onStep={session.take} />
+          <OpenClueControls players={game.players} open={state.open} step={game.steps.length} onStep={session.take} />
         ) : isBoardFinished(state) ? (
           <>
             <h1>The board is finished</h1>
             <button onClick={session.discard}>Set up a new game</button>
           </>
         ) : (
-          <CluePicker picker={game.players[state.picker] ?? ''} state={state} step={game.steps.length} onStep={session.take} />
+          <CluePicker
+            picker={game.players[state.picker] ?? ''}
+            isHostPlaying={game.isHostPlaying}
+            state={state}
+            step={game.steps.length}
+            onStep={session.take}
+          />
         )}
       </main>
       <footer className="host-totals">

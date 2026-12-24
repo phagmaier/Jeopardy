@@ -1,4 +1,4 @@
-import { type Game, type Step, takeStep, undoStep } from '../game/game.ts'
+import { type Game, type Step, setHostPlaying, takeStep, undoStep } from '../game/game.ts'
 import { type BoardMessage, type HostMessage, openChannel } from './channel.ts'
 import { createObservable } from './observable.ts'
 import { loadGame, saveGame } from './savedGame.ts'
@@ -49,6 +49,9 @@ export function createHostSession() {
   const take = (step: Step) => {
     if (!isSecondClick()) updateGame(game => takeStep(game, step))
   }
+  const chooseHostPlaying = (isHostPlaying: boolean) => {
+    if (!isSecondClick()) updateGame(game => setHostPlaying(game, isHostPlaying))
+  }
   const discard = () => {
     if (!isSecondClick()) setGame(null)
   }
@@ -97,7 +100,7 @@ export function createHostSession() {
   }
 
   void claim()
-  return { view, claim, start, take, undo, discard }
+  return { view, claim, start, take, undo, chooseHostPlaying, discard }
 }
 
 export type HostSession = ReturnType<typeof createHostSession>

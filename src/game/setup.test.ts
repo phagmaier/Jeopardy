@@ -3,7 +3,7 @@ import { createGame } from './setup.ts'
 
 test('blank rows are dropped and the starter follows its name', () => {
   expect(createGame(['', ' Maya ', '', 'Rob', '', ''], 3)).toEqual({
-    game: { version: 1, players: ['Maya', 'Rob'], starter: 1, steps: [] },
+    game: { version: 1, players: ['Maya', 'Rob'], starter: 1, isHostPlaying: false, steps: [] },
   })
 })
 

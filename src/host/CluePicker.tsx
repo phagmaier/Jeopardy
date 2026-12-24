@@ -4,9 +4,15 @@ import { CLUE_VALUES, type GameState, type Step, isPlayed } from '../game/game.t
 import { money } from '../game/money.ts'
 import { useFocusWhenLost } from './useFocusWhenLost.ts'
 
-type Props = { picker: string; state: GameState; step: number; onStep: (step: Step) => void }
+type Props = {
+  picker: string
+  isHostPlaying: boolean
+  state: GameState
+  step: number
+  onStep: (step: Step) => void
+}
 
-export function CluePicker({ picker, state, step, onStep }: Props) {
+export function CluePicker({ picker, isHostPlaying, state, step, onStep }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   useFocusWhenLost(heading, step)
   return (
@@ -25,7 +31,7 @@ export function CluePicker({ picker, state, step, onStep }: Props) {
                 key={title}
                 aria-label={`${title}, ${money(value)}`}
                 disabled={isPlayed(state, { category, row })}
-                onClick={() => onStep({ type: 'open', category, row })}
+                onClick={() => onStep({ type: 'open', category, row, isHostPlaying })}
               >
                 {money(value)}
               </button>

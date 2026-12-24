@@ -6,7 +6,7 @@ const STORAGE_KEY = 'trivia-night:game'
 export function parseGame(text: string | null): Game | null {
   if (text === null) return null
   try {
-    const game = JSON.parse(text) as Game
+    const game: Game = { isHostPlaying: false, ...JSON.parse(text) }
     const isUsable = game.version === 1 && hasValidPlayers(game.players) && game.players[game.starter] !== undefined
     if (!isUsable) return null
     stateOf(game)

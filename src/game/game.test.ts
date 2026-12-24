@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { type Game, type Step, isBoardFinished, stateOf, takeStep, undoStep } from './game.ts'
+import { type Game, type Step, isBoardFinished, setHostPlaying, stateOf, takeStep, undoStep } from './game.ts'
 
 const MAYA = 0
 const ROB = 1
@@ -9,6 +9,7 @@ const newGame = (): Game => ({
   version: 1,
   players: ['Maya', 'Rob', 'The Couch'],
   starter: MAYA,
+  isHostPlaying: false,
   steps: [],
 })
 
@@ -20,6 +21,9 @@ const play = (steps: Step[], from = newGame()) =>
   }, from)
 
 const open = (category: number, row: number): Step => ({ type: 'open', category, row })
+const openAsPlayer = (category: number, row: number): Step => ({ type: 'open', category, row, isHostPlaying: true })
+const lock = (player: number): Step => ({ type: 'lock', player })
+const show: Step = { type: 'show' }
 const right = (player: number): Step => ({ type: 'right', player })
 const wrong = (player: number): Step => ({ type: 'wrong', player })
 const nobody: Step = { type: 'nobody' }
@@ -66,6 +70,48 @@ describe('scoring', () => {
   })
 })
 
+describe('when the host is playing', () => {
+  test('locked-in names are marked in order until one is right', () => {
+    const locked = play([openAsPlayer(0, 2), lock(COUCH), lock(MAYA), lock(ROB)])
+    expect(stateOf(locked).scores).toEqual([0, 0, 0])
+    expect(stateOf(locked).open?.answerShown).toBe(false)
+
+    const marked = play([show, wrong(COUCH), right(MAYA)], locked)
+    expect(stateOf(marked).scores).toEqual([600, 0, -600])
+    expect(takeStep(marked, right(ROB))).toBe(marked)
+    expect(takeStep(marked, wrong(ROB))).toBe(marked)
+    expect(stateOf(play([close], marked)).picker).toBe(MAYA)
+  })
+
+  test('no scores change when nobody locks in', () => {
+    const state = stateOf(play([openAsPlayer(0, 2), show, close]))
+    expect(state.scores).toEqual([0, 0, 0])
+    expect(state.picker).toBe(MAYA)
+    expect(state.played).toEqual([{ category: 0, row: 2 }])
+  })
+
+  test('every locked-in name can be wrong', () => {
+    const steps = [openAsPlayer(0, 2), lock(ROB), lock(COUCH), show, wrong(ROB), wrong(COUCH), close]
+    const state = stateOf(play(steps))
+    expect(state.scores).toEqual([0, -600, -600])
+    expect(state.picker).toBe(MAYA)
+  })
+
+  test('the option cannot change while a clue is open', () => {
+    const between = setHostPlaying(newGame(), true)
+    expect(between.isHostPlaying).toBe(true)
+    const during = play([openAsPlayer(0, 0)], between)
+    expect(setHostPlaying(during, false)).toBe(during)
+  })
+
+  test('undoing back into a clue keeps the option it was opened with', () => {
+    const closed = play([openAsPlayer(0, 0), lock(ROB), show, right(ROB), close])
+    const reopened = undoStep(setHostPlaying(closed, false))
+    expect(stateOf(reopened).open?.isHostPlaying).toBe(true)
+    expect(stateOf(undoStep(undoStep(reopened))).open).toMatchObject({ locked: [ROB], answerShown: false })
+  })
+})
+
 describe('who picks next', () => {
   test('the starter picks first', () => {
     expect(stateOf({ ...newGame(), starter: COUCH }).picker).toBe(COUCH)
@@ -92,6 +138,13 @@ describe('steps that are refused', () => {
     ['opening a clue that does not exist', [], open(6, 0)],
     ['correcting a score during a clue', [open(0, 0)], correct(MAYA, 400)],
     ['marking a name that does not exist', [open(0, 0)], right(3)],
+    ['locking in when the host is not playing', [open(0, 0)], lock(MAYA)],
+    ['marking before the answer is shown to a playing host', [openAsPlayer(0, 0), lock(MAYA)], right(MAYA)],
+    ['locking in twice', [openAsPlayer(0, 0), lock(MAYA)], lock(MAYA)],
+    ['locking in after the answer is shown', [openAsPlayer(0, 0), show], lock(MAYA)],
+    ['marking out of order', [openAsPlayer(0, 0), lock(ROB), lock(MAYA), show], right(MAYA)],
+    ['marking a name that is not locked in', [openAsPlayer(0, 0), lock(ROB), show], wrong(MAYA)],
+    ['leaving with a locked-in name unmarked', [openAsPlayer(0, 0), lock(ROB), show], close],
   ])('%s', (_, before, refused) => {
     const game = play(before)
     expect(takeStep(game, refused)).toBe(game)
@@ -116,6 +169,7 @@ test('undo goes back through every kind of step to the start', () => {
     correct(COUCH, 1200),
     open(5, 4), wrong(COUCH), wrong(ROB), wrong(MAYA), close,
     open(2, 2), nobody, close,
+    openAsPlayer(3, 3), lock(ROB), lock(MAYA), show, wrong(ROB), right(MAYA), close,
   ]
   const before: ReturnType<typeof stateOf>[] = []
   let game = newGame()

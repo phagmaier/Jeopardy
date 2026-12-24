@@ -135,7 +135,7 @@ Only public domain or freely licensed pictures. Each is stored with the game and
 
 ## Saved game
 
-A saved game holds the names, who starts, and every step taken in order. Scores, played clues and who picks next are never saved. They are worked out by replaying the steps through the rules in `src/game/game.ts`, so undo removes the last step and resuming replays them all. Changing the rules or the shape of a step can therefore make an unfinished game unreadable. A step has to record anything decided by chance or by an option, such as a random placement.
+A saved game holds the names, who starts, whether the host is playing, and every step taken in order. The step that opens a clue also records whether the host was playing, so changing the option later doesn't affect it. Scores, played clues and who picks next are never saved. They are worked out by replaying the steps through the rules in `src/game/game.ts`, so undo removes the last step and resuming replays them all. Changing the rules or the shape of a step can therefore make an unfinished game unreadable. A step has to record anything decided by chance or by an option, such as a random placement.
 
 Only the host window saves. It sends the whole saved game to the board window after each change, and holds a browser lock that keeps a second host window out.
 

@@ -1,3 +1,4 @@
+import { type Game, stateOf } from '../game/game.ts'
 import type { HostSession, RunningHost } from '../windows/hostSession.ts'
 import { useObservable } from '../windows/observable.ts'
 import { GameControls } from './GameControls.tsx'
@@ -32,6 +33,7 @@ function RunningHostWindow({ session, view }: { session: HostSession; view: Runn
           Open board window
         </button>
         <span role="status">{isBoardConnected ? 'Board window is connected' : 'Board window is not open'}</span>
+        {game && <HostPlayingOption game={game} onChoose={session.chooseHostPlaying} />}
         {game && <button onClick={abandon}>Abandon game</button>}
       </header>
       {!canSave && (
@@ -46,5 +48,20 @@ function RunningHostWindow({ session, view }: { session: HostSession; view: Runn
       )}
       {game ? <GameControls game={game} session={session} /> : <SetupForm onStart={session.start} />}
     </div>
+  )
+}
+
+function HostPlayingOption({ game, onChoose }: { game: Game; onChoose: (isHostPlaying: boolean) => void }) {
+  const { open } = stateOf(game)
+  return (
+    <label>
+      <input
+        type="checkbox"
+        checked={open ? open.isHostPlaying : game.isHostPlaying}
+        disabled={open !== null}
+        onChange={event => onChoose(event.target.checked)}
+      />
+      Host is playing too
+    </label>
   )
 }

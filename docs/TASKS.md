@@ -4,19 +4,14 @@ Spec: [SPEC.md](SPEC.md)
 
 ## Status
 
-- Next: JEO-002
-- Last done: JEO-001
+- Next: JEO-003
+- Last done: JEO-002
 - Waiting on the user: the board style, which blocks JEO-006
 
 ## M1 — A complete game with placeholder clues
 
-- [ ] JEO-002 — Let the host play
-  - Spec: Regular clues (host playing)
-  - The demo shows this flow. Record in the step that opens a clue whether the host is playing, so undo and resume keep the option the clue was opened with.
-  - Done when: tests cover the $600 example in Acceptance, nobody locking in, and everyone being wrong. In a browser, the answer isn't in the host window's page before it is shown, and the option can't be changed while a clue is open.
-
 - [ ] JEO-003 — Add the second board and Daily Doubles
-  - Spec: Daily Doubles · Depends on: JEO-002
+  - Spec: Daily Doubles
   - Replace the "board is finished" screens in both windows, which stand in for the second board.
   - Done when: tests cover the number and placement of Daily Doubles, bet limits with negative, low and high scores, and undoing a bet. Finishing the first board leads to the second, with doubled values.
 

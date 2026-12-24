@@ -101,6 +101,17 @@ select {
   margin-bottom: 0.5rem;
 }
 
+.host-player.locking {
+  grid-template-columns: 1fr auto auto;
+  min-height: 3.25rem;
+}
+
+.host-player-name {
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+
 .setup-row {
   display: flex;
   align-items: center;
