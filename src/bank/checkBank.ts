@@ -1,0 +1,306 @@
+import { CATEGORY_COUNT, CLUE_VALUES } from '../game/game.ts'
+import { FINAL_CLUE_PLACE, boardPlace, categoryPlace, cluePlace } from './cluePlace.ts'
+import {
+  type Clue,
+  MAX_ANSWER_LENGTH,
+  MAX_CLUE_LENGTH,
+  MAX_PICTURE_CLUE_LENGTH,
+  MAX_TITLE_LENGTH,
+  type Picture,
+  TOPICS,
+  type Topic,
+} from './format.ts'
+import { comparable, givesAwayAnotherAnswer, givesAwayOwnAnswer, otherNames } from './wording.ts'
+
+export type PictureFile = { name: string; bytes: number }
+export type BankFolder = { folder: string; game: unknown; pictures: PictureFile[] }
+export type Problem = { file: string; place?: string; message: string }
+
+const BOARD_COUNT = 2
+const MIN_PICTURES = 3
+const MAX_PICTURES = 5
+const MAX_PICTURE_BYTES = 1_000_000
+const PICTURE_NAME = /^[\w-]+\.(jpg|jpeg|png|webp)$/
+const FREE_LICENSE = /^(public domain|cc0( 1\.0)?|cc by(-sa)? \d\.\d( [a-z]{2,4})?)$/i
+
+const SPORTS: Topic[] = ['NBA', 'college basketball', 'college football', 'NFL']
+const PLACES: Topic[] = ['geography', 'chain restaurants']
+const HISTORY: Topic[] = ['history', 'famous people from history', 'US presidents']
+const ENTERTAINMENT: Topic[] = ['music', 'movies', 'celebrities']
+
+type Fields = Record<string, unknown>
+type Report = (message: string) => void
+type PlacedTitle = { file: string; place: string; title: string; ownClues: PlacedClue[] }
+type PlacedClue = { file: string; place: string; clue: Clue }
+type CheckedGame = { titles: PlacedTitle[]; clues: PlacedClue[] }
+
+const isFields = (value: unknown): value is Fields =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+
+const isFilled = (value: unknown): value is string => typeof value === 'string' && value.trim() !== ''
+
+const isWebLink = (value: unknown) => {
+  if (typeof value !== 'string' || !URL.canParse(value)) return false
+  return new URL(value).protocol === 'https:'
+}
+
+const isRealDate = (value: unknown): value is string => {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+  const date = new Date(`${value}T00:00:00Z`)
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value)
+}
+
+const lengthOf = (text: string) => [...text].length
+
+const isTopic = (value: unknown): value is Topic => TOPICS.some(topic => topic === value)
+
+const countIn = (topics: Topic[], group: Topic[]) => topics.filter(topic => group.includes(topic)).length
+
+function checkText(value: unknown, name: string, limit: number, report: Report): value is string {
+  if (!isFilled(value)) {
+    report(`the ${name} is missing`)
+    return false
+  }
+  if (lengthOf(value) > limit) report(`the ${name} is ${lengthOf(value)} characters, over the limit of ${limit}`)
+  if (comparable(value) === '') report(`the ${name} has no letters or digits`)
+  return true
+}
+
+function checkPicture(value: unknown, report: Report): Picture | null {
+  if (!isFields(value)) {
+    report('the picture isn’t an object')
+    return null
+  }
+  const missing: string[] = []
+  const read = (field: keyof Picture) => {
+    const text = value[field]
+    if (isFilled(text)) return text
+    missing.push(field)
+    return ''
+  }
+  const picture: Picture = {
+    file: read('file'),
+    description: read('description'),
+    author: read('author'),
+    license: read('license'),
+    source: read('source'),
+  }
+  if (missing.length > 0) report(`the picture has no ${missing.join(', ')}`)
+  if (picture.file && !PICTURE_NAME.test(picture.file)) {
+    report('the picture’s file has to be a plain .jpg, .jpeg, .png or .webp name')
+  }
+  if (picture.license && !FREE_LICENSE.test(picture.license)) {
+    report('the picture’s license has to be Public domain, CC0, CC BY or CC BY-SA, with the version for the last two')
+  }
+  if (picture.source && !isWebLink(picture.source)) report('the picture’s source isn’t an https link')
+  return picture
+}
+
+function checkClue(value: unknown, today: string, report: Report): Clue | null {
+  if (!isFields(value)) {
+    report('the clue is missing')
+    return null
+  }
+  const { text, answer, accept, source, checked, picture } = value
+  const hasPicture = picture !== undefined
+  const readPicture = hasPicture ? checkPicture(picture, report) : null
+  const isTextUsable = checkText(text, 'clue text', hasPicture ? MAX_PICTURE_CLUE_LENGTH : MAX_CLUE_LENGTH, report)
+  const isAnswerUsable = checkText(answer, 'answer', MAX_ANSWER_LENGTH, report)
+  const isAcceptUsable = Array.isArray(accept) && accept.every(isFilled)
+  if (!isAcceptUsable) report('the accepted wordings aren’t a list of texts')
+  if (!isWebLink(source)) report('the source isn’t an https link')
+  if (!isRealDate(checked)) report('the checked date isn’t a real date written as YYYY-MM-DD')
+  else if (checked > today) report('the checked date is in the future')
+  if (!isTextUsable || !isAnswerUsable) return null
+  return {
+    text,
+    answer,
+    accept: isAcceptUsable ? accept : [],
+    source: String(source),
+    checked: String(checked),
+    ...(readPicture && { picture: readPicture }),
+  }
+}
+
+function checkGame({ folder, game, pictures }: BankFolder, today: string, problems: Problem[]): CheckedGame {
+  const file = `bank/${folder}/game.json`
+  const reportAt = (place?: string) => (message: string) => {
+    problems.push(place === undefined ? { file, message } : { file, place, message })
+  }
+  const report = reportAt()
+  const titles: PlacedTitle[] = []
+  const clues: PlacedClue[] = []
+
+  if (!isFields(game)) {
+    report('the file is missing or isn’t valid JSON')
+    return { titles, clues }
+  }
+
+  const { number, boards, final } = game
+  if (!Number.isInteger(number) || Number(number) < 1) report('the game number isn’t a positive whole number')
+  else if (folder !== `game-${String(number).padStart(2, '0')}`) report('the game number doesn’t match the folder name')
+
+  const checkTitle = (title: unknown, place: string, ownClues: PlacedClue[]) => {
+    if (checkText(title, 'title', MAX_TITLE_LENGTH, reportAt(place))) titles.push({ file, place, title, ownClues })
+  }
+
+  const checkPlacedClue = (value: unknown, place: string): PlacedClue[] => {
+    const clue = checkClue(value, today, reportAt(place))
+    if (!clue) return []
+    const placed = { file, place, clue }
+    clues.push(placed)
+    return [placed]
+  }
+
+  const checkCategory = (category: unknown, board: number, position: number): Topic[] => {
+    const place = categoryPlace(board, position)
+    if (!isFields(category)) {
+      reportAt(place)('the category is missing')
+      return []
+    }
+    const list = Array.isArray(category.clues) ? category.clues : []
+    if (list.length !== CLUE_VALUES.length) {
+      reportAt(place)(`there are ${list.length} clues instead of ${CLUE_VALUES.length}`)
+    }
+    const ownClues = list
+      .slice(0, CLUE_VALUES.length)
+      .flatMap((clue, row) => checkPlacedClue(clue, cluePlace(board, position, row)))
+    checkTitle(category.title, place, ownClues)
+    if (ownClues.filter(({ clue }) => clue.picture).length > 1) reportAt(place)('there is more than one picture clue')
+    if (isTopic(category.topic)) return [category.topic]
+    reportAt(place)('the topic isn’t one of the 12')
+    return []
+  }
+
+  const checkBoard = (categories: unknown, board: number): Topic[] => {
+    const reportBoard = reportAt(boardPlace(board))
+    if (!Array.isArray(categories) || categories.length !== CATEGORY_COUNT) {
+      reportBoard(`there aren’t ${CATEGORY_COUNT} categories`)
+    }
+    const list: unknown[] = Array.isArray(categories) ? categories : []
+    const topics = list.flatMap((category, position) => checkCategory(category, board, position))
+    if (topics.length === CATEGORY_COUNT) {
+      if (countIn(topics, SPORTS) !== 2) reportBoard('there have to be two of the four sports')
+      if (countIn(topics, PLACES) !== 1) reportBoard('there has to be one of geography or chain restaurants')
+      if (countIn(topics, HISTORY) > 2) reportBoard('there are more than two history topics')
+      if (countIn(topics, ENTERTAINMENT) > 2) reportBoard('there are more than two entertainment topics')
+    }
+    return topics
+  }
+
+  if (!Array.isArray(boards) || boards.length !== BOARD_COUNT) report(`there aren’t ${BOARD_COUNT} boards`)
+  const topics = (Array.isArray(boards) ? boards : []).slice(0, BOARD_COUNT).flatMap(checkBoard)
+  TOPICS.forEach(topic => {
+    const uses = topics.filter(used => used === topic).length
+    if (uses !== 1) report(`the topic ${topic} is used ${uses} times instead of once`)
+  })
+
+  if (isFields(final)) {
+    if (!isTopic(final.topic)) reportAt(FINAL_CLUE_PLACE)('the topic isn’t one of the 12')
+    checkTitle(final.title, FINAL_CLUE_PLACE, checkPlacedClue(final.clue, FINAL_CLUE_PLACE))
+  } else {
+    reportAt(FINAL_CLUE_PLACE)('the final clue is missing')
+  }
+
+  checkPictureFiles(clues, pictures, folder, reportAt, problems)
+  return { titles, clues }
+}
+
+function checkPictureFiles(
+  clues: PlacedClue[],
+  pictures: PictureFile[],
+  folder: string,
+  reportAt: (place?: string) => Report,
+  problems: Problem[],
+) {
+  const listed = clues.flatMap(({ place, clue }) => (clue.picture ? [{ place, name: clue.picture.file }] : []))
+  if (listed.length < MIN_PICTURES || listed.length > MAX_PICTURES) {
+    reportAt()(`there are ${listed.length} picture clues, and a game has ${MIN_PICTURES} to ${MAX_PICTURES}`)
+  }
+  listed.forEach(({ place, name }, index) => {
+    if (!pictures.some(picture => picture.name === name)) reportAt(place)('the picture file doesn’t exist')
+    if (listed.findIndex(other => other.name === name) < index) reportAt(place)('the picture is already used')
+  })
+  pictures.forEach(({ name, bytes }) => {
+    const file = `bank/${folder}/${name}`
+    if (!listed.some(picture => picture.name === name)) problems.push({ file, message: 'no clue uses this file' })
+    if (bytes === 0) problems.push({ file, message: 'the picture is empty' })
+    if (bytes > MAX_PICTURE_BYTES) problems.push({ file, message: 'the picture is over 1 MB' })
+  })
+}
+
+const isGivenAwayBy = (text: string) => ({ clue }: PlacedClue) =>
+  [clue.answer, ...clue.accept].some(wording => givesAwayOwnAnswer(text, wording))
+
+const isGivenAwayElsewhereBy = (text: string) => ({ clue }: PlacedClue) =>
+  [clue.answer, ...otherNames(clue.answer, clue.accept)].some(wording => givesAwayAnotherAnswer(text, wording))
+
+function checkGiveaways({ titles, clues }: CheckedGame, problems: Problem[]) {
+  clues.forEach(own => {
+    const { file, place, clue } = own
+    const isGivenAway = (text: string) => isGivenAwayBy(text)(own)
+    if (isGivenAway(clue.text)) problems.push({ file, place, message: 'the clue text contains its own answer' })
+    if (clue.picture && isGivenAway(clue.picture.description)) {
+      problems.push({ file, place, message: 'the picture’s description contains the answer' })
+    }
+    if (clue.picture && isGivenAway(clue.picture.file.replaceAll('_', ' '))) {
+      problems.push({ file, place, message: 'the picture’s file name contains the answer' })
+    }
+    clues
+      .filter(other => other !== own)
+      .filter(isGivenAwayElsewhereBy(clue.text))
+      .forEach(other => {
+        problems.push({ file, place, message: `the clue text gives away the answer at ${other.place}` })
+      })
+  })
+  titles.forEach(({ file, place, title, ownClues }) => {
+    const givenAway = clues.filter(clue =>
+      ownClues.includes(clue) ? isGivenAwayBy(title)(clue) : isGivenAwayElsewhereBy(title)(clue),
+    )
+    givenAway.forEach(clue => {
+      problems.push({ file, place, message: `the title gives away the answer at ${clue.place}` })
+    })
+  })
+}
+
+const isSameAnswer = (one: Clue, other: Clue) => {
+  const answer = comparable(one.answer)
+  const otherAnswer = comparable(other.answer)
+  return (
+    answer === otherAnswer ||
+    otherNames(one.answer, one.accept).some(name => comparable(name) === otherAnswer) ||
+    otherNames(other.answer, other.accept).some(name => comparable(name) === answer)
+  )
+}
+
+const isSameText = (one: Clue, other: Clue) => comparable(one.text) === comparable(other.text)
+
+function checkRepeats(games: CheckedGame[], problems: Problem[]) {
+  const titles = games.flatMap(game => game.titles)
+  titles.forEach(({ file, place, title }, index) => {
+    const earlier = titles.slice(0, index).find(other => comparable(other.title) === comparable(title))
+    if (earlier) problems.push({ file, place, message: `the title repeats ${earlier.file}, ${earlier.place}` })
+  })
+  const clues = games.flatMap(game => game.clues)
+  clues.forEach(({ file, place, clue }, index) => {
+    const before = clues.slice(0, index)
+    const sameAnswer = before.find(other => isSameAnswer(clue, other.clue))
+    const sameText = before.find(other => isSameText(clue, other.clue))
+    if (sameAnswer) {
+      problems.push({ file, place, message: `the answer repeats ${sameAnswer.file}, ${sameAnswer.place}` })
+    }
+    if (sameText) problems.push({ file, place, message: `the clue text repeats ${sameText.file}, ${sameText.place}` })
+  })
+}
+
+export function checkBank(folders: BankFolder[], today: string): Problem[] {
+  if (folders.length === 0) return [{ file: 'bank', message: 'there are no games' }]
+  const problems: Problem[] = []
+  const games = folders.map(folder => checkGame(folder, today, problems))
+  games.forEach(game => checkGiveaways(game, problems))
+  checkRepeats(games, problems)
+  return problems
+}
+
+export const describeProblem = ({ file, place, message }: Problem) =>
+  `${[file, place].filter(part => part !== undefined).join(', ')}: ${message}`

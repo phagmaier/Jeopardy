@@ -7,6 +7,7 @@
     "start": "vite build && vite preview --open",
     "dev": "vite",
     "check": "tsc -b",
+    "bank": "node scripts/checkBank.ts",
     "test": "vitest run"
   },
   "dependencies": {
