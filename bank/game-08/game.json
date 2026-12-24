@@ -1,0 +1,700 @@
+{
+  "number": 8,
+  "boards": [
+    [
+      {
+        "topic": "celebrities",
+        "title": "TV Doctors",
+        "clues": [
+          {
+            "text": "Hugh Laurie played this grumpy medical genius, whose last name is somewhere to live",
+            "answer": "Dr. House",
+            "accept": [
+              "House",
+              "Gregory House",
+              "Dr. Gregory House"
+            ],
+            "source": "https://en.wikipedia.org/wiki/House_(TV_series)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "On “Grey’s Anatomy,” handsome surgeon Derek Shepherd had this nickname that sounds like fast food",
+            "answer": "McDreamy",
+            "accept": [
+              "Doctor McDreamy",
+              "Dr. McDreamy"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Derek_Shepherd",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Name the TV show, starring Alan Alda as an Army surgeon, that was filmed at this spot",
+            "answer": "M*A*S*H",
+            "accept": [
+              "MASH"
+            ],
+            "source": "https://en.wikipedia.org/wiki/M*A*S*H_(TV_series)",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-1-category-1.jpg",
+              "description": "A rusted old ambulance in a grassy field, beside a wooden signpost pointing to Boston, Seoul, Tokyo, Toledo and other cities",
+              "author": "Matt Sachtler",
+              "license": "CC BY-SA 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:MASH_site_-_Malibu_Creek_State_Park_-_2_January_2010.jpg",
+              "changes": "cropped"
+            }
+          },
+          {
+            "text": "Long before “How I Met Your Mother,” he played the child prodigy Doogie Howser, M.D.",
+            "answer": "Neil Patrick Harris",
+            "accept": [
+              "Harris",
+              "NPH"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Neil_Patrick_Harris",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Before he starred in “Ocean’s Eleven,” George Clooney played Dr. Doug Ross on this hospital drama",
+            "answer": "ER",
+            "accept": [
+              "E.R."
+            ],
+            "source": "https://en.wikipedia.org/wiki/George_Clooney",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "college basketball",
+        "title": "Giant Killers",
+        "clues": [
+          {
+            "text": "Named for the saint said to guard heaven’s gates, this Jersey City school stunned Kentucky in 2022",
+            "answer": "Saint Peter’s",
+            "accept": [
+              "St. Peter’s",
+              "Saint Peter’s University",
+              "Saint Peter",
+              "Saint Peter’s Peacocks"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Saint_Peter%27s_Peacocks_men%27s_basketball",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Stephen Curry took this small North Carolina college to within one win of the 2008 Final Four",
+            "answer": "Davidson",
+            "accept": [
+              "Davidson College",
+              "Davidson Wildcats"
+            ],
+            "source": "https://en.wikipedia.org/wiki/2008_NCAA_Division_I_men%27s_basketball_tournament",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "It sounds like a mansion’s head servant, but this small Indianapolis school made the 2010 and 2011 finals",
+            "answer": "Butler",
+            "accept": [
+              "Butler University",
+              "Butler Bulldogs"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Butler_Bulldogs_men%27s_basketball",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Named for a founder who wouldn’t sign the Constitution, this Virginia school made the 2006 Final Four",
+            "answer": "George Mason",
+            "accept": [
+              "George Mason University",
+              "Mason",
+              "GMU",
+              "George Mason Patriots"
+            ],
+            "source": "https://en.wikipedia.org/wiki/George_Mason_Patriots_men%27s_basketball",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "In 2018, this school’s Retrievers beat Virginia in the first men’s win by a No. 16 seed over a No. 1",
+            "answer": "UMBC",
+            "accept": [
+              "University of Maryland, Baltimore County",
+              "Maryland–Baltimore County",
+              "UMBC Retrievers"
+            ],
+            "source": "https://en.wikipedia.org/wiki/2018_UMBC_vs._Virginia_men%27s_basketball_game",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "NBA",
+        "title": "NBA Traditions",
+        "clues": [
+          {
+            "text": "NBA champions are each given this piece of jewelry, usually at their first home game of the next season",
+            "answer": "A ring",
+            "accept": [
+              "Ring",
+              "Championship ring",
+              "A championship ring",
+              "Rings"
+            ],
+            "source": "https://en.wikipedia.org/wiki/NBA_championship_ring",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Celtics coach Red Auerbach would light up one of these when he decided a win was in the bag",
+            "answer": "A cigar",
+            "accept": [
+              "Cigar",
+              "Victory cigar",
+              "A victory cigar"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Red_Auerbach",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Halftime favorite Red Panda balances bowls on her head while riding an extra-tall one of these",
+            "answer": "A unicycle",
+            "accept": [
+              "Unicycle"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Red_Panda_(acrobat)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Coach Phil Jackson chose one of these for each Laker before a long road trip. Shaq wrote a report on his",
+            "answer": "A book",
+            "accept": [
+              "Book",
+              "Books"
+            ],
+            "source": "https://www.si.com/nba/lakers/news/jeanie-buss-gives-details-on-phil-jacksons-decision-to-choose-books-for-players",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Name the California city whose NBA team began lighting this beam after wins in 2022",
+            "answer": "Sacramento",
+            "accept": [
+              "Sacramento Kings",
+              "The Sacramento Kings",
+              "Kings"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Light_the_Beam",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-1-category-3.jpg",
+              "description": "A purple beam of light shooting into a cloudy night sky from the roof of a building with glowing purple letters",
+              "author": "DrewieStewie",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:LightTheBeam.jpg",
+              "changes": "cropped"
+            }
+          }
+        ]
+      },
+      {
+        "topic": "US presidents",
+        "title": "Campaign Slogans",
+        "clues": [
+          {
+            "text": "“Yes We Can” was a slogan of this president’s winning campaign in 2008",
+            "answer": "Barack Obama",
+            "accept": [
+              "Obama"
+            ],
+            "source": "https://en.wikipedia.org/wiki/List_of_United_States_presidential_campaign_slogans",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Dwight Eisenhower’s nickname completes this rhyming slogan from 1952: “I Like…”",
+            "answer": "Ike",
+            "accept": [
+              "I Like Ike"
+            ],
+            "source": "https://en.wikipedia.org/wiki/I_Like_Ike",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Three initials complete this rhyming 1964 slogan of a Texas Democrat: “All the Way With…”",
+            "answer": "LBJ",
+            "accept": [
+              "Lyndon B. Johnson",
+              "Lyndon Johnson",
+              "Lyndon Baines Johnson",
+              "All the Way With LBJ"
+            ],
+            "source": "https://en.wikipedia.org/wiki/List_of_United_States_presidential_campaign_slogans",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A chilly pun on this president’s last name ends his 1924 slogan: “Keep Cool and Keep…”",
+            "answer": "Calvin Coolidge",
+            "accept": [
+              "Coolidge",
+              "Keep Cool and Keep Coolidge"
+            ],
+            "source": "https://en.wikipedia.org/wiki/List_of_United_States_presidential_campaign_slogans",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This running mate and future president fills the blank in the 1840 slogan “Tippecanoe and ____ Too”",
+            "answer": "John Tyler",
+            "accept": [
+              "Tyler",
+              "Tippecanoe and Tyler Too"
+            ],
+            "source": "https://en.wikipedia.org/wiki/List_of_United_States_presidential_campaign_slogans",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "geography",
+        "title": "City Nicknames",
+        "clues": [
+          {
+            "text": "Its casinos and grown-up entertainment earned this Nevada city the nickname “Sin City”",
+            "answer": "Las Vegas",
+            "accept": [
+              "Vegas"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Las_Vegas",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The “City of Light” is this European capital, home of the Louvre museum",
+            "answer": "Paris",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Paris",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“Music City” is the capital of Tennessee, and it’s famous for country songs",
+            "answer": "Nashville",
+            "accept": [
+              "Nashville, Tennessee"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Nashville,_Tennessee",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Tourists toss coins into the Trevi Fountain in this European capital, the “Eternal City”",
+            "answer": "Rome",
+            "accept": [
+              "Roma"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Trevi_Fountain",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Called the “City of a Hundred Spires,” this is the capital of the Czech Republic",
+            "answer": "Prague",
+            "accept": [
+              "Praha"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Prague",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "music",
+        "title": "Songs on Screen",
+        "clues": [
+          {
+            "text": "In “Frozen,” Elsa builds an ice castle while she sings this song",
+            "answer": "Let It Go",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Let_It_Go",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Celine Dion sang this theme from the 1997 film “Titanic”",
+            "answer": "My Heart Will Go On",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/My_Heart_Will_Go_On",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "When Queen turned down “Rocky III,” the band Survivor wrote this song for it, named for part of a big cat",
+            "answer": "Eye of the Tiger",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Eye_of_the_Tiger",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "In 2025’s “KPop Demon Hunters,” Huntrix sings this hit whose title could describe a first-place medal",
+            "answer": "Golden",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Golden_(Huntrix_song)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This Simple Minds song opens and closes “The Breakfast Club” with a plea to be remembered",
+            "answer": "Don’t You (Forget About Me)",
+            "accept": [
+              "Don’t You",
+              "Don’t You Forget About Me"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Don't_You_(Forget_About_Me)",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "chain restaurants",
+        "title": "Wake-Up Call",
+        "clues": [
+          {
+            "text": "In 2018, this pancake chain pretended to turn the last letter of its name into a “b” to promote its burgers",
+            "answer": "IHOP",
+            "accept": [
+              "International House of Pancakes",
+              "IHOb"
+            ],
+            "source": "https://en.wikipedia.org/wiki/IHOP",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A glowing “Hot Now” light tells you this chain is making fresh doughnuts",
+            "answer": "Krispy Kreme",
+            "accept": [
+              "Krispy Kreme Doughnuts"
+            ],
+            "source": "https://www.krispykreme.co.uk/our-history",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A McDonald’s owner near Santa Barbara invented this sandwich in the 1970s as a handheld take on eggs Benedict",
+            "answer": "The Egg McMuffin",
+            "accept": [
+              "Egg McMuffin",
+              "McMuffin"
+            ],
+            "source": "https://corporate.mcdonalds.com/corpmcd/our-stories/article/celebrating50-golden-years-egg-mcmuffin.html",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Dunkin’ gave its doughnut holes this name, which they share with the little people in “The Wizard of Oz”",
+            "answer": "Munchkins",
+            "accept": [
+              "Munchkin"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Doughnut_hole",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Smothered means onions and covered means cheese when you order hash browns at this 24-hour chain",
+            "answer": "Waffle House",
+            "accept": [],
+            "source": "https://www.mentalfloss.com/article/538460/waffle-house-kitchen-slang",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "NFL",
+        "title": "Fan Frenzy",
+        "clues": [
+          {
+            "text": "Hats like the one on this dog are a favorite with fans of this team",
+            "answer": "The Green Bay Packers",
+            "accept": [
+              "Packers",
+              "Green Bay"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Cheesehead",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-2-category-2.jpg",
+              "description": "A white dog wearing a big yellow foam hat shaped like a wedge of cheese",
+              "author": "Deb from Montoursville, PA, USA",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Svetta_Cheesehead_(5382106351).jpg",
+              "changes": "cropped, and the lettering on the shirt painted over"
+            }
+          },
+          {
+            "text": "Pittsburgh fans have been waving a “Terrible” one of these since 1975",
+            "answer": "A towel",
+            "accept": [
+              "Terrible Towel",
+              "rally towel"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Terrible_Towel",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Barking fans in dog masks made the “Dawg Pound” famous at this Ohio team’s home games",
+            "answer": "The Cleveland Browns",
+            "accept": [
+              "Browns",
+              "Cleveland"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Dawg_Pound",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“Skol!”, from a Scandinavian word for “cheers,” is a chant at this team’s home games",
+            "answer": "The Minnesota Vikings",
+            "accept": [
+              "Vikings",
+              "Minnesota"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Skol,_Vikings",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Buffalo’s “Bills Mafia” is known for jumping through these at tailgate parties",
+            "answer": "Folding tables",
+            "accept": [
+              "tables"
+            ],
+            "source": "https://sports.yahoo.com/bills-mafia-heres-everything-know-120344987.html",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "movies",
+        "title": "Movies by Number",
+        "clues": [
+          {
+            "text": "In a 1937 Disney film, Doc, Grumpy and Dopey belong to a household of this many dwarfs",
+            "answer": "Seven",
+            "accept": [
+              "7",
+              "Seven dwarfs"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“I see dead people,” a boy confides in this 1999 film",
+            "answer": "The Sixth Sense",
+            "accept": [
+              "Sixth Sense"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Sixth_Sense",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Eminem plays a rapper in this 2002 film, named after a road that borders Detroit",
+            "answer": "8 Mile",
+            "accept": [
+              "Eight Mile"
+            ],
+            "source": "https://en.wikipedia.org/wiki/8_Mile_(film)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Shakespeare’s “The Taming of the Shrew” goes to high school in this 1999 romantic comedy",
+            "answer": "10 Things I Hate About You",
+            "accept": [
+              "Ten Things I Hate About You"
+            ],
+            "source": "https://en.wikipedia.org/wiki/10_Things_I_Hate_About_You",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Henry Fonda and his fellow jurors argue over a murder case in this 1957 film",
+            "answer": "12 Angry Men",
+            "accept": [
+              "Twelve Angry Men"
+            ],
+            "source": "https://en.wikipedia.org/wiki/12_Angry_Men_(1957_film)",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "college football",
+        "title": "Sideline Legends",
+        "clues": [
+          {
+            "text": "Known as “Prime Time” when he played in the NFL, he was hired as Colorado’s head coach in 2022",
+            "answer": "Deion Sanders",
+            "accept": [
+              "Sanders",
+              "Deion",
+              "Coach Prime"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Deion_Sanders",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "He won a national title at LSU and six more at Alabama before announcing his retirement in 2024",
+            "answer": "Nick Saban",
+            "accept": [
+              "Saban"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Nick_Saban",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A youth football program is named for this early coach, whose own nickname can mean “dad” or “soda”",
+            "answer": "Pop Warner",
+            "accept": [
+              "Warner",
+              "Glenn Warner",
+              "Glenn “Pop” Warner"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Pop_Warner",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Alabama coach Bear Bryant was known for a hat in this black-and-white check, which sounds like it could bite",
+            "answer": "Houndstooth",
+            "accept": [
+              "Hound’s tooth",
+              "Dogtooth"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bear_Bryant",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This Notre Dame coach of the 1920s is remembered for his “win one for the Gipper” speech",
+            "answer": "Knute Rockne",
+            "accept": [
+              "Rockne"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Knute_Rockne",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "famous people from history",
+        "title": "Rebels With a Cause",
+        "clues": [
+          {
+            "text": "This seamstress refused to give up her bus seat in Montgomery, Alabama, on December 1, 1955",
+            "answer": "Rosa Parks",
+            "accept": [
+              "Parks"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Rosa_Parks",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "He spent 27 years in prison, then became president of South Africa in 1994",
+            "answer": "Nelson Mandela",
+            "accept": [
+              "Mandela",
+              "Madiba"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Nelson_Mandela",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Arrested for voting in 1872, she ended up on this dollar coin in 1979",
+            "answer": "Susan B. Anthony",
+            "accept": [
+              "Anthony",
+              "Susan Anthony"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Susan_B._Anthony",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-2-category-5.jpg",
+              "description": "A silver-colored 1979 dollar coin showing a woman in profile with her hair in a bun",
+              "author": "James St. John",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Susan_B._Anthony_one_dollar_coin_(1979)_(obverse)_(54338242571).jpg"
+            }
+          },
+          {
+            "text": "In 1930, Gandhi led a 240-mile march to the sea to protest a British tax on this seasoning",
+            "answer": "Salt",
+            "accept": [
+              "Sea salt",
+              "Table salt"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Salt_March",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Kenya’s Wangari Maathai won the 2004 Nobel Peace Prize; her movement had planted millions of these",
+            "answer": "Trees",
+            "accept": [
+              "Tree",
+              "Tree seedlings",
+              "Seedlings",
+              "Saplings"
+            ],
+            "source": "https://www.nobelprize.org/prizes/peace/2004/maathai/facts/",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "history",
+        "title": "Keep Out!",
+        "clues": [
+          {
+            "text": "Sticky rice helped hold together the bricks of this landmark, which stretches across northern China",
+            "answer": "The Great Wall of China",
+            "accept": [
+              "Great Wall"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Communist East Germany called it the “Anti-Fascist Protection Rampart,” but we know it by this name",
+            "answer": "The Berlin Wall",
+            "accept": [
+              "Berlin Wall"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Berlin_Wall",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This New York address, now shorthand for big finance, got its name from a barrier built there in 1653",
+            "answer": "Wall Street",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Wall_Street",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "George R.R. Martin says this Roman barrier in northern England inspired the icy one in “Game of Thrones”",
+            "answer": "Hadrian’s Wall",
+            "accept": [
+              "Hadrian"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Hadrian%27s_Wall",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Despite its famous walls, this city fell to the Ottomans in 1453; as the song says, now it’s Istanbul",
+            "answer": "Constantinople",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "chain restaurants",
+    "title": "Fast Food Stunts",
+    "clue": {
+      "text": "In 2001, Taco Bell floated a target in the Pacific and promised everyone in America a taco if this hit it",
+      "answer": "Mir",
+      "accept": [
+        "Mir space station",
+        "The space station Mir",
+        "The Russian space station",
+        "A Russian space station",
+        "A piece of Mir",
+        "A space station"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Taco_Bell",
+      "checked": "2026-12-23"
+    }
+  }
+}

@@ -1,0 +1,710 @@
+{
+  "number": 3,
+  "boards": [
+    [
+      {
+        "topic": "US presidents",
+        "title": "On the Money",
+        "clues": [
+          {
+            "text": "George Washington’s portrait is on the front of this US bill, the smallest there is",
+            "answer": "The one-dollar bill",
+            "accept": [
+              "One dollar",
+              "Dollar bill",
+              "A dollar",
+              "$1",
+              "$1 bill",
+              "A one",
+              "A single"
+            ],
+            "source": "https://en.wikipedia.org/wiki/United_States_one-dollar_bill",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Abraham Lincoln’s face went on this US coin in 1909, a hundred years after he was born",
+            "answer": "The penny",
+            "accept": [
+              "Penny",
+              "Cent",
+              "One cent",
+              "One-cent coin"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Penny_(United_States_coin)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Andrew Jackson’s portrait went on this US bill in 1928, with the White House on the other side",
+            "answer": "The twenty-dollar bill",
+            "accept": [
+              "Twenty dollars",
+              "A twenty",
+              "$20",
+              "$20 bill"
+            ],
+            "source": "https://en.wikipedia.org/wiki/United_States_twenty-dollar_bill",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "He had polio and helped found the March of Dimes, and in 1946 his face went on the dime",
+            "answer": "Franklin D. Roosevelt",
+            "accept": [
+              "FDR",
+              "Franklin Roosevelt",
+              "Franklin Delano Roosevelt",
+              "Roosevelt"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Roosevelt_dime",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Thomas Jefferson designed this home, which is also on the back of the nickel",
+            "answer": "Monticello",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Monticello",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-1-category-1.jpg",
+              "description": "A brick house with white columns and a white dome, reflected in a pond",
+              "author": "Matt Kozlowski (Moofpocket)",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Monticello_reflected.JPG"
+            }
+          }
+        ]
+      },
+      {
+        "topic": "famous people from history",
+        "title": "Household Names",
+        "clues": [
+          {
+            "text": "The story goes that English earl John Montagu ordered this food so he could keep playing cards",
+            "answer": "The sandwich",
+            "accept": [
+              "Sandwich",
+              "Sandwiches",
+              "A sandwich"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Sandwich",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Blinded as a child, a Frenchman named Louis was 15 when he came up with this system of raised dots",
+            "answer": "Braille",
+            "accept": [
+              "The braille alphabet",
+              "Braille code"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Braille",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Swap the two halves of Civil War general Ambrose Burnside’s last name to get this facial hair",
+            "answer": "Sideburns",
+            "accept": [
+              "Sideburn"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Sideburns",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Jules, a French trapeze star of the 1800s, gave his last name to this snug one-piece outfit",
+            "answer": "The leotard",
+            "accept": [
+              "Leotard",
+              "Leotards"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Jules_L%C3%A9otard",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Workers and shops in Ireland shunned Captain Charles in 1880, and his last name became this protest",
+            "answer": "A boycott",
+            "accept": [
+              "Boycott",
+              "Boycotting",
+              "To boycott"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Charles_Boycott",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "college basketball",
+        "title": "No Place Like Home",
+        "clues": [
+          {
+            "text": "Rupp Arena, in Lexington, is the men’s home court for the Wildcats of this state’s university",
+            "answer": "Kentucky",
+            "accept": [
+              "University of Kentucky",
+              "UK",
+              "Kentucky Wildcats"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Rupp_Arena",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Gonzaga’s teams are the Bulldogs, so fans gave the home court this name, like a place to board your dog",
+            "answer": "The Kennel",
+            "accept": [
+              "Kennel",
+              "The New Kennel",
+              "A kennel"
+            ],
+            "source": "https://en.wikipedia.org/wiki/McCarthey_Athletic_Center",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Syracuse’s Carrier Dome, named for a maker of these machines, had none for 40 years",
+            "answer": "Air conditioners",
+            "accept": [
+              "Air conditioning",
+              "AC",
+              "A/C",
+              "AC units",
+              "Air conditioning units",
+              "Cooling systems"
+            ],
+            "source": "https://www.ksl.com/article/50020273/syracuses-carrier-dome-turns-40-years-old-gets-new-look",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-1-category-3.jpg",
+              "description": "A huge stadium with tall concrete walls and a puffy white roof, surrounded by campus buildings and parked cars",
+              "author": "Lvklock",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:CarrierDome.jpg",
+              "changes": "cropped"
+            }
+          },
+          {
+            "text": "The University of New Mexico plays 37 feet below street level, so its arena has this deep, dark nickname",
+            "answer": "The Pit",
+            "accept": [
+              "Pit"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Pit_(arena)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“Beware of the” this, warns a banner in Kansas’s Allen Fieldhouse. It sounds like a kind of bad weather",
+            "answer": "The Phog",
+            "accept": [
+              "Phog",
+              "Fog",
+              "The fog"
+            ],
+            "source": "https://www.ncaa.com/news/basketball-men/article/2018-01-15/story-behind-kansas-basketballs-beware-phog-banner-men-who",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "chain restaurants",
+        "title": "Fast Food Founders",
+        "clues": [
+          {
+            "text": "He grew a goatee, wore a white suit and franchised his secret recipe for fried chicken",
+            "answer": "Colonel Sanders",
+            "accept": [
+              "Harland Sanders",
+              "Sanders",
+              "The Colonel"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Colonel_Sanders",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Chick-fil-A founder Truett Cathy, a devout Baptist, kept his restaurants closed on this day of the week",
+            "answer": "Sunday",
+            "accept": [
+              "Sundays"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Chick-fil-A",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "He sold milkshake mixers, then took over McDonald’s. Michael Keaton played him in “The Founder”",
+            "answer": "Ray Kroc",
+            "accept": [
+              "Kroc"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ray_Kroc",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "In 1956, a Mr. Karcher named this California burger chain as if it were his older restaurant’s son",
+            "answer": "Carl’s Jr.",
+            "accept": [
+              "Carl’s Junior",
+              "Carl’s"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Carl%27s_Jr.",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Tom Monaghan got his brother’s half of what became Domino’s Pizza by trading him this small German car",
+            "answer": "A Volkswagen Beetle",
+            "accept": [
+              "Volkswagen Beetle",
+              "Volkswagen",
+              "VW Beetle",
+              "VW Bug",
+              "VW",
+              "Beetle",
+              "Volkswagen Bug"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tom_Monaghan",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "celebrities",
+        "title": "Celebrity Chefs",
+        "clues": [
+          {
+            "text": "This British chef brings his fiery temper to the TV shows “Hell’s Kitchen” and “Kitchen Nightmares”",
+            "answer": "Gordon Ramsay",
+            "accept": [
+              "Ramsay",
+              "Chef Ramsay"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Gordon_Ramsay",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Guy Fieri of “Diners, Drive-Ins and Dives” is known as the mayor of this tasty, made-up place",
+            "answer": "Flavortown",
+            "accept": [
+              "Flavortown USA"
+            ],
+            "source": "https://www.thewrap.com/guy-fieri-explains-how-he-became-the-mayor-of-flavortown",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Rachael Ray made “EVOO” so popular that a dictionary announced it in 2007. It’s short for this",
+            "answer": "Extra-virgin olive oil",
+            "accept": [
+              "Extra virgin olive oil"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Rachael_Ray",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "On “The Great British Baking Show,” judge Paul Hollywood honors a superb bake with this gesture",
+            "answer": "A handshake",
+            "accept": [
+              "Handshake",
+              "Hollywood handshake",
+              "Shaking hands",
+              "Shaking the baker’s hand"
+            ],
+            "source": "https://www.netflix.com/tudum/articles/the-great-british-baking-show-paul-hollywood-interview",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Ina Garten’s TV show got its shoeless title from the food store she bought in 1978",
+            "answer": "Barefoot Contessa",
+            "accept": [
+              "The Barefoot Contessa"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Barefoot_Contessa",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "NFL",
+        "title": "Gridiron Nicknames",
+        "clues": [
+          {
+            "text": "“Gronk” is the nickname of this touchdown-spiking tight end, a longtime teammate of Tom Brady",
+            "answer": "Rob Gronkowski",
+            "accept": [
+              "Gronkowski"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Rob_Gronkowski",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This Steelers quarterback shared his nickname, “Big Ben,” with a landmark in London",
+            "answer": "Ben Roethlisberger",
+            "accept": [
+              "Roethlisberger"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ben_Roethlisberger",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“Beast Mode” was the nickname of this Seahawks running back, who snacked on Skittles during games",
+            "answer": "Marshawn Lynch",
+            "accept": [
+              "Lynch"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Marshawn_Lynch",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Named for a robot, Detroit receiver “Megatron” shares his first name with Hobbes’s comic-strip pal",
+            "answer": "Calvin Johnson",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Calvin_Johnson",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Nicknamed “Sweetness,” this Chicago Bears back has the NFL’s Man of the Year Award named after him",
+            "answer": "Walter Payton",
+            "accept": [
+              "Payton"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Walter_Payton",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "movies",
+        "title": "Movie Animals",
+        "clues": [
+          {
+            "text": "Name the little dog who goes to Oz with Dorothy in the 1939 film",
+            "answer": "Toto",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/The_Wizard_of_Oz_(1939_film)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This snowy owl is Harry Potter’s birthday gift from Hagrid",
+            "answer": "Hedwig",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/List_of_Harry_Potter_characters",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A boy helps his captive friend Willy, this kind of sea creature, escape in a 1993 film",
+            "answer": "An orca",
+            "accept": [
+              "Orca",
+              "Killer whale",
+              "Whale"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Free_Willy",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This polite pig learns to herd sheep in a 1995 film, and shares his name with baseball’s Ruth",
+            "answer": "Babe",
+            "accept": [
+              "Babe the pig"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Babe_(film)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Richard Parker, who shares a lifeboat with a boy in 2012’s “Life of Pi,” is this kind of animal",
+            "answer": "A tiger",
+            "accept": [
+              "Tiger",
+              "Bengal tiger"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Life_of_Pi_(film)",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "geography",
+        "title": "Flag Day",
+        "clues": [
+          {
+            "text": "One big red maple leaf sits in the middle of this country’s flag",
+            "answer": "Canada",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Flag_of_Canada",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The British Union Jack sits in the corner of the flag of this US state, once a kingdom of its own",
+            "answer": "Hawaii",
+            "accept": [
+              "Hawai‘i"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Flag_of_Hawaii",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This Himalayan country’s flag isn’t a rectangle. It looks like two stacked triangles",
+            "answer": "Nepal",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Flag_of_Nepal",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A green cedar tree stands in the center of the flag of this country on the Mediterranean Sea",
+            "answer": "Lebanon",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Flag_of_Lebanon",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This temple appears on the flag of the country where it stands. Name the country",
+            "answer": "Cambodia",
+            "accept": [
+              "Kampuchea"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Flag_of_Cambodia",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-2-category-2.jpg",
+              "description": "A wide stone temple with tall, pointed towers, reflected in a pond",
+              "author": "Satdeep Gill",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Angkor_Wat_with_its_reflection_(cropped).jpg"
+            }
+          }
+        ]
+      },
+      {
+        "topic": "music",
+        "title": "Name That Instrument",
+        "clues": [
+          {
+            "text": "Most modern versions of this instrument have 52 white keys and 36 black ones",
+            "answer": "The piano",
+            "accept": [
+              "Grand piano",
+              "Upright piano",
+              "Pianoforte"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Piano",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "You blow into this small instrument, but blues players often call it a “harp”",
+            "answer": "The harmonica",
+            "accept": [
+              "Mouth organ",
+              "French harp",
+              "Blues harp"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Harmonica",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The name of this small, four-stringed instrument roughly means “jumping flea” in Hawaiian",
+            "answer": "The ukulele",
+            "accept": [
+              "Uke"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ukulele",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "It’s usually made of brass, but this instrument named for its Belgian inventor counts as a woodwind",
+            "answer": "The saxophone",
+            "accept": [
+              "Sax",
+              "Alto sax",
+              "Tenor sax"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Saxophone",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "You play this eerie-sounding electronic instrument without ever touching it",
+            "answer": "The theremin",
+            "accept": [
+              "Thereminvox",
+              "Etherphone"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Theremin",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-2-category-3.jpg",
+              "description": "A man stands at a wooden cabinet, with one hand held beside an upright metal rod and the other near a metal loop",
+              "author": "Amphibraque",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Gregoire_Blanc_playing_the_theremin.jpg",
+              "changes": "cropped"
+            }
+          }
+        ]
+      },
+      {
+        "topic": "NBA",
+        "title": "Mascot Mayhem",
+        "clues": [
+          {
+            "text": "Benny, the furry red mascot of Chicago’s team, is this horned animal",
+            "answer": "A bull",
+            "accept": [
+              "Bull",
+              "Benny the Bull"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Benny_the_Bull",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Lucky, the Boston Celtics’ mascot, is one of these little men from Irish folklore",
+            "answer": "A leprechaun",
+            "accept": [
+              "Leprechaun"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Boston_Celtics",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A dragon named Stuff, a pun on the song about Puff, is the mascot of this Florida team",
+            "answer": "The Orlando Magic",
+            "accept": [
+              "Orlando",
+              "Magic"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Orlando_Magic",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The New Orleans Pelicans have a creepy baby mascot, based on the doll hidden in this Mardi Gras dessert",
+            "answer": "King cake",
+            "accept": [
+              "A king cake",
+              "King’s cake"
+            ],
+            "source": "https://abcnews.go.com/blogs/headlines/2014/02/new-orleans-king-cake-baby-is-terrifying",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Phoenix got its gorilla mascot after a messenger in an ape suit came to a game to deliver one of these",
+            "answer": "A singing telegram",
+            "accept": [
+              "Singing telegram",
+              "Telegram",
+              "A telegram"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Phoenix_Suns",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "college football",
+        "title": "Saturday Shockers",
+        "clues": [
+          {
+            "text": "Boise State stunned Oklahoma in the 2007 Fiesta Bowl on a trick play named for this New York landmark",
+            "answer": "The Statue of Liberty",
+            "accept": [
+              "Lady Liberty"
+            ],
+            "source": "https://en.wikipedia.org/wiki/2007_Fiesta_Bowl",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "To score Cal’s winning touchdown in 1982, a player ran through these Stanford musicians on the field",
+            "answer": "The marching band",
+            "accept": [
+              "The band",
+              "The Stanford Band"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Play_(American_football)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A weather balloon inflated on the field at the 1982 Harvard–Yale game, a prank by this brainy nearby school",
+            "answer": "MIT",
+            "accept": [
+              "Massachusetts Institute of Technology"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Hacks_at_the_Massachusetts_Institute_of_Technology",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Alabama tried a last-second field goal in 2013, but this in-state rival ran the miss back to win",
+            "answer": "Auburn",
+            "accept": [
+              "Auburn University",
+              "The Auburn Tigers"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Kick_Six",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Fifth-ranked Michigan lost its 2007 opener at home to this North Carolina school named for a mountain range",
+            "answer": "Appalachian State",
+            "accept": [
+              "App State",
+              "Appalachian"
+            ],
+            "source": "https://en.wikipedia.org/wiki/2007_Appalachian_State_vs._Michigan_football_game",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "history",
+        "title": "Name That Year",
+        "clues": [
+          {
+            "text": "People stocked up on food and water in case computers failed at midnight when this year began",
+            "answer": "2000",
+            "accept": [
+              "Y2K",
+              "The year 2000"
+            ],
+            "source": "https://time.com/5752129/y2k-bug-history/",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The original Woodstock festival drew hundreds of thousands to a New York dairy farm in this year",
+            "answer": "1969",
+            "accept": [
+              "’69"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Woodstock",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Taylor Swift named an album for this year, when she was born and the Berlin Wall fell",
+            "answer": "1989",
+            "accept": [
+              "’89"
+            ],
+            "source": "https://en.wikipedia.org/wiki/1989_(album)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Boston’s Fenway Park opened in this year, five days after the Titanic sank",
+            "answer": "1912",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Fenway_Park",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The Normans conquered England in this year, exactly 900 years before England won soccer’s World Cup",
+            "answer": "1066",
+            "accept": [
+              "Ten sixty-six"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Battle_of_Hastings",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "movies",
+    "title": "Movie Magic",
+    "clue": {
+      "text": "The blood in this black-and-white film from 1960 was really chocolate syrup",
+      "answer": "Psycho",
+      "accept": [],
+      "source": "https://en.wikipedia.org/wiki/Stage_blood",
+      "checked": "2026-12-23"
+    }
+  }
+}

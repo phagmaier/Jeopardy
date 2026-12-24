@@ -1,0 +1,695 @@
+{
+  "number": 7,
+  "boards": [
+    [
+      {
+        "topic": "NBA",
+        "title": "Talk Like a Baller",
+        "clues": [
+          {
+            "text": "Players do this when they slam the ball down through the hoop, and you do it to a cookie in milk",
+            "answer": "Dunk",
+            "accept": [
+              "A dunk",
+              "Slam dunk",
+              "Dunking",
+              "Dunk it"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Slam_dunk",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A shot that clangs off the rim is called this, like what the third little pig used to build his house",
+            "answer": "A brick",
+            "accept": [
+              "Brick",
+              "Bricks"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Glossary_of_basketball_terms",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A pass that sets up a teammate’s score is an assist, or this coin worth ten cents",
+            "answer": "A dime",
+            "accept": [
+              "Dime",
+              "Dimes"
+            ],
+            "source": "https://slang.net/meaning/dime",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Players stand at the “charity stripe” to take these, with nobody allowed to block them",
+            "answer": "Free throws",
+            "accept": [
+              "Free throw",
+              "A free throw",
+              "Foul shots",
+              "Foul shot"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Free_throw",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The name of this play, a pass caught in midair and scored in one leap, comes from a French circus cry",
+            "answer": "An alley-oop",
+            "accept": [
+              "Alley-oop",
+              "Alley oop",
+              "Oop"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Alley-oop_(basketball)",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "history",
+        "title": "What Not to Wear",
+        "clues": [
+          {
+            "text": "Citizens of ancient Rome draped themselves in this garment; at frat parties, it’s usually a bedsheet",
+            "answer": "The toga",
+            "accept": [
+              "Toga"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Toga",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Launched in Paris in 1946, this swimsuit was named for a Pacific atoll used for atomic bomb tests",
+            "answer": "The bikini",
+            "accept": [
+              "Bikini"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bikini",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "In 1600s drawings, doctors wear beaked masks like this one to treat which disease?",
+            "answer": "The plague",
+            "accept": [
+              "Plague",
+              "Bubonic plague",
+              "Black Death"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Plague_doctor_costume",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-1-category-2.jpg",
+              "description": "An old brown cloth hood with round glass eyes and a long leather beak",
+              "author": "Anagoria",
+              "license": "CC BY 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:17._Jht._Pesthaube_anagoria.JPG"
+            }
+          },
+          {
+            "text": "Women’s rights activist Amelia gave her last name to these baggy pants of the 1850s",
+            "answer": "Bloomers",
+            "accept": [
+              "Bloomer"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bloomers",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Riots in Los Angeles in 1943 were named for this baggy style of suit with wide, padded shoulders",
+            "answer": "The zoot suit",
+            "accept": [
+              "Zoot suit",
+              "Zoot"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Zoot_suit",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "US presidents",
+        "title": "Second in Command",
+        "clues": [
+          {
+            "text": "In 2021, this former California senator became the first woman to be US vice president",
+            "answer": "Kamala Harris",
+            "accept": [
+              "Harris",
+              "Kamala"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Kamala_Harris",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Bill Clinton’s vice president, he warned about climate change in the film “An Inconvenient Truth”",
+            "answer": "Al Gore",
+            "accept": [
+              "Gore"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Al_Gore",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "While he was vice president, he shot Alexander Hamilton in an 1804 duel",
+            "answer": "Aaron Burr",
+            "accept": [
+              "Burr"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Aaron_Burr",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This vice president to the first President Bush famously added an E to “potato” at a 1992 spelling bee",
+            "answer": "Dan Quayle",
+            "accept": [
+              "Quayle"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Dan_Quayle",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Gerald Ford’s vice president, he once ran a New York City “Center” that has his last name",
+            "answer": "Nelson Rockefeller",
+            "accept": [
+              "Rockefeller"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Nelson_Rockefeller",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "chain restaurants",
+        "title": "Hometown Flavor",
+        "clues": [
+          {
+            "text": "The first Starbucks opened in 1971 in this West Coast city",
+            "answer": "Seattle",
+            "accept": [
+              "Seattle, Washington"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Starbucks",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-1-category-4.jpg",
+              "description": "A city skyline under a gray-blue sky, with a tall white tower topped by a saucer shape",
+              "author": "Candace56",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:*DSC_5592-Space_Needle-Kerry_Park_6-23-13.jpg"
+            }
+          },
+          {
+            "text": "Ruth’s Chris Steak House began in this Louisiana city, better known for its French Quarter",
+            "answer": "New Orleans",
+            "accept": [
+              "New Orleans, Louisiana",
+              "NOLA"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ruth%27s_Chris_Steak_House",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The first Cheesecake Factory restaurant opened in 1978 in this city, home of the ZIP code 90210",
+            "answer": "Beverly Hills",
+            "accept": [
+              "Beverly Hills, California"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Cheesecake_Factory",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Dave Thomas opened the first Wendy’s in 1969 in this Ohio city, which is named for an explorer",
+            "answer": "Columbus",
+            "accept": [
+              "Columbus, Ohio"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Wendy%27s",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Krispy Kreme’s founder chose this hyphenated Southern city because the maker of Camel cigarettes was there",
+            "answer": "Winston-Salem",
+            "accept": [
+              "Winston-Salem, North Carolina"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Krispy_Kreme",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "celebrities",
+        "title": "Good Sports",
+        "clues": [
+          {
+            "text": "This American gymnast won Olympic all-around gold in 2016 and 2024, and has moves named for her",
+            "answer": "Simone Biles",
+            "accept": [
+              "Biles"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Simone_Biles",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This Jamaican sprinter has the perfect last name for someone as fast as lightning",
+            "answer": "Usain Bolt",
+            "accept": [
+              "Bolt"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Usain_Bolt",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Mix iced tea with lemonade, and you have a drink named for this golfer",
+            "answer": "Arnold Palmer",
+            "accept": [
+              "Palmer"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Arnold_Palmer_(drink)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "In 1999, this skateboarder landed the first “900” at the X Games and put his name on a video game series",
+            "answer": "Tony Hawk",
+            "accept": [
+              "Hawk"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tony_Hawk",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Before they were tennis stars, young Venus and Serena Williams practiced in this city near Los Angeles",
+            "answer": "Compton",
+            "accept": [
+              "Compton, California"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Serena_Williams",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "NFL",
+        "title": "Legendary Moments",
+        "clues": [
+          {
+            "text": "In a 2008 Super Bowl, the Giants’ David Tyree made a catch by pinning the ball against this piece of gear",
+            "answer": "His helmet",
+            "accept": [
+              "a helmet"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Helmet_Catch",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "In 2000, a last-minute kickoff return called the “Music City Miracle” won a playoff game for this team",
+            "answer": "The Tennessee Titans",
+            "accept": [
+              "Titans",
+              "Tennessee"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Music_City_Miracle",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Franco Harris’s “Immaculate Reception,” a catch just above the turf, won a 1972 playoff game for this team",
+            "answer": "The Pittsburgh Steelers",
+            "accept": [
+              "Steelers",
+              "Pittsburgh"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Immaculate_Reception",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "In 1968, NBC cut off the end of a thrilling Jets–Raiders game to show this movie about a Swiss girl",
+            "answer": "Heidi",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Heidi_Game",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The 1967 NFL title game was so cold that the officials had to stop using these and call out instead",
+            "answer": "Whistles",
+            "accept": [
+              "their whistles"
+            ],
+            "source": "https://en.wikipedia.org/wiki/1967_NFL_Championship_Game",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "music",
+        "title": "Wild Bands",
+        "clues": [
+          {
+            "text": "Made for a 1960s TV show, this “I’m a Believer” band misspelled a banana-loving animal",
+            "answer": "The Monkees",
+            "accept": [
+              "Monkees"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Monkees",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The members of this “Feel Good Inc.” band are cartoons, and its name sounds like a group of big apes",
+            "answer": "Gorillaz",
+            "accept": [
+              "The Gorillaz"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Gorillaz",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This “Pour Some Sugar on Me” band’s name is a respelling of a spotted cat that can’t hear",
+            "answer": "Def Leppard",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Def_Leppard",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“Rock You Like a Hurricane” is by this German rock band named for a creature with a stinger in its tail",
+            "answer": "Scorpions",
+            "accept": [
+              "The Scorpions"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Scorpions_(band)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Known for “Joy to the World,” this band has a name that means a freezing evening with lots of furry company",
+            "answer": "Three Dog Night",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Three_Dog_Night",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "college football",
+        "title": "Campus Critters",
+        "clues": [
+          {
+            "text": "Since 1956, a series of live mascots named Uga has represented Georgia. They’re all this stocky breed of dog",
+            "answer": "Bulldog",
+            "accept": [
+              "English bulldog"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Uga_(mascot)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "South Carolina’s mascot, Cocky, is a costumed version of this farm bird, known for crowing at dawn",
+            "answer": "Rooster",
+            "accept": [
+              "Gamecock",
+              "Cock",
+              "Cockerel",
+              "Chicken"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Cocky_(mascot)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Crowd-surfing here is a goat named Bill. Name the school whose teams he cheers for",
+            "answer": "Navy",
+            "accept": [
+              "The US Naval Academy",
+              "The Naval Academy",
+              "Annapolis",
+              "The Navy Midshipmen"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bill_the_Goat",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-2-category-2.jpg",
+              "description": "Smiling students in white caps and dark coats pass a costumed mascot with big curled horns over their heads",
+              "author": "U.S. Navy photo by Damon J. Moritz",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:US_Navy_051008-N-9693M-016_U.S._Naval_Academy_mascot.jpg"
+            }
+          },
+          {
+            "text": "The University of Texas brings a live steer named Bevo to games. He’s this breed, named for what’s on his head",
+            "answer": "Longhorn",
+            "accept": [
+              "Texas Longhorn"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bevo_(mascot)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Tennessee’s mascot, Smokey, is this type of hunting dog, named for the ring-tailed animal it chases",
+            "answer": "Coonhound",
+            "accept": [
+              "Bluetick coonhound",
+              "Coon dog"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Smokey_(mascot)",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "geography",
+        "title": "On the License Plate",
+        "clues": [
+          {
+            "text": "In 1957, this state’s license plates carried the slogan “Famous Potatoes”",
+            "answer": "Idaho",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Idaho",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "In 1936, this New England state, known for its lobster, first put “Vacationland” on its plates",
+            "answer": "Maine",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Maine",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“10,000 Lakes” joined this state’s plates in 1950, and the Mall of America opened here in 1992",
+            "answer": "Minnesota",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Minnesota",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "In 1976, this state’s plates said “Wild, Wonderful.” John Denver sang that it’s “almost heaven”",
+            "answer": "West Virginia",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_West_Virginia",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "In 1971, this state put a blunt motto on its regular license plates: “Live Free or Die”",
+            "answer": "New Hampshire",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_New_Hampshire",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "movies",
+        "title": "Props Department",
+        "clues": [
+          {
+            "text": "Dorothy’s magic shoes were silver in the book, but the 1939 film turned them into these",
+            "answer": "The ruby slippers",
+            "accept": [
+              "Ruby slippers",
+              "Red slippers",
+              "Ruby shoes",
+              "Red shoes"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ruby_slippers",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "In “Back to the Future,” Doc Brown turns this kind of car into a time machine",
+            "answer": "A DeLorean",
+            "accept": [
+              "DeLorean",
+              "DMC DeLorean",
+              "DeLorean DMC-12",
+              "DMC-12",
+              "DMC"
+            ],
+            "source": "https://en.wikipedia.org/wiki/DeLorean_time_machine",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-2-category-4.jpg",
+              "description": "A stainless steel sports car with its door lifted open like a wing, wrapped in wires, pipes and glowing lights",
+              "author": "Michael Barera",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Space_Center_Houston_March_2022_25_(Back_to_the_Future_time_machine).jpg",
+              "changes": "cropped"
+            }
+          },
+          {
+            "text": "Stranded on an island in “Cast Away,” Tom Hanks befriends Wilson, which is this type of ball",
+            "answer": "A volleyball",
+            "accept": [
+              "Volleyball"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Cast_Away",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "In “Citizen Kane,” the dying word “Rosebud” turns out to be the name of this childhood toy",
+            "answer": "A sled",
+            "accept": [
+              "Sled",
+              "Sledge",
+              "Sleigh"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Citizen_Kane",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Humphrey Bogart’s detective hunts for a jeweled statue of this kind of bird in a 1941 film",
+            "answer": "A falcon",
+            "accept": [
+              "Falcon",
+              "The Maltese Falcon",
+              "Maltese Falcon"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Maltese_Falcon_(1941_film)",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "college basketball",
+        "title": "Superfans",
+        "clues": [
+          {
+            "text": "In 2016, this Olympic swimmer wore his gold medals to help Arizona State fans distract a rival shooter",
+            "answer": "Michael Phelps",
+            "accept": [
+              "Phelps"
+            ],
+            "source": "https://abc7.com/post/michael-phelps-anchors-curtain-of-distraction-in-sun-devils-rout/1178447/",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "To get into the big home game against North Carolina, Duke students spend weeks living in these outdoors",
+            "answer": "Tents",
+            "accept": [
+              "Tent",
+              "A tent"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Krzyzewskiville",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Taylor University fans stay quiet until the tenth point at a yearly game named after this Christmas carol",
+            "answer": "Silent Night",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Taylor_University",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Many schools have opened practice in October with a late-night party called this hour “Madness”",
+            "answer": "Midnight",
+            "accept": [
+              "Midnight Madness",
+              "12 a.m.",
+              "12 o’clock"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Midnight_Madness_(basketball)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Tournament highlights play on TV after the final to this song, whose title describes a brief time of glory",
+            "answer": "One Shining Moment",
+            "accept": [
+              "Shining Moment"
+            ],
+            "source": "https://en.wikipedia.org/wiki/One_Shining_Moment",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "famous people from history",
+        "title": "The Write Stuff",
+        "clues": [
+          {
+            "text": "This playwright from Stratford-upon-Avon wrote “Hamlet” and “Macbeth”",
+            "answer": "William Shakespeare",
+            "accept": [
+              "Shakespeare",
+              "The Bard",
+              "The Bard of Avon"
+            ],
+            "source": "https://en.wikipedia.org/wiki/William_Shakespeare",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "His editor bet he couldn’t write a book with only 50 different words. He won with “Green Eggs and Ham”",
+            "answer": "Dr. Seuss",
+            "accept": [
+              "Seuss",
+              "Theodor Geisel",
+              "Theodor Seuss Geisel",
+              "Theodore Geisel",
+              "Geisel"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Green_Eggs_and_Ham",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The creator of detective Hercule Poirot, she was a real-life mystery when she vanished for 11 days in 1926",
+            "answer": "Agatha Christie",
+            "accept": [
+              "Christie",
+              "Dame Agatha Christie"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Agatha_Christie",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "She was 18 when a challenge to write a ghost story led her to “Frankenstein”",
+            "answer": "Mary Shelley",
+            "accept": [
+              "Shelley",
+              "Mary Godwin",
+              "Mary Wollstonecraft Shelley",
+              "Mary Wollstonecraft Godwin"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Frankenstein",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A knight attacks windmills he takes for giants in a 1605 novel by this Spanish writer",
+            "answer": "Miguel de Cervantes",
+            "accept": [
+              "Cervantes"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Don_Quixote",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "famous people from history",
+    "title": "Medical Pioneers",
+    "clue": {
+      "text": "Asked who owned the patent on his 1955 vaccine, he said there wasn’t one: “Could you patent the sun?”",
+      "answer": "Jonas Salk",
+      "accept": [
+        "Salk",
+        "Dr. Salk",
+        "Dr. Jonas Salk"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Jonas_Salk",
+      "checked": "2026-12-23"
+    }
+  }
+}

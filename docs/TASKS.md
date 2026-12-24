@@ -4,20 +4,17 @@ Spec: [SPEC.md](SPEC.md)
 
 ## Status
 
-- Next: JEO-009
-- Last done: JEO-005, JEO-006 and JEO-007 — The game runs on the clue bank with game 1, in the purple style the user chose. Played all 61 clues in both host modes in paired 1280×720 Chromium windows, checking answer privacy, refresh, undo to the start, the played mark, the replay warning and the picture credits. Measured at 1920×1080 and 1280×720 with six 20-character names, five-figure and negative scores, the longest text and picture clues: nothing is cut off.
-- Waiting on the user: nothing until JEO-008
-
-## M2 — The full bank
-
-- [ ] JEO-009 — Write and check games 2 to 10
-  - Spec: Clue bank · Depends on: JEO-005
-  - Write each topic across all nine games from sources. Then have someone who hasn't seen those sources check every clue again from its text, looking for wrong facts, second correct answers and facts that go stale. Check replacements the same way.
-  - Done when: `pnpm bank` passes for ten games, every clue has passed the second check, the pairs listed under "Check these by eye" have been judged, and no fact repeats across the bank. Report counts and problems without revealing clues or answers.
+- Next: JEO-008, which needs the user to play game 1
+- Last done: JEO-009 — Games 2 to 10. Each topic was written from sources by one writer, then every clue was checked again by someone who hadn't seen those sources. 28 of the 549 clues needed changes, and none had a wrong answer. The bank was also read as a whole for repeats, which led to one new category, three category swaps, one new title and two changed hints. All 23 clues whose text changed passed another independent check. One of those was then reworded for clarity. Both boards of all ten games were played in Chromium.
+- Waiting on the user: the trial game
 
 ## M3 — Trial game
 
 - [ ] JEO-008 — Play the trial game
-  - Depends on: JEO-006, JEO-007
   - The user plays game 1 with friends on the real TV and says what was too easy, too hard, unclear or annoying.
   - Done when: changes to difficulty, rules and layout are recorded in the spec, and any changes the other games need are planned.
+
+## When changing clues
+
+- Have someone who hasn't seen the source check the new clue from its text, looking for wrong facts, second correct answers and facts that go stale.
+- Judge the pairs `pnpm bank` lists under "Check these by eye". All 17 listed for the ten games were judged harmless.

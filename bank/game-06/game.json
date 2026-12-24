@@ -1,0 +1,689 @@
+{
+  "number": 6,
+  "boards": [
+    [
+      {
+        "topic": "movies",
+        "title": "The Director’s Chair",
+        "clues": [
+          {
+            "text": "He directed “E.T. the Extra-Terrestrial,” “Schindler’s List” and “Saving Private Ryan”",
+            "answer": "Steven Spielberg",
+            "accept": [
+              "Spielberg"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Steven_Spielberg",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The “Master of Suspense,” he popped up briefly in many of his own films and directed “The Birds”",
+            "answer": "Alfred Hitchcock",
+            "accept": [
+              "Hitchcock"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Alfred_Hitchcock",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "She directed “Lady Bird,” the 2019 “Little Women” and 2023’s “Barbie”",
+            "answer": "Greta Gerwig",
+            "accept": [
+              "Gerwig"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Greta_Gerwig",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Half of a sketch comedy duo with Keegan-Michael Key, he turned to horror with 2017’s “Get Out”",
+            "answer": "Jordan Peele",
+            "accept": [
+              "Peele"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Jordan_Peele",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This South Korean director’s 2019 film “Parasite” won the Oscar for Best Picture",
+            "answer": "Bong Joon Ho",
+            "accept": [
+              "Bong",
+              "Bong Joon-ho",
+              "Director Bong"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bong_Joon_Ho",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "chain restaurants",
+        "title": "Slogan’s Heroes",
+        "clues": [
+          {
+            "text": "“It’s finger lickin’ good” became the famous slogan of this chicken chain",
+            "answer": "KFC",
+            "accept": [
+              "Kentucky Fried Chicken"
+            ],
+            "source": "https://en.wikipedia.org/wiki/KFC",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "In the 1970s, this chain sang about holding the pickles and lettuce, and told customers “Have it your way”",
+            "answer": "Burger King",
+            "accept": [
+              "BK"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Burger_King",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“Pizza! Pizza!” was this chain’s way of saying you’d get two pies for about the price of one",
+            "answer": "Little Caesars",
+            "accept": [
+              "Little Caesar’s",
+              "Little Caesar"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Little_Caesars",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Unlimited soup and breadsticks came with the slogan “When you’re here, you’re family” at this chain",
+            "answer": "Olive Garden",
+            "accept": [
+              "The Olive Garden"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Olive_Garden",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“Mmmm… toasty” was a 2006 tagline of this Subway rival, whose name starts with Q",
+            "answer": "Quiznos",
+            "accept": [
+              "Quiznos Subs",
+              "Quizno’s"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Quiznos",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "history",
+        "title": "Taxing Times",
+        "clues": [
+          {
+            "text": "To protest a British tax, colonists dumped more than 300 chests of this into Boston Harbor in 1773",
+            "answer": "Tea",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Boston_Tea_Party",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "To make Russia look more European, Peter the Great taxed men who kept these on their chins",
+            "answer": "Beards",
+            "accept": [
+              "A beard",
+              "Facial hair"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Beard_tax",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Frontier farmers in Pennsylvania rose up in the 1790s over a tax on this drink that they distilled",
+            "answer": "Whiskey",
+            "accept": [
+              "Whisky"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Whiskey_Rebellion",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "From 1696 to 1851, England taxed homes based on how many of these they had, so some were bricked up",
+            "answer": "Windows",
+            "accept": [
+              "Window"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Window_tax",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Roman emperor Vespasian taxed this liquid, which was collected from public restrooms and used in laundry",
+            "answer": "Urine",
+            "accept": [
+              "Pee",
+              "Piss"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Pecunia_non_olet",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "NFL",
+        "title": "Football Lingo",
+        "clues": [
+          {
+            "text": "Tackling the quarterback before he can throw is called this, also a word for a grocery bag",
+            "answer": "A sack",
+            "accept": [
+              "sacking"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Quarterback_sack",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A very long, desperate pass is named for this Catholic prayer",
+            "answer": "Hail Mary",
+            "accept": [
+              "Ave Maria"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Hail_Mary_pass",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A block that knocks a defender flat on the ground is named for this breakfast food",
+            "answer": "A pancake",
+            "accept": [
+              "pancake block"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Glossary_of_American_football_terms",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A quarterback who changes the play at the line calls this, also a word for “loud enough to hear”",
+            "answer": "An audible",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Glossary_of_American_football_terms",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A defense with five defensive backs is named for this coin",
+            "answer": "A nickel",
+            "accept": [
+              "nickel defense"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Nickel_defense",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "music",
+        "title": "Music Road Trip",
+        "clues": [
+          {
+            "text": "Elvis Presley’s mansion in Memphis has this name",
+            "answer": "Graceland",
+            "accept": [
+              "Graceland Mansion"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Graceland",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The Beatles walked across this London street for the cover of a 1969 album",
+            "answer": "Abbey Road",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Abbey_Road",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-1-category-5.jpg",
+              "description": "A woman in a hat walks across a striped pedestrian crossing on a leafy street",
+              "author": "Tony Hisgett",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Abbey_Road_Crossing_(5820585733).jpg"
+            }
+          },
+          {
+            "text": "An old joke says that the way to get to this New York concert hall is to practice",
+            "answer": "Carnegie Hall",
+            "accept": [
+              "Carnegie"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Carnegie_Hall",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Nashville’s Ryman Auditorium was home to this country music radio show from 1943 to 1974",
+            "answer": "The Grand Ole Opry",
+            "accept": [
+              "The Opry"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ryman_Auditorium",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Prince lived and recorded at this Minnesota estate, which shares part of its name with a teardrop print",
+            "answer": "Paisley Park",
+            "accept": [
+              "Paisley Park Studios"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Paisley_Park",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "college basketball",
+        "title": "Old-School Hoops",
+        "clues": [
+          {
+            "text": "In 1891, basketball was first played with baskets like this one, made for this fruit",
+            "answer": "Peaches",
+            "accept": [
+              "Peach",
+              "A peach"
+            ],
+            "source": "https://en.wikipedia.org/wiki/James_Naismith",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-1-category-6.jpg",
+              "description": "Bronze statue of a seated man with glasses and a mustache, one hand on a ball and a tall slatted basket at his feet",
+              "author": "D. Gordon E. Robertson",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Naismith_statue,_Almonte.jpg",
+              "changes": "cropped"
+            }
+          },
+          {
+            "text": "There were no basketballs yet for the first game in 1891, so players used a ball from this other sport",
+            "answer": "Soccer",
+            "accept": [
+              "Association football",
+              "Soccer ball",
+              "A soccer ball"
+            ],
+            "source": "https://en.wikipedia.org/wiki/James_Naismith",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "LSU star Pete Maravich averaged 44 points a game, and this weapon went in front of “Pete” in his nickname",
+            "answer": "Pistol",
+            "accept": [
+              "A pistol",
+              "Pistol Pete"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Pete_Maravich",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Bill Bradley, later a U.S. senator, took this Ivy League school in New Jersey to the 1965 Final Four",
+            "answer": "Princeton",
+            "accept": [
+              "Princeton University",
+              "Princeton Tigers"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Princeton_Tigers_men%27s_basketball",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The 2006 film “Glory Road” is about Texas Western’s 1966 champions, from this city on the Mexican border",
+            "answer": "El Paso",
+            "accept": [
+              "El Paso, Texas"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Glory_Road_(film)",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "college football",
+        "title": "Turf Wars",
+        "clues": [
+          {
+            "text": "Boise State’s football field is famous for being this color instead of green",
+            "answer": "Blue",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Albertsons_Stadium",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The Florida Gators’ stadium is nicknamed for this soggy kind of place where gators live",
+            "answer": "A swamp",
+            "accept": [
+              "The Swamp"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ben_Hill_Griffin_Stadium",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Tennessee’s end zones are painted orange and white in this pattern, which you’d also see on a game table",
+            "answer": "A checkerboard",
+            "accept": [
+              "Checkered",
+              "Checks",
+              "A chessboard"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Neyland_Stadium",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Fans of LSU and of Clemson both call their team’s stadium this, like a scorching place in California",
+            "answer": "Death Valley",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Memorial_Stadium_(Clemson)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Georgia is said to play its home games “between” these, which surround the field and need regular trimming",
+            "answer": "Hedges",
+            "accept": [
+              "The hedges",
+              "Bushes",
+              "Shrubs",
+              "Privet hedges"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Sanford_Stadium",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "celebrities",
+        "title": "Game Show Faces",
+        "clues": [
+          {
+            "text": "Vanna White joined this game show in 1982 to reveal the letters in its puzzles",
+            "answer": "Wheel of Fortune",
+            "accept": [
+              "Wheel"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Wheel_of_Fortune_(American_game_show)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This comedian from “The Original Kings of Comedy” became the host of “Family Feud” in 2010",
+            "answer": "Steve Harvey",
+            "accept": [
+              "Harvey"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Steve_Harvey",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "On Howie Mandel’s “Deal or No Deal,” 26 models each held one of these, with a cash amount inside",
+            "answer": "A briefcase",
+            "accept": [
+              "Briefcase",
+              "Case",
+              "Suitcase"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Deal_or_No_Deal_(American_game_show)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Nine celebrities sat in a giant tic-tac-toe board on this game show that began in the 1960s",
+            "answer": "Hollywood Squares",
+            "accept": [
+              "The Hollywood Squares"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Hollywood_Squares",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Comedian Ben Bailey quizzed surprised riders around New York City on this game show on wheels",
+            "answer": "Cash Cab",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Cash_Cab_(American_game_show)",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "NBA",
+        "title": "Hoops in Hollywood",
+        "clues": [
+          {
+            "text": "This superstar teamed up with Bugs Bunny in the 2021 sequel to “Space Jam”",
+            "answer": "LeBron James",
+            "accept": [
+              "LeBron",
+              "James",
+              "King James"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Space_Jam:_A_New_Legacy",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This 7-foot-1 center played a genie who lives in a boom box in the 1996 comedy “Kazaam”",
+            "answer": "Shaquille O’Neal",
+            "accept": [
+              "Shaq",
+              "O’Neal",
+              "Shaquille"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Kazaam",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This Lakers star won an Oscar in 2018 for an animated film based on his farewell letter to basketball",
+            "answer": "Kobe Bryant",
+            "accept": [
+              "Kobe",
+              "Bryant"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Dear_Basketball",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This Lakers center played the co-pilot, Roger Murdock, in the 1980 comedy “Airplane!”",
+            "answer": "Kareem Abdul-Jabbar",
+            "accept": [
+              "Kareem",
+              "Abdul-Jabbar",
+              "Jabbar",
+              "Lew Alcindor"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Kareem_Abdul-Jabbar",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Playing himself in “Uncut Gems,” this Celtics star falls for an opal that Adam Sandler is trying to sell",
+            "answer": "Kevin Garnett",
+            "accept": [
+              "Garnett",
+              "KG"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Uncut_Gems",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "US presidents",
+        "title": "White House Tour",
+        "clues": [
+          {
+            "text": "The president’s formal workspace, this room is named for its rounded shape",
+            "answer": "The Oval Office",
+            "accept": [
+              "Oval Office"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Oval_Office",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This White House guest room is named for a Civil War president, who used it as his office",
+            "answer": "The Lincoln Bedroom",
+            "accept": [
+              "Lincoln Bedroom",
+              "Lincoln Room",
+              "Lincoln’s Bedroom"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Lincoln_Bedroom",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "President Nixon added one of these to the White House basement, for anyone in search of strikes and spares",
+            "answer": "A bowling alley",
+            "accept": [
+              "Bowling alley",
+              "Bowling lane",
+              "Bowling lanes"
+            ],
+            "source": "https://en.wikipedia.org/wiki/White_House_basement",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A 2011 photo shows Obama’s team in this secure center, getting an update on the raid on Osama bin Laden",
+            "answer": "The Situation Room",
+            "accept": [
+              "Situation Room",
+              "Sit Room"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Situation_Room",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Name this desk, a gift from Queen Victoria made from the timbers of a British ship",
+            "answer": "The Resolute desk",
+            "accept": [
+              "Resolute",
+              "Resolute desk",
+              "Hayes desk"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Resolute_desk",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-2-category-4.jpg",
+              "description": "Two small girls peek out from under a large carved wooden desk in the president’s office in 1963",
+              "author": "Harold L. Sellers",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Caroline_Kennedy_Kerry_Kennedy_Resolute_Desk_a.jpg",
+              "changes": "cropped"
+            }
+          }
+        ]
+      },
+      {
+        "topic": "famous people from history",
+        "title": "Going Places",
+        "clues": [
+          {
+            "text": "In 1969, he took “one small step” and became the first person to walk on the moon",
+            "answer": "Neil Armstrong",
+            "accept": [
+              "Armstrong"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Kids playing tag in a swimming pool shout the name of this Venetian who traveled to China",
+            "answer": "Marco Polo",
+            "accept": [
+              "Polo"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Marco_Polo",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This American pilot vanished over the Pacific in 1937 while trying to fly around the world",
+            "answer": "Amelia Earhart",
+            "accept": [
+              "Earhart"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Amelia_Earhart",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "With a baby on her back, this Native American teenager set off for the Pacific with Lewis and Clark",
+            "answer": "Sacagawea",
+            "accept": [
+              "Sacajawea",
+              "Sakakawea"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Sacagawea",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Ice trapped and sank his ship, the Endurance, off Antarctica in 1915, but its whole crew was rescued",
+            "answer": "Ernest Shackleton",
+            "accept": [
+              "Shackleton",
+              "Sir Ernest Shackleton"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Endurance_(1912_ship)",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "geography",
+        "title": "Tourist Photo Stops",
+        "clues": [
+          {
+            "text": "Visitors to Italy pose for photos pretending to hold up this tilting bell tower",
+            "answer": "The Leaning Tower of Pisa",
+            "accept": [
+              "Leaning Tower",
+              "Tower of Pisa"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Forced_perspective",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Often hidden by fog, this San Francisco landmark is painted “international orange”",
+            "answer": "The Golden Gate Bridge",
+            "accept": [
+              "Golden Gate Bridge",
+              "Golden Gate"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A small tram carries visitors to the top of this curved, stainless steel landmark in St. Louis",
+            "answer": "The Gateway Arch",
+            "accept": [
+              "Gateway Arch",
+              "St. Louis Arch",
+              "The Arch"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Gateway_Arch",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Many hikers follow the Inca Trail through the mountains of Peru to reach this ruined stone citadel",
+            "answer": "Machu Picchu",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Machu_Picchu",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“Indiana Jones and the Last Crusade” used this ancient city in Jordan. Name it",
+            "answer": "Petra",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Petra",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-2-category-6.jpg",
+              "description": "A tall columned front carved into a pink stone cliff",
+              "author": "Graham Racher, edited by MrPanyGoff",
+              "license": "CC BY-SA 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Treasury_petra_crop.jpeg"
+            }
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "NFL",
+    "title": "NFL Team Names",
+    "clue": {
+      "text": "The NFL awarded this team to its city on November 1, 1966, a holy day that suits the team’s name",
+      "answer": "The New Orleans Saints",
+      "accept": [
+        "Saints",
+        "New Orleans"
+      ],
+      "source": "https://en.wikipedia.org/wiki/New_Orleans_Saints",
+      "checked": "2026-12-23"
+    }
+  }
+}

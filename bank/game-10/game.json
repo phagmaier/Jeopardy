@@ -1,0 +1,693 @@
+{
+  "number": 10,
+  "boards": [
+    [
+      {
+        "topic": "music",
+        "title": "Everybody Dance Now",
+        "clues": [
+          {
+            "text": "Crowds spell out the title of this Village People song with their arms",
+            "answer": "Y.M.C.A.",
+            "accept": [
+              "YMCA"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Y.M.C.A._(song)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This hip-wiggling 1990s dance craze came from a song by the Spanish duo Los del Río",
+            "answer": "The Macarena",
+            "accept": [
+              "Macarena"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Macarena",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Psy pretended to ride a horse in the video for this 2012 hit, named for a rich part of Seoul",
+            "answer": "Gangnam Style",
+            "accept": [
+              "Gangnam"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Gangnam_Style",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Billy Ray Cyrus helped bring line dancing to the masses with this 1992 hit about a hurting organ",
+            "answer": "Achy Breaky Heart",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Achy_Breaky_Heart",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Carole King’s babysitter, Little Eva, had a No. 1 hit in 1962 with this dance song that sounds like a train",
+            "answer": "The Loco-Motion",
+            "accept": [
+              "Locomotion",
+              "The Locomotion"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Loco-Motion",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "NBA",
+        "title": "If the Shoe Fits",
+        "clues": [
+          {
+            "text": "Launched in 1985, this Nike line is named for the Chicago Bulls star in its “Jumpman” logo",
+            "answer": "Air Jordan",
+            "accept": [
+              "Air Jordans",
+              "Jordans",
+              "Jordan",
+              "Jordan Brand"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Air_Jordan",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Converse All Stars ruled the NBA of the 1960s. This man’s signature is on the ankle patch",
+            "answer": "Chuck Taylor",
+            "accept": [
+              "Taylor",
+              "Chuck Taylors",
+              "Chucks"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Chuck_Taylor_All-Stars",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Stephen Curry left Nike in 2013 for this Baltimore company, known for its sweat-wicking shirts",
+            "answer": "Under Armour",
+            "accept": [
+              "Under Armor",
+              "UA"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Under_Armour",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Dee Brown inflated these Reeboks before a dunk at the 1991 Slam Dunk Contest. A gas station has one, too",
+            "answer": "The Pump",
+            "accept": [
+              "Pump",
+              "Pumps",
+              "Reebok Pump",
+              "Reebok Pumps"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Reebok_Pump",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "He voiced Lil’ Penny, Penny Hardaway’s puppet in 1990s Nike ads. “Everybody Hates” this comedian",
+            "answer": "Chris Rock",
+            "accept": [
+              "Rock"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Penny_Hardaway",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "history",
+        "title": "Put It in Writing",
+        "clues": [
+          {
+            "text": "John Hancock’s large, fancy signature stands out on this 1776 document",
+            "answer": "Declaration of Independence",
+            "accept": [
+              "The Declaration"
+            ],
+            "source": "https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "King John of England put his seal on this charter in 1215, and its name means “Great Charter” in Latin",
+            "answer": "Magna Carta",
+            "accept": [
+              "The Magna Carta",
+              "Magna Charta"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Magna_Carta",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This tablet from about 1750 BC is a customer’s gripe about this metal, symbol Cu",
+            "answer": "Copper",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Complaint_tablet_to_Ea-n%C4%81%E1%B9%A3ir",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-1-category-3.jpg",
+              "description": "A small clay tablet covered in rows of wedge-shaped writing",
+              "author": "Geni",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Complaint_tablet_to_Ea-Nasir_2023.JPG",
+              "changes": "rotated"
+            }
+          },
+          {
+            "text": "In a secret 1917 telegram, Germany offered to help this country win back Texas and Arizona",
+            "answer": "Mexico",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Zimmermann_telegram",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "William the Conqueror’s survey of England got this gloomy name because its word was as final as Judgment Day",
+            "answer": "The Domesday Book",
+            "accept": [
+              "Domesday Book",
+              "Doomsday Book",
+              "Domesday",
+              "Doomsday"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Domesday_Book",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "geography",
+        "title": "New Name, Same Place",
+        "clues": [
+          {
+            "text": "New Amsterdam got this new name after the English seized it from the Dutch in 1664",
+            "answer": "New York",
+            "accept": [
+              "New York City",
+              "NYC"
+            ],
+            "source": "https://en.wikipedia.org/wiki/New_Amsterdam",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“The King and I” is set in Siam, which is now this country",
+            "answer": "Thailand",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Thailand",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Bollywood takes the “B” in its name from Bombay, the old name of this Indian city",
+            "answer": "Mumbai",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Mumbai",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "After the Vietnam War, Saigon was renamed in honor of a Communist leader. Give its new name",
+            "answer": "Ho Chi Minh City",
+            "accept": [
+              "Ho Chi Minh",
+              "HCMC"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ho_Chi_Minh_City",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The tea still goes by Ceylon, but this is what the island country has called itself since 1972",
+            "answer": "Sri Lanka",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Sri_Lanka",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "movies",
+        "title": "Dinner and a Movie",
+        "clues": [
+          {
+            "text": "Two dogs share a strand of this food and end up kissing in Disney’s “Lady and the Tramp”",
+            "answer": "Spaghetti",
+            "accept": [
+              "Spaghetti and meatballs",
+              "Pasta",
+              "Noodles"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Lady_and_the_Tramp",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "M&M’s passed on being in “E.T. the Extra-Terrestrial,” so this peanut butter candy got the part",
+            "answer": "Reese’s Pieces",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Reese's_Pieces",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“I’ll have what she’s having,” says a customer at this deli. Name the 1989 film",
+            "answer": "When Harry Met Sally…",
+            "accept": [
+              "When Harry Met Sally",
+              "Harry Met Sally"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Katz's_Delicatessen",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-1-category-5.jpg",
+              "description": "The brick front of Katz’s Delicatessen in New York, with a long red sign and neon in the windows",
+              "author": "Shelley Panzarella",
+              "license": "CC BY 1.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Katz's.jpg"
+            }
+          },
+          {
+            "text": "Audrey Hepburn stops at a Fifth Avenue store window in this 1961 film with a meal in its title",
+            "answer": "Breakfast at Tiffany’s",
+            "accept": [
+              "Breakfast at Tiffanys"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Breakfast_at_Tiffany's_(film)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Paul Newman, playing a prisoner, wins a bet by eating 50 of these in “Cool Hand Luke”",
+            "answer": "Hard-boiled eggs",
+            "accept": [
+              "Eggs",
+              "Boiled eggs"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Cool_Hand_Luke",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "NFL",
+        "title": "Moving Day",
+        "clues": [
+          {
+            "text": "This silver-and-black team packed up in Oakland and moved to Las Vegas in 2020",
+            "answer": "The Raiders",
+            "accept": [
+              "Las Vegas Raiders",
+              "Oakland Raiders"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Las_Vegas_Raiders",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "One night in 1984, this team’s owner had it moved secretly from Baltimore to Indianapolis",
+            "answer": "The Colts",
+            "accept": [
+              "Indianapolis Colts",
+              "Baltimore Colts"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Baltimore_Colts_relocation_to_Indianapolis",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Known for the lightning bolt on its helmet, this team left San Diego for Los Angeles in 2017",
+            "answer": "The Chargers",
+            "accept": [
+              "Los Angeles Chargers",
+              "San Diego Chargers",
+              "LA Chargers"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Los_Angeles_Chargers",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This team shared its name with a baseball team when it was in St. Louis, then moved to Arizona in 1988",
+            "answer": "The Cardinals",
+            "accept": [
+              "Arizona Cardinals",
+              "St. Louis Cardinals",
+              "Phoenix Cardinals"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Arizona_Cardinals",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Houston’s team kept this name for its first two years in Tennessee, then picked something from Greek myth",
+            "answer": "The Oilers",
+            "accept": [
+              "Houston Oilers",
+              "Tennessee Oilers"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tennessee_Titans",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "college football",
+        "title": "Game Day Gear",
+        "clues": [
+          {
+            "text": "To celebrate big wins, Auburn fans cover the trees at Toomer’s Corner with this bathroom supply",
+            "answer": "Toilet paper",
+            "accept": [
+              "TP",
+              "Toilet tissue",
+              "Toilet rolls"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Toomer%27s_Corner",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Ponies pull this kind of pioneer vehicle onto the field after Oklahoma scores",
+            "answer": "A covered wagon",
+            "accept": [
+              "A wagon",
+              "A Conestoga wagon",
+              "A prairie schooner"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Sooner_Schooner",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-2-category-1.jpg",
+              "description": "Two white ponies pull a small wooden cart with a rounded canvas top across a football field, with people in red running behind",
+              "author": "Spatms",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Sooner_Schooner_pulled_by_Boomer_and_Sooner,_near.jpg",
+              "changes": "cropped, lettering on the canvas removed"
+            }
+          },
+          {
+            "text": "Texas Tech fans flung these onto the field for decades, until a 2025 ban. Burritos are wrapped in them",
+            "answer": "Tortillas",
+            "accept": [
+              "A tortilla"
+            ],
+            "source": "https://www.espn.com/college-football/story/_/id/46874518/texas-tech-red-raiders-tortilla-toss-ban-explained",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Mississippi State fans ring these. The story goes that a lost Jersey once wandered onto the football field",
+            "answer": "Cowbells",
+            "accept": [
+              "A cowbell",
+              "Bells"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mississippi_State_Bulldogs",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Ohio State’s band spells out “Ohio” on the field, and a player of this huge brass instrument dots the i",
+            "answer": "The sousaphone",
+            "accept": [
+              "The tuba"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Script_Ohio",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "US presidents",
+        "title": "Named for Presidents",
+        "clues": [
+          {
+            "text": "This stuffed toy was named for Theodore Roosevelt after a 1902 hunting trip",
+            "answer": "The teddy bear",
+            "accept": [
+              "Teddy bear",
+              "Teddy",
+              "Teddy bears"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Teddy_bear",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The 45th president developed this Fifth Avenue skyscraper, which opened in 1983 and has his name on it",
+            "answer": "Trump Tower",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Trump_Tower",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Eisenhower gave this presidential retreat a new name, one shared by his father and his grandson",
+            "answer": "Camp David",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Camp_David",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Known for rocket launches, this part of Florida was officially Cape Kennedy from 1963 to 1973",
+            "answer": "Cape Canaveral",
+            "accept": [
+              "Canaveral"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Cape_Canaveral",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Liberia’s capital, Monrovia, was named for this president, who also has a doctrine",
+            "answer": "James Monroe",
+            "accept": [
+              "Monroe"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Monrovia",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "famous people from history",
+        "title": "Tall Tales",
+        "clues": [
+          {
+            "text": "Isaac Newton said the fall of this got him thinking about gravity, but not that it hit his head",
+            "answer": "An apple",
+            "accept": [
+              "Apple",
+              "Apples"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Isaac_Newton",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Britons mocked this French emperor as tiny, but he was about average height for his time",
+            "answer": "Napoleon Bonaparte",
+            "accept": [
+              "Napoleon",
+              "Bonaparte",
+              "Napoleon I"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Napoleon",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Popular legend says Cleopatra died from the bite of this animal, but ancient writers weren’t so sure",
+            "answer": "A snake",
+            "accept": [
+              "Snake",
+              "Asp",
+              "An asp",
+              "Cobra",
+              "A cobra",
+              "Egyptian cobra",
+              "Viper",
+              "Serpent"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Death_of_Cleopatra",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Fiddles hadn’t been invented, so this emperor couldn’t have fiddled while Rome burned in AD 64",
+            "answer": "Nero",
+            "accept": [
+              "Emperor Nero"
+            ],
+            "source": "https://www.history.com/articles/did-nero-really-fiddle-while-rome-burned",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Legend says she rode through Coventry, England, naked to get taxes cut; a chocolate brand has her name",
+            "answer": "Lady Godiva",
+            "accept": [
+              "Godiva"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Lady_Godiva",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "celebrities",
+        "title": "Celebrity Memoirs",
+        "clues": [
+          {
+            "text": "This former bodybuilder and California governor gave his memoir the title of his 1990 movie “Total Recall”",
+            "answer": "Arnold Schwarzenegger",
+            "accept": [
+              "Schwarzenegger",
+              "Arnold"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Arnold_Schwarzenegger",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“Greenlights” is a 2020 memoir by this Texan actor, who won an Oscar for “Dallas Buyers Club”",
+            "answer": "Matthew McConaughey",
+            "accept": [
+              "McConaughey"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Matthew_McConaughey",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "She wrote the movie “Mean Girls” and called her 2011 memoir “Bossypants”",
+            "answer": "Tina Fey",
+            "accept": [
+              "Fey"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tina_Fey",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“Born a Crime” is comedian Trevor Noah’s book about growing up in this country",
+            "answer": "South Africa",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Born_a_Crime",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Tennis star Andre Agassi gave his candid memoir this title, a word also found in tournament names",
+            "answer": "Open",
+            "accept": [
+              "Open: An Autobiography"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Open:_An_Autobiography",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "chain restaurants",
+        "title": "Fast Food World Tour",
+        "clues": [
+          {
+            "text": "KFC is a Christmas tradition in this country, so the Colonel dresses for the season",
+            "answer": "Japan",
+            "accept": [],
+            "source": "https://www.cnn.com/travel/article/kfc-christmas-tradition-japan/index.html",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-2-category-5.jpg",
+              "description": "A life-size statue in a Santa Claus suit and hat stands outside a fried chicken restaurant",
+              "author": "Kici",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Kentucky_Fried_Chicken_Japan_02.jpg",
+              "changes": "cropped and enlarged"
+            }
+          },
+          {
+            "text": "In “Pulp Fiction,” Vincent says France uses the metric system, so this burger is a “Royale with Cheese”",
+            "answer": "The Quarter Pounder",
+            "accept": [
+              "Quarter Pounder",
+              "Quarter Pounder with Cheese"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Quarter_Pounder",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "McDonald’s left beef off the menu in this country and offered a spiced potato burger, the McAloo Tikki",
+            "answer": "India",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/International_availability_of_McDonald%27s_products",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "In January 1990, thousands lined up in this capital city when Russia’s first McDonald’s opened",
+            "answer": "Moscow",
+            "accept": [
+              "Moscow, Russia",
+              "Moscow, Soviet Union"
+            ],
+            "source": "https://en.wikipedia.org/wiki/McDonald%27s_in_Russia",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Burger King’s name was already taken in this country, so the chain became Hungry Jack’s there",
+            "answer": "Australia",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Hungry_Jack%27s",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "college basketball",
+        "title": "March Vocabulary",
+        "clues": [
+          {
+            "text": "A surprise team on a winning run is named after this fairy-tale girl, who also got to a big dance",
+            "answer": "Cinderella",
+            "accept": [
+              "A Cinderella",
+              "Cinderella story",
+              "Cinderella team"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Cinderella_(sports)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Teams two wins short of the Final Four have reached this round, which sounds like a birthday party",
+            "answer": "The Sweet Sixteen",
+            "accept": [
+              "Sweet Sixteen",
+              "Sweet 16"
+            ],
+            "source": "https://en.wikipedia.org/wiki/NCAA_Division_I_men%27s_basketball_tournament",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A team that may or may not make the tournament is said to be “on” this, which might pop",
+            "answer": "The bubble",
+            "accept": [
+              "Bubble",
+              "On the bubble"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Glossary_of_basketball_terms",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Announcer Dick Vitale’s name for a star freshman is the word “dandy” after this baby item",
+            "answer": "A diaper",
+            "accept": [
+              "Diaper",
+              "Diaper dandy",
+              "Diapers"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Dick_Vitale",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Picking every favorite is called going this, from the stuff bookmakers once used to write odds",
+            "answer": "Chalk",
+            "accept": [
+              "Going chalk",
+              "All chalk"
+            ],
+            "source": "https://www.vocabulary.com/articles/wordroutes/chalk-talk/",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "NBA",
+    "title": "One for the Books",
+    "clue": {
+      "text": "In 1962, Wilt Chamberlain scored 100 points in this Pennsylvania town, where streetlamps are shaped like candy",
+      "answer": "Hershey",
+      "accept": [
+        "Hershey, Pennsylvania"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Hershey,_Pennsylvania",
+      "checked": "2026-12-23"
+    }
+  }
+}

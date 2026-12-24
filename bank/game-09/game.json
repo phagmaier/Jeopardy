@@ -1,0 +1,698 @@
+{
+  "number": 9,
+  "boards": [
+    [
+      {
+        "topic": "college football",
+        "title": "Heisman Heroes",
+        "clues": [
+          {
+            "text": "Florida’s 2007 winner, he wore a Bible verse, John 3:16, on his eye black in a championship game",
+            "answer": "Tim Tebow",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Tim_Tebow",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This Auburn back won in 1985, played pro football and baseball, and did Nike ads about what he “knows”",
+            "answer": "Bo Jackson",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Bo_Jackson",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This LSU quarterback lit a victory cigar after beating Clemson for the national title in January 2020",
+            "answer": "Joe Burrow",
+            "accept": [],
+            "source": "https://www.si.com/college/2020/01/14/joe-burrow-victory-cigars-lsu-defeats-clemson-national-championship",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Texas A&M fans called their 2012 winner “Johnny Football.” Give his real last name",
+            "answer": "Manziel",
+            "accept": [
+              "Johnny Manziel"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Johnny_Manziel",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Ohio State’s winner in 1974 and 1975 has a name that pairs Jughead’s best pal with the “Family Guy” clan",
+            "answer": "Archie Griffin",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Archie_Griffin",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "chain restaurants",
+        "title": "Playing with Food",
+        "clues": [
+          {
+            "text": "Since 1979, McDonald’s has sold this combo for kids, with a small toy or book included",
+            "answer": "The Happy Meal",
+            "accept": [
+              "Happy Meal",
+              "A Happy Meal"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Happy_Meal",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Starting in 1987, McDonald’s gave out game pieces for a prize contest based on this board game",
+            "answer": "Monopoly",
+            "accept": [
+              "McDonald’s Monopoly"
+            ],
+            "source": "https://en.wikipedia.org/wiki/McDonald%27s_Monopoly",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This chain of restaurants with a bar and a big arcade is named for its two founders’ nicknames",
+            "answer": "Dave & Buster’s",
+            "accept": [
+              "Dave and Buster’s",
+              "D&B"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Dave_%26_Buster%27s",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Diners at Cracker Barrel play a triangular jumping game with these items, borrowed from a sport, as pegs",
+            "answer": "Golf tees",
+            "accept": [
+              "Tees",
+              "Golf tee"
+            ],
+            "source": "https://www.tastingtable.com/2198258/why-cracker-barrel-has-peg-game-on-every-table/",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "At this Japanese steakhouse chain, begun in New York in 1964, chefs do showy knife work at your table",
+            "answer": "Benihana",
+            "accept": [
+              "Benihana of Tokyo"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Benihana",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "NFL",
+        "title": "Beyond Football",
+        "clues": [
+          {
+            "text": "In 2022, this Chiefs tight end and his brother Jason launched the podcast “New Heights”",
+            "answer": "Travis Kelce",
+            "accept": [
+              "Kelce"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Travis_Kelce",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "After 15 seasons with the New York Giants, he became Kelly Ripa’s cohost on morning TV in 2012",
+            "answer": "Michael Strahan",
+            "accept": [
+              "Strahan"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Michael_Strahan",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This former NFL linebacker played Sergeant Jeffords on the police comedy “Brooklyn Nine-Nine”",
+            "answer": "Terry Crews",
+            "accept": [
+              "Crews"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Terry_Crews",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This Dallas Cowboys running back won “Dancing with the Stars” in 2006",
+            "answer": "Emmitt Smith",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Emmitt_Smith",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Before he played Apollo Creed in “Rocky,” this actor was a linebacker for the Oakland Raiders",
+            "answer": "Carl Weathers",
+            "accept": [
+              "Weathers"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Carl_Weathers",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "music",
+        "title": "Classical Hits",
+        "clues": [
+          {
+            "text": "“Da-da-da-DUM!” begins the Fifth Symphony by this composer, who wrote it while losing his hearing",
+            "answer": "Beethoven",
+            "accept": [
+              "Ludwig van Beethoven"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Symphony_No._5_(Beethoven)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Vivaldi wrote this set of violin concertos, which shares its name with a luxury hotel chain",
+            "answer": "The Four Seasons",
+            "accept": [
+              "Le quattro stagioni"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Name this Tchaikovsky piece, heard at many July 4 shows, that uses guns like this one",
+            "answer": "The 1812 Overture",
+            "accept": [
+              "1812",
+              "The Year 1812"
+            ],
+            "source": "https://en.wikipedia.org/wiki/1812_Overture",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-1-category-4.jpg",
+              "description": "Soldiers stand beside a large gun as it fires smoke and sparks across a lawn at night",
+              "author": "The United States Army Band",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:1812_Overture_Concert_-_2016_(29002096895).jpg"
+            }
+          },
+          {
+            "text": "United Airlines has long used this 1924 George Gershwin piece, with a color in its title, in its ads",
+            "answer": "Rhapsody in Blue",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Rhapsody_in_Blue",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "By custom, audiences stand for the “Hallelujah” chorus in this 1741 work by Handel",
+            "answer": "Messiah",
+            "accept": [
+              "The Messiah",
+              "Handel’s Messiah"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Messiah_(Handel)",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "history",
+        "title": "Wild History",
+        "clues": [
+          {
+            "text": "In legend, Greek soldiers hid inside a giant wooden one of these animals to sneak into Troy",
+            "answer": "A horse",
+            "accept": [
+              "Horse"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Trojan_Horse",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Hannibal took dozens of these animals over the Alps on his way to attack Rome in 218 BC",
+            "answer": "Elephants",
+            "accept": [
+              "Elephant",
+              "War elephants"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Hannibal",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Dolly, the famous clone born in Scotland in 1996 and named for a country singer, was this kind of animal",
+            "answer": "A sheep",
+            "accept": [
+              "Sheep",
+              "Ewe",
+              "Lamb"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Dolly_(sheep)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "In 1932, Australian soldiers with machine guns went to “war” against these big birds, with little success",
+            "answer": "Emus",
+            "accept": [
+              "Emu"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Emu_War",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "In World War II, the Polish army enlisted Wojtek, who liked beer and wrestling. He was this animal",
+            "answer": "A bear",
+            "accept": [
+              "Bear",
+              "Brown bear",
+              "Syrian brown bear"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Wojtek_(bear)",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "US presidents",
+        "title": "Monumental Men",
+        "clues": [
+          {
+            "text": "The faces of four presidents are carved into this mountain in South Dakota",
+            "answer": "Mount Rushmore",
+            "accept": [
+              "Rushmore",
+              "Mt. Rushmore"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mount_Rushmore",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This pointy white landmark in the capital stands 555 feet tall and honors the first president",
+            "answer": "The Washington Monument",
+            "accept": [
+              "Washington Monument"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Washington_Monument",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Jacqueline Kennedy asked for one of these to burn at her husband’s grave in Arlington, Virginia",
+            "answer": "An eternal flame",
+            "accept": [
+              "Eternal flame",
+              "A flame",
+              "A flame that never goes out"
+            ],
+            "source": "https://en.wikipedia.org/wiki/John_F._Kennedy_Eternal_Flame",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This Washington landmark honors the third president, whose statue stands inside",
+            "answer": "The Jefferson Memorial",
+            "accept": [
+              "Jefferson Memorial",
+              "Thomas Jefferson Memorial",
+              "Jefferson Monument"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Jefferson_Memorial",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-1-category-6.jpg",
+              "description": "A round white building with a dome and tall columns, with wide steps leading down to the water",
+              "author": "King of Hearts",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Jefferson_Memorial_Washington_April_2017_002.jpg"
+            }
+          },
+          {
+            "text": "Quiz show host Groucho Marx liked to ask who was buried in this New York City landmark",
+            "answer": "Grant’s Tomb",
+            "accept": [
+              "General Grant National Memorial",
+              "Grant’s Memorial"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Grant%27s_Tomb",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "NBA",
+        "title": "NBA by the Numbers",
+        "clues": [
+          {
+            "text": "A shot made from behind the big arc on the court is worth this many points",
+            "answer": "Three",
+            "accept": [
+              "3",
+              "Three points",
+              "3 points"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Three-point_field_goal",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A new possession gives a team this many seconds to shoot, one for every hour in a day",
+            "answer": "24",
+            "accept": [
+              "Twenty-four",
+              "24 seconds"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Shot_clock",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "The rim hangs this many feet above the floor, one for each pin in a bowling lane",
+            "answer": "Ten",
+            "accept": [
+              "10",
+              "Ten feet",
+              "10 feet"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Basket_(basketball)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "NBA players foul out at this number of personal fouls, the same as the points for a touchdown",
+            "answer": "Six",
+            "accept": [
+              "6",
+              "Six fouls",
+              "6 fouls"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Personal_foul_(basketball)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Back from baseball in 1995, Michael Jordan swapped 23 for this number, also the speed of many vinyl singles",
+            "answer": "45",
+            "accept": [
+              "Forty-five",
+              "45 rpm"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Michael_Jordan",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "geography",
+        "title": "Peak Performance",
+        "clues": [
+          {
+            "text": "In 1953, Edmund Hillary and Tenzing Norgay stood on top of this Himalayan mountain",
+            "answer": "Mount Everest",
+            "accept": [
+              "Everest",
+              "Sagarmatha",
+              "Chomolungma"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mount_Everest",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This volcano, often capped with snow, is Japan’s highest mountain",
+            "answer": "Mount Fuji",
+            "accept": [
+              "Fuji",
+              "Fujisan",
+              "Fuji-san",
+              "Fujiyama"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mount_Fuji",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This volcano in Washington state blew its top in May of 1980",
+            "answer": "Mount St. Helens",
+            "accept": [
+              "St. Helens",
+              "Mount Saint Helens"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mount_St._Helens",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This mountain in Tanzania is Africa’s highest, and it’s named in Toto’s song “Africa”",
+            "answer": "Mount Kilimanjaro",
+            "accept": [
+              "Kilimanjaro"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Disneyland has a bobsled ride modeled on this mountain in the Alps. Name it",
+            "answer": "The Matterhorn",
+            "accept": [
+              "Matterhorn",
+              "Cervino",
+              "Mont Cervin"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Matterhorn_Bobsleds",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-2-category-2.jpg",
+              "description": "A steep, pointed, snow-dusted mountain rising above a green valley",
+              "author": "CaramelizedOnions",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:View_of_the_Matterhorn_from_Zermatt.jpg",
+              "changes": "cropped"
+            }
+          }
+        ]
+      },
+      {
+        "topic": "celebrities",
+        "title": "Live from New York",
+        "clues": [
+          {
+            "text": "On “Saturday Night Live,” Kristen Wiig played an extremely proud cashier at this store with a bull’s-eye logo",
+            "answer": "Target",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Target_Lady",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“I can see Russia from my house!” said Tina Fey in 2008, playing this vice presidential nominee",
+            "answer": "Sarah Palin",
+            "accept": [
+              "Palin"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Saturday_Night_Live_parodies_of_Sarah_Palin",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Adam Sandler sang a funny song about this Jewish holiday on “Saturday Night Live” in 1994",
+            "answer": "Hanukkah",
+            "accept": [
+              "Chanukah"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Chanukah_Song",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Matt Foley, Chris Farley’s motivational speaker, was “living in a van down by” this",
+            "answer": "The river",
+            "accept": [
+              "River",
+              "A river"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Chris_Farley",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "“Well, isn’t that special?” said this pious talk show host, played by Dana Carvey",
+            "answer": "The Church Lady",
+            "accept": [
+              "Church Lady",
+              "Enid Strict"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Church_Lady",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "famous people from history",
+        "title": "Also Known As",
+        "clues": [
+          {
+            "text": "Born Anjezë Bojaxhiu, this nun cared for the poor of Calcutta and won the 1979 Nobel Peace Prize",
+            "answer": "Mother Teresa",
+            "accept": [
+              "Teresa",
+              "Saint Teresa",
+              "Saint Teresa of Calcutta",
+              "Mother Theresa"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mother_Teresa",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "World War I ace Manfred von Richthofen had this nickname; Snoopy imagines dogfights with him",
+            "answer": "The Red Baron",
+            "accept": [
+              "Red Baron"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Manfred_von_Richthofen",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Malcolm Little gave up the last name he traced to slavery and used this letter instead",
+            "answer": "X",
+            "accept": [
+              "The letter X",
+              "Malcolm X"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Malcolm_X",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Born Temüjin, he took this name in 1206 as ruler of the Mongols",
+            "answer": "Genghis Khan",
+            "accept": [
+              "Genghis",
+              "Chinggis Khan",
+              "Chinggis",
+              "Jenghis Khan"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Genghis_Khan",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This Soviet leader, born Jughashvili, took a new last name that comes from the Russian word for “steel”",
+            "answer": "Joseph Stalin",
+            "accept": [
+              "Stalin",
+              "Josef Stalin"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Joseph_Stalin",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "movies",
+        "title": "Get Animated",
+        "clues": [
+          {
+            "text": "A clownfish crosses the ocean to search for his lost son in this 2003 Pixar film",
+            "answer": "Finding Nemo",
+            "accept": [
+              "Nemo"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Finding_Nemo",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This snowman from Disney’s “Frozen” dreams of summer and loves “warm hugs”",
+            "answer": "Olaf",
+            "accept": [
+              "Olaf the snowman"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Olaf_(Frozen)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "An old widower ties helium balloons to his house and flies it to South America in this 2009 film",
+            "answer": "Up",
+            "accept": [
+              "Pixar’s Up"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Up_(2009_film)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Mickey Mouse borrows a sorcerer’s magic in this 1940 Disney film set to classical music",
+            "answer": "Fantasia",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Fantasia_(1940_film)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "A witch turns a girl’s parents into pigs in this 2001 Japanese film by Hayao Miyazaki",
+            "answer": "Spirited Away",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Spirited_Away",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "topic": "college basketball",
+        "title": "Costume Characters",
+        "clues": [
+          {
+            "text": "“Fear the” this slow-moving animal, say fans of the University of Maryland and its mascot, Testudo",
+            "answer": "Turtle",
+            "accept": [
+              "Terrapin",
+              "Diamondback terrapin",
+              "Terp"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Testudo_(mascot)",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "This slimy yellow UC Santa Cruz mascot appears on John Travolta’s T-shirt in “Pulp Fiction”",
+            "answer": "The banana slug",
+            "accept": [
+              "Slug",
+              "Sammy the Slug",
+              "Banana slugs"
+            ],
+            "source": "https://en.wikipedia.org/wiki/UC_Santa_Cruz_Banana_Slugs",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Name the upstate New York school that this round and fuzzy mascot, Otto, cheers for",
+            "answer": "Syracuse",
+            "accept": [
+              "Syracuse University",
+              "Syracuse Orange"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Otto_the_Orange",
+            "checked": "2026-12-23",
+            "picture": {
+              "file": "board-2-category-6.jpg",
+              "description": "A performer in a big round orange costume with a blue cap, large eyes and a smile walks across a brick plaza",
+              "author": "Kai Brinker",
+              "license": "CC BY-SA 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Otto_the_Orange_in_front_of_Schine_Student_Center_(2013)_01.jpg",
+              "changes": "cropped"
+            }
+          },
+          {
+            "text": "Whoever wears the Saint Joseph’s Hawk costume has to keep doing this for the entire game",
+            "answer": "Flapping its wings",
+            "accept": [
+              "Flapping",
+              "Flap",
+              "Flapping their arms",
+              "Flapping the wings",
+              "Flying"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Saint_Joseph%27s_University",
+            "checked": "2026-12-23"
+          },
+          {
+            "text": "Wichita State’s muscular mascot, WuShock, is a big bundle of this Kansas crop",
+            "answer": "Wheat",
+            "accept": [
+              "Shocked wheat",
+              "A shock of wheat"
+            ],
+            "source": "https://www.wichita.edu/about/wushock.php",
+            "checked": "2026-12-23"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "celebrities",
+    "title": "Best-Selling Authors",
+    "clue": {
+      "text": "His wife rescued the first pages of his debut novel from the trash, and it was published in 1974",
+      "answer": "Stephen King",
+      "accept": [
+        "King"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Stephen_King",
+      "checked": "2026-12-23"
+    }
+  }
+}
