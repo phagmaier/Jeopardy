@@ -1,106 +1,91 @@
 import { useRef } from 'react'
-import type { FinalClue } from '../bank/format.ts'
-import {
-  FINAL_COUNTDOWN_SECONDS,
-  type FinalClueState,
-  type Game,
-  type GameState,
-  type Step,
-  nextFinalMark,
-} from '../game/game.ts'
+import { Countdown } from '../Countdown.tsx'
+import { Result } from '../Result.tsx'
+import { finalClueOf } from '../bank/bank.ts'
+import { FINAL_SECONDS, type Final, type Game } from '../game/game.ts'
 import { money } from '../game/money.ts'
+import type { HostSession } from '../windows/hostSession.ts'
+import { AnswerDetails } from './AnswerDetails.tsx'
 import { BetForm } from './BetForm.tsx'
-import { ClueDetails } from './ClueDetails.tsx'
-import { CountdownControl } from './CountdownControl.tsx'
+import { HostClue } from './HostClue.tsx'
+import { MarkButtons } from './MarkButtons.tsx'
 import { useFocusWhenLost } from './useFocusWhenLost.ts'
 
-type Props = {
-  finalClue: FinalClue
-  game: Game
-  state: GameState
-  final: FinalClueState
-  onStep: (step: Step) => void
-  onCountDown: () => void
-}
+type Props = { game: Game; final: Final; scores: number[]; session: HostSession }
 
-export function FinalControls({ finalClue, game, state, final, onStep, onCountDown }: Props) {
-  const heading = useRef<HTMLHeadingElement>(null)
-  const input = useRef<HTMLInputElement>(null)
-  const winnerButton = useRef<HTMLButtonElement>(null)
-  const next = nextFinalMark(final)
-  const afterAnswer = next === undefined ? winnerButton : input
-  useFocusWhenLost(final.answerShown ? afterAnswer : heading, game.steps.length)
-  const nameOf = (player: number) => game.players[player] ?? ''
+export function FinalControls({ game, final, scores, session }: Props) {
+  const button = useRef<HTMLButtonElement>(null)
+  useFocusWhenLost(button, game.steps.length)
+  const { players, isHostPlaying, gameNumber } = game
+  const { title, clue } = finalClueOf(gameNumber)
+  const { take } = session
 
+  if (final.phase === 'result') {
+    return (
+      <div className="finished">
+        <Result final={final} players={players} scores={scores} />
+        <p>Game {gameNumber} is marked as played.</p>
+        <button className="primary" onClick={session.discard}>Set up a new game</button>
+      </div>
+    )
+  }
+
+  if (final.phase === 'category') {
+    return (
+      <div className="host-clue">
+        <section className="panel prompt">
+          <h1>Final clue</h1>
+          <p className="host-clue-text">{title}</p>
+          <p className="answer">Write down a bet from $0 to your score before the clue opens.</p>
+        </section>
+        <section className="panel scoring">
+          <h2>Collect bets on paper</h2>
+          {final.order.map(player => (
+            <div className="host-player locking" key={player}>
+              <span>{players[player]}</span><strong>$0 to {money(scores[player]!)}</strong>
+            </div>
+          ))}
+          <button ref={button} onClick={() => take({ type: 'final', isHostPlaying, startedAt: Date.now() })}>
+            Open final clue and start {FINAL_SECONDS} seconds
+          </button>
+        </section>
+      </div>
+    )
+  }
+
+  const player = final.order[0]!
+  const name = players[player]!
   return (
     <div className="host-clue">
-      <section>
-        <h1 ref={heading} tabIndex={-1}>
-          Final clue: {finalClue.title}
-        </h1>
-        {final.isOpen ? (
-          <ClueDetails
-            clue={finalClue.clue}
-            gameNumber={game.gameNumber}
-            isAnswerHidden={final.isHostPlaying && !final.answerShown}
-            answerShown={final.answerShown}
-          />
-        ) : (
-          <p>Each name taking part writes down a bet, from $0 to their score. Open the clue once every bet is written.</p>
-        )}
+      <section className="panel prompt">
+        <h1>{title}{final.phase === 'writing' && <Countdown endsAt={final.endsAt} />}</h1>
+        <HostClue gameNumber={gameNumber} clue={clue} />
+        <div className="answer" role="status">
+          {final.phase === 'writing' && final.isHostPlaying ? 'Answer hidden while you play' : (
+            <>
+              {final.phase === 'writing' ? 'Answer · Host only' : 'Answer revealed'}
+              <AnswerDetails clue={clue} />
+            </>
+          )}
+        </div>
       </section>
-      <section>
-        <ul className="host-final">
-          {final.participants.map((player, place) => {
-            const mark = final.marks[place]
-            return (
-              <li key={player}>
-                <strong>{nameOf(player)}</strong>
-                <span>
-                  {mark
-                    ? `${mark.isRight ? 'Right' : 'Wrong'}, bet ${money(mark.bet)}`
-                    : `Can bet up to ${money(state.scores[player] ?? 0)}`}
-                </span>
-              </li>
-            )
-          })}
-        </ul>
-        {!final.isOpen && (
-          <button
-            className="primary"
-            onClick={() => onStep({ type: 'open-final', isHostPlaying: game.isHostPlaying })}
-          >
-            Open the final clue
-          </button>
-        )}
-        {final.isOpen && !final.answerShown && (
-          <>
-            <CountdownControl countdown={game.countdown} seconds={FINAL_COUNTDOWN_SECONDS} onStart={onCountDown} />
-            <button className="primary" onClick={() => onStep({ type: 'show' })}>
-              All papers are in, show the answer
-            </button>
-          </>
-        )}
-        {next !== undefined && (
-          <BetForm
-            key={next}
-            name={nameOf(next)}
-            min={0}
-            max={state.scores[next] ?? 0}
-            input={input}
-            actions={[true, false].map(isRight => ({
-              label: isRight ? 'Right' : 'Wrong',
-              className: isRight ? 'right' : 'wrong',
-              onBet: bet => onStep({ type: 'mark-final', player: next, bet, isRight }),
-            }))}
-          />
-        )}
-        {final.answerShown && next === undefined && (
-          <button ref={winnerButton} className="primary" onClick={() => onStep({ type: 'close' })}>
-            Show the winner
-          </button>
-        )}
-      </section>
+      {final.phase === 'writing' ? (
+        <section className="panel scoring">
+          <h2>Collect written answers</h2>
+          <p>Wait until all papers are in before revealing the answer.</p>
+          <button ref={button} onClick={() => take({ type: 'show' })}>Show the answer</button>
+        </section>
+      ) : final.bet === null ? (
+        <BetForm name={name} minimum={0} maximum={scores[player]!} onStep={take} />
+      ) : (
+        <section className="panel scoring">
+          <h2>Score the final clue</h2>
+          <div className="host-player locking">
+            <span>{name}</span>
+            <MarkButtons name={name} player={player} bet={final.bet} rightButton={button} onStep={take} />
+          </div>
+        </section>
+      )}
     </div>
   )
 }

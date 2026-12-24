@@ -22,9 +22,9 @@ Out of scope: phones or hardware as buzzers, online play, solo play or computer 
 
 ### Setup
 
-- The host enters 2 to 6 different names, each up to 20 characters *(delegated)*, and picks who starts.
+- The host enters 2 to 6 different names, each up to 20 characters *(delegated)*. Use **Add player** for more than two and select the star beside the name that starts.
 - The next unplayed game is suggested. Games appear only as numbers, so the list gives nothing away. A finished game is marked as played and can be replayed after a warning.
-- "Host is playing too" is off at first. It can be changed between clues, but not while a clue is open.
+- "Host is playing too" is off at first. It can be changed during setup and between clues, but not while a clue is open.
 
 ### Two windows
 
@@ -36,6 +36,8 @@ Out of scope: phones or hardware as buzzers, online play, solo play or computer 
 ### Regular clues
 
 Clues are worth $200 to $1,000 on the first board and $400 to $2,000 on the second. The player who last answered correctly picks next, and the board shows who that is. If nobody answers correctly, the same player picks again. The host opens the clue.
+
+Closing the last clue on the first board takes both windows straight to the second board. Scores and who picks next carry over. Undo returns to the last clue on the first board.
 
 Whoever is first is decided by the people in the room. A right answer adds the clue's value, and a wrong one subtracts it. Scores can go below zero. Each name gets one answer per clue. The game doesn't enforce "What is…" phrasing.
 
@@ -54,36 +56,37 @@ Whoever is first is decided by the people in the room. A right answer adds the c
 
 ### Daily Doubles
 
-- One on the first board and two on the second, in different categories. They are placed at random when the game starts, never in the cheapest row *(delegated)*. Neither window reveals where they are before they are opened, and neither shows the clue until the bet is placed. A game saved before Daily Doubles existed gets them on the second board only.
-- Only the player who picked it answers. Before seeing the clue, they bet from $5 up to their score or the board's top value, whichever is higher.
-- When the host is playing, the answer stays hidden until the player has answered and the host shows it.
+- One on the first board and two on the second, in different categories. They are placed at random when the game starts, never in the cheapest row *(delegated)*. Neither window reveals where they are before they are opened.
+- Only the player who picked it answers. Both windows show the category and bet range before the clue. The host enters a whole-dollar bet from $5 up to the player's score or the board's top value, whichever is higher.
+- When the host is playing, the answer stays hidden until the player has answered and the host shows it. There are no other names to lock in or mark.
+- A right answer adds the bet and a wrong one subtracts it. Nobody can steal. The same player picks again either way.
 
 ### Final clue
 
-1. The category is shown. Only names with more than $0 take part, and each writes down a bet from $0 to their score.
-2. The host opens the clue and starts the countdown. Players write their answers.
+1. The category is shown. Only names with more than $0 take part, and each writes down a whole-dollar bet from $0 to their score. A score correction here updates who takes part.
+2. Opening the clue starts the 30-second countdown. Players write their answers.
 3. Once all papers are in, the host shows the answer. This is the same whether or not the host is playing, and the host window hides the answer until then if they are.
-4. The host enters each bet and marks it right or wrong, from the lowest score to the highest.
+4. The host records each bet and marks it right or wrong, from the lowest score to the highest going into the final. Equal scores go in setup order. A right answer adds the bet and a wrong one subtracts it. Recording a bet and marking the answer can be undone separately.
 
-The highest score wins, and a tie is a shared win *(delegated)*. If nobody has more than $0, the final clue is skipped.
+The highest score wins, and a tie is a shared win *(delegated)*. If nobody has more than $0, the final clue is skipped and the highest score still wins. Both windows show the result until the host undoes a step or chooses **Set up a new game**.
 
 ### Countdown
 
-The host can start a countdown of 10 seconds on a regular clue or Daily Double, or 30 seconds on the final clue. It appears on the board. When it runs out it says so but changes nothing else, so the host stays in charge.
+The host can start a 10-second countdown while a regular clue or Daily Double is visible and the answer hasn't been shown on the board. The final clue has a 30-second countdown. Both windows show the same countdown, including after a refresh. When it runs out it says so but changes nothing else, so the host stays in charge.
 
 ### Mistakes and interruptions
 
 - Every step can be undone, one at a time, back to the start of the game. This covers opening, locking in, showing, marking, bets and score corrections. Apart from undo, a click within half a second of the last change is ignored, so a double-click can't show an answer early *(delegated)*.
-- The host can correct any score directly between clues, and after the winner is shown, but not during the final clue *(delegated)*.
+- The host can correct any score directly between clues.
 - Refreshing or closing either window, or restarting the laptop, loses nothing. An unfinished game resumes by itself when the host window opens, and the host can abandon it after a warning *(delegated)*. If a newer version can't read it, the host window says so and keeps it until a new game starts.
 - If the browser can't save, the game still works and the host window says it won't survive a refresh.
 
 ### Look
 
-The board looks like a painted gym scoreboard: green with cream lines and yellow numbers, categories as rows, and the scores down the right side. The agent picked this style at the user's request *(delegated)*. The [board style demo](prototypes/board-styles/index.html) shows it with a proposed host window, and is a reference, not code to ship.
+The user chose a purple board with gold values, paired with a paper-colored host console. The [board style demo](prototypes/board-styles/index.html) holds the earlier options and is not code to ship.
 
 - The board fits 16:9 without scrolling, and everything on it is readable from across a room.
-- Six names, five-figure scores and negative scores fit without being cut off. An unusually wide name or title is shown smaller instead.
+- Six names, five-figure scores and negative scores fit without being cut off.
 - Meaning never depends on color alone, and animation respects the reduced motion setting.
 - The host window works by keyboard and fits a 1280 by 720 laptop screen.
 - The name and look are original and don't use the show's name, logo or music.
@@ -113,11 +116,11 @@ For a casual party with mixed interests. Nearly everyone should know the cheapes
 
 ### Size limits *(delegated)*
 
-Measured on the board with six names: 110 characters for a clue, 85 for a clue with a picture, 20 for a title and 30 for an answer.
+Measured on the board and in the host window with six names: 110 characters for a clue, 85 for a clue with a picture, 20 for a title and 30 for an answer.
 
 ### Pictures
 
-Only public domain or freely licensed pictures. Each is stored with the game, is named after its place on the board so the name can't give the answer away, and records its author, license, source page and any changes made to it. The setup screen links to a page of picture credits, which lists a game's credits only once it has been played, because they can reveal answers *(delegated)*. A picture must not show its answer in text.
+Only public domain or freely licensed pictures. Each is stored with the game, is named after its place on the board so the name can't give the answer away, and records its author, license, source page and any changes made to it. The setup screen opens a list of picture credits, which shows a game's credits only once it has been played, because they can reveal answers *(delegated)*. A picture must not show its answer in text.
 
 ## Decisions
 
@@ -127,14 +130,19 @@ Only public domain or freely licensed pictures. Each is stored with the game, is
 | Two windows on one laptop | The host needs the answer so others can steal |
 | When the host plays, answers are locked in before the answer is shown | Keeps stealing possible without anyone seeing the answer early |
 | Prewritten, checked clues | Free, works offline, and nobody sees unchecked facts |
-| Scoreboard as the board style *(delegated)* | It holds six long names, suits a dim room and looks least like the show |
-| One trial game before the other nine | A difficulty mistake is fixed once instead of ten times |
+| All ten games written before the trial game | The user preferred a full bank now, accepting that the trial may mean rewriting some clues |
 | Web app in TypeScript, React and Vite, using pnpm *(delegated)* | Same tools as the user's geography golf project |
 | Windows share state through the browser, and the app always runs at the same local address *(delegated)* | Both sharing and saved games depend on the address. The demo confirmed that two windows stay in sync without a server |
 
 ## Saved game
 
-A saved game holds the names, who starts, whether the host is playing, the number of the bank game, where the Daily Doubles are, any running countdown, and every step taken in order. The countdown isn't a step, so undo doesn't count it. The step that opens a clue also records whether the host was playing, so changing the option later doesn't affect it. Scores, played clues and who picks next are never saved. They are worked out by replaying the steps through the rules in `src/game/game.ts`, so undo removes the last step and resuming replays them all. Changing the rules or the shape of a step can therefore make an unfinished game unreadable. A step has to record anything decided by chance or by an option, such as a random placement.
+A saved game holds the number of the bank game, the names, who starts, whether the host is playing, the Daily Double positions for both boards, and every step taken in order. The step that opens a clue also records whether the host was playing, so changing the option later doesn't affect it. A bet is a separate step. Undoing it hides the clue again without moving the Daily Double.
+
+The current board, scores, played clues and who picks next are worked out by replaying the steps through the rules in `src/game/game.ts`. Undo removes the last step and resuming replays them all. Changing the rules or the shape of a step can therefore make an unfinished game unreadable.
+
+A game saved before the clue bank existed resumes as game 1. If the bank no longer has a saved game's number, the save counts as unreadable.
+
+When resuming a game saved before Daily Doubles were added, the host assigns and saves positions among unopened clues. If none qualify on the first board, the first eligible clue made available by undo becomes its Daily Double.
 
 Only the host window saves. It sends the whole saved game to the board window after each change, and holds a browser lock that keeps a second host window out.
 

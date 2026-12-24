@@ -3,7 +3,7 @@ import { createObservable } from './observable.ts'
 import { loadGame } from './savedGame.ts'
 
 export function createBoardSession() {
-  const game = createObservable(loadGame().game)
+  const game = createObservable(loadGame('board').game)
   const channel = openChannel()
   const send = (message: BoardMessage) => channel.postMessage(message)
   channel.onmessage = ({ data }: MessageEvent<HostMessage>) => {

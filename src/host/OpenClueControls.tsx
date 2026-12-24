@@ -1,47 +1,77 @@
 import { useRef } from 'react'
-import type { Clue } from '../bank/format.ts'
-import { CLUE_COUNTDOWN_SECONDS, type Game, type OpenClue, type Step } from '../game/game.ts'
+import { Countdown } from '../Countdown.tsx'
+import { clueAt } from '../bank/bank.ts'
+import { CLUE_SECONDS, type OpenClue, type Step, canClose, clueValue } from '../game/game.ts'
 import { money } from '../game/money.ts'
-import { ClueDetails } from './ClueDetails.tsx'
-import { CountdownControl } from './CountdownControl.tsx'
+import { AnswerDetails } from './AnswerDetails.tsx'
+import { HostClue } from './HostClue.tsx'
 import { LockInControls } from './LockInControls.tsx'
+import { MarkButtons } from './MarkButtons.tsx'
 import { MarkControls } from './MarkControls.tsx'
 import { useFocusWhenLost } from './useFocusWhenLost.ts'
 
-type Props = {
-  title: string
-  clue: Clue
-  game: Game
-  open: OpenClue
-  stake: number
-  onStep: (step: Step) => void
-  onCountDown: () => void
-}
+type Props = { gameNumber: number; players: string[]; open: OpenClue; step: number; onStep: (step: Step) => void }
 
-export function OpenClueControls({ title, clue, game, open, stake, onStep, onCountDown }: Props) {
+export function OpenClueControls({ gameNumber, players, open, step, onStep }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   const nextButton = useRef<HTMLButtonElement>(null)
-  useFocusWhenLost(open.answerShown ? nextButton : heading, game.steps.length)
+  useFocusWhenLost(open.answerShown ? nextButton : heading, step)
+
+  const { title, clue } = clueAt(gameNumber, open)
+  const isAnswerHidden = open.isHostPlaying && !open.answerShown
   const Controls = open.isHostPlaying ? LockInControls : MarkControls
+  const player = open.dailyDouble?.player
+  const marked = canClose(open)
 
   return (
     <div className="host-clue">
-      <section>
+      <section className="panel prompt">
         <h1 ref={heading} tabIndex={-1}>
-          {title}, {open.bettor !== null && 'Daily Double for '}
-          {money(stake)}
+          {title} <span>{money(clueValue(open))}</span>
         </h1>
-        <ClueDetails
-          clue={clue}
-          gameNumber={game.gameNumber}
-          isAnswerHidden={open.isHostPlaying && !open.answerShown}
-          answerShown={open.answerShown}
-        />
-      </section>
-      <section>
-        <Controls players={game.players} open={open} stake={stake} nextButton={nextButton} onStep={onStep} />
+        <HostClue gameNumber={gameNumber} clue={clue} />
         {!open.answerShown && (
-          <CountdownControl countdown={game.countdown} seconds={CLUE_COUNTDOWN_SECONDS} onStart={onCountDown} />
+          <div className="host-clock">
+            {open.endsAt === null ? (
+              <button onClick={() => onStep({ type: 'countdown', startedAt: Date.now() })}>
+                Start {CLUE_SECONDS}-second countdown
+              </button>
+            ) : <Countdown endsAt={open.endsAt} />}
+          </div>
+        )}
+        <div className="answer" role="status">
+          {isAnswerHidden ? 'Answer hidden while you play' : (
+            <>
+              {open.answerShown ? 'Answer revealed' : 'Answer · Host only'}
+              <AnswerDetails clue={clue} />
+            </>
+          )}
+        </div>
+      </section>
+      <section className="panel scoring">
+        {player === undefined ? (
+          <>
+            <h2>{isAnswerHidden ? 'Lock in answers in order' : 'Score answers'}</h2>
+            <Controls players={players} open={open} nextButton={nextButton} onStep={onStep} />
+          </>
+        ) : (
+          <>
+            <h2>Daily Double</h2>
+            <div className="host-player locking">
+              <span>{players[player]}</span>
+              {marked ? (
+                <strong>{open.winner === player ? 'Right' : 'Wrong'}</strong>
+              ) : !isAnswerHidden && (
+                <MarkButtons name={players[player] ?? ''} player={player} open={open} rightButton={nextButton} onStep={onStep} />
+              )}
+            </div>
+            {isAnswerHidden && (
+              <button onClick={() => onStep({ type: 'show' })}>Show the answer after {players[player]} answers</button>
+            )}
+            {marked && (
+              <button ref={nextButton} onClick={() => onStep({ type: 'close' })}>Back to the board</button>
+            )}
+          </>
         )}
       </section>
     </div>

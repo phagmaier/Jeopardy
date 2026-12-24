@@ -1,9 +1,8 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { bankGame, gameNumbers } from '../bank/bank.ts'
 import { FINAL_CLUE_PLACE, cluePlace } from '../bank/cluePlace.ts'
 import type { Clue, Picture } from '../bank/format.ts'
 
-type Props = { playedGames: number[]; onClose: () => void }
 type PlacedPicture = { place: string; picture: Picture }
 
 const sentenceCase = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
@@ -21,22 +20,20 @@ function picturesIn(number: number): PlacedPicture[] {
   return [...onBoards, ...placedPicture(FINAL_CLUE_PLACE, game.final.clue)]
 }
 
-export function PictureCredits({ playedGames, onClose }: Props) {
-  const heading = useRef<HTMLHeadingElement>(null)
-  useEffect(() => heading.current?.focus(), [])
-
+export function PictureCredits({ playedGames }: { playedGames: number[] }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const shown = gameNumbers.filter(number => playedGames.includes(number))
   return (
-    <main className="picture-credits">
-      <h1 ref={heading} tabIndex={-1}>
-        Picture credits
-      </h1>
-      <p>Credits can give answers away, so a game’s credits appear here once it has been played.</p>
-      <button onClick={onClose}>Back</button>
-      {gameNumbers.map(number => (
-        <section key={number}>
-          <h2>Game {number}</h2>
-          {playedGames.includes(number) ? (
-            <ul className="picture-credits-list">
+    <>
+      <button type="button" className="credits-button" onClick={() => dialog.current?.showModal()}>Picture credits</button>
+      <dialog className="panel credits" ref={dialog} aria-labelledby="credits">
+        <h2 id="credits">Picture credits</h2>
+        <p>Credits can give answers away, so a game’s credits appear here once it has been played.</p>
+        {shown.length === 0 && <p>No games have been played yet.</p>}
+        {shown.map(number => (
+          <section key={number}>
+            <h3>Game {number}</h3>
+            <ul>
               {picturesIn(number).map(({ place, picture }) => (
                 <li key={place}>
                   <strong>{sentenceCase(place)}</strong>
@@ -44,17 +41,14 @@ export function PictureCredits({ playedGames, onClose }: Props) {
                     {picture.author}, {picture.license}
                     {picture.changes && ` (${picture.changes})`}
                   </span>
-                  <a href={picture.source} target="_blank" rel="noreferrer">
-                    Source<span className="visually-hidden"> of the picture at {place}</span>
-                  </a>
+                  <a href={picture.source} target="_blank" rel="noreferrer" aria-label={`Source of the picture at ${place}`}>Source</a>
                 </li>
               ))}
             </ul>
-          ) : (
-            <p>Not played yet.</p>
-          )}
-        </section>
-      ))}
-    </main>
+          </section>
+        ))}
+        <button type="button" className="primary" onClick={() => dialog.current?.close()}>Close</button>
+      </dialog>
+    </>
   )
 }

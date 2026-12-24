@@ -1,5 +1,5 @@
 import { markGamePlayed } from '../bank/playedGames.ts'
-import { type Game, type Step, setHostPlaying, startCountdown, stateOf, takeStep, undoStep } from '../game/game.ts'
+import { type Game, type Step, setHostPlaying, stateOf, takeStep, undoStep } from '../game/game.ts'
 import { type BoardMessage, type HostMessage, openChannel } from './channel.ts'
 import { createObservable } from './observable.ts'
 import { loadGame, saveGame } from './savedGame.ts'
@@ -33,8 +33,9 @@ export function createHostSession() {
     if (view.get().status !== 'running') return
     changedAt = performance.now()
     const isGameSaved = saveGame(game)
-    const isFinishSaved = !game || !stateOf(game).isFinished || markGamePlayed(game.gameNumber)
-    change({ game, canSave: isGameSaved && isFinishSaved, hasUnreadableSave: false })
+    const isFinished = game !== null && stateOf(game).final?.phase === 'result'
+    const isPlayedMarkSaved = !isFinished || markGamePlayed(game.gameNumber)
+    change({ game, canSave: isGameSaved && isPlayedMarkSaved, hasUnreadableSave: false })
     send({ type: 'game', game })
   }
 
@@ -42,21 +43,18 @@ export function createHostSession() {
 
   const updateGame = (update: (game: Game) => Game) => {
     const current = view.get()
-    if (current.status !== 'running' || !current.game) return
+    if (current.status !== 'running' || !current.game) return false
     const updated = update(current.game)
-    if (updated !== current.game) setGame(updated)
+    if (updated === current.game) return false
+    setGame(updated)
+    return true
   }
 
   const start = (game: Game) => setGame(game)
   const undo = () => updateGame(undoStep)
-  const take = (step: Step) => {
-    if (!isSecondClick()) updateGame(game => takeStep(game, step))
-  }
+  const take = (step: Step) => !isSecondClick() && updateGame(game => takeStep(game, step))
   const chooseHostPlaying = (isHostPlaying: boolean) => {
     if (!isSecondClick()) updateGame(game => setHostPlaying(game, isHostPlaying))
-  }
-  const countDown = () => {
-    if (!isSecondClick()) updateGame(game => startCountdown(game, Date.now()))
   }
   const discard = () => {
     if (!isSecondClick()) setGame(null)
@@ -80,8 +78,8 @@ export function createHostSession() {
       setConnected(true)
       if (data.type === 'board-opened') sendGame()
     }
-    const { game, isUnreadable } = loadGame()
-    view.set({ status: 'running', game, isBoardConnected: false, canSave: !game || saveGame(game), hasUnreadableSave: isUnreadable })
+    const { game, isUnreadable, canSave } = loadGame('host')
+    view.set({ status: 'running', game, isBoardConnected: false, canSave, hasUnreadableSave: isUnreadable })
     sendGame()
     send({ type: 'is-board-there' })
     setInterval(() => {
@@ -106,7 +104,7 @@ export function createHostSession() {
   }
 
   void claim()
-  return { view, claim, start, take, undo, chooseHostPlaying, countDown, discard }
+  return { view, claim, start, take, undo, chooseHostPlaying, discard }
 }
 
 export type HostSession = ReturnType<typeof createHostSession>

@@ -1,7 +1,31 @@
-import { placeDailyDoubles } from './dailyDoubles.ts'
-import { type Game, MAX_PLAYERS, MIN_PLAYERS } from './game.ts'
+import { CATEGORY_COUNT, CLUE_VALUES, type CluePosition, type Game, MAX_PLAYERS, MIN_PLAYERS, includesClue } from './game.ts'
 
 export const MAX_NAME_LENGTH = 20
+
+const eligible = Array.from({ length: CATEGORY_COUNT }, (_, category) =>
+  CLUE_VALUES[0].slice(1).map((_, index) => ({ category, row: index + 1 })),
+).flat()
+
+const pick = (choices: CluePosition[]) => choices[Math.floor(Math.random() * choices.length)]!
+
+export function placeDailyDoubles(opened: CluePosition[] = []): Game['dailyDoubles'] {
+  const remaining = opened.length ? eligible.filter(clue => !includesClue(opened, clue)) : eligible
+  const first = pick(eligible)
+  const other = pick(eligible.filter(clue => clue.category !== first.category))
+  return [remaining.length ? [pick(remaining)] : [], [first, other]]
+}
+
+export function hasValidDailyDoubles({ dailyDoubles, steps }: Game) {
+  const [first, second] = dailyDoubles
+  if (dailyDoubles.length !== 2 || !Array.isArray(first) || !Array.isArray(second)) return false
+  if (second.length !== 2 || second[0]?.category === second[1]?.category) return false
+  if (!second.every(position => includesClue(eligible, position))) return false
+  if (first.length === 0) {
+    const opened = steps.filter(step => step.type === 'open')
+    return eligible.every(position => includesClue(opened, position))
+  }
+  return first.length === 1 && first.every(position => includesClue(eligible, position))
+}
 
 const comparable = (name: string) => name.toLocaleLowerCase()
 
@@ -15,6 +39,7 @@ export function createGame(
   entries: string[],
   starterEntry: number,
   gameNumber: number,
+  isHostPlaying = false,
 ): { game: Game } | { problem: string } {
   const names = entries.map(entry => entry.trim())
   const players = names.filter(name => name !== '')
@@ -22,6 +47,5 @@ export function createGame(
   if (!hasValidPlayers(players)) return { problem: 'Each name has to be different.' }
   if (!names[starterEntry]) return { problem: 'Pick who starts from the names you entered.' }
   const starter = names.slice(0, starterEntry).filter(name => name !== '').length
-  const dailyDoubles = placeDailyDoubles()
-  return { game: { version: 1, players, starter, isHostPlaying: false, gameNumber, dailyDoubles, steps: [] } }
+  return { game: { version: 1, gameNumber, players, starter, isHostPlaying, dailyDoubles: placeDailyDoubles(), steps: [] } }
 }

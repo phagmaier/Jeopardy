@@ -1,24 +1,18 @@
-import { type KeyboardEvent, useRef, useState } from 'react'
-import { loadPlayedGames } from '../bank/playedGames.ts'
-import { type Game, isClueOpen, stateOf } from '../game/game.ts'
+import { type KeyboardEvent, useState } from 'react'
 import type { HostSession, RunningHost } from '../windows/hostSession.ts'
 import { useObservable } from '../windows/observable.ts'
 import { GameControls } from './GameControls.tsx'
-import { PictureCredits } from './PictureCredits.tsx'
 import { SetupForm } from './SetupForm.tsx'
-import { useFocusWhenLost } from './useFocusWhenLost.ts'
-
-const openBoardWindow = () => window.open('?board', 'trivia-night-board', 'popup,width=1280,height=720')
 
 export function HostWindow({ session }: { session: HostSession }) {
   const view = useObservable(session.view)
   if (view.status === 'checking') return null
   if (view.status === 'elsewhere') {
     return (
-      <main className="host-elsewhere">
-        <h1>The game is already being run in another window</h1>
+      <main className="host-elsewhere panel">
+        <h1>Another window is hosting</h1>
         <p>Use that window to host. If you’ve closed it, you can continue the game here.</p>
-        <button onClick={() => void session.claim()}>Try again</button>
+        <button className="primary" onClick={() => void session.claim()}>Try again</button>
       </main>
     )
   }
@@ -31,19 +25,29 @@ const ignoreHeldEnter = (event: KeyboardEvent) => {
 
 function RunningHostWindow({ session, view }: { session: HostSession; view: RunningHost }) {
   const { game, isBoardConnected, canSave, hasUnreadableSave } = view
-  const abandon = () => {
-    if (confirm('Abandon this game? The scores will be lost, and this can’t be undone.')) session.discard()
+  const [blocked, setBlocked] = useState(false)
+  const openBoard = () => {
+    const board = window.open('?board', 'trivia-night-board', 'popup,width=1280,height=720')
+    setBlocked(!board)
+    board?.focus()
   }
   return (
     <div className="host" onKeyDown={ignoreHeldEnter}>
       <header className="host-bar">
-        <button onClick={openBoardWindow} disabled={isBoardConnected}>
+        <div className="brand"><img src="/buzzer.svg" alt="" width="40" height="40" /> Host console</div>
+        <span role="status" className={isBoardConnected ? 'connected' : ''}>
+          {isBoardConnected ? 'Board connected' : 'Board offline'}
+        </span>
+        <button onClick={openBoard} disabled={isBoardConnected}>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8m-4-4v4" />
+          </svg>
           Open board window
         </button>
-        <span role="status">{isBoardConnected ? 'Board window is connected' : 'Board window is not open'}</span>
-        {game && <HostPlayingOption game={game} onChoose={session.chooseHostPlaying} />}
-        {game && !stateOf(game).isFinished && <button onClick={abandon}>Abandon game</button>}
       </header>
+      {blocked && !isBoardConnected && (
+        <p role="alert" className="host-warning">Board blocked. Allow pop-ups for this site, then open the board again.</p>
+      )}
       {!canSave && (
         <p role="alert" className="host-warning">
           This browser can’t save the game. You can keep playing, but the game won’t survive a refresh.
@@ -54,39 +58,7 @@ function RunningHostWindow({ session, view }: { session: HostSession; view: Runn
           There’s an unfinished game here that this version can’t read. Starting a new game replaces it.
         </p>
       )}
-      {game ? <GameControls game={game} session={session} /> : <SetupScreen onStart={session.start} />}
+      {game ? <GameControls game={game} session={session} /> : <SetupForm onStart={session.start} />}
     </div>
-  )
-}
-
-function SetupScreen({ onStart }: { onStart: (game: Game) => void }) {
-  const [playedGames] = useState(loadPlayedGames)
-  const [isShowingCredits, setShowingCredits] = useState(false)
-  const creditsButton = useRef<HTMLButtonElement>(null)
-  useFocusWhenLost(creditsButton, Number(isShowingCredits))
-  return (
-    <>
-      {isShowingCredits && <PictureCredits playedGames={playedGames} onClose={() => setShowingCredits(false)} />}
-      <div hidden={isShowingCredits}>
-        <SetupForm playedGames={playedGames} onStart={onStart} />
-        <button ref={creditsButton} onClick={() => setShowingCredits(true)}>Picture credits</button>
-      </div>
-    </>
-  )
-}
-
-function HostPlayingOption({ game, onChoose }: { game: Game; onChoose: (isHostPlaying: boolean) => void }) {
-  const state = stateOf(game)
-  const opened = state.open ?? (state.final?.isOpen ? state.final : null)
-  return (
-    <label>
-      <input
-        type="checkbox"
-        checked={opened ? opened.isHostPlaying : game.isHostPlaying}
-        disabled={isClueOpen(state)}
-        onChange={event => onChoose(event.target.checked)}
-      />
-      Host is playing too
-    </label>
   )
 }

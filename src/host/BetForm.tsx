@@ -1,49 +1,25 @@
-import { type FormEvent, type RefObject, useRef, useState } from 'react'
+import { type SubmitEventHandler, useRef, useState } from 'react'
+import type { Step } from '../game/game.ts'
 import { money } from '../game/money.ts'
 
-type Action = { label: string; className: string; onBet: (amount: number) => void }
+type Props = { name?: string; minimum: number; maximum: number; onStep: (step: Step) => boolean }
 
-type Props = {
-  name: string
-  min: number
-  max: number
-  input: RefObject<HTMLInputElement | null>
-  actions: Action[]
-}
+export function BetForm({ name, minimum, maximum, onStep }: Props) {
+  const input = useRef<HTMLInputElement>(null)
+  const [tooQuick, setTooQuick] = useState(false)
 
-export function BetForm({ name, min, max, input, actions }: Props) {
-  const [entry, setEntry] = useState('')
-  const form = useRef<HTMLFormElement>(null)
-
-  const take = ({ onBet }: Action) => {
-    if (form.current?.reportValidity()) onBet(Number(entry))
-  }
-  const takeOnlyAction = (event: FormEvent) => {
+  const placeBet: SubmitEventHandler<HTMLFormElement> = event => {
     event.preventDefault()
-    if (actions.length === 1) actions.forEach(take)
+    if (input.current && !onStep({ type: 'bet', amount: input.current.valueAsNumber })) setTooQuick(true)
   }
 
   return (
-    <form ref={form} className="host-bet" onSubmit={takeOnlyAction} noValidate>
-      <label>
-        {name}’s bet, {money(min)} to {money(max)}
-        <input
-          ref={input}
-          type="number"
-          required
-          min={min}
-          max={max}
-          step={1}
-          autoComplete="off"
-          value={entry}
-          onChange={event => setEntry(event.target.value)}
-        />
-      </label>
-      {actions.map(action => (
-        <button key={action.label} type="button" className={action.className} onClick={() => take(action)}>
-          {action.label}
-        </button>
-      ))}
+    <form className="panel bet-form" onSubmit={placeBet}>
+      {name && <h2>{name}</h2>}
+      <label htmlFor="bet">Bet from {money(minimum)} to {money(maximum)}</label>
+      <input id="bet" ref={input} type="number" min={minimum} max={maximum} step={1} required autoFocus />
+      {tooQuick && <p className="problem" role="alert">That was too quick. Place the bet again.</p>}
+      <button className="primary" type="submit">{name ? 'Record bet' : 'Place bet and show the clue'}</button>
     </form>
   )
 }

@@ -1,52 +1,39 @@
 import { bankGame } from '../bank/bank.ts'
-import { placeDailyDoubles } from '../game/dailyDoubles.ts'
-import { type CluePosition, type Countdown, type Game, stateOf } from '../game/game.ts'
-import { hasValidPlayers } from '../game/setup.ts'
+import { type Game, stateOf } from '../game/game.ts'
+import { hasValidDailyDoubles, hasValidPlayers, placeDailyDoubles } from '../game/setup.ts'
 
 const STORAGE_KEY = 'trivia-night:game'
 
-const NO_DAILY_DOUBLES: CluePosition[] = []
-
-const missingFromOldSaves = () => ({
-  isHostPlaying: false,
-  gameNumber: 1,
-  dailyDoubles: [NO_DAILY_DOUBLES, ...placeDailyDoubles().slice(1)],
-})
-
-const arePositions = (positions: CluePosition[]) =>
-  positions.every(({ category, row }) => Number.isInteger(category) && Number.isInteger(row))
-
-const isCountdown = (countdown: Countdown | undefined) =>
-  countdown === undefined || (Number.isFinite(countdown?.endsAt) && Number.isFinite(countdown?.seconds))
-
-export function parseGame(text: string | null): Game | null {
+export function parseGame(text: string | null): { game: Game; migrated: boolean } | null {
   if (text === null) return null
   try {
-    const game: Game = { ...missingFromOldSaves(), ...JSON.parse(text) }
+    const game: Game = { isHostPlaying: false, gameNumber: 1, ...JSON.parse(text) }
     const isUsable =
       game.version === 1 &&
+      Number.isInteger(game.gameNumber) &&
       hasValidPlayers(game.players) &&
       Number.isInteger(game.starter) &&
-      game.players[game.starter] !== undefined &&
-      game.dailyDoubles.every(arePositions) &&
-      Number.isInteger(game.gameNumber) &&
-      isCountdown(game.countdown)
+      game.players[game.starter] !== undefined
     if (!isUsable) return null
+    const migrated = game.dailyDoubles === undefined
+    if (migrated) game.dailyDoubles = placeDailyDoubles(game.steps.filter(step => step.type === 'open'))
+    if (!hasValidDailyDoubles(game)) return null
     stateOf(game)
-    return game
+    return { game, migrated }
   } catch {
     return null
   }
 }
 
-export function loadGame(): { game: Game | null; isUnreadable: boolean } {
+export function loadGame(role: 'host' | 'board') {
   try {
     const text = localStorage.getItem(STORAGE_KEY)
     const saved = parseGame(text)
-    const game = saved && bankGame(saved.gameNumber) ? saved : null
-    return { game, isUnreadable: text !== null && game === null }
+    const restored = saved && bankGame(saved.game.gameNumber) ? saved : null
+    const canSave = role !== 'host' || !restored?.migrated || saveGame(restored.game)
+    return { game: restored?.game ?? null, isUnreadable: text !== null && !restored, canSave }
   } catch {
-    return { game: null, isUnreadable: false }
+    return { game: null, isUnreadable: false, canSave: false }
   }
 }
 

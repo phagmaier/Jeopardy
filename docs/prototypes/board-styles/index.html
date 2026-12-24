@@ -24,28 +24,75 @@ html.board body{height:100%;overflow:hidden}
 .score .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .score .amount{font-variant-numeric:tabular-nums;white-space:nowrap}
 
-.stage{--paint:#f4f2e6;--yellow:#f5c62f;background:#1d4a3b;color:var(--paint);grid-template-columns:1fr 24rem;gap:1.4rem;padding:1.4rem;font-family:'Barlow Condensed',sans-serif}
-.stage .grid{grid-template:repeat(6,1fr)/1fr repeat(5,8.9rem);gap:.7rem .6rem;border:.25rem solid var(--paint);padding:1rem}
-.stage .title{grid-row:calc(var(--c) + 1);grid-column:1;align-items:center;font-family:'Big Shoulders Display';font-size:3.3rem;line-height:1;text-transform:uppercase;padding-right:1rem}
-.stage .cell{grid-row:calc(var(--c) + 1);grid-column:calc(var(--r) + 2);align-items:center;justify-content:center;background:#0f2a21;color:var(--yellow);font-family:'Big Shoulders Display';font-size:3.6rem}
-.stage .cell.used{background:#1a4134}
-.stage .scores{flex-direction:column;gap:1rem;border:.25rem solid var(--paint);padding:1rem}
-.stage .score{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.3rem}
-.stage .name{font-size:2.5rem;line-height:1.1}
-.stage .amount{background:#0f2a21;font-family:'Big Shoulders Display';font-size:4.6rem;line-height:1.25;text-align:right;padding:0 1rem}
-.stage .crowded .name{font-size:2.1rem}
-.stage .crowded .amount{font-size:3.5rem;line-height:1.2}
-.stage .negative .amount{color:#ffb09c}
-.stage .clue{inset:1.4rem 26.8rem 1.4rem 1.4rem;background:#0f2a21;border:.25rem solid var(--paint);flex-direction:column;padding:2.6rem 3.4rem;gap:1.6rem}
-.stage .clue-meta{font-family:'Big Shoulders Display';font-size:3rem;line-height:1;color:var(--yellow);text-transform:uppercase}
-.stage .clue-text{font-size:5.4rem;line-height:1.12;margin:auto 0;text-wrap:pretty}
-.stage .answer{border-top:.25rem solid var(--paint);padding-top:1.4rem;font-family:'Big Shoulders Display';font-size:5rem;line-height:1;color:var(--yellow)}
-.stage .clue.picture{display:grid;grid-template:auto 1fr auto/1fr 27rem;gap:1.6rem 2.6rem}
-.stage .clue.picture img{grid-column:2;grid-row:1/3;width:27rem;height:36rem}
-.stage .clue.picture .answer{grid-column:1/3}
-.stage .clue.entering{animation:flip .4s ease-out;transform-origin:50% 0}
+[data-style=studio]{--gold:#f7c948;background:#070a2b;color:#fff;grid-template-rows:1fr 9.6rem;font-family:'Domine',serif}
+[data-style=studio] .grid{grid-template:8.4rem repeat(5,1fr)/repeat(6,1fr);gap:.45rem;padding:.8rem .8rem .5rem}
+[data-style=studio] .title{grid-column:calc(var(--c) + 1);grid-row:1;align-items:center;justify-content:center;text-align:center;background:#2a2fb8;padding:.6rem;font-size:1.85rem;line-height:1.15}
+[data-style=studio] .cell{grid-column:calc(var(--c) + 1);grid-row:calc(var(--r) + 2);align-items:center;justify-content:center;background:#2a2fb8;color:var(--gold);font-family:'League Gothic';font-size:5.8rem;line-height:1}
+[data-style=studio] .cell.used{background:#12164f}
+[data-style=studio] .scores{gap:.45rem;padding:0 .8rem .8rem}
+[data-style=studio] .score{flex:1;min-width:0;background:#12164f;border-top:.35rem solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 1rem}
+[data-style=studio] .name{font-size:1.7rem;max-width:100%}
+[data-style=studio] .amount{font-family:'League Gothic';font-size:4.2rem;line-height:1.05}
+[data-style=studio] .negative .amount{color:#ff9d8a}
+[data-style=studio] .clue{inset:.8rem .8rem 10.1rem;background:#2a2fb8;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;padding:3rem 6rem;text-align:center;transform-origin:var(--ox) var(--oy)}
+[data-style=studio] .clue-meta{color:var(--gold);font-size:1.9rem}
+[data-style=studio] .clue-text{font-size:4.5rem;line-height:1.25}
+[data-style=studio] .answer{color:var(--gold);font-size:4rem;line-height:1.2}
+[data-style=studio] .clue.picture{display:grid;grid-template:auto 1fr auto/30rem 1fr;gap:1.5rem 4rem;padding:2.4rem 4rem}
+[data-style=studio] .clue.picture img{grid-row:1/4;width:30rem;height:39rem}
+[data-style=studio] .clue.picture .clue-meta{align-self:end}
+[data-style=studio] .clue.picture .clue-text{align-self:center}
+[data-style=studio] .clue.entering{animation:grow .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes grow{from{transform:scale(.16)}}
+
+[data-style=scoreboard]{--paint:#f4f2e6;--yellow:#f5c62f;background:#1d4a3b;color:var(--paint);grid-template-columns:1fr 24rem;gap:1.4rem;padding:1.4rem;font-family:'Barlow Condensed',sans-serif}
+[data-style=scoreboard] .grid{grid-template:repeat(6,1fr)/1fr repeat(5,8.9rem);gap:.7rem .6rem;border:.25rem solid var(--paint);padding:1rem}
+[data-style=scoreboard] .title{grid-row:calc(var(--c) + 1);grid-column:1;align-items:center;font-family:'Big Shoulders Display';font-size:3.3rem;line-height:1;text-transform:uppercase;padding-right:1rem}
+[data-style=scoreboard] .cell{grid-row:calc(var(--c) + 1);grid-column:calc(var(--r) + 2);align-items:center;justify-content:center;background:#0f2a21;color:var(--yellow);font-family:'Big Shoulders Display';font-size:3.6rem}
+[data-style=scoreboard] .cell.used{background:#1a4134}
+[data-style=scoreboard] .scores{flex-direction:column;gap:1rem;border:.25rem solid var(--paint);padding:1rem}
+[data-style=scoreboard] .score{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.3rem}
+[data-style=scoreboard] .name{font-size:2.5rem;line-height:1.1}
+[data-style=scoreboard] .amount{background:#0f2a21;font-family:'Big Shoulders Display';font-size:4.6rem;line-height:1.25;text-align:right;padding:0 1rem}
+[data-style=scoreboard] .crowded .name{font-size:2.1rem}
+[data-style=scoreboard] .crowded .amount{font-size:3.5rem;line-height:1.2}
+[data-style=scoreboard] .negative .amount{color:#ffb09c}
+[data-style=scoreboard] .clue{inset:1.4rem 26.8rem 1.4rem 1.4rem;background:#0f2a21;border:.25rem solid var(--paint);flex-direction:column;padding:2.6rem 3.4rem;gap:1.6rem}
+[data-style=scoreboard] .clue-meta{font-family:'Big Shoulders Display';font-size:3rem;line-height:1;color:var(--yellow);text-transform:uppercase}
+[data-style=scoreboard] .clue-text{font-size:5.4rem;line-height:1.12;margin:auto 0;text-wrap:pretty}
+[data-style=scoreboard] .answer{border-top:.25rem solid var(--paint);padding-top:1.4rem;font-family:'Big Shoulders Display';font-size:5rem;line-height:1;color:var(--yellow)}
+[data-style=scoreboard] .clue.picture{display:grid;grid-template:auto 1fr auto/1fr 27rem;gap:1.6rem 2.6rem}
+[data-style=scoreboard] .clue.picture img{grid-column:2;grid-row:1/3;width:27rem;height:36rem}
+[data-style=scoreboard] .clue.picture .answer{grid-column:1/3}
+[data-style=scoreboard] .clue.entering{animation:flip .4s ease-out;transform-origin:50% 0}
 @keyframes flip{from{transform:perspective(120rem) rotateX(-88deg)}}
 
+[data-style=poster]{background:#fff;color:#17171a;grid-template-rows:1fr 9rem;font-family:'Bricolage Grotesque',sans-serif;font-weight:800}
+[data-style=poster] .grid{grid-template:10.5rem repeat(5,1fr)/repeat(6,1fr)}
+[data-style=poster] .c0{--bg:#d83a20;--fg:#fff}
+[data-style=poster] .c1{--bg:#f5b417;--fg:#17171a}
+[data-style=poster] .c2{--bg:#1c7d54;--fg:#fff}
+[data-style=poster] .c3{--bg:#2450b8;--fg:#fff}
+[data-style=poster] .c4{--bg:#f49ab9;--fg:#17171a}
+[data-style=poster] .c5{--bg:#5b2a86;--fg:#fff}
+[data-style=poster] .title,[data-style=poster] .cell{background:var(--bg);color:var(--fg);grid-column:calc(var(--c) + 1);padding:0 1.3rem}
+[data-style=poster] .title{grid-row:1;align-items:flex-start;padding-top:1.4rem;font-size:2.45rem;line-height:1.05}
+[data-style=poster] .cell{grid-row:calc(var(--r) + 2);align-items:center;font-size:4.9rem;line-height:1;letter-spacing:-.03em}
+[data-style=poster] .scores{gap:0}
+[data-style=poster] .score{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.2rem;padding:0 1.3rem;border-left:.15rem solid #17171a}
+[data-style=poster] .score:first-child{border-left:0}
+[data-style=poster] .name{font-size:2rem;line-height:1.2;font-weight:500}
+[data-style=poster] .amount{font-size:3.7rem;line-height:1.1;letter-spacing:-.02em}
+[data-style=poster] .negative .amount{color:#c22a12}
+[data-style=poster] .clue{inset:0 0 9rem;background:var(--bg);color:var(--fg);flex-direction:column;padding:3rem 4rem 3.2rem}
+[data-style=poster] .clue-meta{font-size:2.4rem;font-weight:500}
+[data-style=poster] .clue-text{font-size:6rem;line-height:1.08;letter-spacing:-.02em;margin:auto 0;max-width:86rem;text-wrap:pretty}
+[data-style=poster] .answer{font-size:4.6rem;line-height:1.1;background:var(--fg);color:var(--bg);padding:.7rem 1.4rem;align-self:flex-start;justify-self:start}
+[data-style=poster] .clue.picture{display:grid;grid-template:auto 1fr auto/1fr 37rem;gap:1.5rem 4rem;padding:3rem 0 3.2rem 4rem;}
+[data-style=poster] .clue.picture img{grid-column:2;grid-row:1/4;width:37rem;height:47.25rem;margin:-3rem 0 -3.2rem}
+[data-style=poster] .clue.picture .clue-text{font-size:4.8rem}
+[data-style=poster] .clue.entering{animation:wipe .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes wipe{from{clip-path:inset(0 var(--wipe-right) 0 var(--wipe-left))}to{clip-path:inset(0)}}
 @media (prefers-reduced-motion:reduce){.clue.entering{animation:none!important}}
 
 html.host body{min-height:100vh;background:#eceef1;color:#1b1d22;font:500 16px/1.4 Inter,system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr auto}
@@ -53,6 +100,9 @@ html.host body{min-height:100vh;background:#eceef1;color:#1b1d22;font:500 16px/1
 .bar .status{margin-left:auto}
 .status::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#b3261e}
 .status.on::before{background:#1d7a46}
+.styles{border:0;padding:0;display:flex;align-items:center;gap:4px 14px}
+.styles legend{float:left;margin-right:12px;padding:0;color:#555b66}
+.styles label{display:flex;align-items:center;gap:6px;min-height:40px;cursor:pointer}
 .btn{min-height:44px;padding:8px 16px;border:1px solid #8b919c;border-radius:6px;background:#fff;font-weight:600}
 .btn:hover{background:#f1f3f6}
 .btn.primary{background:#1f3fae;border-color:#1f3fae;color:#fff}
@@ -89,6 +139,7 @@ html.host body{min-height:100vh;background:#eceef1;color:#1b1d22;font:500 16px/1
 </head>
 <body>
 <script>
+const STYLES = { studio: 'Studio', scoreboard: 'Scoreboard', poster: 'Poster' }
 const VALUES = [200, 400, 600, 800, 1000]
 const CATEGORIES = [
   { title: 'NBA Nicknames', clues: [
@@ -136,7 +187,8 @@ const CATEGORIES = [
 ]
 const STORAGE_KEY = 'board-style-demo'
 const EXTRA_PLAYERS = [{ name: 'Priya', score: 0 }, { name: 'Kitchen Crew', score: 11400 }]
-const freshState = (sixPlayers = false, hostPlays = false) => ({
+const freshState = (style, sixPlayers = false, hostPlays = false) => ({
+  style,
   hostPlays,
   used: ['0-0', '1-0', '1-1', '3-0', '4-0', '4-1'],
   open: null,
@@ -151,6 +203,7 @@ const freshState = (sixPlayers = false, hostPlays = false) => ({
 
 const isBoard = new URLSearchParams(location.search).has('board')
 const channel = new BroadcastChannel(STORAGE_KEY)
+const hashStyle = () => STYLES[location.hash.slice(1)] ? location.hash.slice(1) : null
 const readSaved = () => {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) } catch { return null }
 }
@@ -166,7 +219,8 @@ const clueAt = open => {
   return { title: CATEGORIES[open.c].title, value: VALUES[open.r], text, answer, picture }
 }
 
-let state = readSaved() ?? freshState()
+let state = readSaved() ?? freshState('studio')
+if (hashStyle()) state.style = hashStyle()
 document.documentElement.classList.add(isBoard ? 'board' : 'host')
 isBoard ? startBoard() : startHost()
 
@@ -177,6 +231,7 @@ function startBoard() {
   document.body.append(stage)
 
   const render = () => {
+    stage.dataset.style = state.style
     const grid = el('section', 'grid')
     CATEGORIES.forEach((category, c) => {
       const title = el('div', `title c${c}`, category.title)
@@ -207,6 +262,10 @@ function startBoard() {
     const { c, r, revealed } = state.open
     const clue = clueAt(state.open)
     const panel = el('section', ['clue', `c${c}`, clue.picture && 'picture', entering && 'entering', revealed && 'revealed'].filter(Boolean).join(' '))
+    panel.style.setProperty('--ox', `${(c + .5) / 6 * 100}%`)
+    panel.style.setProperty('--oy', `${(r + 1.5) / 6 * 100}%`)
+    panel.style.setProperty('--wipe-left', `${c / 6 * 100}%`)
+    panel.style.setProperty('--wipe-right', `${(5 - c) / 6 * 100}%`)
     if (clue.picture) {
       const image = el('img')
       image.src = clue.picture
@@ -260,6 +319,22 @@ function startHost() {
   }
 
   const renderBar = () => {
+    const styles = el('fieldset', 'styles')
+    styles.append(el('legend', '', 'Board style'))
+    Object.entries(STYLES).forEach(([key, name]) => {
+      const label = el('label')
+      const input = el('input')
+      input.type = 'radio'
+      input.name = 'style'
+      input.id = `style-${key}`
+      input.checked = state.style === key
+      input.onchange = () => {
+        history.replaceState(null, '', `#${key}`)
+        update(() => { state.style = key }, `#style-${key}`)
+      }
+      label.append(input, name)
+      styles.append(label)
+    })
     const hostPlays = el('label', 'toggle')
     const hostPlaysInput = el('input')
     hostPlaysInput.type = 'checkbox'
@@ -272,10 +347,11 @@ function startHost() {
     status.setAttribute('role', 'status')
     bar.replaceChildren(
       button('Open board window', connected ? '' : 'primary', () => window.open('?board', 'players-board', 'popup,width=1280,height=720')),
+      styles,
       hostPlays,
       status,
-      button(state.players.length === 6 ? 'Restart with 4 players' : 'Restart with 6 players', '', () => update(() => { state = freshState(state.players.length !== 6, state.hostPlays) })),
-      button('Reset demo', '', () => update(() => { state = freshState(state.players.length === 6, state.hostPlays) })),
+      button(state.players.length === 6 ? 'Restart with 4 players' : 'Restart with 6 players', '', () => update(() => { state = freshState(state.style, state.players.length !== 6, state.hostPlays) })),
+      button('Reset demo', '', () => update(() => { state = freshState(state.style, state.players.length === 6, state.hostPlays) })),
     )
   }
 
@@ -415,7 +491,8 @@ function startHost() {
       item.append(el('b', '', money(player.score)))
       return item
     }), button('Undo last step', '', () => update(() => {
-      state = { ...JSON.parse(state.undo), undo: null }
+      const { style } = state
+      state = { ...JSON.parse(state.undo), style, undo: null }
     }), !state.undo))
   }
 

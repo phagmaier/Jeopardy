@@ -1,32 +1,18 @@
-import { useRef } from 'react'
-import { type GameState, type Step, dailyDoubleBetLimits } from '../game/game.ts'
+import { clueAt } from '../bank/bank.ts'
+import { MIN_BET, type OpenClue, type Step } from '../game/game.ts'
 import { BetForm } from './BetForm.tsx'
-import { useFocusWhenLost } from './useFocusWhenLost.ts'
 
-type Props = {
-  title: string
-  name: string
-  state: GameState
-  bettor: number
-  step: number
-  onStep: (step: Step) => void
-}
+type Props = { gameNumber: number; open: OpenClue; picker: string; maximum: number; onStep: (step: Step) => boolean }
 
-export function DailyDoubleBet({ title, name, state, bettor, step, onStep }: Props) {
-  const input = useRef<HTMLInputElement>(null)
-  useFocusWhenLost(input, step)
+export function DailyDoubleBet({ gameNumber, open, picker, maximum, onStep }: Props) {
   return (
-    <>
-      <h1>Daily Double in {title}</h1>
-      <p>Only {name} answers. The clue appears after the bet.</p>
-      <BetForm
-        name={name}
-        {...dailyDoubleBetLimits(state, bettor)}
-        input={input}
-        actions={[
-          { label: 'Place bet and show the clue', className: 'primary', onBet: amount => onStep({ type: 'bet', amount }) },
-        ]}
-      />
-    </>
+    <div className="host-clue">
+      <section className="panel prompt">
+        <h1>Daily Double</h1>
+        <p className="host-clue-text">{clueAt(gameNumber, open).title}</p>
+        <div className="answer">Only {picker} answers.</div>
+      </section>
+      <BetForm minimum={MIN_BET} maximum={maximum} onStep={onStep} />
+    </div>
   )
 }

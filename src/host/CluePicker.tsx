@@ -1,10 +1,11 @@
 import { Fragment, useRef } from 'react'
-import { type GameState, type Step, boardValues, isPlayed } from '../game/game.ts'
+import { categoriesOf } from '../bank/bank.ts'
+import { CLUE_VALUES, type GameState, type Step, isPlayed } from '../game/game.ts'
 import { money } from '../game/money.ts'
 import { useFocusWhenLost } from './useFocusWhenLost.ts'
 
 type Props = {
-  titles: string[]
+  gameNumber: number
   picker: string
   isHostPlaying: boolean
   state: GameState
@@ -12,21 +13,24 @@ type Props = {
   onStep: (step: Step) => void
 }
 
-export function CluePicker({ titles, picker, isHostPlaying, state, step, onStep }: Props) {
+export function CluePicker({ gameNumber, picker, isHostPlaying, state, step, onStep }: Props) {
+  const categories = categoriesOf(gameNumber, state.board)
+  const values = CLUE_VALUES[state.board]
   const heading = useRef<HTMLHeadingElement>(null)
   useFocusWhenLost(heading, step)
   return (
     <>
-      <h1 ref={heading} tabIndex={-1}>
-        {picker} picks a clue
-      </h1>
+      <div className="round-title">
+        <h1 ref={heading} tabIndex={-1}>{picker} picks a clue</h1>
+        <span>Board {state.board + 1} · {categories.length * values.length - state.played.length} left</span>
+      </div>
       <div className="host-grid">
-        {titles.map(title => (
+        {categories.map(({ title }) => (
           <h2 key={title}>{title}</h2>
         ))}
-        {boardValues(state.board).map((value, row) => (
+        {values.map((value, row) => (
           <Fragment key={value}>
-            {titles.map((title, category) => (
+            {categories.map(({ title }, category) => (
               <button
                 key={title}
                 aria-label={`${title}, ${money(value)}`}
