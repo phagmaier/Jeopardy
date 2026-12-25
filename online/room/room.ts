@@ -1,7 +1,7 @@
 import type { BankGame, Picture } from '../../src/bank/format.ts'
 import {
   type CluePosition, DEFAULT_OPTIONS, type Game, type GameOptions, type GameState, MAX_PLAYERS, type Move, haveBuzzersOpened, isPicking,
-  makeMove, revealsAnswer, setHostPlaying, stateOf, takeStep, undoSeenStep,
+  makeMove, revealsAnswer, setHostPlaying, setReadingTime, stateOf, takeStep, undoSeenStep,
 } from '../../src/game/game.ts'
 import { MAX_NAME_LENGTH, comparableName, createGame, hasValidOptions } from '../../src/game/setup.ts'
 import { type Audience, type GameView, type PictureCredit, viewOf } from '../../src/game/view.ts'
@@ -37,6 +37,7 @@ export type HostRoomView = SharedView & {
   gameNumber: number
   starterId: number | null
   isHostPlaying: boolean
+  hasReadingTime: boolean
   requests: { id: number; player: number }[]
   game: GameView | null
   revision: number
@@ -256,6 +257,11 @@ function chooseHostPlaying(room: RoomState, isHostPlaying: boolean): RoomState |
   return game && game === room.game ? NOT_NOW : { ...room, isHostPlaying, game }
 }
 
+function chooseReadingTime(room: RoomState, hasReadingTime: boolean): RoomState | Problem {
+  const game = room.game && setReadingTime(room.game, hasReadingTime)
+  return game && game === room.game ? NOT_NOW : { ...room, hasReadingTime, game }
+}
+
 function answerRequest(room: RoomState, id: number, isAdmitted: boolean): RoomState | Problem {
   const request = room.requests.find(waiting => waiting.id === id && !waiting.isRefused)
   const player = room.players.find(waiting => waiting.id === request?.player)
@@ -304,6 +310,8 @@ function applyHostAction(room: RoomState, action: Action, context: Context): Roo
       return room
     case 'host-playing':
       return chooseHostPlaying(room, action.isHostPlaying)
+    case 'reading-time':
+      return chooseReadingTime(room, action.hasReadingTime)
     case 'admit':
     case 'refuse':
       return answerRequest(room, action.request, action.type === 'admit')
@@ -345,7 +353,7 @@ const creditFor = ({ author, license, source, changes }: Picture): PictureCredit
 
 export function viewFor(room: RoomState, { key, isBoard }: Viewer, surroundings: Surroundings): RoomView {
   const { bankGame, connectedKeys, urlOf, now } = surroundings
-  const { game, gameNumber, starterId, isHostPlaying, revision, hostRevision } = room
+  const { game, gameNumber, starterId, isHostPlaying, hasReadingTime, revision, hostRevision } = room
   const state = game && stateOf(game)
   const finalEntry = (player: number) => state && entryOf(room.finalEntries, state, player)
   const showPicture = (picture: Picture, isRevealed: boolean) => ({
@@ -375,7 +383,7 @@ export function viewFor(room: RoomState, { key, isBoard }: Viewer, surroundings:
       return { hasBet: bet !== null, isAnswerDone }
     })
     return {
-      ...shared, role: 'host', gameNumber, starterId, isHostPlaying, requests, game: gameFor('host'), revision, hostRevision, finalEntries,
+      ...shared, role: 'host', gameNumber, starterId, isHostPlaying, hasReadingTime, requests, game: gameFor('host'), revision, hostRevision, finalEntries,
       hasLostGame: room.hasLostGame,
     }
   }

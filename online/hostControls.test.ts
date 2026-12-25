@@ -13,7 +13,7 @@ const stateAfter = (...steps: Step[]) =>
   stateOf({ ...DEFAULT_OPTIONS, version: 1, gameNumber: 1, players, starter: 0, dailyDoubles: [[dailyDouble], []], steps })
 const game: GameView = {
   players,
-  isHostPlaying: false,
+  isHostPlaying: false, hasReadingTime: false,
   step: 0,
   state: stateAfter(),
   categories: [],
@@ -22,7 +22,7 @@ const game: GameView = {
   writtenAnswer: null,
 }
 const room: HostRoomView = {
-  role: 'host', gameNumber: 1, starterId: 1, isHostPlaying: false, requests: [], players: [], hasStarted: true, game,
+  role: 'host', gameNumber: 1, starterId: 1, isHostPlaying: false, hasReadingTime: false, requests: [], players: [], hasStarted: true, game,
   revision: 0, hostRevision: 0, finalEntries: [], isHostConnected: true, hasLostGame: false,
 }
 

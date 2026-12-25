@@ -83,9 +83,6 @@ Spec: Family rules and shorter games, Setup, Regular clues, Final clue, Countdow
 
 Spec: Countdown, Online play → Buzzing in. Start in `src/BuzzerStatus.tsx`, `online/pages/Buzzer.tsx`, `src/host/LockInControls.tsx` and `online/room/room.ts`.
 
-- [ ] JEO-031 — Offer a reading period before buzzing
-  - Let a non-playing host opt into the existing three-second wait. Keep the fairness delay when the host plays.
-  - Done when: all screens show when to buzz, early presses have no effect or penalty, and the full answer time starts when buzzing opens. Daily Doubles stay picker-only.
 - [ ] JEO-032 — Give each locked-in player a turn to speak
   - With a playing host, every locked-in phone currently tells its owner to speak. Show the queue on TV, tell only the current speaker to answer, and give the host a way to advance without revealing the answer.
   - Done when: three rapid buzzes produce one speaker and two waiting positions. Manual lock-ins, undo and rejoin preserve the order. Scoring still stops at the first correct answer.

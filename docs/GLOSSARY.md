@@ -24,6 +24,10 @@ The person running the host window. A playing host is also one of the names in t
 
 One entry on the scoreboard, either a person or a team.
 
+## Reading time
+
+The 3 seconds between a regular clue appearing and its buzzers and countdown starting. Always there when the host plays, and optional when they don't.
+
 ## Lock in
 
 To record that a name has answered, before anyone knows whether it was right. Only happens when the host is playing.

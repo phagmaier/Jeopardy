@@ -17,6 +17,7 @@ export type Action =
   | { type: 'starter'; player: number }
   | { type: 'choose-game'; gameNumber: number }
   | { type: 'host-playing'; isHostPlaying: boolean }
+  | { type: 'reading-time'; hasReadingTime: boolean }
   | { type: 'start' }
   | { type: 'admit'; request: number }
   | { type: 'refuse'; request: number }
@@ -81,7 +82,7 @@ function parseMove(value: unknown): Move | null {
 
 export function parseClientMessage(text: string): ClientMessage | null {
   const {
-    type, key, isBoard, page, attempt, name, player, gameNumber, isHostPlaying, request, after, move, category, row, amount, text: answer, isDone, edit,
+    type, key, isBoard, page, attempt, name, player, gameNumber, isHostPlaying, hasReadingTime, request, after, move, category, row, amount, text: answer, isDone, edit,
   } = readJson(text)
   switch (type) {
     case 'hello':
@@ -111,6 +112,8 @@ export function parseClientMessage(text: string): ClientMessage | null {
       return isNumber(gameNumber) ? { type, gameNumber } : null
     case 'host-playing':
       return typeof isHostPlaying === 'boolean' ? { type, isHostPlaying } : null
+    case 'reading-time':
+      return typeof hasReadingTime === 'boolean' ? { type, hasReadingTime } : null
     case 'admit':
     case 'refuse':
       return isNumber(request) ? { type, request } : null

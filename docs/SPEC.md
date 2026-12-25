@@ -27,6 +27,7 @@ Added after the first version: playing from separate devices, with buzzers and w
 - The host enters 2 to 6 different names, each up to 20 characters *(delegated)*. Use **Add player** for more than two and select the star beside the name that starts.
 - The next unplayed game is suggested. Games appear only as numbers, so the list gives nothing away. A finished game is marked as played and can be replayed after a warning.
 - "Host is playing too" is off at first. It can be changed during setup and between clues, but not while a clue is open.
+- "Reading time" is off at first, and can be changed at the same times *(delegated)*. It gives a host who isn't playing the 3-second wait described under [Countdown](#countdown). A host who plays always has that wait, so the option then says it's on instead of offering a switch.
 
 ### Two windows
 
@@ -78,7 +79,7 @@ The highest score wins, and a tie is a shared win *(delegated)*. If nobody has m
 
 ### Countdown
 
-A 10-second countdown starts by itself when a regular clue opens, and when the bet makes a Daily Double visible. If the host is playing, a regular clue's countdown waits at 10 for 3 seconds first. It disappears once the answer is shown. The final clue has a 30-second countdown. Both windows show the same countdown, including after a refresh. When it runs out it changes nothing, so the host stays in charge.
+A 10-second countdown starts by itself when a regular clue opens, and when the bet makes a Daily Double visible. If the host is playing or reading time is on, a regular clue's countdown waits at 10 for 3 seconds first, so the full answer time is still to come. A Daily Double never waits. It disappears once the answer is shown. The final clue has a 30-second countdown. Both windows show the same countdown, including after a refresh. When it runs out it changes nothing, so the host stays in charge.
 
 What it says then depends on the clue *(delegated)*. On a regular clue every screen says "Overtime" and that the host decides, because names can still answer and the buzzers still work until the host shows the answer. On a Daily Double and the final it says "Time's up", and in online play the final then stops accepting typing.
 
@@ -220,7 +221,7 @@ Only public domain or freely licensed pictures. Each is stored with the game, is
 
 ## Saved game
 
-A saved game holds the number of the bank game, the names, who starts, whether the host is playing, the [rules and length](#family-rules-and-shorter-games), the Daily Double positions for both boards, and every step taken in order. The step that opens a clue also records whether the host was playing, so changing the option later doesn't affect it. A bet is a separate step. Undoing it hides the clue again without moving the Daily Double.
+A saved game holds the number of the bank game, the names, who starts, whether the host is playing, the [rules and length](#family-rules-and-shorter-games), the Daily Double positions for both boards, and every step taken in order. The step that opens a clue also records whether the host was playing and whether reading time was on, so changing either option later doesn't affect it. A bet is a separate step. Undoing it hides the clue again without moving the Daily Double.
 
 The current board, scores, played clues and who picks next are worked out by replaying the steps through the rules in `src/game/game.ts`. Undo removes the last step and resuming replays them all. Changing the rules or the shape of a step can therefore make an unfinished game unreadable.
 
@@ -292,7 +293,7 @@ When the host isn't playing, only the host opens clues.
 ### Buzzing in
 
 1. The clue is opened, by the host or by the picker. It appears on every screen, and the buzzers open and the countdown starts at once.
-2. If the host is playing, both wait 3 seconds, and every screen counts down to the buzzers opening. This gives a playing host, or whoever picked, a fair chance after selecting the clue. A press before that does nothing and has no penalty.
+2. If the host is playing or reading time is on, both wait 3 seconds, and every screen counts down to the buzzers opening. With the host playing, this gives them, or whoever picked, a fair chance after selecting the clue. A press before that does nothing and has no penalty.
 3. The first press to reach the server wins. Every screen shows that name, and the other buzzers close.
 4. The host marks the answer. A right answer ends the clue. After a wrong one, the buzzers open again for the names that haven't answered.
 
@@ -357,7 +358,7 @@ The picture licenses require credit wherever the pictures are published. Once a 
 | The server runs the same rules as the local game, from `src/game/game.ts` | One set of rules. It has no browser dependencies |
 | The server's arrival order decides who was first | Times reported by devices can be faked. A slow connection is a small disadvantage |
 | The server holds the answer back until the countdown to it ends, then sends it to every screen | Sending it at the start would put it in a playing host's page early |
-| Opening a clue opens the buzzers and starts the countdown, 3 seconds later if the host is playing | The user asked for it, so the host has one step fewer. The delay stops a playing host from losing out by having to click the clue first |
+| Opening a clue opens the buzzers and starts the countdown, 3 seconds later if the host is playing or reading time is on | The user asked for it, so the host has one step fewer. The delay stops a playing host from losing out by having to click the clue first |
 
 ### Acceptance
 

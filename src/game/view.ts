@@ -12,6 +12,7 @@ export type ClueView = { title: string; content: ClueContent | null }
 export type GameView = {
   players: string[]
   isHostPlaying: boolean
+  hasReadingTime: boolean
   step: number
   state: GameState
   categories: string[]
@@ -57,7 +58,7 @@ export function viewOf(
   showPicture: (picture: Picture, isRevealed: boolean) => PictureView,
   writtenAnswerBy: (player: number) => string | null = () => null,
 ): GameView {
-  const { players, isHostPlaying, steps } = game
+  const { players, isHostPlaying, hasReadingTime, steps } = game
   const state = stateOf(game)
   const current = currentClue(state, bank)
   const isRevealed = isAnswerVisible(state, now)
@@ -66,6 +67,7 @@ export function viewOf(
   return {
     players,
     isHostPlaying,
+    hasReadingTime,
     step: steps.length,
     state,
     categories: bank.boards[state.board].map(({ title }) => title),

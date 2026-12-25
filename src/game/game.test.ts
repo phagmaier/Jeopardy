@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import {
-  DEFAULT_OPTIONS, type Game, type Move, type Step, canBuzzOnceOpen, canSteal, haveBuzzersOpened, isAnswerVisible, makeMove, setHostPlaying, stateOf, takeStep, undoSeenStep, undoStep,
+  type CluePosition, DEFAULT_OPTIONS, type Game, type Move, type Step, canBuzzOnceOpen, canSteal, haveBuzzersOpened, isAnswerVisible, makeMove, setHostPlaying, setReadingTime, stateOf, takeStep, undoSeenStep, undoStep,
 } from './game.ts'
 
 const MAYA = 0
@@ -178,6 +178,22 @@ describe('buzzers', () => {
     expect(open).toMatchObject({ buzzersOpenAt: OPENED_AT + 3000, endsAt: OPENED_AT + 13_000 })
     expect(haveBuzzersOpened(open!, OPENED_AT + 2999)).toBe(false)
     expect(haveBuzzersOpened(open!, OPENED_AT + 3000)).toBe(true)
+  })
+
+  test('reading time gives a host who isn’t playing the same three seconds, on the clues opened while it is on', () => {
+    const openedWith = (game: Game, position: CluePosition) => stateOf(makeMove(game, { type: 'open', ...position }, OPENED_AT)).open!
+    const reading = setReadingTime(newGame(), true)
+    expect(openedWith(reading, { category: 0, row: 0 })).toMatchObject({
+      isHostPlaying: false, buzzersOpenAt: OPENED_AT + 3000, endsAt: OPENED_AT + 13_000,
+    })
+    expect(openedWith(reading, { category: 4, row: 1 })).toMatchObject({ buzzersOpenAt: null, endsAt: null })
+    expect(openedWith(setHostPlaying(reading, true), { category: 0, row: 0 }).buzzersOpenAt).toBe(OPENED_AT + 3000)
+
+    const opened = makeMove(reading, { type: 'open', category: 0, row: 0 }, OPENED_AT)
+    expect(setReadingTime(opened, false)).toBe(opened)
+    const reopened = undoStep(setReadingTime(play([nobody, close], opened), false))
+    expect(stateOf(reopened).open?.buzzersOpenAt).toBe(OPENED_AT + 3000)
+    expect(openedWith(setReadingTime(undoStep(opened), false), { category: 0, row: 0 }).buzzersOpenAt).toBe(OPENED_AT)
   })
 
   test('the first buzz closes the others out, and a miss lets in only the names that haven’t answered', () => {

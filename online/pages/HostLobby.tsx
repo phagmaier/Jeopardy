@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { ONLINE_KEY, loadPlayedGames } from '../../src/bank/playedGames.ts'
-import { MAX_PLAYERS } from '../../src/game/game.ts'
+import { MAX_PLAYERS, READING_SECONDS } from '../../src/game/game.ts'
+import { ReadingTimeOption } from '../../src/host/ReadingTimeOption.tsx'
 import { useFocusWhenLost } from '../../src/host/useFocusWhenLost.ts'
 import { StarterChoice } from '../../src/StarterChoice.tsx'
 import { PlayerFace } from '../../src/PlayerFace.tsx'
@@ -20,7 +21,7 @@ export function HostLobby({ code, room, problem, act }: Props) {
   useFocusWhenLost(heading, room.players.length)
   const { gameNumbers } = useGameNumbers()
   const [playedGames] = useState(() => loadPlayedGames(ONLINE_KEY))
-  const { players, gameNumber, starterId, isHostPlaying, hasLostGame } = room
+  const { players, gameNumber, starterId, isHostPlaying, hasReadingTime, hasLostGame } = room
   const [renameProblems, setRenameProblems] = useState<Record<number, string | null>>({})
   const renameProblem = players.map(({ id }) => renameProblems[id]).find(Boolean)
 
@@ -97,6 +98,12 @@ export function HostLobby({ code, room, problem, act }: Props) {
             onChange={event => act({ type: 'host-playing', isHostPlaying: event.target.checked })}
           />
         </label>
+        <ReadingTimeOption
+          isHostPlaying={isHostPlaying}
+          hasReadingTime={hasReadingTime}
+          note={`The buzzers open ${READING_SECONDS} seconds after a clue opens.`}
+          onChoose={chosen => act({ type: 'reading-time', hasReadingTime: chosen })}
+        />
         {(renameProblem || problem) && <p className="problem" role="alert">{renameProblem || problem}</p>}
         <button type="button" className="primary start" onClick={start}>Start game</button>
       </section>

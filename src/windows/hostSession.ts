@@ -1,5 +1,5 @@
 import { markGamePlayed } from '../bank/playedGames.ts'
-import { type Game, type Move, makeMove, setHostPlaying, stateOf, undoStep } from '../game/game.ts'
+import { type Game, type Move, makeMove, setHostPlaying, setReadingTime, stateOf, undoStep } from '../game/game.ts'
 import { type BoardMessage, type HostMessage, openChannel } from './channel.ts'
 import { createDoubleClickGuard } from './doubleClickGuard.ts'
 import { createObservable } from './observable.ts'
@@ -62,6 +62,9 @@ export function createHostSession() {
   const chooseHostPlaying = (isHostPlaying: boolean) => {
     if (!isSecondClick()) updateGame(game => setHostPlaying(game, isHostPlaying))
   }
+  const chooseReadingTime = (hasReadingTime: boolean) => {
+    if (!isSecondClick()) updateGame(game => setReadingTime(game, hasReadingTime))
+  }
   const discard = () => {
     if (!isSecondClick()) setGame(null)
   }
@@ -110,7 +113,7 @@ export function createHostSession() {
   }
 
   void claim()
-  return { view, claim, start, take, undo, chooseHostPlaying, discard }
+  return { view, claim, start, take, undo, chooseHostPlaying, chooseReadingTime, discard }
 }
 
 export type HostSession = ReturnType<typeof createHostSession>

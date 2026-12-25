@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { BankGame, Category, Clue } from '../../src/bank/format.ts'
-import { DEFAULT_OPTIONS, HOST_PLAYING_DELAY_SECONDS, type Move } from '../../src/game/game.ts'
+import { DEFAULT_OPTIONS, type Move, READING_SECONDS } from '../../src/game/game.ts'
 import type { Action } from './messages.ts'
 import {
   type HostRoomView, MAX_DEVICES, type PlayerRoomView, type RoomState, applyAction as applyActionIn, changeHost, newRoom, resumeRoom,
@@ -297,7 +297,7 @@ test('a second click sent before the first one arrived changes nothing', () => {
 })
 
 const place = (room: RoomState) => positionWithoutDailyDouble(room)
-const AFTER_DELAY = NOW + HOST_PLAYING_DELAY_SECONDS * 1000
+const AFTER_DELAY = NOW + READING_SECONDS * 1000
 const buzzFrom = (room: RoomState, key: string, now = AFTER_DELAY) =>
   applyAction(room, key, { type: 'buzz', ...place(room) }, now) as RoomState
 
@@ -330,6 +330,24 @@ test('a buzz counts as soon as the clue opens, or three seconds later when the h
   const waiting = readyToBuzz([HOST, { type: 'host-playing', isHostPlaying: true }])
   expect(buzzFrom(waiting, 'phone-1', AFTER_DELAY - 1)).toBe(waiting)
   expect(openClueIn(buzzFrom(waiting, 'phone-1', AFTER_DELAY)).locked).toEqual([0])
+})
+
+test('with reading time on, a press before the buzzers open does nothing and costs nothing', () => {
+  const readingTime: [string, Action] = [HOST, { type: 'reading-time', hasReadingTime: true }]
+  const reading = readyToBuzz(readingTime)
+  expect(openClueIn(reading)).toMatchObject({ isHostPlaying: false, buzzersOpenAt: AFTER_DELAY, endsAt: AFTER_DELAY + 10_000 })
+  expect(buzzFrom(reading, 'phone-1', AFTER_DELAY - 1)).toBe(reading)
+  expect(openClueIn(buzzFrom(reading, 'phone-1', AFTER_DELAY)).buzzed).toBe(0)
+})
+
+test('the host can change reading time in the lobby and between clues, and nobody else can', () => {
+  const change: Action = { type: 'reading-time', hasReadingTime: true }
+  const lobby = twoPlayers()
+  expect(problemOf(lobby, 'phone-1', change)).not.toBeNull()
+  expect(hostView(applyAction(lobby, HOST, change) as RoomState).hasReadingTime).toBe(true)
+  const changed = applyAction(started(), HOST, change) as RoomState
+  expect(hostView(changed)).toMatchObject({ hasReadingTime: true, game: { hasReadingTime: true } })
+  expect(problemOf(readyToBuzz(), HOST, change)).not.toBeNull()
 })
 
 test('a buzz does nothing between clues, from a device without a name, from the host, or for another clue', () => {

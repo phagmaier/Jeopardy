@@ -3,7 +3,7 @@ const FIRST_VALUES = [200, 400, 600, 800, 1000]
 export const CLUE_VALUES = [FIRST_VALUES, FIRST_VALUES.map(value => value * 2)] as const
 export const MIN_BET = 5
 export const CLUE_SECONDS = 10
-export const HOST_PLAYING_DELAY_SECONDS = 3
+export const READING_SECONDS = 3
 export const FINAL_SECONDS = 30
 export const ANSWER_COUNTDOWN_SECONDS = 3
 export const ROW_COUNT = FIRST_VALUES.length
@@ -15,7 +15,7 @@ export type Board = 0 | 1
 export type CluePosition = { category: number; row: number }
 
 export type Step = { answerAt?: number } & (
-  | ({ type: 'open'; isHostPlaying?: boolean; openedAt?: number } & CluePosition)
+  | ({ type: 'open'; isHostPlaying?: boolean; hasReadingTime?: boolean; openedAt?: number } & CluePosition)
   | { type: 'countdown'; startedAt: number }
   | { type: 'final'; startedAt: number; isHostPlaying: boolean }
   | { type: 'bet'; amount: number; placedAt?: number }
@@ -217,11 +217,11 @@ const clueEnd = (startsAt: number | null) => (startsAt === null ? null : startsA
 function apply(state: GameState, step: Step, dailyDoubles: Game['dailyDoubles']): GameState {
   const { open, board, picker, final } = state
   if (step.type === 'open') {
-    const { category, row, isHostPlaying = false, openedAt } = step
+    const { category, row, isHostPlaying = false, hasReadingTime = false, openedAt } = step
     const dailyDouble = includesClue(dailyDoubles[board], step)
       ? { player: picker, maximum: Math.max(state.scores[picker] ?? 0, ...CLUE_VALUES[board]), bet: null }
       : null
-    const delay = isHostPlaying ? HOST_PLAYING_DELAY_SECONDS * 1000 : 0
+    const delay = isHostPlaying || hasReadingTime ? READING_SECONDS * 1000 : 0
     const buzzersOpenAt = dailyDouble || openedAt === undefined ? null : openedAt + delay
     return {
       ...state,
@@ -335,10 +335,10 @@ export function stateOf(game: Game): GameState {
 export const takeStep = (game: Game, step: Step): Game =>
   isAllowed(stateOf(game), step) ? { ...game, steps: [...game.steps, step] } : game
 
-function stepFor({ isHostPlaying }: Game, move: Move, now: number): Step {
+function stepFor({ isHostPlaying, hasReadingTime }: Game, move: Move, now: number): Step {
   switch (move.type) {
     case 'open':
-      return { ...move, isHostPlaying, openedAt: now }
+      return { ...move, isHostPlaying, hasReadingTime, openedAt: now }
     case 'bet':
       return { ...move, placedAt: now }
     case 'final':
@@ -377,3 +377,6 @@ export const revealsAnswer = ({ type }: Move) => type === 'show' || type === 'no
 
 export const setHostPlaying = (game: Game, isHostPlaying: boolean): Game =>
   betweenClues(stateOf(game)) ? { ...game, isHostPlaying } : game
+
+export const setReadingTime = (game: Game, hasReadingTime: boolean): Game =>
+  betweenClues(stateOf(game)) ? { ...game, hasReadingTime } : game
