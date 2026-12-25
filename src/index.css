@@ -5,6 +5,7 @@
 @import './board/expansion.css';
 @import './board/moments.css';
 @import './host/options.css';
+@import './result.css';
 
 @font-face {
   font-family: Bricolage;

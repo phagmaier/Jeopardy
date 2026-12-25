@@ -3,7 +3,7 @@ import { money, moneyChange } from '../game/money.ts'
 import { PLACES } from '../game/places.ts'
 import type { GameView } from '../game/view.ts'
 import type { ScoreChange } from './scoreChanges.ts'
-import { useScoreChanges } from './useScoreChanges.ts'
+import type { ScoreChanges } from './useScoreChanges.ts'
 
 function answeringLabel(open: OpenClue, player: number) {
   if (speakerIn(open) !== player) return ''
@@ -23,10 +23,11 @@ function turnNote(open: OpenClue, player: number, hasBuzzers: boolean) {
   return hasBuzzers ? queueNote(open, player) : ''
 }
 
-export function ScoresOnBoard({ view, hasBuzzers }: { view: GameView; hasBuzzers: boolean }) {
+type Props = { view: GameView; scoreChanges: ScoreChanges; hasBuzzers: boolean }
+
+export function ScoresOnBoard({ view, scoreChanges: { changes, settle }, hasBuzzers }: Props) {
   const { players, state, isAnswerComing } = view
   const { open, final } = state
-  const { changes, settle } = useScoreChanges(view)
   return (
     <ul className="board-scores">
       {players.map((name, player) => {
@@ -34,7 +35,6 @@ export function ScoresOnBoard({ view, hasBuzzers }: { view: GameView; hasBuzzers
         if (isPicking(state, player)) label = 'Picks the clue'
         if (final?.phase === 'category' && final.order.includes(player)) label = `Bets up to ${money(maximumFinalBet(state, player))}`
         if (final?.phase === 'marking' && !isAnswerComing && final.order[0] === player) label = 'Scoring now'
-        if (final?.phase === 'result' && final.winners.includes(player)) label = 'Winner'
         const change = changes.find(latest => latest.player === player)
         return (
           <li key={name} className={change ? verdictOf(change) : label ? 'picking' : undefined}>

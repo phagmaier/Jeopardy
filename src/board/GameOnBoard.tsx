@@ -1,12 +1,14 @@
-import { Result } from '../Result.tsx'
 import { type CluePosition, finalAllowance } from '../game/game.ts'
 import type { GameView } from '../game/view.ts'
 import { BoardGrid } from './BoardGrid.tsx'
 import { ClueOnBoard } from './ClueOnBoard.tsx'
 import { FinalOnBoard } from './FinalOnBoard.tsx'
+import { ResultOnBoard } from './ResultOnBoard.tsx'
 import { ScoresOnBoard } from './ScoresOnBoard.tsx'
 import { SecondBoardBanner } from './SecondBoardBanner.tsx'
 import { useArrival } from './useArrival.ts'
+import { useFinish } from './useFinish.ts'
+import { useScoreChanges } from './useScoreChanges.ts'
 import { useTileExpansion } from './useTileExpansion.ts'
 
 type Props = {
@@ -17,12 +19,17 @@ type Props = {
 }
 
 export function GameOnBoard({ view, hasBuzzers = false, isConnected = true, onPick }: Props) {
-  const { players, state, clue, isAnswerComing, writtenAnswer } = view
+  const scoreChanges = useScoreChanges(view)
+  const { shown, sawItEnd } = useFinish(view, scoreChanges.changes)
+  const { players, state, clue, isAnswerComing, writtenAnswer } = shown
   const { open, final } = state
   const answerAt = isAnswerComing ? state.answerAt : null
   const { arrival, settle } = useArrival(view, isConnected)
   const isExpanding = arrival === 'clue'
   const expansion = useTileExpansion(isExpanding, settle)
+  if (final?.phase === 'result') {
+    return <main className="board board-finished"><ResultOnBoard view={view} final={final} sawItEnd={sawItEnd} /></main>
+  }
   return (
     <main className="board">
       {open && clue ? (
@@ -38,8 +45,6 @@ export function GameOnBoard({ view, hasBuzzers = false, isConnected = true, onPi
             ref={expansion.clue}
           />
         </>
-      ) : final?.phase === 'result' ? (
-        <Result final={final} players={players} scores={state.scores} />
       ) : final && clue ? (
         <FinalOnBoard
           clue={clue}
@@ -53,11 +58,11 @@ export function GameOnBoard({ view, hasBuzzers = false, isConnected = true, onPi
         />
       ) : (
         <>
-          <BoardGrid view={view} onPick={onPick} />
+          <BoardGrid view={shown} onPick={onPick} />
           {arrival === 'second-board' && <SecondBoardBanner onEnd={settle} />}
         </>
       )}
-      <ScoresOnBoard view={view} hasBuzzers={hasBuzzers} />
+      <ScoresOnBoard view={view} scoreChanges={scoreChanges} hasBuzzers={hasBuzzers} />
     </main>
   )
 }

@@ -165,8 +165,6 @@ ul.roster { padding: 0; list-style: none; }
   .player-game .board-pictured .picture-credit { grid-column: 1; }
   .player-game .countdown { font-size: 22px; }
   .player-game .countdown.overtime { font-size: 18px; }
-  .player-game .result { gap: 14px; border-radius: 12px; font-size: 18px; }
-  .player-game .result h1 { font-size: clamp(26px, 8vw, 54px); }
   .player-game .board-scores {
     grid-auto-flow: row;
     grid-template-rows: none;

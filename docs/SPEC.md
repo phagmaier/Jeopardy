@@ -80,6 +80,27 @@ After a miss, the scoreboard marks who missed and who can still steal *(delegate
 
 The highest score wins, and a tie is a shared win *(delegated)*. If nobody has more than $0, the final clue is skipped and the highest score still wins. Both windows show the result until the host undoes a step or chooses **Set up a new game**.
 
+The board celebrates the result with the lobby's star and a podium *(delegated)*. The podium shows every name's place and total, from the highest to the lowest. Equal scores share a place and the next one is skipped, so two firsts are followed by a third. Equal scores go in setup order. The [awards](#game-night-awards) are listed below it. In online play, players' devices show the podium too, as a list on a portrait phone.
+
+The final clue stays on the board while the last score change shows, and then the podium appears. This only happens on a screen that saw the last mark arrive. Refreshing or reconnecting goes straight to the podium without its entrance, and undo goes straight back to marking. The host window shows the winner, the awards and its buttons at once.
+
+### Game-night awards
+
+The podium and the host window list awards for the game *(delegated)*. They are worked out from the game's steps, so undo and resume need nothing extra saved, and no screen receives them before the result.
+
+An answer here is any answer marked right or wrong: on a regular clue, a Daily Double or the final. A score correction is never an answer.
+
+| Award | What counts |
+| --- | --- |
+| Most correct | The most right answers, at least one |
+| Longest streak | The most right answers in a row by one name, at least two. Only that name's own miss ends it, not other people's clues or a clue it didn't answer |
+| Biggest comeback | The largest rise from a name's lowest score to its final score, if at that low point the score was below zero, or was the lowest and somebody was ahead. What a score correction added or took away is left out |
+| Biggest bet won | The largest bet on a Daily Double or in the final that was answered right, above $0 |
+| Best category | The most right answers in one category, at least two. The category is named if everyone who shares the award did it there. A name that did equally well in two categories is credited with the one it scored in first |
+| Fastest buzz | Online only. The shortest time from the buzzers opening to the buzz reaching the server, for a buzz that was then marked right. After a miss, the time starts when the buzzers open again |
+
+Names that tie share an award, and "Everyone" stands for three or more names that all tie. An award that nobody earned is left out. A name locked in by hand has no buzz to time, so a local game has no fastest buzz.
+
 ### Countdown
 
 A 10-second countdown, or 15 seconds with [Family rules](#family-rules-and-shorter-games), starts by itself when a regular clue opens, and when the bet makes a Daily Double visible. If the host is playing or reading time is on, a regular clue's countdown waits at its full time for 3 seconds first, so the full answer time is still to come. A Daily Double never waits. It disappears once the answer is shown. The final clue has a 30-second countdown. Both windows show the same countdown, including after a refresh. When it runs out it changes nothing, so the host stays in charge.
@@ -94,7 +115,7 @@ Only undo works during the countdown *(delegated)*. Marking, final bets and goin
 
 ### Score changes
 
-When an answer is marked, that name's score on the board turns green or red and shows a check or cross with the signed amount for 2.5 seconds *(delegated)*. Then it shows the new total. This covers regular clues, Daily Doubles and final bets, and a $0 bet still shows its check or cross. Two marks in quick succession, such as a miss and a steal, show side by side. Names stay in place throughout. In online play, players' devices show the same change.
+When an answer is marked, that name's score on the board turns green or red and shows a check or cross with the signed amount for 2.5 seconds *(delegated)*. Then it shows the new total. This covers regular clues, Daily Doubles and final bets, and a $0 bet still shows its check or cross. Two marks in quick succession, such as a miss and a steal, show side by side. Names stay in place throughout. In online play, players' devices show the same change. The last mark of the game shows its change before the [podium](#final-clue) replaces the scores.
 
 Only a new mark does this. Refreshing the board, undoing a step or correcting a score goes straight to the totals, and undoing a mark removes its highlight at once. A screen that missed several steps while disconnected also goes straight to the totals. With reduced motion, the change appears and disappears without moving.
 
@@ -237,7 +258,7 @@ The current board, scores, played clues and who picks next are worked out by rep
 
 A game saved before the clue bank existed resumes as game 1. If the bank no longer has a saved game's number, the save counts as unreadable.
 
-The step that opens a clue records the time, and so does a bet. The buzzers and the countdown follow from those times. The step that shows an answer records when the answer appears, and an answer shown in a game saved before that existed appears at once. Games saved when the host started the countdown by hand still resume, but a clue that was open at the time has no countdown. Undo it and open it again to get one.
+The step that opens a clue records the time, and so does a bet. The buzzers and the countdown follow from those times. A buzz and a miss record the time too, for the [fastest buzz](#game-night-awards). The step that shows an answer records when the answer appears, and an answer shown in a game saved before that existed appears at once. Games saved when the host started the countdown by hand still resume, but a clue that was open at the time has no countdown. Undo it and open it again to get one.
 
 When resuming a game saved before Daily Doubles were added, the host assigns and saves positions among unopened clues. If none qualify on the first board, the first eligible clue made available by undo becomes its Daily Double.
 
@@ -308,6 +329,8 @@ When the host isn't playing, only the host opens clues.
 4. The host marks the answer. A right answer ends the clue. After a wrong one, the buzzers open again for the names that haven't answered.
 
 The board and the host show the answering name in a gold label. After a miss they name who can steal, or say the buzzers are open to steal if that is more than two names. The scoreboard marks each name as missed or able to steal, and each phone tells its own player. After the countdown the buzzers keep working and every screen says it's overtime.
+
+The server times each buzz by its own clock, from the buzzers opening to the buzz arriving, and the quickest right one gets an [award](#game-night-awards) *(delegated)*. A slow connection counts against a player here too.
 
 **When the host is playing,** each buzz locks that name in, in the order received, and the buzzers stay open until the host shows the answer. The host buzzes from the host window, by locking in their own name. Nobody can be locked in there before the buzzers open, so the host gets no head start. Marking then works as it does now.
 

@@ -291,8 +291,12 @@ test.each([
   }
   expect(dailyDoubles).toBe(3)
 
+  expect(view().awards).toEqual([])
   await playFinal(played)
   expect(view().state.final).toMatchObject({ phase: 'result', skipped: false })
+  for (const screen of gameScreens) {
+    expect(gameOn(screen.room()!)!.awards).toContainEqual(expect.objectContaining({ kind: 'fastest-buzz', players: [PLAYER_ENTRY.player] }))
+  }
 
   const placesWith = (kind: Secret['kind']) => secrets.filter(secret => secret.kind === kind && secret.texts.length).map(({ place }) => place)
   for (const screen of gameScreens) {

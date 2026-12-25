@@ -19,12 +19,12 @@ export type Step = { answerAt?: number } & (
   | { type: 'final'; startedAt: number; isHostPlaying: boolean }
   | { type: 'bet'; amount: number; placedAt?: number }
   | { type: 'open-buzzers' }
-  | { type: 'buzz'; player: number }
+  | { type: 'buzz'; player: number; buzzedAt?: number }
   | { type: 'lock'; player: number }
   | { type: 'next-speaker' }
   | { type: 'show' }
   | { type: 'right'; player: number }
-  | { type: 'wrong'; player: number }
+  | { type: 'wrong'; player: number; markedAt?: number }
   | { type: 'nobody' }
   | { type: 'close' }
   | { type: 'correct'; player: number; score: number }
@@ -204,7 +204,7 @@ function isAllowed(state: GameState, step: Step): boolean {
     case 'open-buzzers':
       return open !== null && !open.dailyDouble && open.buzzersOpenAt === null && !open.answerShown
     case 'buzz':
-      return open !== null && isPlayer(step.player) && canBuzzOnceOpen(open, step.player)
+      return open !== null && isPlayer(step.player) && canBuzzOnceOpen(open, step.player) && isTimeOrMissing(step.buzzedAt)
     case 'lock':
       return open !== null && isPlayer(step.player) && canLockIn(open, step.player)
     case 'next-speaker':
@@ -214,6 +214,7 @@ function isAllowed(state: GameState, step: Step): boolean {
       return open !== null && open.isHostPlaying && !open.answerShown && open.dailyDouble?.bet !== null
     case 'right':
     case 'wrong':
+      if (step.type === 'wrong' && !isTimeOrMissing(step.markedAt)) return false
       if (final) return final.phase === 'marking' && final.bet !== null && step.player === final.order[0]
       return open !== null && isPlayer(step.player) && canMark(open, step.player)
     case 'nobody':
@@ -346,7 +347,7 @@ function markFrom({ open, final }: GameState, step: Step): Mark | null {
   return amount === null ? null : { player: step.player, isRight, amount }
 }
 
-export function stateOf(game: Game): GameState {
+export function statesOf(game: Game): GameState[] {
   const start: GameState = {
     rules: game.rules,
     board: 0,
@@ -358,12 +359,17 @@ export function stateOf(game: Game): GameState {
     answerAt: null,
     mark: null,
   }
-  return game.steps.reduce((state, step) => {
+  const states = [start]
+  game.steps.forEach(step => {
+    const state = states.at(-1)!
     if (!isAllowed(state, step)) throw new Error(`The rules don't allow ${JSON.stringify(step)} here`)
     const next = apply(state, step, game)
-    return { ...next, answerAt: answerTime(state, next, step), mark: markFrom(state, step) }
-  }, start)
+    states.push({ ...next, answerAt: answerTime(state, next, step), mark: markFrom(state, step) })
+  })
+  return states
 }
+
+export const stateOf = (game: Game): GameState => statesOf(game).at(-1)!
 
 export const takeStep = (game: Game, step: Step): Game =>
   isAllowed(stateOf(game), step) ? { ...game, steps: [...game.steps, step] } : game
@@ -374,6 +380,8 @@ function stepFor({ isHostPlaying, hasReadingTime }: Game, move: Move, now: numbe
       return { ...move, isHostPlaying, hasReadingTime, openedAt: now }
     case 'bet':
       return { ...move, placedAt: now }
+    case 'wrong':
+      return { type: 'wrong', player: move.player, markedAt: now }
     case 'final':
       return { type: 'final', startedAt: now, isHostPlaying }
     default:

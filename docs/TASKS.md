@@ -40,20 +40,6 @@ Spec: Clue bank. Start in `src/bank/format.ts`, `src/bank/checkBank.ts`, its tes
   - Depends on: JEO-021 and a family playthrough of the pilot. Compare participation, unanswered clues and disputed answers with the original trial if available.
   - Done when: record which topics, formats and picture frequency to keep. Plan each additional game separately rather than rewriting the whole bank.
 
-## M7 — Celebrate the finish
-
-Spec: Final clue, Look. Start in `src/Result.tsx`, `src/host/FinalControls.tsx` and `src/game/view.ts`.
-
-- [ ] JEO-023 — Reveal the winners and podium
-  - Give the last score change a moment to register, then celebrate the winner with the mascot and a podium. Keep every team's total visible.
-  - Done when: two to six players, ties for first or a lower place, and a skipped final all show the right standings. Undo returns to scoring; refresh doesn't repeat the suspense.
-- [ ] JEO-024 — Give out game-night awards
-  - Show most correct, longest streak, biggest comeback, biggest successful wager and most correct in one category. Define ties and what counts as a streak or comeback before scoring them.
-  - Done when: a known game produces the expected awards after undo and resume. Don't count score corrections as answers or award a feat nobody achieved.
-- [ ] JEO-025 — Add a fastest-buzz award for online games
-  - Depends on: JEO-024. Buzz steps currently lack timestamps. Measure from buzzer opening to server receipt for a correct buzz, not from clue selection or a phone clock.
-  - Done when: early, wrong and undone buzzes don't win. Omit the award for local games and games without reliable timing data.
-
 ## M10 — Give teams a recognizable identity
 
 Spec: Setup, Look, Online play → Starting and joining. Start in `src/PlayerFace.tsx`, the setup screens and `src/board/GameOnBoard.tsx`.
