@@ -32,10 +32,15 @@ async function startRoom() {
   await screens.host.waitFor(room => room.players.length === 2)
 
   const views = () => names.map(name => screens[name].room())
+  const lastSentAt = (name: Name) => screens[name].received.findLast(message => message.type === 'room')?.sentAt
+  const haveAllCaughtUp = () => {
+    const sentAt = lastSentAt('host')
+    return sentAt !== undefined && names.every(name => lastSentAt(name) === sentAt)
+  }
   const settled = async () => {
-    const revision = () => { const room = screens.host.room(); return room?.role === 'host' ? room.revision : -1 }
-    await expect.poll(() => names.every(name => gameOn(screens[name].room())?.step === gameOn(screens.host.room())?.step), WAIT).toBe(true)
-    return revision()
+    await expect.poll(haveAllCaughtUp, WAIT).toBe(true)
+    const room = screens.host.room()
+    return room?.role === 'host' ? room.revision : -1
   }
   const hostTakes = async (move: Move) => {
     const after = await settled()
@@ -49,6 +54,7 @@ async function startRoom() {
     await settled()
   }
   const checkEveryDeviceReturns = async (phase: string) => {
+    await settled()
     const before = views()
     for (const name of names) {
       const others = names.filter(other => other !== name)
