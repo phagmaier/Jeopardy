@@ -27,7 +27,7 @@ The last command prints the address, which ends in `workers.dev`. Cloudflare kee
 1. Open the site on the laptop, choose **Host a game**, enter the password and pick a game.
 2. Share the code, the link or the QR code. **Open board window** gives you a window for the TV. On another computer, open the link and choose **Show only the board**.
 3. Add a name for anyone who has no device, select the star beside whoever starts, and start the game.
-4. For each clue: open it and read it aloud. If you're playing too, the player whose turn it is can open it from their own device. The buzzers open and the countdown of 10 seconds, or 15 with Family rules, starts straight away, or 3 seconds later if you're playing too or have turned on **Reading time**.
+4. For each clue: open it and read it aloud. If you're playing too, the player whose turn it is can open it from their own device. The buzzers open and the countdown of 10 seconds, or 15 with Family rules, starts 3 seconds later.
 
 ## When something goes wrong
 

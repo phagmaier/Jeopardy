@@ -1,7 +1,7 @@
 import type { BankGame, Picture } from '../../src/bank/format.ts'
 import {
   type CluePosition, DEFAULT_OPTIONS, GAME_LENGTHS, type Game, type GameOptions, type GameState, MAX_PLAYERS, type Move, RULES, haveBuzzersOpened, isPicking,
-  makeMove, revealsAnswer, setHostPlaying, setReadingTime, stateOf, takeStep, undoSeenStep,
+  makeMove, revealsAnswer, setHostPlaying, stateOf, takeStep, undoSeenStep,
 } from '../../src/game/game.ts'
 import { type Look, freeLook, isLook, isTaken, withUsableLooks } from '../../src/game/looks.ts'
 import { MAX_NAME_LENGTH, comparableName, createGame, hasValidOptions } from '../../src/game/setup.ts'
@@ -38,7 +38,6 @@ export type HostRoomView = SharedView & {
   gameNumber: number
   starterId: number | null
   isHostPlaying: boolean
-  hasReadingTime: boolean
   rules: GameOptions['rules']
   length: GameOptions['length']
   requests: { id: number; player: number }[]
@@ -277,11 +276,11 @@ function applyGuestAction(room: RoomState, key: string, action: Action, context:
 }
 
 function start(room: RoomState): RoomState | Problem {
-  const { players, starterId, gameNumber, isHostPlaying, hasReadingTime, rules, length, nextId } = room
+  const { players, starterId, gameNumber, isHostPlaying, rules, length, nextId } = room
   const starter = players.findIndex(({ id }) => id === starterId)
   const names = players.map(({ name }) => name)
   const looks = players.map(({ look }) => look)
-  const result = createGame(names, starter, gameNumber, { isHostPlaying, hasReadingTime, rules, length }, looks)
+  const result = createGame(names, starter, gameNumber, { isHostPlaying, rules, length }, looks)
   if ('problem' in result) return result
   return { ...room, game: result.game, finalEntries: {}, hasLostGame: false, gameId: nextId, nextId: nextId + 1 }
 }
@@ -289,11 +288,6 @@ function start(room: RoomState): RoomState | Problem {
 function chooseHostPlaying(room: RoomState, isHostPlaying: boolean): RoomState | Problem {
   const game = room.game && setHostPlaying(room.game, isHostPlaying)
   return game && game === room.game ? NOT_NOW : { ...room, isHostPlaying, game }
-}
-
-function chooseReadingTime(room: RoomState, hasReadingTime: boolean): RoomState | Problem {
-  const game = room.game && setReadingTime(room.game, hasReadingTime)
-  return game && game === room.game ? NOT_NOW : { ...room, hasReadingTime, game }
 }
 
 function answerRequest(room: RoomState, id: number, isAdmitted: boolean): RoomState | Problem {
@@ -344,8 +338,6 @@ function applyHostAction(room: RoomState, action: Action, context: Context): Roo
       return room
     case 'host-playing':
       return chooseHostPlaying(room, action.isHostPlaying)
-    case 'reading-time':
-      return chooseReadingTime(room, action.hasReadingTime)
     case 'admit':
     case 'refuse':
       return answerRequest(room, action.request, action.type === 'admit')
@@ -391,7 +383,7 @@ const creditFor = ({ author, license, source, changes }: Picture): PictureCredit
 
 export function viewFor(room: RoomState, { key, isBoard }: Viewer, surroundings: Surroundings): RoomView {
   const { bankGame, connectedKeys, urlOf } = surroundings
-  const { game, gameNumber, starterId, isHostPlaying, hasReadingTime, rules, length, revision, hostRevision } = room
+  const { game, gameNumber, starterId, isHostPlaying, rules, length, revision, hostRevision } = room
   const state = game && stateOf(game)
   const finalEntry = (player: number) => state && entryOf(room.finalEntries, state, player)
   const showPicture = (picture: Picture, isRevealed: boolean) => ({
@@ -422,7 +414,7 @@ export function viewFor(room: RoomState, { key, isBoard }: Viewer, surroundings:
       return { hasBet: bet !== null, isAnswerDone }
     })
     return {
-      ...shared, role: 'host', gameNumber, starterId, isHostPlaying, hasReadingTime, rules, length, requests, game: gameFor('host'), revision,
+      ...shared, role: 'host', gameNumber, starterId, isHostPlaying, rules, length, requests, game: gameFor('host'), revision,
       hostRevision, finalEntries,
       hasLostGame: room.hasLostGame,
     }

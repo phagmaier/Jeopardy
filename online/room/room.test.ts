@@ -280,7 +280,7 @@ test('only the host chooses the rules, before the game starts, and a returning p
   expect(hostView(room)).toMatchObject({ rules: 'family' })
   const missed = moveAll(room, { type: 'open', ...positionWithoutDailyDouble(room) }, { type: 'wrong', player: 0 })
   const returned = viewFor(resumeRoom(JSON.parse(JSON.stringify(missed)), [3, 4]), 'phone-1', everyone)
-  expect(returned).toMatchObject({ game: { state: { scores: [0, 0, 0], open: { seconds: 15, endsAt: NOW + 15_000 } } } })
+  expect(returned).toMatchObject({ game: { state: { scores: [0, 0, 0], open: { seconds: 15, endsAt: AFTER_DELAY + 15_000 } } } })
   expect(hostView(applyAction(missed, HOST, { type: 'discard', after: missed.revision }) as RoomState).rules).toBe('family')
 })
 
@@ -405,30 +405,11 @@ test('two devices sharing a name count as one', () => {
   expect(openClueIn(locking).locked).toEqual([0])
 })
 
-test('a buzz counts as soon as the clue opens, or three seconds later when the host is playing', () => {
-  expect(openClueIn(buzzFrom(readyToBuzz(), 'phone-1', NOW)).buzzed).toBe(0)
-  const waiting = readyToBuzz([HOST, { type: 'host-playing', isHostPlaying: true }])
+test.each([true, false])('a press in the first three seconds does nothing and costs nothing, with the host playing: %s', isHostPlaying => {
+  const waiting = readyToBuzz([HOST, { type: 'host-playing', isHostPlaying }])
+  expect(openClueIn(waiting)).toMatchObject({ isHostPlaying, buzzersOpenAt: AFTER_DELAY, endsAt: AFTER_DELAY + 10_000 })
   expect(buzzFrom(waiting, 'phone-1', AFTER_DELAY - 1)).toBe(waiting)
-  expect(openClueIn(buzzFrom(waiting, 'phone-1', AFTER_DELAY)).locked).toEqual([0])
-})
-
-test('with reading time on, a press before the buzzers open does nothing and costs nothing', () => {
-  const readingTime: [string, Action] = [HOST, { type: 'reading-time', hasReadingTime: true }]
-  const reading = readyToBuzz(readingTime)
-  expect(openClueIn(reading)).toMatchObject({ isHostPlaying: false, buzzersOpenAt: AFTER_DELAY, endsAt: AFTER_DELAY + 10_000 })
-  expect(buzzFrom(reading, 'phone-1', AFTER_DELAY - 1)).toBe(reading)
-  expect(openClueIn(buzzFrom(reading, 'phone-1', AFTER_DELAY)).buzzed).toBe(0)
-})
-
-test('the host can change reading time in the lobby and between clues, and nobody else can', () => {
-  const change: Action = { type: 'reading-time', hasReadingTime: true }
-  expect(parseClientMessage(JSON.stringify(change))).toEqual(change)
-  const lobby = twoPlayers()
-  expect(problemOf(lobby, 'phone-1', change)).not.toBeNull()
-  expect(hostView(applyAction(lobby, HOST, change) as RoomState).hasReadingTime).toBe(true)
-  const changed = applyAction(started(), HOST, change) as RoomState
-  expect(hostView(changed)).toMatchObject({ hasReadingTime: true, game: { hasReadingTime: true } })
-  expect(problemOf(readyToBuzz(), HOST, change)).not.toBeNull()
+  expect(openClueIn(buzzFrom(waiting, 'phone-1', AFTER_DELAY))).toMatchObject(isHostPlaying ? { locked: [0] } : { buzzed: 0 })
 })
 
 test('a buzz does nothing between clues, from a device without a name, from the host, or for another clue', () => {
@@ -832,7 +813,7 @@ test('a readable game resumes unchanged, and a room whose game left the bank fal
 test('a room saved before the game options existed resumes with the original rules', () => {
   const room = started()
   const withoutOptions = <Saved,>(saved: Saved): Saved =>
-    JSON.parse(JSON.stringify(saved, (key, value) => (['hasReadingTime', 'rules', 'length'].includes(key) ? undefined : value)))
+    JSON.parse(JSON.stringify(saved, (key, value) => (['rules', 'length'].includes(key) ? undefined : value)))
   const older = withoutOptions(room)
   expect(older.game).not.toHaveProperty('rules')
   const resumed = resumeRoom(older, [3, 4])

@@ -67,11 +67,10 @@ describe('the time for a clue', () => {
     ['classic', 10],
     ['family', 15],
   ] as const)('with %s rules is %i seconds, a Daily Double included', (rules, seconds) => {
-    const inTime = { seconds, endsAt: NOW + seconds * 1000 }
-    expect(stateOf(play(newGame({ rules }), open(0, 0))).open).toMatchObject(inTime)
-    expect(stateOf(play(newGame({ rules }), open(4, 1), bet(5))).open).toMatchObject(inTime)
-    const withHost = play(newGame({ rules, isHostPlaying: true }), open(0, 0))
-    expect(stateOf(withHost).open).toMatchObject({ seconds, buzzersOpenAt: NOW + 3000, endsAt: NOW + 3000 + seconds * 1000 })
+    const regular = play(newGame({ rules }), open(0, 0))
+    expect(stateOf(regular).open).toMatchObject({ seconds, buzzersOpenAt: NOW + 3000, endsAt: NOW + 3000 + seconds * 1000 })
+    const dailyDouble = play(newGame({ rules }), open(4, 1), bet(5))
+    expect(stateOf(dailyDouble).open).toMatchObject({ seconds, endsAt: NOW + seconds * 1000 })
   })
 
   test('with Family rules the host can return immediately when nobody got it', () => {

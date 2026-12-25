@@ -7,7 +7,6 @@ import { CluePicker } from './CluePicker.tsx'
 import { DailyDoubleBet } from './DailyDoubleBet.tsx'
 import { FinalControls } from './FinalControls.tsx'
 import { OpenClueControls } from './OpenClueControls.tsx'
-import { ReadingTimeOption } from './ReadingTimeOption.tsx'
 import { ScoreCorrection } from './ScoreCorrection.tsx'
 import type { HostControls } from './hostControls.ts'
 import type { OnlineGame } from './onlineGame.ts'
@@ -67,13 +66,6 @@ export function GameControls({ gameNumber, view, controls, online }: Props) {
           )}
           {!finished && (
             <>
-              {between && !final && (
-                <ReadingTimeOption
-                  isHostPlaying={view.isHostPlaying}
-                  hasReadingTime={view.hasReadingTime}
-                  onChoose={controls.chooseReadingTime}
-                />
-              )}
               <label className="host-option">
                 Host is playing too
                 <input

@@ -15,7 +15,7 @@ const stateAfter = (...steps: Step[]) =>
 const game: GameView = {
   players,
   looks: usualLooks(players.length),
-  isHostPlaying: false, hasReadingTime: false,
+  isHostPlaying: false,
   step: 0,
   state: stateAfter(),
   categories: [],
@@ -24,7 +24,7 @@ const game: GameView = {
   awards: [],
 }
 const room: HostRoomView = {
-  role: 'host', gameNumber: 1, starterId: 1, isHostPlaying: false, hasReadingTime: false, rules: 'classic', length: 'full', requests: [], players: [], hasStarted: true, game,
+  role: 'host', gameNumber: 1, starterId: 1, isHostPlaying: false, rules: 'classic', length: 'full', requests: [], players: [], hasStarted: true, game,
   revision: 0, hostRevision: 0, finalEntries: [], isHostConnected: true, hasLostGame: false,
 }
 
@@ -48,14 +48,6 @@ test('the second click of a double-click doesn’t switch “Host is playing too
   receive({ game: { ...game, isHostPlaying: true } })
   controls.chooseHostPlaying(false)
   expect(sent).toEqual([{ type: 'host-playing', isHostPlaying: true }])
-})
-
-test('the second click of a double-click doesn’t switch “Reading time” back', () => {
-  const { controls, sent, receive } = hostPage()
-  controls.chooseReadingTime(true)
-  receive({ game: { ...game, hasReadingTime: true } })
-  controls.chooseReadingTime(false)
-  expect(sent).toEqual([{ type: 'reading-time', hasReadingTime: true }])
 })
 
 test('the second click of a double-click doesn’t act on the screen the first one brought up', () => {

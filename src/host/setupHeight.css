@@ -14,7 +14,6 @@
   .lobby .setup .game-options select { min-height: 34px; padding-block: 3px; }
   .lobby .setup .game-options p { font-size: 14px; line-height: 1.25; }
   .lobby .setup .host-option { padding-top: calc(10px + var(--room) * .02); font-size: 16px; }
-  .lobby .setup .host-option + .host-option { margin-top: 8px; padding-top: 0; }
   .lobby .setup .host-option small { margin-top: 0; font-size: 13px; }
   .lobby .setup .start { margin-top: calc(14px + var(--room) * .02); min-height: 48px; }
   .lobby .setup:has(> .problem) .setup-heading + p { display: none; }

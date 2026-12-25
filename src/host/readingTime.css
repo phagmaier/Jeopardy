@@ -1,3 +1,0 @@
-.setup .host-option + .host-option { margin-top: 14px; padding-top: 0; border-top: 0; }
-.actions .host-option + .host-option { margin-left: 10px; }
-.always-on { flex: none; font-size: 15px; font-weight: 500; color: var(--muted); }

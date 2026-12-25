@@ -2,7 +2,7 @@ import { afterAll, expect, test } from 'vitest'
 import { CATEGORY_COUNT, type Move, ROW_COUNT } from '../../../src/game/game.ts'
 import { type ClientMessage, newDeviceKey } from '../../room/messages.ts'
 import type { RoomView } from '../../room/room.ts'
-import { type Screen, startServer } from './testServer.ts'
+import { type Screen, startServer, untilBuzzersOpen } from './testServer.ts'
 
 const { server, createRoom, connect } = startServer()
 
@@ -100,6 +100,7 @@ test('in every phase, each device that drops gets its screen back, and so does e
     } else if (!hasCheckedClue) {
       hasCheckedClue = true
       await checkEveryDeviceReturns('waiting for a buzz')
+      await untilBuzzersOpen(state().open!)
       await send('rob', { type: 'buzz', ...position }, room => gameOn(room)?.state.open?.buzzed === 1)
       await checkEveryDeviceReturns('answering')
       await hostTakes({ type: 'right', player: 1 })

@@ -1,7 +1,9 @@
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { setTimeout as wait } from 'node:timers/promises'
 import { createTestServer } from '@cloudflare/test-server'
 import { bindings } from 'cf/config'
+import type { OpenClue } from '../../../src/game/game.ts'
 import { type ClientMessage, PING, type ServerMessage, newDeviceKey } from '../../room/messages.ts'
 import type { RoomView } from '../../room/room.ts'
 
@@ -9,6 +11,9 @@ export const PASSWORD = 'correct horse'
 export const BANK = join(import.meta.dirname, '../../../bank')
 export const bankNumbers = readdirSync(BANK).map(folder => Number(folder.replace('game-', ''))).sort((one, other) => one - other)
 export const SAMPLE_GAME = bankNumbers[0]!
+
+const CLOCK_MARGIN_MS = 50
+export const untilBuzzersOpen = ({ buzzersOpenAt }: OpenClue) => wait(buzzersOpenAt! + CLOCK_MARGIN_MS - Date.now())
 
 type Settings = { password?: string; silenceLimitSeconds?: number; unusedRoomSeconds?: number }
 type HostBody = { password?: string; gameNumber?: number; key?: string }

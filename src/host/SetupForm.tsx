@@ -1,7 +1,7 @@
 import { type FormEvent, useRef, useState } from 'react'
 import { gameNumbers } from '../bank/bank.ts'
 import { loadPlayedGames, loadUnseenSecondBoards, suggestedGame } from '../bank/playedGames.ts'
-import { DEFAULT_OPTIONS, type Game, MAX_PLAYERS, MIN_PLAYERS, READING_SECONDS } from '../game/game.ts'
+import { DEFAULT_OPTIONS, type Game, MAX_PLAYERS, MIN_PLAYERS } from '../game/game.ts'
 import { type Look, freeLook, usualLooks } from '../game/looks.ts'
 import { MAX_NAME_LENGTH, createGame, tidyName } from '../game/setup.ts'
 import { ChampionGreeting } from '../history/ChampionGreeting.tsx'
@@ -13,14 +13,12 @@ import { StarterChoice } from '../StarterChoice.tsx'
 import artwork from '../spotlight.svg'
 import { GameOptionChoices } from './GameOptionChoices.tsx'
 import { PictureCredits } from './PictureCredits.tsx'
-import { ReadingTimeOption } from './ReadingTimeOption.tsx'
 
 export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
   const [entries, setEntries] = useState<string[]>(() => Array(MIN_PLAYERS).fill(''))
   const [looks, setLooks] = useState(() => usualLooks(MIN_PLAYERS))
   const [starter, setStarter] = useState(0)
   const [isHostPlaying, setHostPlaying] = useState(false)
-  const [hasReadingTime, setReadingTime] = useState(false)
   const [rules, setRules] = useState(DEFAULT_OPTIONS.rules)
   const [length, setLength] = useState(DEFAULT_OPTIONS.length)
   const [playedGames] = useState(loadPlayedGames)
@@ -50,7 +48,7 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
   const start = (event: FormEvent) => {
     event.preventDefault()
     if (gameNumber === undefined) return setProblem('There are no games in the clue bank yet.')
-    const result = createGame(entries.map(tidyName), starter, gameNumber, { isHostPlaying, hasReadingTime, rules, length }, looks)
+    const result = createGame(entries.map(tidyName), starter, gameNumber, { isHostPlaying, rules, length }, looks)
     if ('problem' in result) return setProblem(result.problem)
     const isReplay = playedGames.includes(gameNumber)
     if (!isReplay || confirm(`Game ${gameNumber} has been played before. Play it again?`)) onStart(result.game)
@@ -122,12 +120,6 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
           <span><strong>Host is playing too</strong><small>Keep answers hidden until you reveal them.</small></span>
           <input className="switch" type="checkbox" role="switch" checked={isHostPlaying} onChange={event => setHostPlaying(event.target.checked)} />
         </label>
-        <ReadingTimeOption
-          isHostPlaying={isHostPlaying}
-          hasReadingTime={hasReadingTime}
-          note={`The countdown starts ${READING_SECONDS} seconds later.`}
-          onChoose={setReadingTime}
-        />
         {problem && <p className="problem" role="alert">{problem}</p>}
         <button className="primary start" type="submit">
           Start game

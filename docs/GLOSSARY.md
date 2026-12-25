@@ -30,7 +30,7 @@ The face and color that stand for a name on every screen. The code calls the fac
 
 ## Reading time
 
-The 3 seconds between a regular clue appearing and its buzzers and countdown starting. Always there when the host plays, and optional when they don't.
+The 3 seconds between a regular clue appearing and its buzzers and countdown starting, whether or not the host plays.
 
 ## Lock in
 

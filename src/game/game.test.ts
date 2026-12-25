@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import {
-  type CluePosition, DEFAULT_OPTIONS, type Game, type Move, type Step, canBuzzOnceOpen, canSteal, haveBuzzersOpened, isAnswerShown, makeMove, setHostPlaying, setReadingTime, speakerIn, stateOf, takeStep, undoSeenStep, undoStep, waitingToSpeak,
+  DEFAULT_OPTIONS, type Game, type Move, type Step, canBuzzOnceOpen, canSteal, haveBuzzersOpened, isAnswerShown, makeMove, setHostPlaying, speakerIn, stateOf, takeStep, undoSeenStep, undoStep, waitingToSpeak,
 } from './game.ts'
 
 const MAYA = 0
@@ -168,33 +168,17 @@ describe('buzzers', () => {
     return open ? [...scores.keys()].filter(player => canBuzzOnceOpen(open, player)) : []
   }
 
-  test('opening a clue opens the buzzers and starts the clock at once', () => {
-    const { open } = stateOf(makeMove(newGame(), { type: 'open', category: 0, row: 0 }, OPENED_AT))
-    expect(open).toMatchObject({ buzzersOpenAt: OPENED_AT, endsAt: OPENED_AT + 10_000 })
-    expect(haveBuzzersOpened(open!, OPENED_AT)).toBe(true)
-  })
-
-  test('with the host playing, the buzzers and the clock both wait three seconds', () => {
-    const { open } = stateOf(makeMove(setHostPlaying(newGame(), true), { type: 'open', category: 0, row: 0 }, OPENED_AT))
-    expect(open).toMatchObject({ buzzersOpenAt: OPENED_AT + 3000, endsAt: OPENED_AT + 13_000 })
+  test.each([true, false])('the buzzers and the clock both wait three seconds, with the host playing: %s', isHostPlaying => {
+    const game = setHostPlaying(newGame(), isHostPlaying)
+    const { open } = stateOf(makeMove(game, { type: 'open', category: 0, row: 0 }, OPENED_AT))
+    expect(open).toMatchObject({ isHostPlaying, buzzersOpenAt: OPENED_AT + 3000, endsAt: OPENED_AT + 13_000 })
     expect(haveBuzzersOpened(open!, OPENED_AT + 2999)).toBe(false)
     expect(haveBuzzersOpened(open!, OPENED_AT + 3000)).toBe(true)
   })
 
-  test('reading time gives a host who isn’t playing the same three seconds, on the clues opened while it is on', () => {
-    const openedWith = (game: Game, position: CluePosition) => stateOf(makeMove(game, { type: 'open', ...position }, OPENED_AT)).open!
-    const reading = setReadingTime(newGame(), true)
-    expect(openedWith(reading, { category: 0, row: 0 })).toMatchObject({
-      isHostPlaying: false, buzzersOpenAt: OPENED_AT + 3000, endsAt: OPENED_AT + 13_000,
-    })
-    expect(openedWith(reading, { category: 4, row: 1 })).toMatchObject({ buzzersOpenAt: null, endsAt: null })
-    expect(openedWith(setHostPlaying(reading, true), { category: 0, row: 0 }).buzzersOpenAt).toBe(OPENED_AT + 3000)
-
-    const opened = makeMove(reading, { type: 'open', category: 0, row: 0 }, OPENED_AT)
-    expect(setReadingTime(opened, false)).toBe(opened)
-    const reopened = undoStep(setReadingTime(play([nobody, close], opened), false))
-    expect(stateOf(reopened).open?.buzzersOpenAt).toBe(OPENED_AT + 3000)
-    expect(openedWith(setReadingTime(undoStep(opened), false), { category: 0, row: 0 }).buzzersOpenAt).toBe(OPENED_AT)
+  test('a clue saved when the buzzers opened at once keeps its times', () => {
+    const saved = play([{ type: 'open', category: 0, row: 0, isHostPlaying: false, hasReadingTime: false, openedAt: OPENED_AT }])
+    expect(stateOf(saved).open).toMatchObject({ buzzersOpenAt: OPENED_AT, endsAt: OPENED_AT + 10_000 })
   })
 
   test('the first buzz closes the others out, and a miss lets in only the names that haven’t answered', () => {

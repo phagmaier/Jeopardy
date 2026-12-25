@@ -1,6 +1,5 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { setTimeout as wait } from 'node:timers/promises'
 import { afterAll, expect, test } from 'vitest'
 import { cluePlace } from '../../../src/bank/cluePlace.ts'
 import { type BankGame, gameFolder } from '../../../src/bank/format.ts'
@@ -9,7 +8,7 @@ import type { GameView } from '../../../src/game/view.ts'
 import { type ClientMessage, NO_ROOM_CLOSE_CODE, newDeviceKey } from '../../room/messages.ts'
 import type { HostRoomView, RoomView } from '../../room/room.ts'
 import { type Secret, createScreenRecord, entrySecrets, secretsOf } from '../disclosures.ts'
-import { BANK, PASSWORD, SAMPLE_GAME, bankNumbers, startServer } from './testServer.ts'
+import { BANK, PASSWORD, SAMPLE_GAME, bankNumbers, startServer, untilBuzzersOpen } from './testServer.ts'
 
 const { server, requestRoom, createRoom, openSocket, connect } = startServer()
 
@@ -118,7 +117,7 @@ const readGame = (number: number): BankGame => JSON.parse(readFileSync(join(BANK
 const gameOn = (room: RoomView): GameView | null => ('game' in room ? room.game : null)
 const revisionIn = (room: RoomView) => (room.role === 'host' ? room.revision : 0)
 
-const CLOCK_MARGIN_MS = 50
+const BUZZED_ROWS = 2
 const PAPER_PLAYER = 1
 const PLAYER_ENTRY = { player: 0, place: 'the player’s final', bet: 5003, draft: 'Plonkif', answer: 'Plonkifer' }
 const RIVAL_ENTRY = { player: 2, place: 'the rival’s final', bet: 3571, draft: 'Grumbletw', answer: 'Grumbletwist' }
@@ -165,8 +164,9 @@ async function startRecordedGame(isHostPlaying: boolean) {
   }
   const move = (next: Move) => takesStep(() => host.send({ type: 'move', after: revisionIn(host.room()!), move: next }))
   const buzz = async () => {
-    const { category, row, buzzersOpenAt } = view().state.open!
-    await wait(buzzersOpenAt! + CLOCK_MARGIN_MS - Date.now())
+    const open = view().state.open!
+    const { category, row } = open
+    await untilBuzzersOpen(open)
     return takesStep(() => player.send({ type: 'buzz', category, row }))
   }
   const pick = (category: number, row: number) => {
@@ -246,8 +246,8 @@ async function playClue(played: RecordedGame, isHostPlaying: boolean, place: str
   showClue(place)
   checkNothingEarly()
   if (!dailyDouble) {
-    const isLockedByHand = isHostPlaying && (category > 0 || row > 0)
-    await (isLockedByHand ? move({ type: 'lock', player: 0 }) : buzz())
+    if (category === 0 && row < BUZZED_ROWS) await buzz()
+    else if (isHostPlaying) await move({ type: 'lock', player: 0 })
     if (isHostPlaying) {
       await move({ type: 'lock', player: 1 })
       await move({ type: 'next-speaker' })
@@ -331,6 +331,7 @@ test('when two devices buzz together, every screen names the same one', async ()
   for (const [round, pair] of [[maya, rob], [rob, maya], [maya, rob]].entries()) {
     const position = { category: round, row: 0 }
     await move({ type: 'open', ...position })
+    await untilBuzzersOpen(openClueOn(host))
     for (const device of pair) device.send({ type: 'buzz', ...position })
     step += 1
     await stepIs(step)
@@ -342,7 +343,7 @@ test('when two devices buzz together, every screen names the same one', async ()
   }
   for (const device of [maya, rob]) expect(device.received.filter(({ type }) => type === 'problem')).toEqual([])
   for (const screen of screens) screen.close()
-})
+}, 20_000)
 
 test('a picture is served only while its clue is on show', async () => {
   const played = await startRecordedGame(true)

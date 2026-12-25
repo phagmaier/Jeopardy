@@ -48,12 +48,11 @@ const LAST_BOARD: Record<GameOptions['length'], Board> = { full: 1, short: 0 }
 
 export type GameOptions = {
   isHostPlaying: boolean
-  hasReadingTime: boolean
   rules: (typeof RULES)[number]
   length: (typeof GAME_LENGTHS)[number]
 }
 
-export const DEFAULT_OPTIONS: GameOptions = { isHostPlaying: false, hasReadingTime: false, rules: 'classic', length: 'full' }
+export const DEFAULT_OPTIONS: GameOptions = { isHostPlaying: false, rules: 'classic', length: 'full' }
 
 export type Game = GameOptions & {
   version: 1
@@ -362,10 +361,10 @@ export const stateOf = (game: Game): GameState => statesOf(game).at(-1)!
 export const takeStep = (game: Game, step: Step): Game =>
   isAllowed(stateOf(game), step) ? { ...game, steps: [...game.steps, step] } : game
 
-function stepFor({ isHostPlaying, hasReadingTime }: Game, move: Move, now: number): Step {
+function stepFor({ isHostPlaying }: Game, move: Move, now: number): Step {
   switch (move.type) {
     case 'open':
-      return { ...move, isHostPlaying, hasReadingTime, openedAt: now }
+      return { ...move, isHostPlaying, hasReadingTime: true, openedAt: now }
     case 'bet':
       return { ...move, placedAt: now }
     case 'wrong':
@@ -399,6 +398,3 @@ export const revealsAnswer = ({ type }: Move) => type === 'show' || type === 'no
 
 export const setHostPlaying = (game: Game, isHostPlaying: boolean): Game =>
   betweenClues(stateOf(game)) ? { ...game, isHostPlaying } : game
-
-export const setReadingTime = (game: Game, hasReadingTime: boolean): Game =>
-  betweenClues(stateOf(game)) ? { ...game, hasReadingTime } : game
