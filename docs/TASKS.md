@@ -58,9 +58,6 @@ Spec: Clue bank. Start in `src/bank/format.ts`, `src/bank/checkBank.ts`, its tes
 
 Spec: Final clue, Look. Start in `src/Result.tsx`, `src/host/FinalControls.tsx` and `src/game/view.ts`.
 
-- [ ] JEO-023 — Reveal the winners and podium
-  - Give the last score change a moment to register, then celebrate the winner with the mascot and a podium. Keep every team's total visible.
-  - Done when: two to six players, ties for first or a lower place, and a skipped final all show the right standings. Undo returns to scoring; refresh doesn't repeat the suspense.
 - [ ] JEO-024 — Give out game-night awards
   - Show most correct, longest streak, biggest comeback, biggest successful wager and most correct in one category. Define ties and what counts as a streak or comeback before scoring them.
   - Done when: a known game produces the expected awards after undo and resume. Don't count score corrections as answers or award a feat nobody achieved.

@@ -10,3 +10,5 @@ export function useScoreChanges({ step, state: { mark } }: GameView) {
     setHistory(latest => ({ ...latest, changes: latest.changes.filter(change => change !== settled) }))
   return { changes: current.changes, settle }
 }
+
+export type ScoreChanges = ReturnType<typeof useScoreChanges>

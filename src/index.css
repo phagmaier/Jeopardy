@@ -1,5 +1,6 @@
 @import './host/round.css';
 @import './board/board.css';
+@import './result.css';
 
 @font-face {
   font-family: Bricolage;

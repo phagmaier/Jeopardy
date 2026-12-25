@@ -74,6 +74,10 @@ Whoever is first is decided by the people in the room. A right answer adds the c
 
 The highest score wins, and a tie is a shared win *(delegated)*. If nobody has more than $0, the final clue is skipped and the highest score still wins. Both windows show the result until the host undoes a step or chooses **Set up a new game**.
 
+The board celebrates the result with the lobby's star and a podium *(delegated)*. The podium shows every name's place and total, from the highest to the lowest. Equal scores share a place and the next one is skipped, so two firsts are followed by a third. Equal scores go in setup order. In online play, players' devices show the podium too, as a list on a portrait phone.
+
+The final clue stays on the board while the last score change shows, and then the podium appears. This only happens on a screen that saw the last mark arrive. Refreshing or reconnecting goes straight to the podium without its entrance, and undo goes straight back to marking. The host window shows the winner and its buttons at once.
+
 ### Countdown
 
 A 10-second countdown starts by itself when a regular clue opens, and when the bet makes a Daily Double visible. If the host is playing, a regular clue's countdown waits at 10 for 3 seconds first. It disappears once the answer is shown. The final clue has a 30-second countdown. Both windows show the same countdown, including after a refresh. When it runs out it says so but changes nothing else, so the host stays in charge.
@@ -86,7 +90,7 @@ Only undo works during the countdown *(delegated)*. Marking, final bets and goin
 
 ### Score changes
 
-When an answer is marked, that name's score on the board turns green or red and shows a check or cross with the signed amount for 2.5 seconds *(delegated)*. Then it shows the new total. This covers regular clues, Daily Doubles and final bets, and a $0 bet still shows its check or cross. Two marks in quick succession, such as a miss and a steal, show side by side. Names stay in place throughout. In online play, players' devices show the same change.
+When an answer is marked, that name's score on the board turns green or red and shows a check or cross with the signed amount for 2.5 seconds *(delegated)*. Then it shows the new total. This covers regular clues, Daily Doubles and final bets, and a $0 bet still shows its check or cross. Two marks in quick succession, such as a miss and a steal, show side by side. Names stay in place throughout. In online play, players' devices show the same change. The last mark of the game shows its change before the [podium](#final-clue) replaces the scores.
 
 Only a new mark does this. Refreshing the board, undoing a step or correcting a score goes straight to the totals, and undoing a mark removes its highlight at once. A screen that missed several steps while disconnected also goes straight to the totals. With reduced motion, the change appears and disappears without moving.
 
