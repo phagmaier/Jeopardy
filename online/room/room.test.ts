@@ -294,6 +294,16 @@ test.each<[string, Action]>([
   expect(problemOf(started(), HOST, action)).not.toBeNull()
 })
 
+test('a room saved with choices this version doesn’t know returns to a lobby whose next game lasts', () => {
+  const saveUnknown = (room: RoomState): RoomState =>
+    JSON.parse(JSON.stringify(room, (key, value) => (key === 'rules' ? 'house' : key === 'length' ? 'epic' : value)))
+  const playing = started([HOST, { type: 'host-playing', isHostPlaying: true }])
+  const lobby = resumeRoom(saveUnknown(playing), [3, 4])
+  expect(hostView(lobby)).toMatchObject({ hasStarted: false, hasLostGame: true, isHostPlaying: true, rules: 'classic', length: 'full' })
+  const restarted = applyAction(lobby, HOST, { type: 'start' }) as RoomState
+  expect(hostView(resumeRoom(restarted, [3, 4]))).toMatchObject({ hasStarted: true, hasLostGame: false })
+})
+
 test('after the start a new name is refused and a name without a device can be taken', () => {
   const room = started()
   expect(problemOf(room, 'phone-3', { type: 'join', name: 'Sam' })).not.toBeNull()
@@ -413,6 +423,7 @@ test('with reading time on, a press before the buzzers open does nothing and cos
 
 test('the host can change reading time in the lobby and between clues, and nobody else can', () => {
   const change: Action = { type: 'reading-time', hasReadingTime: true }
+  expect(parseClientMessage(JSON.stringify(change))).toEqual(change)
   const lobby = twoPlayers()
   expect(problemOf(lobby, 'phone-1', change)).not.toBeNull()
   expect(hostView(applyAction(lobby, HOST, change) as RoomState).hasReadingTime).toBe(true)

@@ -1,4 +1,4 @@
-import { markGamePlayed } from '../bank/playedGames.ts'
+import { markGameFinished } from '../bank/playedGames.ts'
 import { type Game, type Move, makeMove, setHostPlaying, setReadingTime, stateOf, undoStep } from '../game/game.ts'
 import { updateSavedResult } from '../history/savedResults.ts'
 import { type BoardMessage, type HostMessage, openChannel } from './channel.ts'
@@ -44,7 +44,7 @@ export function createHostSession() {
     noteChangeWhenAnswerAppears(state?.answerAt ?? null)
     const isGameSaved = saveGame(game)
     const isFinished = state?.final?.phase === 'result'
-    const isPlayedMarkSaved = !game || !isFinished || markGamePlayed(game.gameNumber)
+    const isPlayedMarkSaved = !game || !isFinished || markGameFinished(game)
     const areResultsCurrent = !game || updateSavedResult(game, Date.now())
     change({ game, canSave: isGameSaved && isPlayedMarkSaved, hasUnreadableSave: false, areResultsCurrent })
     send({ type: 'game', game })

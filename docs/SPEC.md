@@ -290,7 +290,7 @@ Measured on the board and in the host window with six names: 110 characters for 
 
 ### Pictures
 
-Only public domain or freely licensed pictures. Each is stored with the game, is named after its place on the board so the name can't give the answer away, and records its author, license, source page and any changes made to it. The setup screen opens a list of picture credits, which shows a game's credits only once it has been played, because they can reveal answers *(delegated)*. A picture must not show its answer in text.
+Only public domain or freely licensed pictures. Each is stored with the game, is named after its place on the board so the name can't give the answer away, and records its author, license, source page and any changes made to it. The setup screen opens a list of picture credits, which shows a game's credits only once it has been played, because they can reveal answers. After one-board games only, it leaves out the unseen second board *(delegated)*. A picture must not show its answer in text.
 
 ## Decisions
 

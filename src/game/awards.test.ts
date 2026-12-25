@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { type Award, awardsOf } from './awards.ts'
-import { DEFAULT_OPTIONS, type Game, type Step, takeStep, undoStep } from './game.ts'
+import { DEFAULT_OPTIONS, type Game, type Step, makeMove, takeStep, undoStep } from './game.ts'
 
 const MAYA = 0
 const ROB = 1
@@ -164,6 +164,12 @@ describe('the fastest buzz', () => {
     expect(fastestAfter(steal)).toMatchObject({ players: [COUCH], amount: 700 })
     const onPaper = [openForBuzzes(0), missAt(MAYA, 1000), buzz(ROB, 1500), right(ROB)]
     expect(fastestAfter(onPaper)).toMatchObject({ players: [ROB], amount: 1500 })
+  })
+
+  test('times a steal from a miss the host marks during play', () => {
+    const buzzed = play([openForBuzzes(0), buzz(ROB, 900)])
+    const reopened = makeMove(buzzed, { type: 'wrong', player: ROB }, OPENED_AT + 6000)
+    expect(awardIn(play([buzz(COUCH, 6700), right(COUCH)], reopened), 'fastest-buzz')).toMatchObject({ players: [COUCH], amount: 700 })
   })
 
   test('starts after the delay when the host is playing, and ignores names locked in by hand', () => {

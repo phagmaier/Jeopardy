@@ -23,7 +23,7 @@ type Props = {
 
 export function GameOnBoard({ view, hasBuzzers = false, isConnected = true, onPick, onCue }: Props) {
   const scoreChanges = useScoreChanges(view)
-  const { shown, sawItEnd } = useFinish(view, scoreChanges.changes)
+  const { shown, sawItEnd } = useFinish(view, scoreChanges.changes, isConnected)
   const { players, state, clue, isAnswerComing, writtenAnswer } = shown
   const { open, final } = state
   const answerAt = isAnswerComing ? state.answerAt : null

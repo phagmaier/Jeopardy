@@ -1,6 +1,6 @@
 import { type FormEvent, useRef, useState } from 'react'
 import { gameNumbers } from '../bank/bank.ts'
-import { loadPlayedGames, suggestedGame } from '../bank/playedGames.ts'
+import { loadPlayedGames, loadUnseenSecondBoards, suggestedGame } from '../bank/playedGames.ts'
 import { DEFAULT_OPTIONS, type Game, MAX_PLAYERS, MIN_PLAYERS, READING_SECONDS } from '../game/game.ts'
 import { type Look, freeLook, usualLooks } from '../game/looks.ts'
 import { MAX_NAME_LENGTH, createGame, tidyName } from '../game/setup.ts'
@@ -24,6 +24,7 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
   const [rules, setRules] = useState(DEFAULT_OPTIONS.rules)
   const [length, setLength] = useState(DEFAULT_OPTIONS.length)
   const [playedGames] = useState(loadPlayedGames)
+  const [unseenSecondBoards] = useState(loadUnseenSecondBoards)
   const [savedResults, setSavedResults] = useState(loadResults)
   const [gameNumber, setGameNumber] = useState(() => suggestedGame(gameNumbers, playedGames))
   const [problem, setProblem] = useState<string | null>(null)
@@ -62,7 +63,7 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
         <ChampionGreeting champions={championsAmong(entries, savedResults.results)} />
         <div className="lobby-links">
           <ResultsDialog saved={savedResults} onChange={() => setSavedResults(loadResults())} />
-          <PictureCredits playedGames={playedGames} />
+          <PictureCredits playedGames={playedGames} unseenSecondBoards={unseenSecondBoards} />
         </div>
       </div>
       <form className="panel setup" onSubmit={start} onChange={() => setProblem(null)}>

@@ -8,10 +8,11 @@ type PlacedPicture = { place: string; picture: Picture }
 
 const placedPicture = (place: string, { picture }: Clue): PlacedPicture[] => (picture ? [{ place, picture }] : [])
 
-function picturesIn(number: number): PlacedPicture[] {
+function picturesIn(number: number, isSecondBoardUnseen: boolean): PlacedPicture[] {
   const game = bankGame(number)
   if (!game) return []
-  const onBoards = game.boards.flatMap((categories, board) =>
+  const seenBoards = isSecondBoardUnseen ? game.boards.slice(0, 1) : game.boards
+  const onBoards = seenBoards.flatMap((categories, board) =>
     categories.flatMap(({ clues }, category) =>
       clues.flatMap((clue, row) => placedPicture(cluePlace(board, category, row), clue)),
     ),
@@ -19,7 +20,9 @@ function picturesIn(number: number): PlacedPicture[] {
   return [...onBoards, ...placedPicture(FINAL_CLUE_PLACE, game.final.clue)]
 }
 
-export function PictureCredits({ playedGames }: { playedGames: number[] }) {
+type Props = { playedGames: number[]; unseenSecondBoards: number[] }
+
+export function PictureCredits({ playedGames, unseenSecondBoards }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const shown = gameNumbers.filter(number => playedGames.includes(number))
   return (
@@ -31,9 +34,9 @@ export function PictureCredits({ playedGames }: { playedGames: number[] }) {
         {shown.length === 0 && <p>No games have been played yet.</p>}
         {shown.map(number => (
           <section key={number}>
-            <h3>Game {number}</h3>
+            <h3>Game {number}{unseenSecondBoards.includes(number) && ', without the second board'}</h3>
             <ul>
-              {picturesIn(number).map(({ place, picture }) => (
+              {picturesIn(number, unseenSecondBoards.includes(number)).map(({ place, picture }) => (
                 <li key={place}>
                   <strong>{sentenceCase(place)}</strong>
                   <span>

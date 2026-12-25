@@ -1,6 +1,6 @@
 import type { BankGame, Picture } from '../../src/bank/format.ts'
 import {
-  type CluePosition, DEFAULT_OPTIONS, type Game, type GameOptions, type GameState, MAX_PLAYERS, type Move, haveBuzzersOpened, isPicking,
+  type CluePosition, DEFAULT_OPTIONS, GAME_LENGTHS, type Game, type GameOptions, type GameState, MAX_PLAYERS, type Move, RULES, haveBuzzersOpened, isPicking,
   makeMove, revealsAnswer, setHostPlaying, setReadingTime, stateOf, takeStep, undoSeenStep,
 } from '../../src/game/game.ts'
 import { type Look, freeLook, isLook, isTaken, withUsableLooks } from '../../src/game/looks.ts'
@@ -96,9 +96,15 @@ const withLooks = (players: RoomPlayer[]) =>
     return [...earlier, hasOwnLook ? player : { ...player, look: freeLook(others) }]
   }, [])
 
+const knownChoices = ({ rules, length }: RoomState) => ({
+  rules: RULES.includes(rules) ? rules : DEFAULT_OPTIONS.rules,
+  length: GAME_LENGTHS.includes(length) ? length : DEFAULT_OPTIONS.length,
+})
+
 const upToDate = (stored: RoomState): RoomState => ({
   ...DEFAULT_OPTIONS,
   ...stored,
+  ...knownChoices(stored),
   players: withLooks(stored.players),
   game: stored.game && withUsableLooks({ ...DEFAULT_OPTIONS, ...stored.game }),
 })

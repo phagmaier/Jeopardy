@@ -51,6 +51,14 @@ test('the second click of a double-click doesn’t switch “Host is playing too
   expect(sent).toEqual([{ type: 'host-playing', isHostPlaying: true }])
 })
 
+test('the second click of a double-click doesn’t switch “Reading time” back', () => {
+  const { controls, sent, receive } = hostPage()
+  controls.chooseReadingTime(true)
+  receive({ game: { ...game, hasReadingTime: true } })
+  controls.chooseReadingTime(false)
+  expect(sent).toEqual([{ type: 'reading-time', hasReadingTime: true }])
+})
+
 test('the second click of a double-click doesn’t act on the screen the first one brought up', () => {
   const { controls, sent, receive } = hostPage()
   expect(controls.take({ type: 'open', category: 0, row: 0 })).toBe(true)
