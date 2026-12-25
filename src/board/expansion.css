@@ -1,0 +1,4 @@
+.board > .board-scores { grid-row: 2; }
+.board > :is(.behind-clue, .expanding) { grid-area: 1 / 1; }
+.expanding > * { animation: clue-appears .25s .08s ease-out backwards; }
+@keyframes clue-appears { from { opacity: 0; } }

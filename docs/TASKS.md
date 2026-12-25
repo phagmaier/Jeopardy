@@ -30,9 +30,6 @@ For screen changes, check the affected screens with `pnpm dev` or `pnpm dev:onli
 
 Spec: Look, Regular clues, Daily Doubles, Countdown to the answer, Score changes. Start in `src/board/GameOnBoard.tsx` and `src/board/board.css`.
 
-- [ ] JEO-017 — Open a clue from its tile
-  - Expand the chosen tile into the clue or Daily Double bet screen. Give the reveal a short transition without moving the timer or sending the answer early.
-  - Done when: a host or phone pick leads to the same TV transition, including picture clues. A refresh jumps to the current state; reduced motion skips the movement.
 - [ ] JEO-018 — Give big moments a distinct look
   - Bring the lobby star and gold accents into Daily Doubles, introduce board two with “Values doubled”, and give the final its own entrance. Try subtle background detail only outside the reading area.
   - Done when: each event is recognizable from the couch without obscuring the bet, clue or scores. No extra host click or lost answering time.

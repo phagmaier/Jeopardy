@@ -42,6 +42,8 @@ Clues are worth $200 to $1,000 on the first board and $400 to $2,000 on the seco
 
 The picker names the clue and the host opens it. In online play with the host playing, the picker can open it from their own device instead, as described under [Picking a clue](#picking-a-clue).
 
+On the board and on players' devices, the chosen tile grows into the clue, or into the Daily Double's bet screen, in 0.4 seconds *(delegated)*. It looks the same whoever opened the clue. The timer, the buzzers and the bet form are in place from the start, and nothing is sent earlier because of it. A screen that didn't see the clue open, because it was refreshed, was disconnected or is showing an undone step, goes straight to the clue. So does every screen with reduced motion.
+
 Closing the last clue on the first board takes both windows straight to the second board. Scores and who picks next carry over. Undo returns to the last clue on the first board.
 
 Whoever is first is decided by the people in the room. A right answer adds the clue's value, and a wrong one subtracts it. Scores can go below zero. Each name gets one answer per clue. The game doesn't enforce "What is…" phrasing.

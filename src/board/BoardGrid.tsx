@@ -1,13 +1,18 @@
-import { Fragment } from 'react'
+import { Fragment, type Ref } from 'react'
 import { CLUE_VALUES, type CluePosition, isPlayed } from '../game/game.ts'
 import { money } from '../game/money.ts'
 import type { GameView } from '../game/view.ts'
 
-type Props = { view: GameView; onPick?: (position: CluePosition) => void }
+type Props = { view: GameView; onPick?: (position: CluePosition) => void; tileBehindClue?: Ref<HTMLDivElement> }
 
-export function BoardGrid({ view: { state, categories }, onPick }: Props) {
+export function BoardGrid({ view: { state, categories }, onPick, tileBehindClue }: Props) {
+  const isBehindClue = tileBehindClue !== undefined
   return (
-    <section className="board-grid" aria-label={`Board ${state.board + 1}`}>
+    <section
+      className={isBehindClue ? 'board-grid behind-clue' : 'board-grid'}
+      aria-label={`Board ${state.board + 1}`}
+      aria-hidden={isBehindClue}
+    >
       {categories.map(title => (
         <h2 key={title}>{title}</h2>
       ))}
@@ -15,6 +20,7 @@ export function BoardGrid({ view: { state, categories }, onPick }: Props) {
         <Fragment key={value}>
           {categories.map((title, category) => {
             const isAvailable = !isPlayed(state, { category, row })
+            const isOpening = state.open?.category === category && state.open.row === row
             return isAvailable && onPick ? (
               <button
                 key={title}
@@ -25,7 +31,9 @@ export function BoardGrid({ view: { state, categories }, onPick }: Props) {
               >
                 {money(value)}
               </button>
-            ) : <div key={title} className="board-cell">{isAvailable && money(value)}</div>
+            ) : (
+              <div key={title} ref={isOpening ? tileBehindClue : undefined} className="board-cell">{isAvailable && money(value)}</div>
+            )
           })}
         </Fragment>
       ))}
