@@ -1,19 +1,26 @@
-import { type OpenClue, canSteal, isPicking } from '../game/game.ts'
+import { type OpenClue, canSteal, isPicking, speakerIn } from '../game/game.ts'
 import { money, moneyChange } from '../game/money.ts'
 import { PLACES } from '../game/places.ts'
 import type { GameView } from '../game/view.ts'
 import type { ScoreChange } from './scoreChanges.ts'
 import { useScoreChanges } from './useScoreChanges.ts'
 
-function answeringLabel({ buzzed, locked }: OpenClue, player: number) {
-  if (buzzed === player) return 'Buzzed in'
-  const place = PLACES[locked.indexOf(player)]
-  return place ? `Locked in ${place}` : ''
+function answeringLabel(open: OpenClue, player: number) {
+  if (speakerIn(open) !== player) return ''
+  return open.buzzed === player ? 'Buzzed in' : 'Answering'
 }
 
-function turnNote(open: OpenClue, player: number) {
+function queueNote({ locked, turnsTaken, answerShown }: OpenClue, player: number) {
+  const position = locked.indexOf(player)
+  if (position < 0) return ''
+  if (answerShown) return `Locked in ${PLACES[position]}`
+  return position < turnsTaken ? 'Has answered' : `Answers ${PLACES[position]}`
+}
+
+function turnNote(open: OpenClue, player: number, hasBuzzers: boolean) {
   if (open.missed.includes(player)) return 'Missed'
-  return canSteal(open, player) ? 'Can steal' : ''
+  if (canSteal(open, player)) return 'Can steal'
+  return hasBuzzers ? queueNote(open, player) : ''
 }
 
 export function ScoresOnBoard({ view, hasBuzzers }: { view: GameView; hasBuzzers: boolean }) {
@@ -37,7 +44,7 @@ export function ScoresOnBoard({ view, hasBuzzers }: { view: GameView; hasBuzzers
                 <ScoreChangeOnBoard key={change.step} change={change} onEnd={() => settle(change)} />
               ) : money(state.scores[player] ?? 0)}
             </strong>
-            <span className="picker-label">{label || (open && turnNote(open, player))}</span>
+            <span className="picker-label">{label || (open && turnNote(open, player, hasBuzzers))}</span>
           </li>
         )
       })}

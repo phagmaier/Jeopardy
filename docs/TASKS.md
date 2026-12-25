@@ -79,14 +79,6 @@ Spec: Family rules and shorter games, Setup, Regular clues, Final clue, Countdow
   - Let the host choose one board plus the final or the full game independently of scoring mode.
   - Done when: closing the last tile leads to the correct phase for both lengths. Undo, resume, online rejoin and played marks follow the chosen length.
 
-## M9 — Make buzzer rules clear
-
-Spec: Countdown, Online play → Buzzing in. Start in `src/BuzzerStatus.tsx`, `online/pages/Buzzer.tsx`, `src/host/LockInControls.tsx` and `online/room/room.ts`.
-
-- [ ] JEO-032 — Give each locked-in player a turn to speak
-  - With a playing host, every locked-in phone currently tells its owner to speak. Show the queue on TV, tell only the current speaker to answer, and give the host a way to advance without revealing the answer.
-  - Done when: three rapid buzzes produce one speaker and two waiting positions. Manual lock-ins, undo and rejoin preserve the order. Scoring still stops at the first correct answer.
-
 ## M10 — Give teams a recognizable identity
 
 Spec: Setup, Look, Online play → Starting and joining. Start in `src/PlayerFace.tsx`, the setup screens and `src/board/GameOnBoard.tsx`.

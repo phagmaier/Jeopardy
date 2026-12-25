@@ -249,7 +249,10 @@ async function playClue(played: RecordedGame, isHostPlaying: boolean, place: str
   if (!dailyDouble) {
     const isLockedByHand = isHostPlaying && (category > 0 || row > 0)
     await (isLockedByHand ? move({ type: 'lock', player: 0 }) : buzz())
-    if (isHostPlaying) await move({ type: 'lock', player: 1 })
+    if (isHostPlaying) {
+      await move({ type: 'lock', player: 1 })
+      await move({ type: 'next-speaker' })
+    }
     checkNothingEarly()
   }
   if (isHostPlaying) {

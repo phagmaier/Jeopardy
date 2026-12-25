@@ -22,6 +22,7 @@ export type Step = { answerAt?: number } & (
   | { type: 'open-buzzers' }
   | { type: 'buzz'; player: number }
   | { type: 'lock'; player: number }
+  | { type: 'next-speaker' }
   | { type: 'show' }
   | { type: 'right'; player: number }
   | { type: 'wrong'; player: number }
@@ -35,7 +36,7 @@ export type Move =
   | { type: 'final' }
   | { type: 'bet'; amount: number }
   | { type: 'lock' | 'right' | 'wrong'; player: number }
-  | { type: 'show' | 'nobody' | 'close' }
+  | { type: 'next-speaker' | 'show' | 'nobody' | 'close' }
   | { type: 'correct'; player: number; score: number }
 
 export const RULES = ['classic', 'family'] as const
@@ -66,6 +67,7 @@ export type OpenClue = CluePosition & {
   buzzersOpenAt: number | null
   buzzed: number | null
   locked: number[]
+  turnsTaken: number
   missed: number[]
   winner: number | null
   answerShown: boolean
@@ -124,6 +126,11 @@ export const isAnswerVisible = (state: GameState, now: number) => isAnswerShown(
 
 export const canLockIn = (open: OpenClue, player: number) =>
   !open.dailyDouble && open.isHostPlaying && !open.answerShown && !open.locked.includes(player)
+
+export const speakerIn = ({ answerShown, buzzed, locked, turnsTaken }: OpenClue) =>
+  answerShown ? undefined : buzzed ?? locked[turnsTaken]
+
+export const waitingToSpeak = ({ answerShown, locked, turnsTaken }: OpenClue) => (answerShown ? [] : locked.slice(turnsTaken + 1))
 
 export function nextToMark(open: OpenClue) {
   if (!open.answerShown || open.winner !== null) return undefined
@@ -186,6 +193,8 @@ function isAllowed(state: GameState, step: Step): boolean {
       return open !== null && isPlayer(step.player) && canBuzzOnceOpen(open, step.player)
     case 'lock':
       return open !== null && isPlayer(step.player) && canLockIn(open, step.player)
+    case 'next-speaker':
+      return open !== null && waitingToSpeak(open).length > 0
     case 'show':
       if (final) return final.phase === 'writing'
       return open !== null && open.isHostPlaying && !open.answerShown && open.dailyDouble?.bet !== null
@@ -227,7 +236,7 @@ function apply(state: GameState, step: Step, dailyDoubles: Game['dailyDoubles'])
       ...state,
       open: {
         board, category, row, dailyDouble, isHostPlaying, buzzersOpenAt, buzzed: null,
-        locked: [], missed: [], winner: null, answerShown: false, endsAt: clueEnd(buzzersOpenAt),
+        locked: [], turnsTaken: 0, missed: [], winner: null, answerShown: false, endsAt: clueEnd(buzzersOpenAt),
       },
     }
   }
@@ -268,6 +277,8 @@ function apply(state: GameState, step: Step, dailyDoubles: Game['dailyDoubles'])
         ...state,
         open: open.isHostPlaying ? { ...open, locked: [...open.locked, step.player] } : { ...open, buzzed: step.player },
       }
+    case 'next-speaker':
+      return { ...state, open: { ...open, turnsTaken: open.turnsTaken + 1 } }
     case 'right':
       return {
         ...state,

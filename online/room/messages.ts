@@ -61,6 +61,7 @@ function parseMove(value: unknown): Move | null {
   const { type, category, row, player, amount, score } = fieldsOf(value)
   switch (type) {
     case 'final':
+    case 'next-speaker':
     case 'show':
     case 'nobody':
     case 'close':

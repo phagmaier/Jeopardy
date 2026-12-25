@@ -71,6 +71,7 @@ export function OpenClueControls({ title, content, players, open, answerAt, step
               <LockInControls
                 players={players}
                 open={open}
+                hasBuzzers={hasBuzzers}
                 isWaitingForBuzzers={hasBuzzers && (open.buzzersOpenAt === null || secondsToOpen > 0)}
                 isAnswerComing={isAnswerComing}
                 nextButton={nextButton}

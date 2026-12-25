@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import {
-  type CluePosition, DEFAULT_OPTIONS, type Game, type Move, type Step, canBuzzOnceOpen, canSteal, haveBuzzersOpened, isAnswerVisible, makeMove, setHostPlaying, setReadingTime, stateOf, takeStep, undoSeenStep, undoStep,
+  type CluePosition, DEFAULT_OPTIONS, type Game, type Move, type Step, canBuzzOnceOpen, canSteal, haveBuzzersOpened, isAnswerVisible, makeMove, setHostPlaying, setReadingTime, speakerIn, stateOf, takeStep, undoSeenStep, undoStep, waitingToSpeak,
 } from './game.ts'
 
 const MAYA = 0
@@ -38,6 +38,7 @@ const nobody: Step = { type: 'nobody' }
 const close: Step = { type: 'close' }
 const openBuzzers: Step = { type: 'open-buzzers' }
 const buzz = (player: number): Step => ({ type: 'buzz', player })
+const next: Step = { type: 'next-speaker' }
 const correct = (player: number, score: number): Step => ({ type: 'correct', player, score })
 
 describe('scoring', () => {
@@ -274,6 +275,51 @@ describe('buzzers', () => {
     expect(namesThatCanBuzz(saved)).toEqual([MAYA, COUCH])
     const unopened = play([open(0, 0)])
     expect(takeStep(unopened, buzz(ROB))).toBe(unopened)
+  })
+})
+
+describe('taking turns to speak when the host is playing', () => {
+  const queueIn = (game: Game) => {
+    const open = stateOf(game).open!
+    return { speaker: speakerIn(open), waiting: waitingToSpeak(open) }
+  }
+  const threeBuzzes = () => play([openForBuzzes(0, 2, true), buzz(COUCH), buzz(MAYA), buzz(ROB)])
+
+  test('three quick buzzes give one speaker and two waiting in order, and each turn moves one along', () => {
+    expect(queueIn(play([openForBuzzes(0, 0, true)]))).toEqual({ speaker: undefined, waiting: [] })
+    expect(queueIn(threeBuzzes())).toEqual({ speaker: COUCH, waiting: [MAYA, ROB] })
+    const second = play([next], threeBuzzes())
+    expect(queueIn(second)).toEqual({ speaker: MAYA, waiting: [ROB] })
+    const third = play([next], second)
+    expect(queueIn(third)).toEqual({ speaker: ROB, waiting: [] })
+    expect(takeStep(third, next)).toBe(third)
+    expect(queueIn(undoStep(third))).toEqual({ speaker: MAYA, waiting: [ROB] })
+    expect(stateOf(third)).toMatchObject({ scores: [0, 0, 0], open: { answerShown: false } })
+  })
+
+  test('a name locked in by hand or later on waits behind the others', () => {
+    const first = play([openForBuzzes(0, 0, true), buzz(ROB)])
+    expect(takeStep(first, next)).toBe(first)
+    const second = play([lock(MAYA), next], first)
+    expect(queueIn(second)).toEqual({ speaker: MAYA, waiting: [] })
+    expect(queueIn(play([buzz(COUCH)], second))).toEqual({ speaker: MAYA, waiting: [COUCH] })
+  })
+
+  test('the answer can be shown before everyone has spoken, and marking still follows the lock-in order', () => {
+    const shown = play([next, show], threeBuzzes())
+    expect(queueIn(shown)).toEqual({ speaker: undefined, waiting: [] })
+    expect(takeStep(shown, next)).toBe(shown)
+    expect(takeStep(shown, right(MAYA))).toBe(shown)
+    const marked = play([wrong(COUCH), right(MAYA)], shown)
+    expect(stateOf(marked).scores).toEqual([600, 0, -600])
+    expect(takeStep(marked, right(ROB))).toBe(marked)
+  })
+
+  test('there are no turns to move on when the host isn’t playing, or on a Daily Double', () => {
+    for (const game of [play([openForBuzzes(0, 0), buzz(ROB)]), play([openAsPlayer(4, 1), bet(5)])]) {
+      expect(takeStep(game, next)).toBe(game)
+    }
+    expect(queueIn(play([openForBuzzes(0, 0), buzz(ROB)]))).toEqual({ speaker: ROB, waiting: [] })
   })
 })
 
@@ -524,7 +570,8 @@ test('undo goes back through every kind of step to the start', () => {
     open(2, 2), nobody, close,
     openAsPlayer(3, 3), lock(ROB), lock(MAYA), show, wrong(ROB), right(MAYA), close,
     openForBuzzes(1, 1), buzz(ROB), wrong(ROB), buzz(MAYA), right(MAYA), close,
-    openForBuzzes(1, 2, true), buzz(COUCH), show, right(COUCH), close,
+    openForBuzzes(1, 2, true), buzz(COUCH), lock(MAYA), next, show, wrong(COUCH), right(MAYA), close,
+    openForBuzzes(1, 3, true), buzz(COUCH), show, right(COUCH), close,
   ]
   const before: ReturnType<typeof stateOf>[] = []
   let game = newGame()

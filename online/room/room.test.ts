@@ -389,6 +389,27 @@ test('locking in another name by hand puts it after a buzz that landed first', (
   expect(openClueIn(applyAction(buzzFrom(ready, 'phone-1'), HOST, lockLee) as RoomState).locked).toEqual([0, 2])
 })
 
+test('moving on to the next speaker still counts when a buzz lands just before it, and passes nobody over', () => {
+  const locking = readyToBuzz(['phone-3', { type: 'share', player: 3 }], [HOST, { type: 'host-playing', isHostPlaying: true }])
+  const waiting = buzzFrom(buzzFrom(locking, 'phone-1'), 'phone-2')
+  const moveOn: Action = { type: 'move', after: waiting.revision, move: { type: 'next-speaker' } }
+  const moved = applyAction(buzzFrom(waiting, 'phone-3'), HOST, moveOn) as RoomState
+  expect(openClueIn(moved)).toMatchObject({ locked: [0, 1, 2], turnsTaken: 1 })
+  expect(applyAction(moved, HOST, moveOn)).toBe(moved)
+
+  const undone = applyAction(moved, HOST, { type: 'undo', after: moved.revision }) as RoomState
+  expect(openClueIn(undone)).toMatchObject({ locked: [0, 1, 2], turnsTaken: 0 })
+  expect(openClueIn(resumeRoom(JSON.parse(JSON.stringify(moved)), [3, 4]))).toMatchObject({ locked: [0, 1, 2], turnsTaken: 1 })
+  expect(problemOf(moved, 'phone-2', { ...moveOn, after: moved.revision })).not.toBeNull()
+})
+
+test('undoing a turn keeps a buzz that landed just before the undo', () => {
+  const locking = readyToBuzz(['phone-3', { type: 'share', player: 3 }], [HOST, { type: 'host-playing', isHostPlaying: true }])
+  const moved = moveAll(buzzFrom(buzzFrom(locking, 'phone-1'), 'phone-2'), { type: 'next-speaker' })
+  const undone = applyAction(buzzFrom(moved, 'phone-3'), HOST, { type: 'undo', after: moved.revision }) as RoomState
+  expect(openClueIn(undone)).toMatchObject({ locked: [0, 1, 2], turnsTaken: 0 })
+})
+
 test('a second click on Undo never removes a buzz the host hasn’t seen', () => {
   const marked = moveAll(readyToBuzz(), { type: 'wrong', player: 2 })
   const undo: Action = { type: 'undo', after: marked.revision }

@@ -86,6 +86,7 @@ ul.roster { padding: 0; list-style: none; }
 }
 .buzzer:enabled:active { translate: none; box-shadow: inset 0 3px #c08d00; }
 .buzzer:disabled { background: #33294f; border-color: #ffffff66; color: white; font-size: clamp(18px, 2vw, 32px); opacity: 1; }
+.buzzer.waiting { border: 4px solid var(--gold); }
 .buzzer.answering { background: #95eed0; border-color: var(--ink); color: var(--ink); }
 .buzzer .buzzer-note { font-size: clamp(16px, 1.4vw, 24px); font-weight: 800; }
 .buzzer .buzzer-note:empty { display: none; }

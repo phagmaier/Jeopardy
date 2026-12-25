@@ -301,6 +301,16 @@ The board and the host show the answering name in a gold label. After a miss the
 
 **When the host is playing,** each buzz locks that name in, in the order received, and the buzzers stay open until the host shows the answer. The host buzzes from the host window, by locking in their own name. Nobody can be locked in there before the buzzers open, so the host gets no head start. Marking then works as it does now.
 
+Only one of them speaks at a time *(delegated)*, because a phone that tells everyone to answer at once is no use:
+
+- The first name locked in is told to say its answer, and every other phone is told how many names answer before it. The board shows who is answering and the next two in line, and the scoreboard shows everyone's place.
+- **Next answer** in the host window gives the turn to the next name, without showing the answer or changing a score. It appears only while someone is waiting. Undo takes the turn back.
+- A name that buzzes or is locked in by hand later joins the end of the line, even if everyone before it has spoken, and then waits for **Next answer**.
+- The host can show the answer at any time. Marking still follows the lock-in order and stops at the first right answer, including for names that never got a turn to speak.
+- If a buzz lands just as the host selects **Next answer**, both count, because the buzz only adds a name at the end.
+
+The local game has no turns, because the host locks a name in after hearing its answer.
+
 A name without a device still plays: the host marks it or locks it in by hand, as in the local game. Only the picker answers a Daily Double, so its buzzers stay closed.
 
 The buzzer counts a touch as soon as it lands, and Space works anywhere on the page. A press names its clue, so one that arrives late can't count on another clue. Devices that share a name count as one.

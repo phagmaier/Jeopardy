@@ -36,6 +36,10 @@ To record that a name has answered, before anyone knows whether it was right. On
 
 In online play, a press that claims the chance to answer. When the host isn't playing, the first buzz wins. When the host is playing, each buzz is a lock-in.
 
+## Speaker
+
+In online play with a playing host, the locked-in name whose turn it is to say its answer aloud. The others wait in lock-in order until the host moves on.
+
 ## Entry
 
 In online play, a name's bet and typed answer for the final clue, sent from its device. Nobody else sees it until the host shows it.

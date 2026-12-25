@@ -19,3 +19,5 @@
 }
 .host-clock .countdown.overtime { padding: 4px 14px; font-size: 17px; }
 .board .countdown.overtime { font-size: min(2.3vw, 4.1vh); }
+.answer-queue { display: block; margin-top: .4em; font-size: min(2.1vw, 3.9vh); }
+.answer-queue:empty, .host-clock .answer-queue { display: none; }
