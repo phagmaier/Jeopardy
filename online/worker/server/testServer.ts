@@ -1,9 +1,14 @@
+import { readdirSync } from 'node:fs'
+import { join } from 'node:path'
 import { createTestServer } from '@cloudflare/test-server'
 import { bindings } from 'cf/config'
 import { type ClientMessage, PING, type ServerMessage, newDeviceKey } from '../../room/messages.ts'
 import type { RoomView } from '../../room/room.ts'
 
 export const PASSWORD = 'correct horse'
+export const BANK = join(import.meta.dirname, '../../../bank')
+export const bankNumbers = readdirSync(BANK).map(folder => Number(folder.replace('game-', ''))).sort((one, other) => one - other)
+export const SAMPLE_GAME = bankNumbers[0]!
 
 type Settings = { password?: string; silenceLimitSeconds?: number; unusedRoomSeconds?: number; answerCountdownSeconds?: number }
 type HostBody = { password?: string; gameNumber?: number; key?: string }
@@ -32,7 +37,7 @@ export function startServer({ password = PASSWORD, silenceLimitSeconds, unusedRo
   const takeOver = (code: string, body: HostBody, address?: string) => post(`/api/rooms/${code}/host`, body, address)
 
   async function createRoom(key: string): Promise<string> {
-    const response = await requestRoom({ password: PASSWORD, gameNumber: 1, key })
+    const response = await requestRoom({ password: PASSWORD, gameNumber: SAMPLE_GAME, key })
     if (response.status !== 201) throw new Error(`Creating a room answered ${response.status}`)
     return ((await response.json()) as { code: string }).code
   }

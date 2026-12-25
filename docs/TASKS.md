@@ -30,7 +30,7 @@ For screen changes, check the affected screens with `pnpm dev` or `pnpm dev:onli
 
 ## M6 — Broaden the clue bank
 
-Spec: Clue bank. Start in `src/bank/format.ts`, `src/bank/checkBank.ts`, its tests and `bank/`. Follow [When changing clues](#when-changing-clues). Keep games 1–10 intact so unfinished games and played marks still mean the same thing.
+Spec: Clue bank. Start in `src/bank/format.ts`, `src/bank/checkBank.ts`, its tests and `bank/`. Follow [When changing clues](#when-changing-clues). Games keep their numbers, and a deleted number is never used again, so unfinished games and played marks still mean the same thing.
 
 - [ ] JEO-022 — Decide which formats to repeat
   - Depends on: a family playthrough of game 11, the pilot, which is ready to play. Compare participation, unanswered clues and disputed answers with the original trial if available.
@@ -39,4 +39,5 @@ Spec: Clue bank. Start in `src/bank/format.ts`, `src/bank/checkBank.ts`, its tes
 ## When changing clues
 
 - Have someone who hasn't seen the source check the new clue from its text, looking for wrong facts, second correct answers and facts that go stale.
-- Judge the pairs `pnpm bank` lists under "Check these by eye". All 18 listed for the 11 games were judged harmless.
+- Delete a game only when the user says it has been played, and don't reuse its number or its answers. `git log --diff-filter=D --name-only -- bank` finds deleted games.
+- Judge the pairs `pnpm bank` lists under "Check these by eye". All 5 listed for games 6 to 11 were judged harmless.

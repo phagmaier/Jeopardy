@@ -35,6 +35,7 @@ test('another device takes over a dropped host’s game with the password, and t
   expect((await takeOver(code, { password: PASSWORD, key })).status).toBe(200)
   const laptop = await connect(code, key)
   await maya.waitFor(room => room.isHostConnected)
+  await laptop.waitFor(room => room.role === 'host')
   expect(laptop.room()).toMatchObject({ role: 'host', game: { step: 1, state: { scores: [0, 400] } } })
 
   const returned = await connect(code, hostKey)

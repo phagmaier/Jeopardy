@@ -1,9 +1,11 @@
+import { gameNumbers } from '../bank/bank.ts'
 import {
   CATEGORY_COUNT, type CluePosition, DEFAULT_OPTIONS, type Game, type GameOptions, ROW_COUNT, type Step, includesClue, stateOf, takeStep,
 } from '../game/game.ts'
 
 export const MAYA = 0
 export const ROB = 1
+export const SAMPLE_GAME = gameNumbers[0]!
 
 export type Bet = { amount: number; isRight: boolean }
 type Script = { marks: (clue: CluePosition) => Step[]; dailyDouble: Bet; final: Record<number, Bet> }
@@ -13,7 +15,7 @@ export const newGame = (players = ['Maya', 'Rob'], options: Partial<GameOptions>
   length: 'short',
   ...options,
   version: 1,
-  gameNumber: 1,
+  gameNumber: SAMPLE_GAME,
   players,
   starter: MAYA,
   dailyDoubles: [[{ category: 5, row: 4 }], [{ category: 1, row: 2 }, { category: 4, row: 4 }]],

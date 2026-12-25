@@ -1,4 +1,5 @@
 import { expect, test, vi } from 'vitest'
+import { gameNumbers } from '../bank/bank.ts'
 import { DEFAULT_OPTIONS, type Game, type Step, stateOf, undoStep } from '../game/game.ts'
 import { type Look, looksOf, usualLooks } from '../game/looks.ts'
 import { loadGame, parseGame } from './savedGame.ts'
@@ -6,7 +7,7 @@ import { loadGame, parseGame } from './savedGame.ts'
 const game: Game = {
   ...DEFAULT_OPTIONS,
   version: 1,
-  gameNumber: 1,
+  gameNumber: gameNumbers[0]!,
   players: ['Maya', 'Rob'],
   starter: 1,
   isHostPlaying: true,

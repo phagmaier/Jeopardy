@@ -2,7 +2,7 @@
 
 ## Topic
 
-A subject, such as NBA. Games 1–10 use each of the 12 original topics once. A game with a rotating mix picks from a wider pool and never repeats one.
+A subject, such as NBA. Games up to 10 use each of the 12 original topics once. A game with a rotating mix picks from a wider pool and never repeats one.
 
 ## Category
 

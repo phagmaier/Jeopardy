@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { type Game, undoStep } from '../game/game.ts'
 import { loadResults } from '../history/savedResults.ts'
-import { MAYA, ROB, newGame, playToTheEnd } from '../history/sampleGame.ts'
+import { MAYA, ROB, SAMPLE_GAME, newGame, playToTheEnd } from '../history/sampleGame.ts'
 import { createHostSession } from './hostSession.ts'
 import { saveGame } from './savedGame.ts'
 
@@ -96,7 +96,7 @@ test('playing the same game number again is a new result', () => {
   host.discard()
   host.start(almostFinished)
   host.finish()
-  expect(loadResults().results.map(({ gameNumber }) => gameNumber)).toEqual([1, 1])
+  expect(loadResults().results.map(({ gameNumber }) => gameNumber)).toEqual([SAMPLE_GAME, SAMPLE_GAME])
 })
 
 test('an abandoned game leaves no result', () => {
@@ -130,7 +130,7 @@ test('damaged results are left alone while a game is played, finished and undone
   expect(host.areResultsCurrent()).toBe(true)
   host.finish()
   expect(saved.get(RESULTS_KEY)).toBe('{"version":1,"results":[')
-  expect(saved.get('trivia-night:played-games')).toBe('[1]')
+  expect(saved.get('trivia-night:played-games')).toBe(JSON.stringify([SAMPLE_GAME]))
 })
 
 test('a result that can’t be saved is reported and doesn’t stop the game', () => {

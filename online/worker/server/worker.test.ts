@@ -9,17 +9,17 @@ import type { GameView } from '../../../src/game/view.ts'
 import { type ClientMessage, NO_ROOM_CLOSE_CODE, newDeviceKey } from '../../room/messages.ts'
 import type { HostRoomView, RoomView } from '../../room/room.ts'
 import { type Secret, createScreenRecord, entrySecrets, secretsOf } from '../disclosures.ts'
-import { PASSWORD, startServer } from './testServer.ts'
+import { BANK, PASSWORD, SAMPLE_GAME, bankNumbers, startServer } from './testServer.ts'
 
 const { server, requestRoom, createRoom, openSocket, connect } = startServer()
 
 afterAll(() => server.close())
 
 test.each([
-  ['a wrong password', { password: 'correct', gameNumber: 1, key: newDeviceKey() }, 403],
-  ['no password', { gameNumber: 1, key: newDeviceKey() }, 403],
+  ['a wrong password', { password: 'correct', gameNumber: SAMPLE_GAME, key: newDeviceKey() }, 403],
+  ['no password', { gameNumber: SAMPLE_GAME, key: newDeviceKey() }, 403],
   ['a game the bank doesn’t have', { password: PASSWORD, gameNumber: 99, key: newDeviceKey() }, 400],
-  ['a malformed device key', { password: PASSWORD, gameNumber: 1, key: 'x' }, 400],
+  ['a malformed device key', { password: PASSWORD, gameNumber: SAMPLE_GAME, key: 'x' }, 400],
   ['something other than JSON', '{', 403],
 ])('creating a room with %s is refused', async (_, body, status) => {
   const response = await requestRoom(body)
@@ -30,7 +30,7 @@ test.each([
 test('nobody can host on a site without a host password', async () => {
   const unconfigured = startServer({ password: '' })
   try {
-    const response = await unconfigured.requestRoom({ password: '', gameNumber: 1, key: newDeviceKey() })
+    const response = await unconfigured.requestRoom({ password: '', gameNumber: SAMPLE_GAME, key: newDeviceKey() })
     expect(response.status).toBe(500)
     expect(await response.json()).not.toHaveProperty('code')
   } finally {
@@ -113,7 +113,6 @@ test('a connection does nothing before it says who it is, and can’t become ano
   player.close()
 })
 
-const BANK = join(import.meta.dirname, '../../../bank')
 const readGame = (number: number): BankGame => JSON.parse(readFileSync(join(BANK, gameFolder(number), 'game.json'), 'utf8'))
 
 const gameOn = (room: RoomView): GameView | null => ('game' in room ? room.game : null)
@@ -126,7 +125,7 @@ const RIVAL_ENTRY = { player: 2, place: 'the rival’s final', bet: 3571, draft:
 const ENTRIES = [PLAYER_ENTRY, RIVAL_ENTRY]
 
 async function startRecordedGame(isHostPlaying: boolean) {
-  const game = readGame(1)
+  const game = readGame(SAMPLE_GAME)
   const secrets = [...secretsOf(game), ...ENTRIES.flatMap(entrySecrets)]
   const hostKey = newDeviceKey()
   const code = await createRoom(hostKey)
@@ -398,7 +397,7 @@ test('a picture is served only while its clue is on show', async () => {
 
   const response = await server.fetch(url)
   expect(response.headers.get('Content-Type')).toBe('image/jpeg')
-  const file = readFileSync(join(BANK, gameFolder(1), shown!.file))
+  const file = readFileSync(join(BANK, gameFolder(SAMPLE_GAME), shown!.file))
   expect(Buffer.from(await response.arrayBuffer()).equals(file)).toBe(true)
   expect((await server.fetch(url.replace(shown!.file, unopened!.file))).status).toBe(404)
 
@@ -438,17 +437,20 @@ function bankContentIn(folder: string) {
   const files = filesIn(folder)
   const contents = files.map(({ content }) => content.toString('utf8'))
   const letters = contents.map(lettersOf)
-  const games = readdirSync(BANK).map((_, index) => readGame(index + 1))
+  const games = bankNumbers.map(readGame)
   const secrets = games
     .flatMap(game => secretsOf(game).map(secret => ({ ...secret, place: `game ${game.number}, ${secret.place}` })))
     .filter(({ kind, texts }) => kind === 'clue' || kind === 'source' || (kind === 'answer' && texts[0]!.length >= RECOGNIZABLE_LENGTH))
-  const pictures = readdirSync(BANK, { recursive: true, withFileTypes: true }).filter(entry => PICTURE_NAME.test(entry.name))
+  const pictures = readdirSync(BANK, { recursive: true, withFileTypes: true })
+    .filter(entry => PICTURE_NAME.test(entry.name))
+    .map(entry => join(entry.parentPath, entry.name))
   const isPresent = ({ kind, texts }: Secret) => {
     if (kind === 'clue') return letters.some(text => text.includes(lettersOf(texts[0]!)))
     if (kind === 'source') return contents.some(text => text.includes(texts[0]!))
     return contents.some(text => ['"', "'", '`'].some(quote => text.includes(quote + texts[0] + quote)))
   }
-  const isPicturePresent = (picture: Buffer) => {
+  const isPicturePresent = (path: string) => {
+    const picture = readFileSync(path)
     const middle = Math.floor(picture.length / 6) * 3
     const encoded = picture.subarray(middle, middle + 60).toString('base64')
     return files.some(({ content }) => content.equals(picture)) || contents.some(text => text.includes(encoded))
@@ -456,14 +458,15 @@ function bankContentIn(folder: string) {
   const describe = ({ place, kind }: Secret) => `${place}: ${kind}`
   return {
     texts: secrets.filter(isPresent).map(describe),
-    pictures: pictures.map(entry => join(entry.parentPath, entry.name)).filter(path => isPicturePresent(readFileSync(path))),
+    pictures: pictures.filter(isPicturePresent),
     missingTexts: secrets.filter(secret => !isPresent(secret)).map(describe),
+    missingPictures: pictures.filter(path => !isPicturePresent(path)),
   }
 }
 
 test('the public files hold nothing from the clue bank, and the Worker holds all of it', () => {
   expect(bankContentIn('assets')).toMatchObject({ texts: [], pictures: [] })
   const inWorker = bankContentIn('bundle')
-  expect(inWorker.missingTexts).toEqual([])
-  expect(inWorker.pictures).toHaveLength(49)
+  expect(inWorker).toMatchObject({ missingTexts: [], missingPictures: [] })
+  expect(inWorker.pictures).not.toEqual([])
 }, 30_000)

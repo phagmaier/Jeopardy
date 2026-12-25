@@ -3,9 +3,9 @@ import { bankGame } from '../bank/bank.ts'
 import type { CluePosition, Step } from '../game/game.ts'
 import { stateOf, takeStep, undoStep } from '../game/game.ts'
 import { resultId, resultOf } from './gameResult.ts'
-import { MAYA, ROB, newGame, playToTheEnd } from './sampleGame.ts'
+import { MAYA, ROB, SAMPLE_GAME, newGame, playToTheEnd } from './sampleGame.ts'
 
-const bank = bankGame(1)!
+const bank = bankGame(SAMPLE_GAME)!
 const FINISHED_AT = 1_800_000_000_000
 const topicAt = (category: number) => bank.boards[0][category]!.topic
 
@@ -24,7 +24,7 @@ test('a finished game keeps each name’s score and its answers by topic, with b
   expect(resultOf(finished, bank, FINISHED_AT)).toEqual({
     id: resultId(finished),
     finishedAt: FINISHED_AT,
-    gameNumber: 1,
+    gameNumber: SAMPLE_GAME,
     rules: 'classic',
     length: 'short',
     players: [
@@ -69,6 +69,6 @@ test('a game saved without an identifier keeps the same one until it ends, unlik
   const older = newGame()
   expect(resultId(finished)).toBe(resultId(older))
   expect(resultId({ ...older, dailyDoubles: [[], older.dailyDoubles[1]] })).toBe(resultId(older))
-  expect(resultId({ ...older, gameNumber: 2 })).not.toBe(resultId(older))
+  expect(resultId({ ...older, gameNumber: SAMPLE_GAME + 1 })).not.toBe(resultId(older))
   expect(resultId({ ...older, id: 'new' })).toBe('new')
 })

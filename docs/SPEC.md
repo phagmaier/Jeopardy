@@ -14,7 +14,7 @@ Required in the first version:
 - A players' board on the TV and a separate host window on the laptop.
 - 2 to 6 names, each a person or a team.
 - An option for the host to play too.
-- A bank of 11 games (671 clues) written before play, with sources checked and some pictures.
+- A bank of 6 games (366 clues) written before play, with sources checked and some pictures.
 
 Out of scope: solo play or computer opponents, a clue editor, clues generated during play, audio or video clues, and accounts.
 
@@ -238,7 +238,7 @@ The user chose a purple board with gold values, paired with a paper-colored host
 
 ### Contents
 
-Games 1–10 follow these rules:
+Games up to number 10 follow these rules:
 
 - Each game uses all 12 original topics once: NBA, college basketball, college football, NFL, music, movies, celebrities, geography, history, famous people from history, US presidents, and chain restaurants.
 - Each topic gets a new theme in each game, such as "NBA Nicknames". The theme is the category title.
@@ -246,12 +246,16 @@ Games 1–10 follow these rules:
 - The final clue can come from any topic.
 - Each game has about four picture clues, at most one per category *(delegated)*.
 
+### Played games
+
+The user asked for games 1–5 to be deleted because the family has played them. A game that has been played is deleted from `bank/` when the user says so; nothing removes one automatically *(delegated)*. The other games keep their numbers, and a deleted number isn't used again, because played marks, saved results and unfinished games refer to games by number. Results from a deleted game stay on the leaderboard. New clues still mustn't repeat a deleted game's answers, which git history keeps.
+
 ### Games with a rotating mix
 
 Later games can draw from a wider pool, so sports and history no longer fill more than half the board. The user listed the interests to add: pop culture, general knowledge, food, brands, celebrities, the Olympics and TV. The rest of this section is *(delegated)*.
 
 - The pool is the 12 original topics plus television, cartoons, reality shows, pop culture, food and cooking, brands, animals, sayings, everyday knowledge, wordplay, Olympics, science and travel.
-- A game says it follows these rules with `"mix": "rotating"` in its `game.json`. Without that, or for games 1–10 in any case, `pnpm bank` applies the original rules.
+- A game says it follows these rules with `"mix": "rotating"` in its `game.json`. Without that, or for games up to 10 in any case, `pnpm bank` applies the original rules.
 - The 12 categories and the final all have different topics.
 - At most three of those 13 are about sports, the Olympics or history, and at most two on one board.
 - Each game has 8 to 10 picture clues, at most one per category.
@@ -312,7 +316,7 @@ The current board, scores, played clues and who picks next are worked out by rep
 
 A game saved before looks existed shows the usual faces. So does one with a look this version doesn't know, because a face isn't worth losing a game over *(delegated)*.
 
-A game saved before the clue bank existed resumes as game 1. If the bank no longer has a saved game's number, the save counts as unreadable.
+If the bank no longer has a saved game's number, the save counts as unreadable. A game saved before the clue bank existed counts as game 1.
 
 The step that opens a clue records the time, and so does a bet. The buzzers and the countdown follow from those times. A buzz and a miss record the time too, for the [fastest buzz](#game-night-awards). The step that shows an answer records when the answer appears, and an answer shown in a game saved before that existed appears at once. Games saved when the host started the countdown by hand still resume, but a clue that was open at the time has no countdown. Undo it and open it again to get one.
 
