@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { GameOnBoard } from '../../src/board/GameOnBoard.tsx'
-import { type CluePosition, MIN_BET, isPicking } from '../../src/game/game.ts'
+import { type CluePosition, MIN_BET, isPicking, maximumFinalBet } from '../../src/game/game.ts'
 import { money } from '../../src/game/money.ts'
 import type { GameView } from '../../src/game/view.ts'
 import { BetForm } from '../../src/host/BetForm.tsx'
@@ -17,7 +17,7 @@ type Props = { code: string; room: PlayerRoomView; game: GameView; isConnected: 
 
 export function PlayerGame({ code, room, game, isConnected, act }: Props) {
   const player = room.players.findIndex(({ id }) => id === room.you)
-  const { open, final, scores } = game.state
+  const { open, final } = game.state
   const { category, row } = open ?? {}
   const canAnswer = open && !open.answerShown && game.clue?.content
   const isBetting = open?.dailyDouble?.player === player && open.dailyDouble.bet === null
@@ -62,7 +62,7 @@ export function PlayerGame({ code, room, game, isConnected, act }: Props) {
           <BetForm
             note={finalBet === null ? undefined : `You’ve bet ${money(finalBet)}. You can change it until the clue opens.`}
             minimum={0}
-            maximum={scores[player] ?? 0}
+            maximum={maximumFinalBet(game.state, player)}
             submitLabel={finalBet === null ? 'Place bet' : 'Change bet'}
             onBet={amount => act({ type: 'final-bet', amount })}
           />

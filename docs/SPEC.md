@@ -68,7 +68,7 @@ Whoever is first is decided by the people in the room. A right answer adds the c
 
 ### Final clue
 
-1. The category is shown. Only names with more than $0 take part, and each writes down a whole-dollar bet from $0 to their score. A score correction here updates who takes part.
+1. The category is shown. Only names with more than $0 take part, and each writes down a whole-dollar bet from $0 to their score. The board shows each name's limit under its score. A score correction here updates who takes part.
 2. Opening the clue starts the 30-second countdown. Players write their answers.
 3. Once all papers are in, the host shows the answer. This is the same whether or not the host is playing, and the host window hides the answer until then if they are.
 4. The host records each bet and marks it right or wrong, from the lowest score to the highest going into the final. Equal scores go in setup order. A right answer adds the bet and a wrong one subtracts it. Recording a bet and marking the answer can be undone separately.
@@ -284,7 +284,7 @@ A buzz can land just as the host clicks something. A Daily Double bet from a dev
 
 **Final clue:**
 
-1. While the category is showing, each name in the final can bet on its device and change the bet until the host opens the clue. If the host undoes that, bets can change again. A bet that arrives after that doesn't count, and neither does one that a score correction has left above the name's score.
+1. While the category is showing, each name in the final can bet on its device and change the bet until the host opens the clue. If the host undoes that, bets can change again. A bet that arrives after that doesn't count, and neither does one that a score correction has left above the name's limit.
 2. While the countdown runs, each name types an answer of up to 60 characters. Every change is sent as it is typed, and sent again after a reconnection if it didn't arrive, so an unfinished answer is kept as typed when time runs out. **Done** tells the host that the name has finished, and the answer can still be changed until then. Showing the answer early stops the typing.
 3. The host sees who has bet and who has finished, but not the bets or answers.
 4. When a name's turn comes to be marked, the host selects **Show … bet and answer**. The bet and the typed answer then appear on every screen, and the host marks it. Showing and marking can be undone separately.

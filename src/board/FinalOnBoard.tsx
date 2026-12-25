@@ -8,19 +8,24 @@ import { ClueText } from './ClueText.tsx'
 type FinalProps = {
   clue: ClueView
   final: Exclude<Final, { phase: 'result' }>
+  allowance: number
   answerAt: number | null
   players: string[]
   writtenAnswer: string | null
 }
 
-export function FinalOnBoard({ clue: { title, content }, final, answerAt, players, writtenAnswer }: FinalProps) {
+export function FinalOnBoard({ clue: { title, content }, final, allowance, answerAt, players, writtenAnswer }: FinalProps) {
   return (
     <section className="board-clue">
       {final.phase === 'category' || !content ? (
         <>
           <p>Final clue</p>
           <h1>{title}</h1>
-          <p>In the final? Bet from $0 to your score.</p>
+          <p>
+            {allowance > 0
+              ? `Everyone’s in. Bet from $0 to your score, or to ${money(allowance)} if that’s more.`
+              : 'In the final? Bet from $0 to your score.'}
+          </p>
         </>
       ) : (
         <>

@@ -1,4 +1,4 @@
-import { type OpenClue, isPicking } from '../game/game.ts'
+import { type OpenClue, isPicking, maximumFinalBet } from '../game/game.ts'
 import { money, moneyChange } from '../game/money.ts'
 import { PLACES } from '../game/places.ts'
 import type { GameView } from '../game/view.ts'
@@ -20,7 +20,7 @@ export function ScoresOnBoard({ view, hasBuzzers }: { view: GameView; hasBuzzers
       {players.map((name, player) => {
         let label = open && hasBuzzers ? answeringLabel(open, player) : ''
         if (isPicking(state, player)) label = 'Picks the clue'
-        if (final?.phase === 'category' && final.order.includes(player)) label = 'In the final'
+        if (final?.phase === 'category' && final.order.includes(player)) label = `Bets up to ${money(maximumFinalBet(state, player))}`
         if (final?.phase === 'marking' && !isAnswerComing && final.order[0] === player) label = 'Scoring now'
         if (final?.phase === 'result' && final.winners.includes(player)) label = 'Winner'
         const change = changes.find(latest => latest.player === player)

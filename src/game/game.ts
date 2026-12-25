@@ -38,8 +38,8 @@ export type Move =
   | { type: 'correct'; player: number; score: number }
 
 const RULE_SETS = {
-  classic: { clueSeconds: 10, isMissFree: false },
-  family: { clueSeconds: 15, isMissFree: true },
+  classic: { clueSeconds: 10, isMissFree: false, finalAllowance: 0 },
+  family: { clueSeconds: 15, isMissFree: true, finalAllowance: 1000 },
 }
 export const RULES = ['classic', 'family'] as const
 export const GAME_LENGTHS = ['full', 'short'] as const
@@ -86,6 +86,7 @@ export type Final =
 export type Mark = { player: number; isRight: boolean; amount: number }
 
 export type GameState = {
+  rules: GameOptions['rules']
   board: Board
   scores: number[]
   picker: number
@@ -111,8 +112,13 @@ function result(scores: number[], skipped: boolean): Final {
   return { phase: 'result', winners, skipped }
 }
 
-function finalCategory(scores: number[]): Final {
-  const order = scores.flatMap((score, player) => score > 0 ? [player] : [])
+export const finalAllowance = ({ rules }: Pick<GameState, 'rules'>) => RULE_SETS[rules].finalAllowance
+
+export const maximumFinalBet = ({ rules, scores }: Pick<GameState, 'rules' | 'scores'>, player: number) =>
+  Math.max(scores[player] ?? 0, finalAllowance({ rules }))
+
+function finalCategory({ rules, scores }: Pick<GameState, 'rules' | 'scores'>): Final {
+  const order = [...scores.keys()].filter(player => maximumFinalBet({ rules, scores }, player) > 0)
   order.sort((a, b) => scores[a]! - scores[b]!)
   return order.length ? { phase: 'category', order } : result(scores, true)
 }
@@ -178,7 +184,7 @@ function isAllowed(state: GameState, step: Step): boolean {
     case 'bet':
       if (!Number.isSafeInteger(step.amount) || !isTimeOrMissing(step.placedAt)) return false
       if (final?.phase === 'marking') {
-        return final.bet === null && step.amount >= 0 && step.amount <= state.scores[final.order[0]!]!
+        return final.bet === null && step.amount >= 0 && step.amount <= maximumFinalBet(state, final.order[0]!)
       }
       return open?.dailyDouble?.bet === null && step.amount >= MIN_BET && step.amount <= open.dailyDouble.maximum
     case 'open-buzzers':
@@ -235,7 +241,7 @@ function apply(state: GameState, step: Step, { dailyDoubles, rules }: Game): Gam
   }
   if (step.type === 'correct') {
     const scores = withScore(state.scores, step.player, () => step.score)
-    return { ...state, scores, final: final ? finalCategory(scores) : null }
+    return { ...state, scores, final: final ? finalCategory({ rules, scores }) : null }
   }
   if (step.type === 'final' && final?.phase === 'category') {
     const endsAt = step.startedAt + FINAL_SECONDS * 1000
@@ -302,7 +308,7 @@ function apply(state: GameState, step: Step, { dailyDoubles, rules }: Game): Gam
         picker: open.winner ?? picker,
         played: advance ? [] : [...state.played, { category: open.category, row: open.row }],
         open: null,
-        final: board === 1 && last ? finalCategory(state.scores) : null,
+        final: board === 1 && last ? finalCategory(state) : null,
       }
     }
   }
@@ -323,6 +329,7 @@ function markFrom({ open, final }: GameState, step: Step): Mark | null {
 
 export function stateOf(game: Game): GameState {
   const start: GameState = {
+    rules: game.rules,
     board: 0,
     scores: game.players.map(() => 0),
     picker: game.starter,

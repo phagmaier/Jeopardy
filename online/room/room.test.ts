@@ -514,8 +514,8 @@ test('undo and ending the game still work when a Daily Double bet lands just bef
   expect(openClueIn(betFrom(undone, 'phone-1', 5)).dailyDouble!.bet).toBe(5)
 })
 
-function finalWithScores(scores: number[]): RoomState {
-  let room = started()
+function finalWithScores(scores: number[], ...before: [key: string, action: Action][]): RoomState {
+  let room = started(...before)
   for (const doubles of room.game!.dailyDoubles) {
     for (let category = 0; category < 6; category++) {
       for (let row = 0; row < 5; row++) {
@@ -590,6 +590,19 @@ test('a final bet outside the limits, or from a name that isn’t in the final, 
   expect(finalBet(category, HOST, 0)).toBe(category)
   const opened = moveAll(category, { type: 'final' })
   expect(finalAnswer(opened, HOST, 'Nope')).toBe(opened)
+})
+
+test('with Family rules a phone below zero bets in the final, up to $1,000 or its score', () => {
+  const category = finalWithScores([-400, 0, 3000], [HOST, { type: 'choose-rules', rules: 'family' }])
+  for (const amount of [-1, 1001]) expect(finalBet(category, 'phone-1', amount)).toBe(category)
+  expect(ownEntry(finalBet(category, 'phone-2', 0), 'phone-2').bet).toBe(0)
+  const raised = finalBet(moveAll(category, { type: 'correct', player: MAYA, score: 1200 }), 'phone-1', 1200)
+  expect(ownEntry(raised, 'phone-1').bet).toBe(1200)
+  const lowered = moveAll(raised, { type: 'correct', player: MAYA, score: -400 })
+  expect(ownEntry(lowered, 'phone-1').bet).toBeNull()
+  const bet = finalBet(lowered, 'phone-1', 1000)
+  const marked = moveAll(showEntry(moveAll(bet, { type: 'final' }, { type: 'show' })) as RoomState, { type: 'wrong', player: MAYA })
+  expect(hostView(marked).game!.state).toMatchObject({ scores: [-1400, 0, 3000], final: { phase: 'marking', order: [ROB, LEE] } })
 })
 
 test('a final bet stops counting when a score correction leaves it too high', () => {

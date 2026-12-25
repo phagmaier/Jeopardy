@@ -4,8 +4,8 @@ type Rules = GameOptions['rules']
 type Props = { rules: Rules; onChooseRules: (rules: Rules) => void }
 
 const EXPLANATIONS: Record<Rules, string> = {
-  classic: 'A miss costs the clue’s value. 10 seconds a clue.',
-  family: 'A miss costs nothing, except a lost bet. 15 seconds a clue.',
+  classic: 'A miss costs the clue’s value. 10 seconds a clue. Only scores above $0 play the final.',
+  family: 'A miss costs nothing, except a lost bet. 15 seconds a clue. Everyone plays the final.',
 }
 
 export function GameOptionChoices({ rules, onChooseRules }: Props) {
