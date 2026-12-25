@@ -360,8 +360,10 @@ test('the server holds the answer back during the countdown, then sends it to ev
     host.send({ type: 'start' })
     host.send({ type: 'move', after: 0, move: { type: 'open', category: 0, row: 0 } })
     await host.waitFor(room => gameOn(room)?.step === 1)
+    host.send({ type: 'move', after: 1, move: { type: 'lock', player: 0 } })
+    await host.waitFor(room => gameOn(room)?.step === 2)
     const shownAt = Date.now()
-    host.send({ type: 'move', after: 1, move: { type: 'show' } })
+    host.send({ type: 'move', after: 2, move: { type: 'show' } })
 
     const screens = [host, maya, board]
     const answerOn = (room: RoomView) => gameOn(room)?.clue?.content?.answer ?? null
@@ -374,7 +376,7 @@ test('the server holds the answer back during the countdown, then sends it to ev
     expect(Date.now() - shownAt).toBeGreaterThanOrEqual(COUNTDOWN_SECONDS * 1000)
     for (const screen of [...screens, returned]) {
       screen.close()
-      expect(gameOn(screen.room()!)).toMatchObject({ step: 2, isAnswerComing: false })
+      expect(gameOn(screen.room()!)).toMatchObject({ step: 3, isAnswerComing: false })
     }
   } finally {
     await timed.server.close()

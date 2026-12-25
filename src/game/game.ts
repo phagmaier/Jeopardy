@@ -394,9 +394,12 @@ function stepFor({ isHostPlaying, hasReadingTime }: Game, move: Move, now: numbe
 }
 
 export function makeMove(game: Game, move: Move, now: number, answerCountdownSeconds = ANSWER_COUNTDOWN_SECONDS): Game {
-  if (isAnswerComing(stateOf(game), now)) return game
-  const step = stepFor(game, move, now)
-  return takeStep(game, revealsAnswer(move) ? { ...step, answerAt: now + answerCountdownSeconds * 1000 } : step)
+  const state = stateOf(game)
+  if (isAnswerComing(state, now)) return game
+  if (move.type === 'show' && (state.final || state.open?.dailyDouble || state.open?.locked.length)) {
+    return takeStep(game, { type: 'show', answerAt: now + answerCountdownSeconds * 1000 })
+  }
+  return takeStep(game, stepFor(game, move, now))
 }
 
 export function undoStep(game: Game): Game {

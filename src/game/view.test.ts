@@ -46,7 +46,7 @@ test('the awards are only sent once the game has a result', () => {
 const noPicture = () => ({ url: '', description: '', credit: null })
 
 test.each([
-  ['a clue', [{ type: 'open', category: 0, row: 0, isHostPlaying: true }]],
+  ['a clue with a locked answer', [{ type: 'open', category: 0, row: 0, isHostPlaying: true }, { type: 'lock', player: 0 }]],
   ['the final clue', [...bothBoards(), { type: 'final', startedAt: 0, isHostPlaying: true }]],
 ] satisfies [string, Step[]][])('a playing host gets the answer to %s with everyone else, once the countdown ends', (_, steps) => {
   const shown = makeMove({ ...newGame, isHostPlaying: true, steps }, { type: 'show' }, 1000)
@@ -59,11 +59,14 @@ test.each([
   expect(onDeviceClock(viewOf(shown, bank, 'board', 1000, noPicture), 500).state.answerAt).toBe(4500)
 })
 
-test('a host who isn’t playing keeps seeing the answer while the board counts down', () => {
-  const opened = makeMove(newGame, { type: 'open', category: 0, row: 0 }, 0)
-  const shown = makeMove(opened, { type: 'nobody' }, 1000)
-  expect(viewOf(shown, bank, 'host', 1000, noPicture).clue?.content?.answer).not.toBeNull()
-  expect(viewOf(shown, bank, 'board', 1000, noPicture).clue?.content?.answer).toBeNull()
+test.each([false, true])('with host playing: %s, the board gets the answer immediately when nobody answered', isHostPlaying => {
+  const opened = makeMove({ ...newGame, isHostPlaying }, { type: 'open', category: 0, row: 0 }, 0)
+  const shown = makeMove(opened, { type: isHostPlaying ? 'show' : 'nobody' }, 1000)
+  for (const audience of ['host', 'board'] as const) {
+    const before = viewOf(opened, bank, audience, 1000, noPicture)
+    expect(before.clue?.content?.answer).toEqual(audience === 'host' && !isHostPlaying ? expect.objectContaining({ text: '' }) : null)
+    expect(viewOf(shown, bank, audience, 1000, noPicture)).toMatchObject({ isAnswerComing: false, clue: { content: { answer: { text: '' } } } })
+  }
 })
 
 test('a device whose clock is ahead sees the buzzers open and the countdown end by its own clock', () => {

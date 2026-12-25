@@ -61,13 +61,7 @@ export function createHostSession() {
 
   const start = (game: Game) => setGame({ ...game, id: crypto.randomUUID() })
   const undo = () => updateGame(undoStep)
-  const take = (move: Move) => updateGame(game => {
-    if (isSecondClick()) {
-      const last = game.steps.at(-1)?.type
-      if (move.type !== 'close' || (last !== 'right' && last !== 'wrong')) return game
-    }
-    return makeMove(game, move, Date.now())
-  })
+  const take = (move: Move) => (move.type === 'close' || !isSecondClick()) && updateGame(game => makeMove(game, move, Date.now()))
   const chooseHostPlaying = (isHostPlaying: boolean) => {
     if (!isSecondClick()) updateGame(game => setHostPlaying(game, isHostPlaying))
   }

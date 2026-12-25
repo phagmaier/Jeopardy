@@ -332,6 +332,9 @@ describe('the countdown to the answer', () => {
     ['a right answer', [open(0, 0)], { type: 'right', player: MAYA }],
     ['the last name’s miss', [open(0, 0), wrong(MAYA), wrong(ROB)], { type: 'wrong', player: COUCH }],
     ['a miss on a Daily Double', [open(4, 1), bet(5)], { type: 'wrong', player: MAYA }],
+    ['nobody getting it', [open(0, 0)], { type: 'nobody' }],
+    ['nobody stealing after a miss', [open(0, 0), wrong(MAYA)], { type: 'nobody' }],
+    ['a playing host with no answers locked in', [openAsPlayer(0, 0)], { type: 'show' }],
   ])('%s reveals the answer and lets the host close the clue immediately', (_, before, move) => {
     const marked = makeMove(play(before), move, SHOWN_AT)
     expect(isAnswerVisible(stateOf(marked), SHOWN_AT)).toBe(true)
@@ -340,8 +343,8 @@ describe('the countdown to the answer', () => {
   })
 
   test.each<[string, Step[], Move]>([
-    ['nobody getting it', [open(0, 0)], { type: 'nobody' }],
-    ['a playing host showing it', [openAsPlayer(0, 0), lock(ROB)], { type: 'show' }],
+    ['a playing host with a locked answer', [openAsPlayer(0, 0), lock(ROB)], { type: 'show' }],
+    ['a playing host on a Daily Double', [openAsPlayer(4, 1), bet(5)], { type: 'show' }],
   ])('%s shows the answer three seconds later', (_, before, move) => {
     const shown = makeMove(play(before), move, SHOWN_AT)
     expect(stateOf(shown).answerAt).toBe(ANSWER_AT)

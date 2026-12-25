@@ -61,7 +61,7 @@ After a miss, the scoreboard marks who missed and who can still steal *(delegate
 **When the host is playing,** nobody can know whether an answer is right before it is shown, so answers are collected first:
 
 1. The host window hides the answer. Players answer aloud, and the host locks each name in, in the order they answered.
-2. The host shows the answer, which appears in both windows together after the [countdown to the answer](#countdown-to-the-answer). No more names can be locked in once that starts.
+2. The host shows the answer. Both windows reveal it at once if nobody locked in, or after the [countdown to the answer](#countdown-to-the-answer) if anyone did. No more names can be locked in once the host chooses to show it.
 3. The host marks the locked-in names in order. Each wrong one loses the value, and the first right one gains it. Later names are not scored.
 4. If nobody locked in, no scores change.
 
@@ -142,9 +142,9 @@ What it says then depends on the clue *(delegated)*. On a regular clue every scr
 
 ### Countdown to the answer
 
-When a right or wrong mark ends a clue, including a Daily Double, the answer appears at once and the host can go straight back to the board.
+The answer appears at once and the host can go straight back to the board when a mark ends the clue, when the host chooses **Nobody got it, show the answer**, or when a playing host shows the answer with nobody locked in.
 
-When the host chooses **Show the answer** or **Nobody got it, show the answer**, every screen counts down "Answer in 3". This includes the final answer. When the host is playing, the answer isn't in the host window's page until the countdown ends. A host who isn't playing already sees it.
+When the host shows an answer that still needs scoring, every screen counts down "Answer in 3". This covers locked-in answers, a playing host's Daily Double and the final answer. When the host is playing, the answer isn't in the host window's page until the reveal. A host who isn't playing already sees it.
 
 Only undo works during the countdown *(delegated)*. Marking, final bets and going back to the board wait until the answer has appeared.
 
@@ -211,7 +211,7 @@ The task list left sound effects for the user to opt in to. They were built whil
 
 ### Mistakes and interruptions
 
-- Every step can be undone, one at a time, back to the start of the game. This covers opening, locking in, showing, marking, bets and score corrections. Apart from undo and going back to the board after a mark, a click within half a second of the last change is ignored, so a double-click can't show an answer early *(delegated)*.
+- Every step can be undone, one at a time, back to the start of the game. This covers opening, locking in, showing, marking, bets and score corrections. Apart from undo and going back to the board, a click within half a second of the last change is ignored, so a double-click can't show an answer early *(delegated)*.
 - The host can correct any score directly between clues.
 - Refreshing or closing either window, or restarting the laptop, loses nothing. An unfinished game resumes by itself when the host window opens, and the host can abandon it after a warning *(delegated)*. If a newer version can't read it, the host window says so and keeps it until a new game starts.
 - If the browser can't save, the game still works and the host window says it won't survive a refresh.

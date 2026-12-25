@@ -74,9 +74,9 @@ describe('the time for a clue', () => {
     expect(stateOf(withHost).open).toMatchObject({ seconds, buzzersOpenAt: NOW + 3000, endsAt: NOW + 3000 + seconds * 1000 })
   })
 
-  test('with Family rules is followed by the same three-second countdown to the answer', () => {
+  test('with Family rules the host can return immediately when nobody got it', () => {
     const shown = makeMove(play(newGame(FAMILY), open(0, 0)), { type: 'nobody' }, NOW)
-    expect(stateOf(shown).answerAt).toBe(NOW + 3000)
+    expect(stateOf(makeMove(shown, { type: 'close' }, NOW))).toMatchObject({ open: null, scores: [0, 0, 0] })
   })
 })
 

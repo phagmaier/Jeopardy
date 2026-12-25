@@ -68,6 +68,15 @@ test.each(['right', 'wrong'] as const)('the host can go straight back to the boa
   expect(host.take({ type: 'open', category: 1, row: 0 })).toBe(false)
 })
 
+test.each(['nobody', 'show'] as const)('the host can close immediately after %s with no answers to score', type => {
+  const host = createHostSession()
+  const isHostPlaying = type === 'show'
+  host.start({ ...newGame(), isHostPlaying, steps: [{ type: 'open', category: 0, row: 0, isHostPlaying }] })
+  vi.advanceTimersByTime(1000)
+  expect(host.take({ type })).toBe(true)
+  expect(host.take({ type: 'close' })).toBe(true)
+})
+
 const savedScores = () => loadResults().results.map(({ players }) => players.map(({ score }) => score))
 
 test('finishing a game adds one result, and setting up a new game keeps it', () => {
