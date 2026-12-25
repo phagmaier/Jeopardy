@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "ask": [
+      "Bash(pnpm deploy:online *)",
+      "Bash(pnpm run deploy:online *)",
+      "Bash(cf deploy *)",
+      "Bash(pnpm exec cf deploy *)"
+    ]
+  }
+}
