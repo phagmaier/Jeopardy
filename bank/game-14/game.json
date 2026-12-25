@@ -1,0 +1,737 @@
+{
+  "number": 14,
+  "mix": "rotating",
+  "boards": [
+    [
+      {
+        "topic": "brands",
+        "title": "Logo a Go-Go",
+        "clues": [
+          {
+            "text": "A college student was paid $35 for this logo in 1971. Name the company",
+            "answer": "Nike",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Swoosh",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-1.png",
+              "description": "A plain black shape like a curved, tapering check mark on white",
+              "author": "Carolyn Davidson, Nike",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Logo_NIKE.svg",
+              "changes": "white border added and resized"
+            }
+          },
+          {
+            "text": "Look between the E and the x in this shipping company’s logo, and you’ll find a hidden arrow",
+            "answer": "FedEx",
+            "accept": [
+              "Federal Express"
+            ],
+            "source": "https://en.wikipedia.org/wiki/FedEx",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The three-pointed star of this German carmaker stands for land, sea and air",
+            "answer": "Mercedes-Benz",
+            "accept": [
+              "Mercedes",
+              "Benz"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mercedes-Benz",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A 1920s tennis star called “the Crocodile” started this shirt brand and gave it a matching logo",
+            "answer": "Lacoste",
+            "accept": [
+              "Izod Lacoste",
+              "René Lacoste"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Lacoste",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The Matterhorn on the old box of this triangular Swiss chocolate bar had a bear hidden in it",
+            "answer": "Toblerone",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Toblerone",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "television",
+        "title": "After-School TV",
+        "clues": [
+          {
+            "text": "Oscar the Grouch makes his home in one of these on “Sesame Street”",
+            "answer": "A trash can",
+            "accept": [
+              "Trash can",
+              "Garbage can",
+              "Trash bin",
+              "Garbage pail"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Oscar_the_Grouch",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "At the start of each visit to his “Neighborhood,” Mister Rogers trades his jacket for one of these",
+            "answer": "A sweater",
+            "accept": [
+              "Sweater",
+              "Cardigan",
+              "A cardigan",
+              "Cardigan sweater",
+              "Zip-up sweater"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mister_Rogers'_Neighborhood",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Say “I don’t know” on “You Can’t Do That on Television” and a load of this green goo lands on you",
+            "answer": "Slime",
+            "accept": [
+              "Green slime"
+            ],
+            "source": "https://en.wikipedia.org/wiki/You_Can't_Do_That_on_Television",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "LeVar Burton hosted this PBS show about books, and said not to take his word for it",
+            "answer": "Reading Rainbow",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Reading_Rainbow",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A terrier dreams himself into classic books on this 1990s show that shares its name with a lucky bird part",
+            "answer": "Wishbone",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Wishbone_(TV_series)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "everyday knowledge",
+        "title": "It’s in the Cards",
+        "clues": [
+          {
+            "text": "“Got any sevens?” If you don’t, you say these two words, which are also the name of the game",
+            "answer": "Go fish",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Go_Fish",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This suit’s symbol looks like a three-leaf clover",
+            "answer": "Clubs",
+            "accept": [
+              "Club",
+              "A club"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Clubs_(suit)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Five cards of the same suit make this poker hand, also something you do to a toilet",
+            "answer": "A flush",
+            "accept": [
+              "Flush"
+            ],
+            "source": "https://en.wikipedia.org/wiki/List_of_poker_hands",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Look closely at their faces. Only this one of the four kings has no mustache",
+            "answer": "The king of hearts",
+            "accept": [
+              "King of hearts",
+              "Hearts",
+              "The hearts king"
+            ],
+            "source": "https://en.wikipedia.org/wiki/King_of_hearts",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-3.jpg",
+              "description": "A hand holds a fan of the four kings from a deck of playing cards",
+              "author": "Enoch Lau",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:King_playing_cards.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "Legend says Wild Bill Hickok held these two pairs when he was shot. It’s now the “dead man’s hand”",
+            "answer": "Aces and eights",
+            "accept": [
+              "Eights and aces",
+              "Black aces and eights",
+              "Aces and 8s"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Dead_man%27s_hand",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "music",
+        "title": "Fill the Parentheses",
+        "clues": [
+          {
+            "text": "Give the full command about jewelry that completes Beyoncé’s 2008 hit “Single Ladies (_____)”",
+            "answer": "Put a Ring on It",
+            "accept": [
+              "Put a Ring on It!"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Single_Ladies_(Put_a_Ring_on_It)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Rupert Holmes named this drink in the parentheses of his 1979 hit “Escape (_____)”",
+            "answer": "Piña colada",
+            "accept": [
+              "A piña colada",
+              "Pina colada",
+              "The Piña Colada Song"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Escape_(The_Pi%C3%B1a_Colada_Song)",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-4.jpg",
+              "description": "A curvy glass of creamy white cocktail with a wedge of fruit and a cherry on the rim, next to sunglasses and paper flowers",
+              "author": "Cocktailmarler",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Pina_Colada_with_garnish.JPG",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Give the two missing words at the start of Otis Redding’s 1968 hit “(_____) The Dock of the Bay”",
+            "answer": "Sittin’ On",
+            "accept": [
+              "Sitting on"
+            ],
+            "source": "https://en.wikipedia.org/wiki/(Sittin'_On)_The_Dock_of_the_Bay",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Meat Loaf had a 1993 hit with “I’d Do Anything for Love (_____).” Finish the title",
+            "answer": "But I Won’t Do That",
+            "accept": [
+              "But I Will Not Do That",
+              "I Won’t Do That"
+            ],
+            "source": "https://en.wikipedia.org/wiki/I'd_Do_Anything_for_Love_(But_I_Won't_Do_That)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Finish the cheerful title of R.E.M.’s 1987 song “It’s the End of the World as We Know It (_____)”",
+            "answer": "And I Feel Fine",
+            "accept": [
+              "I Feel Fine"
+            ],
+            "source": "https://en.wikipedia.org/wiki/It's_the_End_of_the_World_as_We_Know_It_(And_I_Feel_Fine)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "NBA",
+        "title": "Courtside Celebs",
+        "clues": [
+          {
+            "text": "This star of “The Shining” got Lakers season tickets in 1970 and became famous for his seat by the court",
+            "answer": "Jack Nicholson",
+            "accept": [
+              "Nicholson"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Jack_Nicholson",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 2013, the Toronto Raptors made this “Hotline Bling” rapper their “global ambassador”",
+            "answer": "Drake",
+            "accept": [
+              "Aubrey Graham"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Drake_(musician)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The director of “Do the Right Thing,” he claps for the Knicks here in December 2025",
+            "answer": "Spike Lee",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Spike_Lee",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-5.jpg",
+              "description": "A smiling man with round blue glasses claps in a front-row seat, dressed head to toe in New York Knicks gear",
+              "author": "Daiei Onoguchi",
+              "license": "CC BY 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Spike_Lee_Dec_15_Knicks_Vs_Magic_NBA_Cup.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "At a Lakers game on his HBO comedy, he accidentally trips Shaquille O’Neal. The fans aren’t happy",
+            "answer": "Larry David",
+            "accept": [
+              "Larry"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Curb_Your_Enthusiasm_season_2",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The voice of Mike in “Monsters, Inc.,” he bought season tickets for the Clippers, not the glamorous Lakers",
+            "answer": "Billy Crystal",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Billy_Crystal",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "travel",
+        "title": "Read the Bag Tag",
+        "clues": [
+          {
+            "text": "Aloha! Bags tagged HNL are on their way to this city, the home of Waikiki Beach",
+            "answer": "Honolulu",
+            "accept": [
+              "Honolulu, Hawaii"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Daniel_K._Inouye_International_Airport",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Going to see Mickey? Your bag tag may say MCO, for the old McCoy Air Force Base in this Florida city",
+            "answer": "Orlando",
+            "accept": [
+              "Orlando, Florida"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Orlando_International_Airport",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Bags tagged ORD go to this city. The code is left over from Orchard Field, O’Hare airport’s old name",
+            "answer": "Chicago",
+            "accept": [
+              "Chicago, Illinois"
+            ],
+            "source": "https://en.wikipedia.org/wiki/O%27Hare_International_Airport",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This airport’s roof looks like the snowy mountains nearby. Name the city",
+            "answer": "Denver",
+            "accept": [
+              "Denver, Colorado"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Denver_International_Airport",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-6.jpg",
+              "description": "A long building with a white fabric roof that rises in rows of tall peaks, with cars parked in front",
+              "author": "Unknown author, Public Domain Images",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Denver_international_airport.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "After twice trying to get rid of its airport code, SUX, this Iowa city decided to embrace it",
+            "answer": "Sioux City",
+            "accept": [
+              "Sioux City, Iowa"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Sioux_Gateway_Airport",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "food and cooking",
+        "title": "Named on the Menu",
+        "clues": [
+          {
+            "text": "This romaine and crouton salad was named for a restaurant owner in Tijuana, not for the Roman ruler",
+            "answer": "Caesar salad",
+            "accept": [
+              "Caesar"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Caesar_salad",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Ignacio Anaya put melted cheese on tortilla pieces in the 1940s, and this snack got his nickname",
+            "answer": "Nachos",
+            "accept": [
+              "Nacho"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Nachos",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This cake with coconut-pecan frosting was named for Sam, a chocolate maker, not for a country",
+            "answer": "German chocolate cake",
+            "accept": [
+              "German’s chocolate cake",
+              "German chocolate"
+            ],
+            "source": "https://en.wikipedia.org/wiki/German_chocolate_cake",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This meringue dessert got its name from a Russian ballerina named Anna. What is it?",
+            "answer": "Pavlova",
+            "accept": [
+              "A pavlova"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Pavlova_(dessert)",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-1.jpg",
+              "description": "A round, cream-colored dessert with a cracked crust, topped with whipped cream, strawberries and raspberries",
+              "author": "brett jordan",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Pavlova_garnished_with_cream_and_strawberries.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "Brennan’s in New Orleans named this flaming fruit dessert in 1951 for the owner’s friend Richard",
+            "answer": "Bananas Foster",
+            "accept": [
+              "Banana Foster"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bananas_Foster",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "celebrities",
+        "title": "Before the Big Break",
+        "clues": [
+          {
+            "text": "Before TV, this bow-tied fan of science was an engineer at Boeing",
+            "answer": "Bill Nye",
+            "accept": [
+              "Bill Nye the Science Guy",
+              "The Science Guy",
+              "Nye"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bill_Nye",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-2.jpg",
+              "description": "A man in a light blue lab coat and a red bow tie with blue dots looks down",
+              "author": "lifescript",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Bill_Nye_with_trademark_blue_lab_coat_and_bowtie.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "Comedian Steve Martin’s first job was selling guidebooks at this California theme park in the 1950s",
+            "answer": "Disneyland",
+            "accept": [
+              "Disneyland Park"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Steve_Martin",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Years before he acted in “Fargo,” Steve Buscemi had this job with Engine Company 55 in New York City",
+            "answer": "Firefighter",
+            "accept": [
+              "Fireman",
+              "Firefighting",
+              "A firefighter",
+              "A fireman"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Steve_Buscemi",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Danny DeVito’s job at his sister’s shop in New Jersey was full of waves, bangs and curls. What was it?",
+            "answer": "Hairdresser",
+            "accept": [
+              "Hairstylist",
+              "Hair stylist",
+              "Beautician",
+              "Cosmetologist",
+              "A hairdresser",
+              "Doing hair"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Danny_DeVito",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "As a teenager, actor Christopher Walken joined a circus and worked for someone with this “roaring” job",
+            "answer": "Lion tamer",
+            "accept": [
+              "A lion tamer",
+              "Lion trainer",
+              "Lion taming"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Christopher_Walken",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "pop culture",
+        "title": "Press Start",
+        "clues": [
+          {
+            "text": "Four ghosts chase this yellow fellow through a maze in a 1980 arcade hit",
+            "answer": "Pac-Man",
+            "accept": [
+              "Pacman"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Pac-Man",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“You have died of dysentery” was bad news in this game about pioneers, played on many a school computer",
+            "answer": "The Oregon Trail",
+            "accept": [
+              "Oregon Trail"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Oregon_Trail_(series)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Miss your target in this 1980s Nintendo game, and a dog pops up to laugh at you",
+            "answer": "Duck Hunt",
+            "accept": [
+              "Duckhunt"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Duck_Hunt",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "F. Scott Fitzgerald’s wife inspired the name of the princess in this Nintendo series, whose hero is Link",
+            "answer": "The Legend of Zelda",
+            "accept": [
+              "Zelda",
+              "Legend of Zelda",
+              "Princess Zelda"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A botched model of a pig became this green monster, which sneaks up and explodes in “Minecraft”",
+            "answer": "The Creeper",
+            "accept": [
+              "Creeper",
+              "A creeper",
+              "Creepers"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Creeper_(Minecraft)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "Olympics",
+        "title": "Host With the Most",
+        "clues": [
+          {
+            "text": "This Southern city, the hometown of Coca-Cola, hosted the Summer Games in 1996",
+            "answer": "Atlanta",
+            "accept": [
+              "Atlanta, Georgia"
+            ],
+            "source": "https://en.wikipedia.org/wiki/1996_Summer_Olympics",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Built for the 2008 Games, this stadium is nicknamed the Bird’s Nest. Name the city",
+            "answer": "Beijing",
+            "accept": [
+              "Peking"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-4.jpg",
+              "description": "A huge stadium wrapped in a tangle of steel beams glows red and gold at night, reflected in water",
+              "author": "Peter23",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Beijing_national_stadium.jpg",
+              "changes": "cropped and resized, and small lettering blurred"
+            }
+          },
+          {
+            "text": "A 1999 movie about a giant crocodile shares its name with this New York village, the host in 1932 and 1980",
+            "answer": "Lake Placid",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Lake_Placid,_New_York",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Judy Garland starred in a movie about meeting in this city, which had a World’s Fair and the Games in 1904",
+            "answer": "St. Louis",
+            "accept": [
+              "Saint Louis"
+            ],
+            "source": "https://en.wikipedia.org/wiki/1904_Summer_Olympics",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Built for the 1984 Winter Games, a bobsled track above this Bosnian city later became a graffiti-covered ruin",
+            "answer": "Sarajevo",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Sarajevo_Olympic_Bobsleigh_and_Luge_Track",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "wordplay",
+        "title": "Rhymes With Itself",
+        "clues": [
+          {
+            "text": "Hold down the button on this handheld two-way radio, speak your message, and say “over”",
+            "answer": "Walkie-talkie",
+            "accept": [
+              "A walkie-talkie",
+              "Walkie-talkies"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Walkie-talkie",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "It’s a car accident too small to ruin more than your day and your bumper",
+            "answer": "Fender bender",
+            "accept": [
+              "A fender bender",
+              "Fender-bender"
+            ],
+            "source": "https://www.merriam-webster.com/dictionary/fender%20bender",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Letters with stamps got this nickname because messages sent online arrive so much faster",
+            "answer": "Snail mail",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Snail_mail",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Magicians say it. It’s also a 1993 Halloween movie about three witches brought back to life",
+            "answer": "Hocus pocus",
+            "accept": [
+              "Hocus-pocus"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Hocus_Pocus_(1993_film)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This grocery chain with an odd name opened its first self-service store in Memphis in 1916",
+            "answer": "Piggly Wiggly",
+            "accept": [
+              "The Piggly Wiggly"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Piggly_Wiggly",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "animals",
+        "title": "Group Chat",
+        "clues": [
+          {
+            "text": "A group of these birds is a gaggle on the ground. In the sky, it often makes a V",
+            "answer": "Geese",
+            "accept": [
+              "A goose",
+              "Goose",
+              "Canada geese"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Goose",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A group of these birds is a parliament, which suits their reputation for wisdom",
+            "answer": "Owls",
+            "accept": [
+              "Owl",
+              "An owl"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Owl",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A group of these black birds is a murder. The band that sang “Mr. Jones” was “Counting” them",
+            "answer": "Crows",
+            "accept": [
+              "Crow",
+              "A crow"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Crow",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A group of these African animals is called a mob. What are they?",
+            "answer": "Meerkats",
+            "accept": [
+              "Meerkat",
+              "A meerkat",
+              "Suricates"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Meerkat",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-6.jpg",
+              "description": "Three small, slim animals with dark patches around their eyes huddle together on dry grass",
+              "author": "Diego Delso",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Suricatos_(Suricata_suricatta),_parque_nacional_Makgadikgadi_Pans,_Botsuana,_2018-07-30,_DD_29.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "A group of these is a crash, a fitting name for huge, nearsighted animals that charge when startled",
+            "answer": "Rhinos",
+            "accept": [
+              "Rhino",
+              "Rhinoceros",
+              "Rhinoceroses",
+              "A rhinoceros"
+            ],
+            "source": "https://sandiegozoowildlifealliance.org/story-hub/2015/05/08/24-rhino-facts-you-should-know",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "history",
+    "title": "One Day in Sweden",
+    "clue": {
+      "text": "At 4:50 a.m. on September 3, 1967, every car on the road in Sweden had to stop, then make this change",
+      "answer": "Switching sides of the road",
+      "accept": [
+        "Switch sides of the road",
+        "Driving on the right",
+        "They drove on the right",
+        "Moved to the right side",
+        "Driving on the other side",
+        "Changed from left to right"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Dagen_H",
+      "checked": "2026-12-24"
+    }
+  }
+}

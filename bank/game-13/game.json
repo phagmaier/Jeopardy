@@ -1,0 +1,749 @@
+{
+  "number": 13,
+  "mix": "rotating",
+  "boards": [
+    [
+      {
+        "topic": "pop culture",
+        "title": "Gone Viral",
+        "clues": [
+          {
+            "text": "Photos of this frowning cat took over the internet in 2012. Name her",
+            "answer": "Grumpy Cat",
+            "accept": [
+              "Tardar Sauce"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Grumpy_Cat",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-1.jpg",
+              "description": "A person holds up a brown and white cat with blue eyes and a mouth that turns down at the corners",
+              "author": "Gage Skidmore",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Grumpy_Cat_by_Gage_Skidmore.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "In 2015, the internet argued over a photo of this. Was it blue and black, or white and gold?",
+            "answer": "A dress",
+            "accept": [
+              "Dress",
+              "The dress"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_dress",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 2014, people got soaked on camera for this chilly challenge, which raised money to fight ALS",
+            "answer": "The Ice Bucket Challenge",
+            "accept": [
+              "Ice Bucket Challenge",
+              "ALS Ice Bucket Challenge",
+              "Ice bucket"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ice_Bucket_Challenge",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "You click a link, but the video for “Never Gonna Give You Up” plays. You’ve fallen for this prank",
+            "answer": "Rickrolling",
+            "accept": [
+              "Rickroll",
+              "A rickroll",
+              "Getting rickrolled",
+              "Rickrolled"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Rickrolling",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A dog of this Japanese breed became the “Doge” meme, which inspired a joke cryptocurrency",
+            "answer": "Shiba Inu",
+            "accept": [
+              "Shiba"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Doge_(meme)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "food and cooking",
+        "title": "The Utensil Drawer",
+        "clues": [
+          {
+            "text": "Pour your cooked spaghetti into this bowl full of holes to get rid of the water",
+            "answer": "A colander",
+            "accept": [
+              "A strainer",
+              "A pasta strainer"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Colander",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This deep, round-bottomed Chinese pan is made for stir-frying, and its name rhymes with “rock”",
+            "answer": "A wok",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Wok",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The bowl is called a mortar. What do you call the tool that does the crushing?",
+            "answer": "A pestle",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Mortar_and_pestle",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-2.jpg",
+              "description": "A small white bowl on a wooden surface, with a smooth white club-shaped tool resting in it",
+              "author": "Evan-Amos",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:White-Mortar-and-Pestle.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Slide a potato over the blade of this slicer, which sounds like a small cousin of the guitar",
+            "answer": "A mandoline",
+            "accept": [
+              "A mandolin",
+              "A mandoline slicer"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mandoline",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "It sounds like a tiny jet, but this brand of grater for lemon zest grew out of a woodcarving tool",
+            "answer": "Microplane",
+            "accept": [
+              "A Microplane"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Microplane",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "geography",
+        "title": "Capital Mix-Ups",
+        "clues": [
+          {
+            "text": "It isn’t Dallas or Houston. The capital of Texas is this city, where locals like to keep things “weird”",
+            "answer": "Austin",
+            "accept": [
+              "Austin, Texas"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Austin,_Texas",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "It isn’t Toronto or Montreal. This city is the capital of Canada",
+            "answer": "Ottawa",
+            "accept": [
+              "Ottawa, Ontario"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ottawa",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "It isn’t Las Vegas. Nevada’s capital sounds like it was named for Johnny from “The Tonight Show”",
+            "answer": "Carson City",
+            "accept": [
+              "Carson",
+              "Carson City, Nevada"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Carson_City,_Nevada",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "It isn’t Rio. Brazil built this city from scratch and made it the capital in 1960",
+            "answer": "Brasília",
+            "accept": [
+              "Brasilia"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bras%C3%ADlia",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-3.jpg",
+              "description": "Two slim white towers stand between a small white dome and a wide white bowl, under a blue sky",
+              "author": "Mario Roberto Duran Ortiz",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Brasilia_Congresso_Nacional_05_2007_221.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "It isn’t Sydney or Melbourne. Australia’s capital was a compromise between those two rivals",
+            "answer": "Canberra",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Canberra",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "celebrities",
+        "title": "Signature Looks",
+        "clues": [
+          {
+            "text": "This mohawked star of “The A-Team” played Santa at the White House in 1983",
+            "answer": "Mr. T",
+            "accept": [
+              "Mister T",
+              "Laurence Tureaud"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mr._T",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-4.jpg",
+              "description": "In front of a Christmas tree, a woman kisses the forehead of a bearded man who wears a sleeveless Santa suit and many gold chains",
+              "author": "Uncredited White House photographer",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:NancyReaganMrTChristmas1983.jpg",
+              "changes": "cropped"
+            }
+          },
+          {
+            "text": "He got his big, round perm to save on haircuts, and painted “happy little trees” on TV",
+            "answer": "Bob Ross",
+            "accept": [
+              "Ross"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bob_Ross",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Apple’s Steve Jobs usually went to work in jeans, sneakers and a black shirt with this kind of collar",
+            "answer": "Turtleneck",
+            "accept": [
+              "A turtleneck",
+              "Mock turtleneck",
+              "A mock turtleneck"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Steve_Jobs",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Country comedian Minnie Pearl always had this hanging from her hat. It read $1.98",
+            "answer": "The price tag",
+            "accept": [
+              "Price tag",
+              "A price tag",
+              "The tag",
+              "Tag"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Minnie_Pearl",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This Brazilian star of 1940s movie musicals danced and sang in hats piled high with fruit",
+            "answer": "Carmen Miranda",
+            "accept": [
+              "Miranda"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Carmen_Miranda",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "sayings",
+        "title": "Sayings With a Past",
+        "clues": [
+          {
+            "text": "“Keeping up with” this family caught on thanks to a comic strip that began in 1913",
+            "answer": "The Joneses",
+            "accept": [
+              "Joneses",
+              "The Jones family"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Keeping_up_with_the_Joneses",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Anything that can go wrong will go wrong” is this man’s law, named for an engineer on rocket sled tests",
+            "answer": "Murphy",
+            "accept": [
+              "Murphy’s law",
+              "Edward Murphy",
+              "Edward A. Murphy Jr."
+            ],
+            "source": "https://en.wikipedia.org/wiki/Murphy%27s_law",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "When a TV show goes too far, it does this, named for a water-skiing stunt by Fonzie on “Happy Days”",
+            "answer": "Jump the shark",
+            "accept": [
+              "Jumps the shark",
+              "Jumping the shark",
+              "Jumped the shark"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Jumping_the_shark",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Stealing my” this began with a playwright whose storm sound machine turned up in someone else’s show",
+            "answer": "Thunder",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Stealing_thunder",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Doing something you can’t undo is “crossing” this river, as Julius Caesar did with his army in 49 BC",
+            "answer": "The Rubicon",
+            "accept": [
+              "Rubicon",
+              "The Rubicon River"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Crossing_the_Rubicon",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "Olympics",
+        "title": "Medal-Worthy Movies",
+        "clues": [
+          {
+            "text": "Kurt Russell coaches the 1980 US hockey team in this 2004 movie. “Do you believe in” these? “Yes!”",
+            "answer": "Miracle",
+            "accept": [
+              "Miracles",
+              "Miracle on Ice"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Miracle_(2004_film)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Margot Robbie plays an Olympic figure skater in this 2017 movie, titled “I,” plus the skater’s first name",
+            "answer": "I, Tonya",
+            "accept": [
+              "Tonya"
+            ],
+            "source": "https://en.wikipedia.org/wiki/I,_Tonya",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This 1981 movie is famous for a slow-motion run along this Scottish beach",
+            "answer": "Chariots of Fire",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Chariots_of_Fire",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-6.jpg",
+              "description": "Dozens of runners, most in white shirts, jog along a sandy beach by the sea, below an old stone town with a church tower",
+              "author": "Jackie Proven",
+              "license": "CC BY-SA 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Chariots_of_Fire_race_-_geograph.org.uk_-_4504723.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "Hugh Jackman coaches an underdog British ski jumper in this movie, named for the jumper’s birdlike nickname",
+            "answer": "Eddie the Eagle",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Eddie_the_Eagle_(film)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In this 1992 romance, a hockey player turns figure skater. The title also means “state of the art”",
+            "answer": "The Cutting Edge",
+            "accept": [
+              "Cutting Edge"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Cutting_Edge",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "television",
+        "title": "Name That Theme",
+        "clues": [
+          {
+            "text": "This show’s theme explains how a teen from West Philadelphia ended up in a California mansion",
+            "answer": "The Fresh Prince of Bel-Air",
+            "accept": [
+              "Fresh Prince",
+              "The Fresh Prince",
+              "Fresh Prince of Bel-Air"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Fresh_Prince_of_Bel-Air",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Everyone snaps their fingers to the theme of this 1960s sitcom about a creepy, kooky household",
+            "answer": "The Addams Family",
+            "accept": [
+              "Addams Family"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Addams_Family_(1964_TV_series)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The band Barenaked Ladies sums up the history of the universe in this science-loving sitcom’s theme",
+            "answer": "The Big Bang Theory",
+            "accept": [
+              "Big Bang Theory"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Big_Bang_Theory",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Movin’ on Up” is the theme of this sitcom about a couple who got rich in the dry-cleaning business",
+            "answer": "The Jeffersons",
+            "accept": [
+              "Jeffersons"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Jeffersons",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Marching bands love the theme of this 1968 island police show, which was also a hit for the Ventures",
+            "answer": "Hawaii Five-O",
+            "accept": [
+              "Hawaii 5-0",
+              "Hawaii Five-0"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Hawaii_Five-O_(1968_TV_series)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "brands",
+        "title": "Brand Ambassadors",
+        "clues": [
+          {
+            "text": "Three elves named Snap, Crackle and Pop are the mascots of this breakfast cereal",
+            "answer": "Rice Krispies",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Rice_Krispies",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A pink toy with sunglasses and a drum, he began “going and going” in battery ads in the late 1980s",
+            "answer": "The Energizer Bunny",
+            "accept": [
+              "Energizer Rabbit"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Energizer_Bunny",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A schoolboy won $5 for sketching this snack mascot in 1916; an artist added the top hat and monocle",
+            "answer": "Mr. Peanut",
+            "accept": [
+              "The Planters peanut"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mr._Peanut",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Bibendum is another name for this puffy white fellow, who began selling tires in the 1890s",
+            "answer": "The Michelin Man",
+            "accept": [
+              "The Michelin Tire Man"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Michelin_Man",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 1974, a cartoon version of this bird began selling this crunchy pregnancy craving",
+            "answer": "Pickles",
+            "accept": [
+              "Vlasic pickles",
+              "Pickle"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Vlasic_Pickles",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-2.jpg",
+              "description": "The head and neck of a white bird with a very long, straight orange-red bill",
+              "author": "Quartl",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_qtl1.jpg",
+              "changes": "resized"
+            }
+          }
+        ]
+      },
+      {
+        "topic": "everyday knowledge",
+        "title": "Road Scholars",
+        "clues": [
+          {
+            "text": "On a standard upright traffic light, this color is at the top",
+            "answer": "Red",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Traffic_light",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "On an automatic car’s gear shift, the N stands for this",
+            "answer": "Neutral",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Gear_stick",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Drift out of your lane on a highway, and these grooves in the pavement make the whole car buzz",
+            "answer": "Rumble strips",
+            "accept": [
+              "Rumble strip",
+              "A rumble strip",
+              "Sleeper lines",
+              "Alert strips"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Rumble_strip",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The arrow by the little gas pump tells you which side of your car this is on",
+            "answer": "The gas cap",
+            "accept": [
+              "Gas tank",
+              "Gas door",
+              "Fuel cap",
+              "Fuel door",
+              "Fuel tank",
+              "Filler cap",
+              "Where you put the gas in"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Fuel_gauge",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-3.jpg",
+              "description": "A lit-up car dashboard with a small pump symbol, and a triangle beside it that points left",
+              "author": "Petar Milošević",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Fuel_gauge_(Toyota_Corolla).jpg",
+              "changes": "cropped"
+            }
+          },
+          {
+            "text": "Even-numbered interstates with one or two digits, like I-10 and I-80, mainly run in these two directions",
+            "answer": "East and west",
+            "accept": [
+              "East–west",
+              "East to west",
+              "West and east",
+              "West to east"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Interstate_Highway_System",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "science",
+        "title": "Weather or Not",
+        "clues": [
+          {
+            "text": "Look for one of these colorful arcs when the sun is behind you and rain is in front of you",
+            "answer": "A rainbow",
+            "accept": [
+              "Rainbow",
+              "Rainbows"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Rainbow",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The calm center of a hurricane shares its name with this body part",
+            "answer": "The eye",
+            "accept": [
+              "Eye",
+              "An eye"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Eye_(cyclone)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This weather pattern’s name is Spanish for “the boy.” Chris Farley played it on “SNL”",
+            "answer": "El Niño",
+            "accept": [
+              "El Nino"
+            ],
+            "source": "https://www.cinemablend.com/television/i-cant-take-super-el-nino-seriously-blame-chris-farley",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Clouds like this one have been mistaken for these, and you can see why",
+            "answer": "UFOs",
+            "accept": [
+              "A UFO",
+              "Flying saucers",
+              "Spaceships",
+              "Alien spaceships",
+              "Unidentified flying objects",
+              "UAPs"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Lenticular_cloud",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-4.jpg",
+              "description": "A huge smooth, layered orange cloud with pointed edges floats above a snowy mountain at sunset",
+              "author": "Great Sand Dunes National Park and Preserve",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Lenticular_Cloud_over_Dunes_and_Cleveland_Peak_(51103389272).jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "Fahrenheit and Celsius thermometers show the same number at this very cold temperature",
+            "answer": "Minus 40",
+            "accept": [
+              "-40",
+              "Negative 40",
+              "40 below",
+              "40 below zero",
+              "Minus 40 degrees",
+              "Forty below"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Fahrenheit",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "cartoons",
+        "title": "Toon Zoo",
+        "clues": [
+          {
+            "text": "SpongeBob’s pet, Gary, sounds like a cat, but he’s really one of these slowpokes",
+            "answer": "A snail",
+            "accept": [
+              "Snail",
+              "Sea snail"
+            ],
+            "source": "https://en.wikipedia.org/wiki/List_of_SpongeBob_SquarePants_characters",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Arthur, the third grader with round glasses, is this animal from the first page of the dictionary",
+            "answer": "An aardvark",
+            "accept": [
+              "Aardvark"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Arthur_(TV_series)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Perry, a family pet and a secret agent on “Phineas and Ferb,” is this odd animal with a bill like a duck’s",
+            "answer": "A platypus",
+            "accept": [
+              "Platypus",
+              "Duck-billed platypus",
+              "Duckbill"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Perry_the_Platypus",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The puppy star of “Bluey” is this breed of dog, known for herding cows",
+            "answer": "An Australian cattle dog",
+            "accept": [
+              "Blue heeler",
+              "Heeler",
+              "Cattle dog",
+              "Queensland heeler"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bluey_(TV_series)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Bullwinkle is a moose. Be exact: his best friend, Rocky, is this kind of animal",
+            "answer": "A flying squirrel",
+            "accept": [
+              "Flying squirrel"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Adventures_of_Rocky_and_Bullwinkle_and_Friends",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "US presidents",
+        "title": "Commander in Chef",
+        "clues": [
+          {
+            "text": "Ronald Reagan liked to pass around a jar of these colorful little candies at meetings",
+            "answer": "Jelly beans",
+            "accept": [
+              "Jelly Belly beans",
+              "Jelly Bellies"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Jelly_Belly",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 1990, George H. W. Bush said that he was president now, so he wouldn’t eat this green vegetable anymore",
+            "answer": "Broccoli",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/George_H._W._Bush_broccoli_comments",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "At a 1939 picnic, Franklin D. Roosevelt served this ballpark food to the king at left",
+            "answer": "Hot dogs",
+            "accept": [
+              "A hot dog",
+              "Frankfurters",
+              "Franks"
+            ],
+            "source": "https://en.wikipedia.org/wiki/1939_royal_tour_of_Canada",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-6.jpg",
+              "description": "An old photo of a man in a feathered hat and a uniform with gold braid riding in a car beside a man in a top hat",
+              "author": "FDR Presidential Library & Museum",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:FDR-George-VI-June-8-1939.jpg"
+            }
+          },
+          {
+            "text": "In 1837, Andrew Jackson opened the White House to let the public devour this giant gift",
+            "answer": "A wheel of cheese",
+            "accept": [
+              "Cheese",
+              "A block of cheese",
+              "A giant cheese"
+            ],
+            "source": "https://boundarystones.weta.org/2017/11/30/biggest-cheese-washington",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "William Howard Taft dined on this animal in 1909, so toy makers tried selling stuffed ones named Billy",
+            "answer": "A possum",
+            "accept": [
+              "An opossum"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Billy_Possum",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "movies",
+    "title": "Famous Movie Faces",
+    "clue": {
+      "text": "The makers of this title character modeled his wrinkled face on Einstein, Hemingway and poet Carl Sandburg",
+      "answer": "E.T.",
+      "accept": [
+        "ET",
+        "The Extra-Terrestrial",
+        "E.T. the Extra-Terrestrial"
+      ],
+      "source": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+      "checked": "2026-12-24"
+    }
+  }
+}

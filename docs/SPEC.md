@@ -14,7 +14,7 @@ Required in the first version:
 - A players' board on the TV and a separate host window on the laptop.
 - 2 to 6 names, each a person or a team.
 - An option for the host to play too.
-- A bank of 6 games (366 clues) written before play, with sources checked and some pictures.
+- A bank of 11 games, numbered 6 to 16 (671 clues), written before play, with sources checked and some pictures.
 
 Out of scope: solo play or computer opponents, a clue editor, clues generated during play, audio or video clues, and accounts.
 
@@ -274,6 +274,8 @@ Game 11 is the pilot. Its categories, by position:
 | 6 | Everyday knowledge, as Higher or Lower | Celebrities, as Then & Now, with a picture |
 
 The final is about travel, with a picture. That makes nine pictures and two sports or history categories, against seven in the original mix.
+
+The user then asked for five more games with everything they had listed. Games 12–16 each have a category on pop culture, everyday knowledge (general knowledge), food and cooking, brands, celebrities, the Olympics and television. The other five categories and the final rotate through the rest of the pool. Each game has nine picture clues and two or three sports or history categories.
 
 ### Difficulty
 

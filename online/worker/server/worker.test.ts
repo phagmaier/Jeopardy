@@ -396,7 +396,7 @@ test('a picture is served only while its clue is on show', async () => {
   const url = view().clue!.content!.picture!.url
 
   const response = await server.fetch(url)
-  expect(response.headers.get('Content-Type')).toBe('image/jpeg')
+  expect(response.headers.get('Content-Type')).toBe(shown!.file.endsWith('.png') ? 'image/png' : 'image/jpeg')
   const file = readFileSync(join(BANK, gameFolder(SAMPLE_GAME), shown!.file))
   expect(Buffer.from(await response.arrayBuffer()).equals(file)).toBe(true)
   expect((await server.fetch(url.replace(shown!.file, unopened!.file))).status).toBe(404)

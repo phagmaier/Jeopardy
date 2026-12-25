@@ -1,0 +1,690 @@
+{
+  "number": 16,
+  "mix": "rotating",
+  "boards": [
+    [
+      {
+        "topic": "everyday knowledge",
+        "title": "Short for Something",
+        "clues": [
+          {
+            "text": "The A in ATM is for “automated,” and the T is for “teller.” The M is for this",
+            "answer": "Machine",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Automated_teller_machine",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "On a bottle of sunscreen, the P in “SPF” stands for this",
+            "answer": "Protection",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Sunscreen",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "You need a passenger or two to use most HOV lanes. The O stands for this",
+            "answer": "Occupancy",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/High-occupancy_vehicle_lane",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Scan one of these with your phone. The letters QR are short for these two words",
+            "answer": "Quick response",
+            "accept": [
+              "Quick-response"
+            ],
+            "source": "https://en.wikipedia.org/wiki/QR_code",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-1.png",
+              "description": "A square pattern of small black and white blocks, with a larger square in three of its corners",
+              "author": "Brdall",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:QR_code_for_mobile_English_Wikipedia.svg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "The Z in “ZIP code” is for “zone” and the P is for “plan.” The I is for this, a promise of better mail",
+            "answer": "Improvement",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/ZIP_Code",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "television",
+        "title": "Binge Watch",
+        "clues": [
+          {
+            "text": "On “Cobra Kai,” two rivals from a 1984 movie are all grown up and teaching this martial art to teens",
+            "answer": "Karate",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Cobra_Kai",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Before his real name, Grogu, came out, fans of “The Mandalorian” gave the little green guy this nickname",
+            "answer": "Baby Yoda",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/The_Mandalorian",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A giant doll catches anyone who moves during this playground game on “Squid Game”",
+            "answer": "Red Light, Green Light",
+            "accept": [
+              "Red Light Green Light"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Squid_Game",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A cheerful football coach from Kansas takes over an English soccer team on this show",
+            "answer": "Ted Lasso",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Ted_Lasso",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“The Bear” starts with a star chef taking over his late brother’s Chicago shop, known for this sandwich",
+            "answer": "Italian beef",
+            "accept": [
+              "Italian beef sandwich",
+              "An Italian beef sandwich",
+              "Beef sandwich"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Bear_(TV_series)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "brands",
+        "title": "Brands’ First Jobs",
+        "clues": [
+          {
+            "text": "Before it streamed anything, this company mailed people DVDs in red envelopes",
+            "answer": "Netflix",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Netflix",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 1889, long before Mario, this company got its start by making cards like these",
+            "answer": "Nintendo",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Nintendo",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-3.jpg",
+              "description": "Two rows of small, old Japanese cards painted with flowers, grasses, birds and red leaves",
+              "author": "Unknown author",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Hand-painted_hanafuda_-_late_Edo_period.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "This Korean phone maker began in 1938 as a trading company that dealt in dried fish and noodles",
+            "answer": "Samsung",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Samsung",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "When he started this Italian sports car company in 1963, its founder was already making tractors",
+            "answer": "Lamborghini",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Lamborghini",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Ding dong! Its founder sold books door to door, until his free perfume samples proved more popular",
+            "answer": "Avon",
+            "accept": [
+              "Avon Products"
+            ],
+            "source": "https://www.encyclopedia.com/social-sciences-and-law/economics-business-and-labor/businesses-and-occupations/avon-products-inc",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "cartoons",
+        "title": "Toon Appétit",
+        "clues": [
+          {
+            "text": "Popeye gets super strong by gulping down a can of this vegetable",
+            "answer": "Spinach",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Popeye",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A nervous Great Dane will chase a ghost if you offer him these treats named for him",
+            "answer": "Scooby Snacks",
+            "accept": [
+              "Scooby Snack"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Scooby-Doo_(character)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Garfield, a cat with a big appetite, loves this cheesy Italian dish most of all",
+            "answer": "Lasagna",
+            "accept": [
+              "Lasagne"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Garfield",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In a 1993 Halloween episode of “The Simpsons,” Homer sells his soul to the devil for one of these",
+            "answer": "A doughnut",
+            "accept": [
+              "Doughnut",
+              "Donut",
+              "A donut"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Treehouse_of_Horror_IV",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 2017, Rick of “Rick and Morty” raved about this dipping sauce that McDonald’s sold in 1998",
+            "answer": "Szechuan sauce",
+            "accept": [
+              "Szechuan",
+              "Sichuan sauce",
+              "Szechuan teriyaki",
+              "Mulan sauce"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Rickshank_Rickdemption",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "chain restaurants",
+        "title": "Chain Reaction",
+        "clues": [
+          {
+            "text": "“I want my baby back, baby back, baby back ribs,” sang the ads for this Tex-Mex chain",
+            "answer": "Chili’s",
+            "accept": [
+              "Chili’s Grill & Bar"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Chili%27s",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 1953, this ice cream chain began advertising 31 flavors, one for each day of the month",
+            "answer": "Baskin-Robbins",
+            "accept": [
+              "Baskin and Robbins"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Baskin-Robbins",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Named like a relative, this chain began at a farmers market in 1988, selling these",
+            "answer": "Auntie Anne’s",
+            "accept": [
+              "Aunt Anne’s"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Auntie_Anne%27s",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-5.jpg",
+              "description": "One large, shiny brown soft pretzel sprinkled with coarse salt",
+              "author": "Sochin EN",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Muenchner_Brezn.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "In 1959, the Top Hat drive-in took this new name to suit its slogan, “Service with the speed of sound”",
+            "answer": "Sonic",
+            "accept": [
+              "Sonic Drive-In"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Sonic_Drive-In",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The guitar Eric Clapton gave to this chain’s London restaurant in 1979 was the first of many",
+            "answer": "Hard Rock Cafe",
+            "accept": [
+              "Hard Rock"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Hard_Rock_Cafe",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "Olympics",
+        "title": "That Was a Sport?",
+        "clues": [
+          {
+            "text": "From 1900 to 1920, you could win an Olympic medal in this playground contest",
+            "answer": "Tug-of-war",
+            "accept": [
+              "Tug of war"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-6.jpg",
+              "description": "An old photo of a team of men in white shirts, crouched low in a line and leaning back, in front of a packed stadium",
+              "author": "Unknown Swedish press photographer",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:1912_summer_olympics_tug_of_war.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "At the 1900 Games, just one person bought a ticket to watch this lawn game played with mallets",
+            "answer": "Croquet",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Croquet_at_the_1900_Summer_Olympics",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Shooters at the Paris Games in 1900 aimed at live ones of these birds, often seen in city parks",
+            "answer": "Pigeons",
+            "accept": [
+              "A pigeon"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Shooting_at_the_1900_Summer_Olympics",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Its name says it takes at least two, but from 1984 to 1992 this Olympic pool sport had a solo event",
+            "answer": "Synchronized swimming",
+            "accept": [
+              "Artistic swimming",
+              "Synchro",
+              "Solo synchronized swimming"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Synchronized_swimming_at_the_Summer_Olympics",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "It’s named for a dance usually done in slippers, but athletes in this 1988 and 1992 Olympic event wore skis",
+            "answer": "Ski ballet",
+            "accept": [
+              "Ballet",
+              "Ballet skiing",
+              "Acroski",
+              "Freestyle ballet"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ski_ballet",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "celebrities",
+        "title": "Celebrity Species",
+        "clues": [
+          {
+            "text": "In 2011, a fly with a golden rear end was named for this “Bootylicious” singer",
+            "answer": "Beyoncé",
+            "accept": [
+              "Beyoncé Knowles",
+              "Beyoncé Knowles-Carter",
+              "Queen Bey"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Scaptia_beyonceae",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A wasp that makes caterpillars bend and twist was named for this belly-dancing singer from Colombia",
+            "answer": "Shakira",
+            "accept": [
+              "Shakira Mebarak"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Aleiodes_shakirae",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 2023, scientists named a new snake for this actor, whose character Indiana Jones hates snakes",
+            "answer": "Harrison Ford",
+            "accept": [
+              "Ford"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tachymenoides_harrisonfordi",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "An extinct swamp animal with big, sensitive lips was named for this British rock star",
+            "answer": "Mick Jagger",
+            "accept": [
+              "Jagger"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Jaggermeryx",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A woolly lemur is named for this British comedian, famous for silly walks",
+            "answer": "John Cleese",
+            "accept": [
+              "Cleese"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Avahi_cleesei",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-1.jpg",
+              "description": "A man with white hair and a white mustache, wearing a dark jacket, gazes into the distance",
+              "author": "Bruce Baker",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:John_Cleese_(cropped).jpg",
+              "changes": "cropped and resized"
+            }
+          }
+        ]
+      },
+      {
+        "topic": "pop culture",
+        "title": "Made-Up Holidays",
+        "clues": [
+          {
+            "text": "Fans of this movie series celebrate on May 4 because the date sounds like one of its famous lines",
+            "answer": "Star Wars",
+            "accept": [
+              "Star Wars Day"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Star_Wars_Day",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "An unofficial holiday on September 19 asks everyone to talk like one of these. “Arrr!”",
+            "answer": "A pirate",
+            "accept": [
+              "Pirate",
+              "Pirates"
+            ],
+            "source": "https://en.wikipedia.org/wiki/International_Talk_Like_a_Pirate_Day",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "On “Parks and Recreation,” Leslie Knope gave February 13, a day to celebrate female friends, this name",
+            "answer": "Galentine’s Day",
+            "accept": [
+              "Galentine’s",
+              "Galentines"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Galentine's_Day_(observance)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "On “Seinfeld,” the Costanza family marks Festivus with a plain aluminum one of these instead of a tree",
+            "answer": "A pole",
+            "accept": [
+              "Pole",
+              "Festivus pole"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Festivus",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "She chased bachelors in the comic strip “Li’l Abner.” At dances named for her, girls ask the boys",
+            "answer": "Sadie Hawkins",
+            "accept": [
+              "Sadie",
+              "Sadie Hawkins Day"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Sadie_Hawkins_Day",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "food and cooking",
+        "title": "Just Desserts",
+        "clues": [
+          {
+            "text": "Toasted marshmallow, chocolate and graham crackers make up this treat that asks for another helping",
+            "answer": "S’mores",
+            "accept": [
+              "A s’more",
+              "Some mores"
+            ],
+            "source": "https://en.wikipedia.org/wiki/S%27more",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 1897, a dentist helped invent the machine that spins sugar into this fluffy carnival treat",
+            "answer": "Cotton candy",
+            "accept": [
+              "Candy floss",
+              "Fairy floss"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Cotton_candy",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "An 11-year-old accidentally made this treat in 1905 by leaving a drink and its stirrer out overnight",
+            "answer": "The Popsicle",
+            "accept": [
+              "An ice pop",
+              "Popsicles"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Popsicle_(brand)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This Italian dessert of coffee-soaked ladyfingers has a name that means “pick me up”",
+            "answer": "Tiramisu",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Tiramisu",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Ice cream hides inside this browned meringue. The dessert’s name has a state in it",
+            "answer": "Baked Alaska",
+            "accept": [
+              "Bombe Alaska"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Baked_Alaska",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-3.jpg",
+              "description": "A plate with a small dome of browned meringue, cut open to show ice cream, with dark cherries and red sauce",
+              "author": "Kimberly Vardeman",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Baked_Alaska_(5097717743).jpg",
+              "changes": "resized"
+            }
+          }
+        ]
+      },
+      {
+        "topic": "music",
+        "title": "Album Cover Story",
+        "clues": [
+          {
+            "text": "Michael Jackson wears a white suit on the cover of this 1982 album. Its title sounds scarier",
+            "answer": "Thriller",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Thriller_(album)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The back of Bruce Springsteen’s jeans, with a red cap in the pocket, is on the cover of this 1984 album",
+            "answer": "Born in the U.S.A.",
+            "accept": [
+              "Born in the USA"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Born_in_the_U.S.A.",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "An inflatable pig floats over this London building on a 1977 album by what band?",
+            "answer": "Pink Floyd",
+            "accept": [
+              "Floyd"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Animals_(Pink_Floyd_album)",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-4.jpg",
+              "description": "A huge brown brick building with four tall white chimneys beside a river, under a blue sky",
+              "author": "Alberto Pascual",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Battersea_Power_Station_from_the_river.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Carole King sits by a window with her cat on the cover of this 1971 album. It’s also a woven wall hanging",
+            "answer": "Tapestry",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Tapestry_(Carole_King_album)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A 1965 album by Herb Alpert’s band shows a model covered in what looks like this dessert topping",
+            "answer": "Whipped cream",
+            "accept": [
+              "Whip cream"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Whipped_Cream_&_Other_Delights",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "geography",
+        "title": "Two Places, One Name",
+        "clues": [
+          {
+            "text": "It’s the name of a Southern state and also of a country on the Black Sea",
+            "answer": "Georgia",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Georgia_(country)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The B-52’s formed in a US college town that shares this city’s name. Name it",
+            "answer": "Athens",
+            "accept": [
+              "Athens, Greece"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Athens,_Georgia",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-5.jpg",
+              "description": "A ruined stone temple with tall columns stands on a rocky hilltop under a deep blue sky",
+              "author": "Steve Swayne",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg"
+            }
+          },
+          {
+            "text": "It’s Alabama’s steel city, and also the English city where Ozzy Osbourne grew up",
+            "answer": "Birmingham",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Birmingham,_Alabama",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 1845, its founders flipped a coin to name this Oregon city after one in Maine or after Boston",
+            "answer": "Portland",
+            "accept": [
+              "Portland, Oregon"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Portland_Penny",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "It’s an old walled city in Spain, and also the Ohio hometown of Klinger on “M*A*S*H”",
+            "answer": "Toledo",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Maxwell_Klinger",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "history",
+        "title": "What a Craze!",
+        "clues": [
+          {
+            "text": "In 1958, America went wild for spinning these plastic rings around the waist",
+            "answer": "Hula hoops",
+            "accept": [
+              "A hula hoop",
+              "Hoops"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Hula_hoop",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In the 1630s, people in the Netherlands went wild and paid huge prices for bulbs of this flower",
+            "answer": "Tulips",
+            "accept": [
+              "A tulip"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tulip_mania",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 1939, students at colleges across the country competed to swallow these small pets alive",
+            "answer": "Goldfish",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Goldfish_swallowing",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Name this 1920s stunt, which daredevils and even kids kept up for days at a time",
+            "answer": "Flagpole sitting",
+            "accept": [
+              "Pole sitting",
+              "Sitting on a flagpole",
+              "Sitting on a pole"
+            ],
+            "source": "https://www.mentalfloss.com/history/top-world-remembering-lost-trend-flagpole-sitting",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-6.jpg",
+              "description": "An old photo of a smiling, barefoot boy perched on a tiny seat high above a country road, next to an American flag",
+              "author": "Harris & Ewing",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Maryland_youth_breaks_pole_sitting_record._William_Ruppert,_14-year-old_youth_of_Colgate,_Maryland,_as_he_appeared_atop_the_flag_pole_in_the_yard_of_his_home_yesterday_after_breaking_the_LCCN2016889434.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "In 1700s Britain, this tropical fruit was so costly that people rented one to show off at a party",
+            "answer": "A pineapple",
+            "accept": [
+              "Pineapples"
+            ],
+            "source": "https://foundlingmuseum.org.uk/?p=11279",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "science",
+    "title": "It’s Elementary",
+    "clue": {
+      "text": "First spotted in sunlight in 1868, before anyone found it on Earth, this gas now turns up at birthday parties",
+      "answer": "Helium",
+      "accept": [
+        "He"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Helium",
+      "checked": "2026-12-24"
+    }
+  }
+}

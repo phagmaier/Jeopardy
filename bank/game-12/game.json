@@ -1,0 +1,730 @@
+{
+  "number": 12,
+  "mix": "rotating",
+  "boards": [
+    [
+      {
+        "topic": "television",
+        "title": "Sitcom Day Jobs",
+        "clues": [
+          {
+            "text": "Jim, Pam and Dwight sell paper at the Scranton, Pennsylvania, branch of Dunder Mifflin on this show",
+            "answer": "The Office",
+            "accept": [
+              "Office",
+              "The Office (U.S.)"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Office_(American_TV_series)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "On this 1990s show, Tim Allen plays the accident-prone host of a TV program called “Tool Time”",
+            "answer": "Home Improvement",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Home_Improvement_(TV_series)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Ron Swanson and April Ludgate work for the small town of Pawnee, Indiana, on this show",
+            "answer": "Parks and Recreation",
+            "accept": [
+              "Parks and Rec",
+              "Parks & Recreation",
+              "Parks & Rec"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Parks_and_Recreation",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Danny DeVito barks orders from inside a cage at the Sunshine Cab Company on this show that began in 1978",
+            "answer": "Taxi",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Taxi_(TV_series)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Lou Grant ran the newsroom at Minneapolis station WJM on this 1970s show named for its leading lady",
+            "answer": "The Mary Tyler Moore Show",
+            "accept": [
+              "Mary Tyler Moore",
+              "Mary Tyler Moore Show"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Mary_Tyler_Moore_Show",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "food and cooking",
+        "title": "Country Cooking",
+        "clues": [
+          {
+            "text": "A “Big Fat” movie wedding celebrates this country, home of moussaka and spinach pie",
+            "answer": "Greece",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/My_Big_Fat_Greek_Wedding",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "At this country’s kind of barbecue, you grill the meat right at your table, with kimchi on the side",
+            "answer": "South Korea",
+            "accept": [
+              "Korea"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Korean_barbecue",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This soup is pho, which sounds like “fuh.” Name the country it comes from",
+            "answer": "Vietnam",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Pho",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-2.jpg",
+              "description": "A white bowl of clear soup with rice noodles, sliced beef, herbs and red chili rings",
+              "author": "Andy Li",
+              "license": "CC0",
+              "source": "https://commons.wikimedia.org/wiki/File:Beef_Pho_(M)_-_Milk_No_Sugar.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Every January 25, this country honors poet Robert Burns by reciting a poem to a haggis",
+            "answer": "Scotland",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Burns_supper",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A stew called tagine cooks under a tall, cone-shaped lid in this country, home of the city of Casablanca",
+            "answer": "Morocco",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Tajine",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "movies",
+        "title": "Sequel Subtitles",
+        "clues": [
+          {
+            "text": "Kevin gets on the wrong plane in “Lost in New York,” the sequel to this 1990 Christmas comedy",
+            "answer": "Home Alone",
+            "accept": [
+              "Home Alone 1"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Home_Alone_2:_Lost_in_New_York",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Dead Man’s Chest” and “At World’s End” are the second and third movies in this swashbuckling Disney series",
+            "answer": "Pirates of the Caribbean",
+            "accept": [
+              "The Pirates of the Caribbean"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean_(film_series)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Golden Receiver” is the football sequel to this 1997 film about a dog who plays basketball",
+            "answer": "Air Bud",
+            "accept": [
+              "Airbud"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Air_Bud:_Golden_Receiver",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“The Legend of Curly’s Gold” sends Billy Crystal out West again in the sequel to this 1991 comedy",
+            "answer": "City Slickers",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/City_Slickers_II:_The_Legend_of_Curly's_Gold",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“The Smell of Fear” was number 2½ in this silly police comedy series starring Leslie Nielsen",
+            "answer": "The Naked Gun",
+            "accept": [
+              "Naked Gun",
+              "The Naked Gun 2½"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Naked_Gun_2%C2%BD:_The_Smell_of_Fear",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "animals",
+        "title": "Zoo’s Who",
+        "clues": [
+          {
+            "text": "The chicks are white or gray, but these long-legged birds turn pink from the food they eat",
+            "answer": "Flamingos",
+            "accept": [
+              "Flamingo",
+              "A flamingo",
+              "Flamingoes"
+            ],
+            "source": "https://www.britannica.com/animal/flamingo-bird",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This sea creature’s name means “eight feet,” and it also has three hearts",
+            "answer": "An octopus",
+            "accept": [
+              "Octopus",
+              "Octopuses",
+              "Octopi"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Octopus",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Under all that white fur, a polar bear’s skin is this color",
+            "answer": "Black",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Polar_bear",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This ocean mammal can carry a rock in a pouch under its arm, ready to crack open clams",
+            "answer": "A sea otter",
+            "accept": [
+              "Sea otters",
+              "Otter",
+              "Otters"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Sea_otter",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This calm South American animal is the world’s largest rodent. What is it?",
+            "answer": "A capybara",
+            "accept": [
+              "Capybara",
+              "Capybaras"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Capybara",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-4.jpg",
+              "description": "A large brown furry animal with a blunt snout and small ears sits on a sandy riverbank",
+              "author": "Giles Laurent",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:046_Capybara_by_the_river_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg",
+              "changes": "cropped and resized"
+            }
+          }
+        ]
+      },
+      {
+        "topic": "everyday knowledge",
+        "title": "Name That Part",
+        "clues": [
+          {
+            "text": "You climb a ladder one of these crossbars at a time. It rhymes with “tongue”",
+            "answer": "A rung",
+            "accept": [
+              "Rung",
+              "Rungs"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ladder",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This long, weighted rod swings back and forth inside a grandfather clock",
+            "answer": "The pendulum",
+            "accept": [
+              "Pendulum",
+              "A pendulum"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Grandfather_clock",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The points on a fork can be called prongs or this, one letter away from “times”",
+            "answer": "Tines",
+            "accept": [
+              "Tine"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Fork",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The tip on the end of a shoelace has this name. “Phineas and Ferb” sang a whole song about it",
+            "answer": "An aglet",
+            "accept": [
+              "Aglet",
+              "Aglets",
+              "Aiglet"
+            ],
+            "source": "https://phineasandferb.fandom.com/wiki/A-G-L-E-T",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The raised part that casts the shadow has this name, which starts with a silent G",
+            "answer": "The gnomon",
+            "accept": [
+              "Gnomon",
+              "A gnomon"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Sundial",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-5.jpg",
+              "description": "A round, dark metal sundial on a stone base, with a tall triangular fin standing in the middle",
+              "author": "Jeepika",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Melbourne_sundial_at_Flagstaff_Gardens.JPG",
+              "changes": "cropped and resized"
+            }
+          }
+        ]
+      },
+      {
+        "topic": "NFL",
+        "title": "NFL for Non-Fans",
+        "clues": [
+          {
+            "text": "An NFL official gives this signal after a play worth six points. What does it mean?",
+            "answer": "A touchdown",
+            "accept": [
+              "TD",
+              "They scored a touchdown"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Touchdown",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-6.jpg",
+              "description": "A football referee in a striped shirt and white cap holds both arms straight up in front of a blurry crowd",
+              "author": "Keith Johnston (KeithJJ) from Vernon, Canada",
+              "license": "CC0",
+              "source": "https://commons.wikimedia.org/wiki/File:Pete_Morelli_2006.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "In 2005, Animal Planet launched this adorable TV “game” to air on the same day as the NFL’s biggest one",
+            "answer": "The Puppy Bowl",
+            "accept": [
+              "Puppy Bowl"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Puppy_Bowl",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In the 1980s, the Giants made a habit of celebrating wins by dumping a cooler of this drink on their coach",
+            "answer": "Gatorade",
+            "accept": [
+              "A Gatorade shower"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Gatorade_shower",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "TV viewers see a yellow line that isn’t really on the field. A team that reaches it earns a new one of these",
+            "answer": "A first down",
+            "accept": [
+              "1st down",
+              "First and ten",
+              "A new set of downs"
+            ],
+            "source": "https://en.wikipedia.org/wiki/1st_%26_Ten_(graphics_system)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The last player picked in the NFL draft gets this nickname. It’s “Mr.” plus a word for “doesn’t matter”",
+            "answer": "Mr. Irrelevant",
+            "accept": [
+              "Mister Irrelevant",
+              "Irrelevant"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mr._Irrelevant",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "pop culture",
+        "title": "Must-Have Toys",
+        "clues": [
+          {
+            "text": "A Hungarian professor of architecture came up with this colorful, twisty puzzle, a craze of the early 1980s",
+            "answer": "Rubik’s Cube",
+            "accept": [
+              "The Rubik’s Cube",
+              "Rubik’s",
+              "Rubix Cube",
+              "Magic Cube"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Rubik's_Cube",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Flick it and it whirls around a ball bearing. Many schools banned this hand-held toy in 2017",
+            "answer": "Fidget spinner",
+            "accept": [
+              "Fidget spinners",
+              "Spinner",
+              "Hand spinner"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Fidget_spinner",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 1983, shoppers fought over these chubby-cheeked dolls, which came with adoption papers",
+            "answer": "Cabbage Patch Kids",
+            "accept": [
+              "Cabbage Patch dolls",
+              "Cabbage Patch"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Cabbage_Patch_Kids",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 1999, the NSA banned this chatty, owl-like toy from its offices, fearing it would repeat secrets",
+            "answer": "Furby",
+            "accept": [
+              "Furbies",
+              "A Furby"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Furby",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Named for a Hawaiian fruit juice, this 1990s schoolyard game was played with milk caps and heavy “slammers”",
+            "answer": "Pogs",
+            "accept": [
+              "Pog"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Milk_caps_(game)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "brands",
+        "title": "Finish the Slogan",
+        "clues": [
+          {
+            "text": "M&M’s: “The milk chocolate that melts in your mouth, not in your…”",
+            "answer": "Hand",
+            "accept": [
+              "Hands",
+              "Your hand",
+              "Your hands"
+            ],
+            "source": "https://en.wikipedia.org/wiki/M%26M%27s",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "An ad writer came up with this for De Beers in 1947: “A diamond is…”",
+            "answer": "Forever",
+            "accept": [
+              "A diamond is forever"
+            ],
+            "source": "https://en.wikipedia.org/wiki/De_Beers",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-2.jpg",
+              "description": "A plain metal ring on red cloth, with a round, sparkling clear gem lying beside it",
+              "author": "Mauro Cateb",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Solitary_ring_and_diamond.JPG",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "This watch company’s old TV ads said, “It takes a licking and keeps on…”",
+            "answer": "Ticking",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Timex_Group_USA",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A makeup slogan from 1991: “Maybe she’s born with it. Maybe it’s…”",
+            "answer": "Maybelline",
+            "accept": [
+              "Maybelline New York"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Maybelline",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 1970s ads, Ella Fitzgerald’s voice broke a glass, and so did a tape of it: “Is it live, or is it…?”",
+            "answer": "Memorex",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Memorex",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "celebrities",
+        "title": "First-Name Basis",
+        "clues": [
+          {
+            "text": "Evans, Hemsworth and Pratt have all played Marvel heroes, and they share this first name",
+            "answer": "Chris",
+            "accept": [
+              "Christopher"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Avengers:_Endgame",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Aniston, Garner, Hudson, Lawrence and Lopez all share this first name",
+            "answer": "Jennifer",
+            "accept": [
+              "Jen"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Jennifer_(given_name)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This “La La Land” star shares his first name with Seacrest and Reynolds. What is it?",
+            "answer": "Ryan",
+            "accept": [
+              "Ryan Gosling"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ryan_(given_name)",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-3.jpg",
+              "description": "A smiling man with short brown hair and a light beard wears a denim jacket",
+              "author": "Gage Skidmore",
+              "license": "CC BY-SA 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Ryan_Gosling_2017_by_Gage_Skidmore.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "Keaton of “Annie Hall,” news anchor Sawyer and fashion designer von Furstenberg share this first name",
+            "answer": "Diane",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Diane_(given_name)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Davis and Midler spell this first name the same way, but Davis said it with two syllables and Midler with one",
+            "answer": "Bette",
+            "accept": [
+              "Betty",
+              "Bet"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bette_Midler",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "Olympics",
+        "title": "More Than a Medal",
+        "clues": [
+          {
+            "text": "In the 1980s, gymnast Mary Lou Retton was on the box of this cereal, “the Breakfast of Champions”",
+            "answer": "Wheaties",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Wheaties",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Abebe Bikila, at left, won the 1960 marathon in Rome without these on his feet",
+            "answer": "Shoes",
+            "accept": [
+              "Running shoes",
+              "Sneakers",
+              "Footwear",
+              "Shoes and socks"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Abebe_Bikila",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-4.jpg",
+              "description": "An old black-and-white photo of marathon runners on a road, with the man at left wearing number 11",
+              "author": "Unknown (ANSA.it)",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Abebe_Bikila_1960_Olympics.jpg",
+              "changes": "cropped"
+            }
+          },
+          {
+            "text": "At the Tokyo Games, cameras caught British diver Tom Daley in the stands with yarn and needles, doing this",
+            "answer": "Knitting",
+            "accept": [
+              "Knitting a dog sweater"
+            ],
+            "source": "https://www.npr.org/sections/tokyo-olympics-live-updates/2021/08/02/1023738433/tom-daley-knitting-olympics",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Skater Dorothy Hamill won gold in 1976, and women all over the country asked salons to give them this",
+            "answer": "Her haircut",
+            "accept": [
+              "Her hairstyle",
+              "Her hairdo",
+              "Her hair",
+              "The wedge",
+              "Her wedge haircut",
+              "Her bob"
+            ],
+            "source": "https://usfigureskating.org/news/2026/1/25/features-50-years-later-hamills-sterling-olympic-performance-endures.aspx",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Swimmer Mark Spitz won seven golds in 1972 with this on his face. He joked that it helped him go faster",
+            "answer": "A mustache",
+            "accept": [
+              "Moustache"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mark_Spitz",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "music",
+        "title": "It’s Also a Band",
+        "clues": [
+          {
+            "text": "She’s the strongest piece in chess, and also the band behind “Bohemian Rhapsody”",
+            "answer": "Queen",
+            "accept": [
+              "The queen",
+              "A queen"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "It’s a state of perfect peace in Buddhism, and also the band behind the 1991 album “Nevermind”",
+            "answer": "Nirvana",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Nirvana_(band)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Name the Irish rock band that shares its name with this American spy plane",
+            "answer": "U2",
+            "accept": [
+              "U-2",
+              "U two"
+            ],
+            "source": "https://en.wikipedia.org/wiki/U2",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-5.jpg",
+              "description": "A black jet with a pointed nose and long, straight wings flying high above the clouds",
+              "author": "United States Department of the Air Force",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Usaf.u2.750pix.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "You catch it at a station, and it’s also the band behind 2009’s “Hey, Soul Sister”",
+            "answer": "Train",
+            "accept": [
+              "A train"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Hey,_Soul_Sister",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "It’s sold by the loaf, and it’s also the soft rock band behind 1970’s “Make It with You”",
+            "answer": "Bread",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Make_It_with_You",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "wordplay",
+        "title": "Hidden Fruit",
+        "clues": [
+          {
+            "text": "Look inside the word “disappear” to find this fruit",
+            "answer": "Pear",
+            "accept": [
+              "A pear",
+              "Pears"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Pear",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“A man goes into a bar” has this tropical fruit hiding in it",
+            "answer": "Mango",
+            "accept": [
+              "A mango",
+              "Mangoes"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mango",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“It rained the whole month” hides this sour fruit",
+            "answer": "Lemon",
+            "accept": [
+              "A lemon",
+              "Lemons"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Lemon",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Sorry, Loki wins again” hides this fuzzy fruit",
+            "answer": "Kiwi",
+            "accept": [
+              "A kiwi",
+              "Kiwifruit",
+              "Kiwi fruit"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Kiwifruit",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Is that a devil or angel on your shoulder?” hides this fruit, squeezed at breakfast",
+            "answer": "Orange",
+            "accept": [
+              "An orange",
+              "Oranges"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Orange_(fruit)",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "geography",
+    "title": "Close Neighbors",
+    "clue": {
+      "text": "Under 3 miles and the date line separate these islands. Which two countries own them?",
+      "answer": "The United States and Russia",
+      "accept": [
+        "Russia and the United States",
+        "The US and Russia",
+        "Russia and the US",
+        "Russia and America",
+        "America and Russia",
+        "The USA and Russia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Diomede_Islands",
+      "checked": "2026-12-24",
+      "picture": {
+        "file": "final-clue.jpg",
+        "description": "Two green islands in dark water, seen from space, a large one on the left and a small one on the right",
+        "author": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Diomede_Islands,_Bering_Strait_(ASTER).jpg"
+      }
+    }
+  }
+}

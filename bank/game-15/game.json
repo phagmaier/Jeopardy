@@ -1,0 +1,721 @@
+{
+  "number": 15,
+  "mix": "rotating",
+  "boards": [
+    [
+      {
+        "topic": "food and cooking",
+        "title": "Say Cheese",
+        "clues": [
+          {
+            "text": "Pull away a slice of pizza, and the long, stretchy strings are probably this white cheese",
+            "answer": "Mozzarella",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Mozzarella",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Gas bubbles make the holes in this cheese. What do American delis call it?",
+            "answer": "Swiss cheese",
+            "accept": [
+              "Swiss",
+              "Emmental",
+              "Emmentaler"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Swiss_cheese_(North_America)",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-1.jpg",
+              "description": "A pale yellow wedge of cheese with several large round holes",
+              "author": "Renee Comet",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:NCI_swiss_cheese.jpg"
+            }
+          },
+          {
+            "text": "This crumbly white Greek cheese is kept in salt water and often ends up on a salad",
+            "answer": "Feta",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Feta",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This mild white cheese pairs a seaside California city with a name you’ll find in a deck of cards",
+            "answer": "Monterey Jack",
+            "accept": [
+              "Jack",
+              "Jack cheese"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Monterey_Jack",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Salvador Dalí said his painting of floppy clocks was inspired by this soft French cheese as it melted",
+            "answer": "Camembert",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/The_Persistence_of_Memory",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "celebrities",
+        "title": "Stand-Up and Deliver",
+        "clues": [
+          {
+            "text": "Fans in the front rows got splattered when the comedian Gallagher smashed this big fruit with a mallet",
+            "answer": "Watermelon",
+            "accept": [
+              "A watermelon",
+              "Watermelons"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Gallagher_(comedian)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“You might be a redneck if…” is how this comedian from Georgia sets up his famous one-liners",
+            "answer": "Jeff Foxworthy",
+            "accept": [
+              "Foxworthy"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Jeff_Foxworthy",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This comedian pulls silly props out of trunks, and his stage name suits his hair",
+            "answer": "Carrot Top",
+            "accept": [
+              "Scott Thompson"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Carrot_Top",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-2.jpg",
+              "description": "A smiling man with a big head of curly, bright orange hair wears a red and black checked jacket",
+              "author": "Hoggarazzi Photography",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:CarrotTop.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "“Can we talk?” asked this comedian, who went on to grill stars about their outfits on the red carpet",
+            "answer": "Joan Rivers",
+            "accept": [
+              "Rivers"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Joan_Rivers",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Henny Youngman’s best-known joke is four words long. It starts “Take my wife” and ends with this word",
+            "answer": "Please",
+            "accept": [
+              "Please!"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Henny_Youngman",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "reality shows",
+        "title": "You’re Going Home",
+        "clues": [
+          {
+            "text": "Losers have their torches put out and hear “The tribe has spoken” on this show",
+            "answer": "Survivor",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Jeff_Probst",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "On this dating show that began in 2002, women need a rose from the single man to avoid going home",
+            "answer": "The Bachelor",
+            "accept": [
+              "Bachelor"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Bachelor_(American_TV_series)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "On this singing contest, celebrities who lose take off part of a wild costume to show who they are",
+            "answer": "The Masked Singer",
+            "accept": [
+              "Masked Singer"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Masked_Singer_(American_TV_series)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Losers of the “Lip Sync for Your Life” are told to “sashay away” on this reality contest",
+            "answer": "RuPaul’s Drag Race",
+            "accept": [
+              "Drag Race"
+            ],
+            "source": "https://en.wikipedia.org/wiki/RuPaul's_Drag_Race",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Pack your knives and go” is what contestants hear when they are sent home from this cooking contest",
+            "answer": "Top Chef",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Top_Chef",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "science",
+        "title": "Try This at Home",
+        "clues": [
+          {
+            "text": "For a science fair volcano, mix baking soda with this sour liquid, also used to make pickles",
+            "answer": "Vinegar",
+            "accept": [
+              "White vinegar"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Sodium_bicarbonate",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Drop a few of these chewy mints into a bottle of Diet Coke, then run from the geyser",
+            "answer": "Mentos",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Soda_geyser",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In a full bathtub, a can of diet soda floats. A regular one sinks, because it’s full of this",
+            "answer": "Sugar",
+            "accept": [
+              "Corn syrup",
+              "High-fructose corn syrup",
+              "Sugars"
+            ],
+            "source": "https://www.noaa.gov/ocean/ll-diet",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Popcorn pops when a tiny bit of this inside each kernel boils and bursts the shell",
+            "answer": "Water",
+            "accept": [
+              "Moisture"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Popcorn",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Quinine makes gin’s usual bar mixer glow blue under a black light. Name it",
+            "answer": "Tonic water",
+            "accept": [
+              "Tonic"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tonic_water",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-4.jpg",
+              "description": "A hand pours a glowing blue drink from a bottle into a glass in a dark room lit by a purple tube",
+              "author": "Joseph Blosser",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Bottle_of_UV_Illuminated_Tonic_Water_(Pouring).jpg",
+              "changes": "resized"
+            }
+          }
+        ]
+      },
+      {
+        "topic": "pop culture",
+        "title": "Fashion Flashbacks",
+        "clues": [
+          {
+            "text": "“Business up front, party in the back” describes this hairstyle",
+            "answer": "The mullet",
+            "accept": [
+              "Mullet",
+              "A mullet",
+              "Mullets"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mullet_(haircut)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The color of this 1970s jewelry was supposed to show how you felt",
+            "answer": "Mood ring",
+            "accept": [
+              "A mood ring",
+              "Mood rings",
+              "Mood stone"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mood_ring",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-5.jpg",
+              "description": "A silver ring with a large, shiny, oval blue stone",
+              "author": "Moodman001",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Original_Mood_Stone_ring.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "Patented in 1987, this fabric-covered hair tie got its name from the inventor’s toy poodle",
+            "answer": "Scrunchie",
+            "accept": [
+              "A scrunchie",
+              "The scrunchie",
+              "Scrunchies",
+              "Scunci"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Scrunchie",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A Wisconsin teacher invented this 1990s fad. Kids whacked it against an arm to put it on",
+            "answer": "Slap bracelet",
+            "accept": [
+              "A slap bracelet",
+              "Slap bracelets",
+              "Snap bracelet",
+              "Slap Wrap"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Slap_bracelet",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This brand of 1980s jacket had straps on the collar and shoulders and a name that sounds like a private club",
+            "answer": "Members Only",
+            "accept": [
+              "Members Only jacket"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Members_Only_(fashion_brand)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "famous people from history",
+        "title": "History’s Dating App",
+        "clues": [
+          {
+            "text": "American founder. I love kites, keys and thunderstorms. For my photo, look on the $100 bill",
+            "answer": "Benjamin Franklin",
+            "accept": [
+              "Ben Franklin",
+              "Franklin"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Benjamin_Franklin",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Austrian princess, now queen of France. I never said that thing about cake. Let’s not lose our heads",
+            "answer": "Marie Antoinette",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Marie_Antoinette",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Showman, born in Budapest. Fair warning: I’m very hard to tie down",
+            "answer": "Harry Houdini",
+            "accept": [
+              "Erik Weisz",
+              "Ehrich Weiss",
+              "Houdini"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Harry_Houdini",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-6.jpg",
+              "description": "An old photo of a shirtless, dark-haired man with his arms and hands locked in several sets of cuffs and padlocks",
+              "author": "Unknown, McManus-Young Collection; restored by Beao",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Houdini_in_chains_restored.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "English nurse, good with statistics. I work nights, so look for the lady with the lamp",
+            "answer": "Florence Nightingale",
+            "accept": [
+              "Nightingale"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Florence_Nightingale",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Greek math whiz who thinks best in the bathtub. If I run out yelling “Eureka!”, sorry about the outfit",
+            "answer": "Archimedes",
+            "accept": [
+              "Archimedes of Syracuse"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Archimedes",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "television",
+        "title": "Drama Show & Tell",
+        "clues": [
+          {
+            "text": "On this HBO hit that began in 2011, powerful families fight over a chair made of swords",
+            "answer": "Game of Thrones",
+            "accept": [
+              "GoT"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Iron_Throne_(A_Song_of_Ice_and_Fire)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A UFO poster that says “I Want to Believe” hangs in an FBI agent’s office on this 1990s show",
+            "answer": "The X-Files",
+            "accept": [
+              "X-Files"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_X-Files",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A rumpled raincoat, a cigar and “just one more thing” are trademarks of this TV police lieutenant",
+            "answer": "Columbo",
+            "accept": [
+              "Lieutenant Columbo",
+              "Lt. Columbo"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Columbo",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A 1960s adman gives Kodak’s slide projector a new name, the Carousel, in a moving speech on this show",
+            "answer": "Mad Men",
+            "accept": [
+              "Madmen"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Wheel_(Mad_Men)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A woman carries a log everywhere she goes in this strange 1990 show about a murder in a lumber town",
+            "answer": "Twin Peaks",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Twin_Peaks",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "Olympics",
+        "title": "Let the Games Begin",
+        "clues": [
+          {
+            "text": "For London’s opening ceremony in 2012, this fictional spy picked up Queen Elizabeth at the palace",
+            "answer": "James Bond",
+            "accept": [
+              "007",
+              "Bond"
+            ],
+            "source": "https://en.wikipedia.org/wiki/2012_Summer_Olympics_opening_ceremony",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In Sochi in 2014, five giant snowflakes were supposed to turn into these, but one stayed shut",
+            "answer": "The Olympic rings",
+            "accept": [
+              "Rings",
+              "Circles"
+            ],
+            "source": "https://en.wikipedia.org/wiki/2014_Winter_Olympics_opening_ceremony",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "No match needed: in Greece, a curved mirror uses this to light the Olympic flame",
+            "answer": "The sun",
+            "accept": [
+              "Sunlight",
+              "Sunshine",
+              "The sun’s rays",
+              "Solar power"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Olympic_flame",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-2.jpg",
+              "description": "A woman in a purple outfit kneels on the ground and holds a metal torch over a large, shiny metal bowl on a stand",
+              "author": "Waerfelu",
+              "license": "CC BY 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Olympic_Torch_2010.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "No one had to climb up to the Barcelona cauldron in 1992. It was lit from far away with one of these",
+            "answer": "A flaming arrow",
+            "accept": [
+              "An arrow",
+              "A bow and arrow",
+              "A burning arrow"
+            ],
+            "source": "https://en.wikipedia.org/wiki/1992_Summer_Olympics_opening_ceremony",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The Phryges, the red mascots of Paris 2024, were modeled on this item worn in the French Revolution",
+            "answer": "A cap",
+            "accept": [
+              "A hat",
+              "A Phrygian cap",
+              "A liberty cap",
+              "A bonnet"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Phryges",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "everyday knowledge",
+        "title": "Symbol Minded",
+        "clues": [
+          {
+            "text": "In the US, a red and white triangle pointing down is this traffic sign",
+            "answer": "Yield",
+            "accept": [
+              "A yield sign",
+              "Yield sign"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Yield_sign",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A number from 1 to 7 in a triangle of arrows tells you what type of this material a bottle is made of",
+            "answer": "Plastic",
+            "accept": [
+              "Plastics"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Recycling_codes",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“And” is what the “&” sign means, but this is its name",
+            "answer": "Ampersand",
+            "accept": [
+              "An ampersand",
+              "The ampersand"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ampersand",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This is the name of the squiggle over the N in “piñata”",
+            "answer": "A tilde",
+            "accept": [
+              "Tilde",
+              "The tilde"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tilde",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "On a clothing label, a plain triangle like this one means it’s OK to use this",
+            "answer": "Bleach",
+            "accept": [
+              "Any bleach",
+              "Chlorine bleach"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Laundry_symbol",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-3.png",
+              "description": "The black outline of an empty triangle, pointing up, on a white background",
+              "author": "André Riemann",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Bleichen.svg",
+              "changes": "cropped and resized"
+            }
+          }
+        ]
+      },
+      {
+        "topic": "brands",
+        "title": "How It Got Its Name",
+        "clues": [
+          {
+            "text": "In 1946, this convenience store chain renamed itself for its new hours",
+            "answer": "7-Eleven",
+            "accept": [
+              "7-11",
+              "Seven-Eleven"
+            ],
+            "source": "https://en.wikipedia.org/wiki/7-Eleven",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This search engine’s name is a misspelling of a huge number, a 1 followed by 100 zeros",
+            "answer": "Google",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Google",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "It took 40 tries to get the formula of this spray for squeaky hinges right, and the name says so",
+            "answer": "WD-40",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/WD-40",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A British sneaker brand took its name from this African antelope. Name the brand",
+            "answer": "Reebok",
+            "accept": [
+              "Rhebok"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Grey_rhebok",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-4.jpg",
+              "description": "A slender gray-brown antelope with long ears and two short, straight horns, standing in dry grassland",
+              "author": "Bernard DUPONT",
+              "license": "CC BY-SA 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Grey_Rhebok_(Pelea_capreolus)_male_at_Karoo_NP,_Western_Cape,_South_Africa.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "A Bronx couple made up this foreign-sounding ice cream name, right down to the dots over the “a”",
+            "answer": "Häagen-Dazs",
+            "accept": [
+              "Haagen-Dazs"
+            ],
+            "source": "https://en.wikipedia.org/wiki/H%C3%A4agen-Dazs",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "movies",
+        "title": "Movie Rides",
+        "clues": [
+          {
+            "text": "In this 1994 thriller, a city bus will explode if it slows to under 50 miles an hour",
+            "answer": "Speed",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Speed_(1994_film)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A teenager skips school in a 1961 Ferrari that belongs to his best friend’s father in this 1986 comedy",
+            "answer": "Ferris Bueller’s Day Off",
+            "accept": [
+              "Ferris Bueller"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ferris_Bueller's_Day_Off",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Two friends on the run drive a 1966 Thunderbird convertible in this 1991 film named for them",
+            "answer": "Thelma & Louise",
+            "accept": [
+              "Thelma and Louise"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Thelma_&_Louise",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A family push-starts a yellow van like this on the way to a pageant in this 2006 film",
+            "answer": "Little Miss Sunshine",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Little_Miss_Sunshine",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-5.jpg",
+              "description": "An old yellow camper van with a white roof and round headlights, parked on a street",
+              "author": "Elise240SX",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:1972_Volkswagen_Campmobile_Westfalia_in_Sierra_Yellow,_front_left,_2024-09-27.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Steve McQueen’s Mustang races over San Francisco’s hills in this 1968 film whose title sounds like ammo",
+            "answer": "Bullitt",
+            "accept": [
+              "Bullet"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bullitt",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "sayings",
+        "title": "Talk to the Animals",
+        "clues": [
+          {
+            "text": "When it’s pouring outside, people say it’s raining these two animals",
+            "answer": "Cats and dogs",
+            "accept": [
+              "Dogs and cats",
+              "A cat and a dog"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Raining_cats_and_dogs",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "If you’re nervous before a big speech, you have these insects in your stomach",
+            "answer": "Butterflies",
+            "accept": [
+              "A butterfly",
+              "Butterfly"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Butterflies_in_the_stomach",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Someone who only pretends to be sad is crying the tears of this animal",
+            "answer": "A crocodile",
+            "accept": [
+              "Crocodile",
+              "Crocodiles"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Crocodile_tears",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A false clue that sends a detective the wrong way is called a “red” one of these fish",
+            "answer": "A herring",
+            "accept": [
+              "Herring",
+              "Red herring"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Red_herring",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A burden you can’t shake is this seabird “around your neck,” as in an old poem about a sailor",
+            "answer": "An albatross",
+            "accept": [
+              "Albatross"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Albatross_(metaphor)",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "chain restaurants",
+    "title": "Restaurant Logos",
+    "clue": {
+      "text": "The founder planned to add a dot to this chain’s logo for each new restaurant, but the count stopped at three",
+      "answer": "Domino’s",
+      "accept": [
+        "Domino’s Pizza"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Domino%27s",
+      "checked": "2026-12-24"
+    }
+  }
+}
