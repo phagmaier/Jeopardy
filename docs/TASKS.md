@@ -5,7 +5,7 @@ Spec: [SPEC.md](SPEC.md)
 ## Status
 
 - Next: JEO-022 — Decide which formats to repeat, once the family has played some of games 11 to 16. Nothing else can start without the user.
-- Published on 2026-12-24, at the user's request, from commit ed8c329: no countdown before an answer appears. Cloudflare version 6b8acd9a-eb61-449e-b072-3d58f431bd1f.
+- Published on 2026-12-24, at the user's request, from commit 7402eb0: a 3-second wait before the buzzers open in every game, with or without the host playing. Cloudflare version 7b9d36cb-5dea-4bbe-9bef-8cacccef5921.
 - Last done: JEO-015. On the public address, 10 of 30 quick wrong passwords were checked and the other 20 refused, and tries were allowed again a minute later. Only wrong passwords were tried, because the user's password is private.
 - JEO-017 to JEO-036 were built while the user was away. The Family rules, the awards, the leaderboard's measures and the other choices the user didn't make are marked *(delegated)* in the spec. Nobody has listened to the sound effects yet. The looks, leaderboard and sounds had only the coordinating session's own review.
 - Waiting on the user: a family playthrough of games 11 to 16 for JEO-022
