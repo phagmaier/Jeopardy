@@ -36,6 +36,13 @@ test('a Daily Double’s picture stays hidden until the bet is placed', () => {
   expect(pictureOnShow(makeMove(opened, { type: 'bet', amount: 5 }, 0), bank)).toBe('picture.jpg')
 })
 
+test('the awards are only sent once the game has a result', () => {
+  const atResult = [{ type: 'final', startedAt: 0, isHostPlaying: false }, { type: 'show' }, { type: 'bet', amount: 5 }, { type: 'right', player: 0 }] satisfies Step[]
+  const awardsAfter = (steps: Step[]) => viewOf({ ...newGame, steps }, bank, 'host', 0, noPicture).awards
+  expect(awardsAfter([...bothBoards(), ...atResult.slice(0, -1)])).toEqual([])
+  expect(awardsAfter([...bothBoards(), ...atResult])).toContainEqual({ kind: 'most-correct', players: [0], amount: 61, category: null })
+})
+
 const noPicture = () => ({ url: '', description: '', credit: null })
 
 test.each([

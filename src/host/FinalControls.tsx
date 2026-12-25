@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { AnswerCountdown } from '../AnswerCountdown.tsx'
+import { Awards } from '../Awards.tsx'
 import { Countdown } from '../Countdown.tsx'
 import { Result } from '../Result.tsx'
 import { FINAL_SECONDS, type Final } from '../game/game.ts'
@@ -25,6 +26,7 @@ export function FinalControls({ gameNumber, view, final, controls, online }: Pro
     return (
       <div className="finished">
         <Result final={final} players={players} scores={scores} />
+        <Awards awards={view.awards} players={players} />
         <p>Game {gameNumber} is marked as played.</p>
         <button className="primary" onClick={discard}>Set up a new game</button>
       </div>

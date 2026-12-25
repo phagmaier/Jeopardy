@@ -1,4 +1,5 @@
 import type { BankGame, Clue, Picture } from '../bank/format.ts'
+import { type Award, awardsOf } from './awards.ts'
 import { type Game, type GameState, isAnswerComing, isAnswerVisible, stateOf } from './game.ts'
 
 export type Audience = 'host' | 'board'
@@ -18,6 +19,7 @@ export type GameView = {
   clue: ClueView | null
   isAnswerComing: boolean
   writtenAnswer: string | null
+  awards: Award[]
 }
 
 type CurrentClue = { title: string; clue: Clue; isReadable: boolean; isHostPlaying: boolean }
@@ -58,6 +60,7 @@ export function viewOf(
   writtenAnswerBy: (player: number) => string | null = () => null,
 ): GameView {
   const { players, isHostPlaying, steps } = game
+  const titles = bank.boards.map(categories => categories.map(({ title }) => title))
   const state = stateOf(game)
   const current = currentClue(state, bank)
   const isRevealed = isAnswerVisible(state, now)
@@ -68,7 +71,7 @@ export function viewOf(
     isHostPlaying,
     step: steps.length,
     state,
-    categories: bank.boards[state.board].map(({ title }) => title),
+    categories: titles[state.board]!,
     clue: current && {
       title: current.title,
       content: current.isReadable
@@ -81,6 +84,7 @@ export function viewOf(
     },
     isAnswerComing: isAnswerComing(state, now),
     writtenAnswer: onShow === undefined ? null : writtenAnswerBy(onShow),
+    awards: state.final?.phase === 'result' ? awardsOf(game, titles) : [],
   }
 }
 

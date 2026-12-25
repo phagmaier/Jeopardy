@@ -58,11 +58,8 @@ Spec: Clue bank. Start in `src/bank/format.ts`, `src/bank/checkBank.ts`, its tes
 
 Spec: Final clue, Look. Start in `src/Result.tsx`, `src/host/FinalControls.tsx` and `src/game/view.ts`.
 
-- [ ] JEO-024 — Give out game-night awards
-  - Show most correct, longest streak, biggest comeback, biggest successful wager and most correct in one category. Define ties and what counts as a streak or comeback before scoring them.
-  - Done when: a known game produces the expected awards after undo and resume. Don't count score corrections as answers or award a feat nobody achieved.
 - [ ] JEO-025 — Add a fastest-buzz award for online games
-  - Depends on: JEO-024. Buzz steps currently lack timestamps. Measure from buzzer opening to server receipt for a correct buzz, not from clue selection or a phone clock.
+  - Buzz steps currently lack timestamps. Measure from buzzer opening to server receipt for a correct buzz, not from clue selection or a phone clock.
   - Done when: early, wrong and undone buzzes don't win. Omit the award for local games and games without reliable timing data.
 
 ## M8 — Offer Family rules and shorter games

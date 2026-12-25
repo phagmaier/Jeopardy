@@ -20,6 +20,7 @@ const game: GameView = {
   clue: null,
   isAnswerComing: false,
   writtenAnswer: null,
+  awards: [],
 }
 const room: HostRoomView = {
   role: 'host', gameNumber: 1, starterId: 1, isHostPlaying: false, requests: [], players: [], hasStarted: true, game,

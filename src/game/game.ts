@@ -308,7 +308,7 @@ function markFrom({ open, final }: GameState, step: Step): Mark | null {
   return amount === null ? null : { player: step.player, isRight: step.type === 'right', amount }
 }
 
-export function stateOf(game: Game): GameState {
+export function statesOf(game: Game): GameState[] {
   const start: GameState = {
     board: 0,
     scores: game.players.map(() => 0),
@@ -319,12 +319,17 @@ export function stateOf(game: Game): GameState {
     answerAt: null,
     mark: null,
   }
-  return game.steps.reduce((state, step) => {
+  const states = [start]
+  game.steps.forEach(step => {
+    const state = states.at(-1)!
     if (!isAllowed(state, step)) throw new Error(`The rules don't allow ${JSON.stringify(step)} here`)
     const next = apply(state, step, game.dailyDoubles)
-    return { ...next, answerAt: answerTime(state, next, step), mark: markFrom(state, step) }
-  }, start)
+    states.push({ ...next, answerAt: answerTime(state, next, step), mark: markFrom(state, step) })
+  })
+  return states
 }
+
+export const stateOf = (game: Game): GameState => statesOf(game).at(-1)!
 
 export const takeStep = (game: Game, step: Step): Game =>
   isAllowed(stateOf(game), step) ? { ...game, steps: [...game.steps, step] } : game
