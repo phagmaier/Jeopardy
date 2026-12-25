@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { BankGame, Category, Clue } from '../../src/bank/format.ts'
-import type { Move } from '../../src/game/game.ts'
+import { HOST_PLAYING_DELAY_SECONDS, type Move } from '../../src/game/game.ts'
 import type { Action } from './messages.ts'
 import {
   type HostRoomView, MAX_DEVICES, type PlayerRoomView, type RoomState, applyAction as applyActionIn, changeHost, newRoom, resumeRoom,
@@ -296,12 +296,13 @@ test('a second click sent before the first one arrived changes nothing', () => {
 })
 
 const place = (room: RoomState) => positionWithoutDailyDouble(room)
-const buzzFrom = (room: RoomState, key: string) =>
-  applyAction(room, key, { type: 'buzz', ...place(room) }) as RoomState
+const AFTER_DELAY = NOW + HOST_PLAYING_DELAY_SECONDS * 1000
+const buzzFrom = (room: RoomState, key: string, now = AFTER_DELAY) =>
+  applyAction(room, key, { type: 'buzz', ...place(room) }, now) as RoomState
 
 const readyToBuzz = (...before: [key: string, action: Action][]) => {
   const room = started(...before)
-  return moveAll(room, { type: 'open', ...place(room) }, { type: 'open-buzzers' })
+  return moveAll(room, { type: 'open', ...place(room) })
 }
 
 const openClueIn = (room: RoomState) => hostView(room).game!.state.open!
@@ -323,23 +324,25 @@ test('two devices sharing a name count as one', () => {
   expect(openClueIn(locking).locked).toEqual([0])
 })
 
-test('a buzz does nothing while the buzzers are closed, from a device without a name, from the host, or for another clue', () => {
+test('a buzz counts as soon as the clue opens, or three seconds later when the host is playing', () => {
+  expect(openClueIn(buzzFrom(readyToBuzz(), 'phone-1', NOW)).buzzed).toBe(0)
+  const waiting = readyToBuzz([HOST, { type: 'host-playing', isHostPlaying: true }])
+  expect(buzzFrom(waiting, 'phone-1', AFTER_DELAY - 1)).toBe(waiting)
+  expect(openClueIn(buzzFrom(waiting, 'phone-1', AFTER_DELAY)).locked).toEqual([0])
+})
+
+test('a buzz does nothing between clues, from a device without a name, from the host, or for another clue', () => {
   const room = started()
-  const reading = moveAll(room, { type: 'open', ...place(room) })
-  expect(buzzFrom(reading, 'phone-1')).toBe(reading)
   const ready = readyToBuzz()
   for (const key of ['phone-3', HOST]) expect(buzzFrom(ready, key)).toBe(ready)
   expect(applyAction(ready, 'phone-1', { type: 'buzz', category: place(ready).category, row: 4 })).toBe(ready)
   expect(buzzFrom(room, 'phone-1')).toBe(room)
 })
 
-test.each<[string, Move]>([
-  ['marking a name by hand', { type: 'wrong', player: 2 }],
-  ['starting the countdown', { type: 'countdown' }],
-])('%s still counts when a buzz lands just before it, and the buzz stands', (_, hostMove) => {
+test('marking a name by hand still counts when a buzz lands just before it, and the buzz stands', () => {
   const ready = readyToBuzz()
-  const after = ready.revision
-  const result = applyAction(buzzFrom(ready, 'phone-1'), HOST, { type: 'move', after, move: hostMove }) as RoomState
+  const markLee: Action = { type: 'move', after: ready.revision, move: { type: 'wrong', player: 2 } }
+  const result = applyAction(buzzFrom(ready, 'phone-1'), HOST, markLee) as RoomState
   expect(result.game!.steps).toHaveLength(ready.game!.steps.length + 2)
   expect(openClueIn(result).buzzed).toBe(0)
 })
@@ -368,10 +371,10 @@ test('locking in another name by hand puts it after a buzz that landed first', (
 })
 
 test('a second click on Undo never removes a buzz the host hasn’t seen', () => {
-  const timed = moveAll(readyToBuzz(), { type: 'countdown' })
-  const undo: Action = { type: 'undo', after: timed.revision }
-  const kept = applyAction(buzzFrom(timed, 'phone-1'), HOST, undo) as RoomState
-  expect(openClueIn(kept)).toMatchObject({ buzzed: 0, endsAt: null })
+  const marked = moveAll(readyToBuzz(), { type: 'wrong', player: 2 })
+  const undo: Action = { type: 'undo', after: marked.revision }
+  const kept = applyAction(buzzFrom(marked, 'phone-1'), HOST, undo) as RoomState
+  expect(openClueIn(kept)).toMatchObject({ buzzed: 0, missed: [] })
   expect(applyAction(kept, HOST, undo)).toBe(kept)
 
   const buzzed = buzzFrom(readyToBuzz(), 'phone-1')
@@ -394,7 +397,7 @@ test('undo and ending the game still work when a buzz lands just before them', (
   const after = ready.revision
   const buzzed = buzzFrom(ready, 'phone-1')
   const undone = applyAction(buzzed, HOST, { type: 'undo', after }) as RoomState
-  expect(openClueIn(undone)).toMatchObject({ buzzersOpened: false, buzzed: null })
+  expect(hostView(undone).game!.state.open).toBeNull()
   expect(hostView(applyAction(buzzed, HOST, { type: 'discard', after }) as RoomState).game).toBeNull()
 })
 
@@ -414,7 +417,7 @@ test('the picker’s own bet opens the Daily Double on every screen', () => {
   const room = betFrom(pickedDailyDouble(), 'phone-1', 700)
   for (const key of [HOST, 'phone-1', 'phone-2']) {
     expect(viewFor(room, key, everyone)).toMatchObject({
-      game: { state: { open: { dailyDouble: { player: MAYA, bet: 700 } } }, clue: { content: { picture: null } } },
+      game: { state: { open: { dailyDouble: { player: MAYA, bet: 700 }, endsAt: NOW + 10_000 } }, clue: { content: { picture: null } } },
     })
   }
 })
@@ -584,9 +587,9 @@ test('only the host can show a bet and answer, and a new game starts without the
 
 test('the server sets the clock and whether the host is playing, whatever the host’s page says', () => {
   const room = started([HOST, { type: 'host-playing', isHostPlaying: true }])
-  const claimed = { type: 'open', ...positionWithoutDailyDouble(room), isHostPlaying: false } as Move
-  const opened = moveAll(room, claimed, { type: 'countdown', startedAt: 5 } as Move)
-  expect(hostView(opened).game!.state.open).toMatchObject({ isHostPlaying: true, endsAt: NOW + 10_000 })
+  const claimed = { type: 'open', ...positionWithoutDailyDouble(room), isHostPlaying: false, openedAt: 5 } as Move
+  const opened = moveAll(room, claimed)
+  expect(hostView(opened).game!.state.open).toMatchObject({ isHostPlaying: true, buzzersOpenAt: AFTER_DELAY, endsAt: AFTER_DELAY + 10_000 })
 })
 
 test('ending a game returns everyone to the lobby with the same names', () => {

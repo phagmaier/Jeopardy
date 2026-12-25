@@ -13,7 +13,7 @@ export function BoardScreen({ code, room, isConnected }: Props) {
     <>
       {!isConnected && <p className="board-offline" role="alert">Disconnected. Trying to get back in…</p>}
       {isConnected && !room.isHostConnected && <HostGone className="board-offline" />}
-      {room.game ? <GameOnBoard view={room.game} /> : (
+      {room.game ? <GameOnBoard view={room.game} hasBuzzers /> : (
         <main className="board board-message">
           <QrCode text={link} label={`QR code for ${link}`} />
           <div>

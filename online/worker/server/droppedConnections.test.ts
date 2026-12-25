@@ -93,8 +93,6 @@ test('in every phase, each device that drops gets its screen back, and so does e
       await hostTakes({ type: 'right', player: dailyDouble.player })
     } else if (!hasCheckedClue) {
       hasCheckedClue = true
-      await checkEveryDeviceReturns('reading a clue')
-      await hostTakes({ type: 'open-buzzers' })
       await checkEveryDeviceReturns('waiting for a buzz')
       await send('rob', { type: 'buzz', ...position }, room => gameOn(room)?.state.open?.buzzed === 1)
       await checkEveryDeviceReturns('answering')

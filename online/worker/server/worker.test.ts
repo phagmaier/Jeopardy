@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { setTimeout as wait } from 'node:timers/promises'
 import { afterAll, expect, test } from 'vitest'
 import { cluePlace } from '../../../src/bank/cluePlace.ts'
 import { type BankGame, gameFolder } from '../../../src/bank/format.ts'
@@ -118,6 +119,7 @@ const readGame = (number: number): BankGame => JSON.parse(readFileSync(join(BANK
 const gameOn = (room: RoomView): GameView | null => ('game' in room ? room.game : null)
 const revisionIn = (room: RoomView) => (room.role === 'host' ? room.revision : 0)
 
+const CLOCK_MARGIN_MS = 50
 const PAPER_PLAYER = 1
 const PLAYER_ENTRY = { player: 0, place: 'the player’s final', bet: 5003, draft: 'Plonkif', answer: 'Plonkifer' }
 const RIVAL_ENTRY = { player: 2, place: 'the rival’s final', bet: 3571, draft: 'Grumbletw', answer: 'Grumbletwist' }
@@ -163,8 +165,9 @@ async function startRecordedGame(isHostPlaying: boolean) {
     await Promise.all(gameScreens.map(screen => screen.waitFor(room => gameOn(room)?.step === next)))
   }
   const move = (next: Move) => takesStep(() => host.send({ type: 'move', after: revisionIn(host.room()!), move: next }))
-  const buzz = () => {
-    const { category, row } = view().state.open!
+  const buzz = async () => {
+    const { category, row, buzzersOpenAt } = view().state.open!
+    await wait(buzzersOpenAt! + CLOCK_MARGIN_MS - Date.now())
     return takesStep(() => player.send({ type: 'buzz', category, row }))
   }
   const betOnDailyDouble = (amount: number) => {
@@ -239,8 +242,8 @@ async function playClue(played: RecordedGame, isHostPlaying: boolean, place: str
   showClue(place)
   checkNothingEarly()
   if (!dailyDouble) {
-    await move({ type: 'open-buzzers' })
-    await buzz()
+    const isLockedByHand = isHostPlaying && (category > 0 || row > 0)
+    await (isLockedByHand ? move({ type: 'lock', player: 0 }) : buzz())
     if (isHostPlaying) await move({ type: 'lock', player: 1 })
     checkNothingEarly()
   }
@@ -317,7 +320,6 @@ test('when two devices buzz together, every screen names the same one', async ()
   for (const [round, pair] of [[maya, rob], [rob, maya], [maya, rob]].entries()) {
     const position = { category: round, row: 0 }
     await move({ type: 'open', ...position })
-    await move({ type: 'open-buzzers' })
     for (const device of pair) device.send({ type: 'buzz', ...position })
     step += 1
     await stepIs(step)

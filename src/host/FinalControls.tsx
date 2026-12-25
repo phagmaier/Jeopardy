@@ -68,7 +68,7 @@ export function FinalControls({ gameNumber, view, final, controls, online }: Pro
   return (
     <div className="host-clue">
       <section className="panel prompt">
-        <h1>{title}{final.phase === 'writing' && <Countdown endsAt={final.endsAt} />}</h1>
+        <h1>{title}{final.phase === 'writing' && <Countdown endsAt={final.endsAt} from={FINAL_SECONDS} />}</h1>
         <HostClue content={content} />
         <div className="answer" role="status">
           {content.answer ? (

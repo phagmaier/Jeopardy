@@ -67,7 +67,7 @@ test('right after a buzz the host can still mark a name, but can’t show the an
   expect(controls.take({ type: 'nobody' })).toBe(true)
 })
 
-test('a playing host can lock in their own name as soon as the buzzers open', () => {
+test('a playing host can lock in one name straight after another', () => {
   const { controls, sent, receive } = hostPage()
   receive({ revision: 2, hostRevision: 2 })
   expect(controls.take({ type: 'lock', player: 0 })).toBe(true)

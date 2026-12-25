@@ -1,10 +1,11 @@
 import { useRef } from 'react'
+import { BuzzerStatus } from '../BuzzerStatus.tsx'
 import { Countdown } from '../Countdown.tsx'
 import { CLUE_SECONDS, type OpenClue, type Move, canClose, clueValue } from '../game/game.ts'
 import { money } from '../game/money.ts'
 import type { ClueContent } from '../game/view.ts'
+import { useSecondsLeft } from '../useSecondsLeft.ts'
 import { AnswerDetails } from './AnswerDetails.tsx'
-import { BuzzerControls } from './BuzzerControls.tsx'
 import { HostClue } from './HostClue.tsx'
 import { LockInControls } from './LockInControls.tsx'
 import { MarkButtons } from './MarkButtons.tsx'
@@ -26,6 +27,7 @@ export function OpenClueControls({ title, content, players, open, step, hasBuzze
   const nextButton = useRef<HTMLButtonElement>(null)
   useFocusWhenLost(open.answerShown ? nextButton : heading, step)
 
+  const secondsToOpen = useSecondsLeft(open.buzzersOpenAt ?? 0)
   const isAnswerHidden = open.isHostPlaying && !open.answerShown
   const player = open.dailyDouble?.player
   const marked = canClose(open)
@@ -39,12 +41,10 @@ export function OpenClueControls({ title, content, players, open, step, hasBuzze
         <HostClue content={content} />
         {!open.answerShown && (
           <div className="host-clock">
-            {hasBuzzers && !open.dailyDouble && <BuzzerControls players={players} open={open} onMove={onMove} />}
-            {open.endsAt === null ? (
-              <button onClick={() => onMove({ type: 'countdown' })}>
-                Start {CLUE_SECONDS}-second countdown
-              </button>
-            ) : <Countdown endsAt={open.endsAt} />}
+            {hasBuzzers && open.buzzersOpenAt !== null && (
+              <strong role="status"><BuzzerStatus open={open} players={players} /></strong>
+            )}
+            {open.endsAt !== null && <Countdown endsAt={open.endsAt} from={CLUE_SECONDS} />}
           </div>
         )}
         <div className="answer" role="status">
@@ -64,7 +64,7 @@ export function OpenClueControls({ title, content, players, open, step, hasBuzze
               <LockInControls
                 players={players}
                 open={open}
-                isWaitingForBuzzers={hasBuzzers && !open.buzzersOpened}
+                isWaitingForBuzzers={hasBuzzers && (open.buzzersOpenAt === null || secondsToOpen > 0)}
                 nextButton={nextButton}
                 onMove={onMove}
               />

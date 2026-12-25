@@ -40,7 +40,7 @@ export function PlayerGame({ code, room, game, isConnected, act }: Props) {
           <button type="button" onClick={() => act({ type: 'leave' })}>Use another name</button>
         )}
       </header>
-      <GameOnBoard view={game} />
+      <GameOnBoard view={game} hasBuzzers />
       {canAnswer && (
         <Buzzer open={open} players={game.players} player={player} isConnected={isConnected} onBuzz={buzz} />
       )}

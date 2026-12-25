@@ -3,6 +3,7 @@ const FIRST_VALUES = [200, 400, 600, 800, 1000]
 export const CLUE_VALUES = [FIRST_VALUES, FIRST_VALUES.map(value => value * 2)] as const
 export const MIN_BET = 5
 export const CLUE_SECONDS = 10
+export const HOST_PLAYING_DELAY_SECONDS = 3
 export const FINAL_SECONDS = 30
 export const ROW_COUNT = FIRST_VALUES.length
 const BOARD_SIZE = CATEGORY_COUNT * ROW_COUNT
@@ -13,10 +14,10 @@ export type Board = 0 | 1
 export type CluePosition = { category: number; row: number }
 
 export type Step =
-  | ({ type: 'open'; isHostPlaying?: boolean } & CluePosition)
+  | ({ type: 'open'; isHostPlaying?: boolean; openedAt?: number } & CluePosition)
   | { type: 'countdown'; startedAt: number }
   | { type: 'final'; startedAt: number; isHostPlaying: boolean }
-  | { type: 'bet'; amount: number }
+  | { type: 'bet'; amount: number; placedAt?: number }
   | { type: 'open-buzzers' }
   | { type: 'buzz'; player: number }
   | { type: 'lock'; player: number }
@@ -29,9 +30,9 @@ export type Step =
 
 export type Move =
   | ({ type: 'open' } & CluePosition)
-  | { type: 'countdown' }
   | { type: 'final' }
-  | Exclude<Step, { type: 'open' | 'countdown' | 'final' | 'buzz' }>
+  | { type: 'bet'; amount: number }
+  | Exclude<Step, { type: 'open' | 'countdown' | 'final' | 'bet' | 'open-buzzers' | 'buzz' }>
 
 export type Game = {
   version: 1
@@ -47,7 +48,7 @@ export type OpenClue = CluePosition & {
   board: Board
   dailyDouble: { player: number; maximum: number; bet: number | null } | null
   isHostPlaying: boolean
-  buzzersOpened: boolean
+  buzzersOpenAt: number | null
   buzzed: number | null
   locked: number[]
   missed: number[]
@@ -108,15 +109,18 @@ export function canMark(open: OpenClue, player: number) {
   return !open.dailyDouble || (open.dailyDouble.bet !== null && open.dailyDouble.player === player)
 }
 
-export const areBuzzersOpen = (open: OpenClue) => open.buzzersOpened && open.buzzed === null && !open.answerShown
+export const haveBuzzersOpened = ({ buzzersOpenAt }: OpenClue, now: number) => buzzersOpenAt !== null && now >= buzzersOpenAt
 
-export const canBuzz = (open: OpenClue, player: number) =>
-  areBuzzersOpen(open) && (open.isHostPlaying ? canLockIn(open, player) : canMark(open, player))
+export const canBuzzOnceOpen = (open: OpenClue, player: number) =>
+  open.buzzersOpenAt !== null && open.buzzed === null && !open.answerShown &&
+  (open.isHostPlaying ? canLockIn(open, player) : canMark(open, player))
 
 export const canClose = (open: OpenClue) => open.answerShown && nextToMark(open) === undefined
 
 const isIndexBelow = (index: number, limit: number) =>
   Number.isInteger(index) && index >= 0 && index < limit
+
+const isTimeOrMissing = (time: number | undefined) => time === undefined || Number.isSafeInteger(time)
 
 function isAllowed(state: GameState, step: Step): boolean {
   const { open, final } = state
@@ -132,18 +136,19 @@ function isAllowed(state: GameState, step: Step): boolean {
         open === null && !final &&
         isIndexBelow(step.category, CATEGORY_COUNT) &&
         isIndexBelow(step.row, ROW_COUNT) &&
-        !isPlayed(state, step)
+        !isPlayed(state, step) &&
+        isTimeOrMissing(step.openedAt)
       )
     case 'bet':
-      if (!Number.isSafeInteger(step.amount)) return false
+      if (!Number.isSafeInteger(step.amount) || !isTimeOrMissing(step.placedAt)) return false
       if (final?.phase === 'marking') {
         return final.bet === null && step.amount >= 0 && step.amount <= state.scores[final.order[0]!]!
       }
       return open?.dailyDouble?.bet === null && step.amount >= MIN_BET && step.amount <= open.dailyDouble.maximum
     case 'open-buzzers':
-      return open !== null && !open.dailyDouble && !open.buzzersOpened && !open.answerShown
+      return open !== null && !open.dailyDouble && open.buzzersOpenAt === null && !open.answerShown
     case 'buzz':
-      return open !== null && isPlayer(step.player) && canBuzz(open, step.player)
+      return open !== null && isPlayer(step.player) && canBuzzOnceOpen(open, step.player)
     case 'lock':
       return open !== null && isPlayer(step.player) && canLockIn(open, step.player)
     case 'show':
@@ -172,18 +177,22 @@ function isAllowed(state: GameState, step: Step): boolean {
 const withScore = (scores: number[], player: number, change: (score: number) => number) =>
   scores.map((score, index) => (index === player ? change(score) : score))
 
+const clueEnd = (startsAt: number | null) => (startsAt === null ? null : startsAt + CLUE_SECONDS * 1000)
+
 function apply(state: GameState, step: Step, dailyDoubles: Game['dailyDoubles']): GameState {
   const { open, board, picker, final } = state
   if (step.type === 'open') {
-    const { category, row, isHostPlaying = false } = step
+    const { category, row, isHostPlaying = false, openedAt } = step
     const dailyDouble = includesClue(dailyDoubles[board], step)
       ? { player: picker, maximum: Math.max(state.scores[picker] ?? 0, ...CLUE_VALUES[board]), bet: null }
       : null
+    const delay = isHostPlaying ? HOST_PLAYING_DELAY_SECONDS * 1000 : 0
+    const buzzersOpenAt = dailyDouble || openedAt === undefined ? null : openedAt + delay
     return {
       ...state,
       open: {
-        board, category, row, dailyDouble, isHostPlaying, buzzersOpened: false, buzzed: null,
-        locked: [], missed: [], winner: null, answerShown: false, endsAt: null,
+        board, category, row, dailyDouble, isHostPlaying, buzzersOpenAt, buzzed: null,
+        locked: [], missed: [], winner: null, answerShown: false, endsAt: clueEnd(buzzersOpenAt),
       },
     }
   }
@@ -208,12 +217,15 @@ function apply(state: GameState, step: Step, dailyDoubles: Game['dailyDoubles'])
   if (!open || step.type === 'final') return state
   switch (step.type) {
     case 'countdown':
-      return { ...state, open: { ...open, endsAt: step.startedAt + CLUE_SECONDS * 1000 } }
+      return { ...state, open: { ...open, endsAt: clueEnd(step.startedAt) } }
     case 'bet':
       if (!open.dailyDouble) return state
-      return { ...state, open: { ...open, dailyDouble: { ...open.dailyDouble, bet: step.amount } } }
+      return {
+        ...state,
+        open: { ...open, dailyDouble: { ...open.dailyDouble, bet: step.amount }, endsAt: clueEnd(step.placedAt ?? null) },
+      }
     case 'open-buzzers':
-      return { ...state, open: { ...open, buzzersOpened: true } }
+      return { ...state, open: { ...open, buzzersOpenAt: 0 } }
     case 'buzz':
     case 'lock':
       return {
@@ -275,9 +287,9 @@ export const takeStep = (game: Game, step: Step): Game =>
 function stepFor({ isHostPlaying }: Game, move: Move, now: number): Step {
   switch (move.type) {
     case 'open':
-      return { ...move, isHostPlaying }
-    case 'countdown':
-      return { type: 'countdown', startedAt: now }
+      return { ...move, isHostPlaying, openedAt: now }
+    case 'bet':
+      return { ...move, placedAt: now }
     case 'final':
       return { type: 'final', startedAt: now, isHostPlaying }
     default:

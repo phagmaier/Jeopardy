@@ -89,11 +89,12 @@ export function pictureOnShow(game: Game, bank: BankGame): string | null {
 
 export function onDeviceClock(view: GameView, aheadOfServer: number): GameView {
   const { open, final } = view.state
+  const onDevice = (time: number | null) => (time === null ? null : time + aheadOfServer)
   return {
     ...view,
     state: {
       ...view.state,
-      open: open && { ...open, endsAt: open.endsAt === null ? null : open.endsAt + aheadOfServer },
+      open: open && { ...open, buzzersOpenAt: onDevice(open.buzzersOpenAt), endsAt: onDevice(open.endsAt) },
       final: final?.phase === 'writing' ? { ...final, endsAt: final.endsAt + aheadOfServer } : final,
     },
   }

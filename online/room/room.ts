@@ -1,7 +1,7 @@
 import type { BankGame, Picture } from '../../src/bank/format.ts'
 import {
-  type CluePosition, type Game, type GameState, MAX_PLAYERS, type Move, type Step, makeMove, revealsAnswer, setHostPlaying,
-  stateOf, takeStep, undoSeenStep,
+  type CluePosition, type Game, type GameState, MAX_PLAYERS, type Move, type Step, haveBuzzersOpened, makeMove, revealsAnswer,
+  setHostPlaying, stateOf, takeStep, undoSeenStep,
 } from '../../src/game/game.ts'
 import { MAX_NAME_LENGTH, comparableName, createGame } from '../../src/game/setup.ts'
 import { type Audience, type GameView, type PictureCredit, viewOf } from '../../src/game/view.ts'
@@ -195,11 +195,13 @@ function applyGameEntry(room: RoomState, player: number, action: GameEntry, now:
   if (!game) return room
   const state = stateOf(game)
   switch (action.type) {
-    case 'buzz':
-      return isOpen(state, action) ? takeGuestStep(room, game, { type: 'buzz', player }) : room
+    case 'buzz': {
+      const isInTime = isOpen(state, action) && state.open !== null && haveBuzzersOpened(state.open, now)
+      return isInTime ? takeGuestStep(room, game, { type: 'buzz', player }) : room
+    }
     case 'daily-double-bet': {
       const isPicker = isOpen(state, action) && state.open?.dailyDouble?.player === player
-      return isPicker ? takeGuestStep(room, game, { type: 'bet', amount: action.amount }) : room
+      return isPicker ? takeGuestStep(room, game, { type: 'bet', amount: action.amount, placedAt: now }) : room
     }
     case 'final-bet':
       return withFinalEntries(room, placeBet(finalEntries, state, player, action.amount))

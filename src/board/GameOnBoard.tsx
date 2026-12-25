@@ -1,25 +1,26 @@
 import { Fragment } from 'react'
+import { BuzzerStatus } from '../BuzzerStatus.tsx'
 import { Countdown } from '../Countdown.tsx'
 import { Result } from '../Result.tsx'
-import { CLUE_VALUES, type Final, MIN_BET, type OpenClue, areBuzzersOpen, clueValue, isPlayed } from '../game/game.ts'
+import { CLUE_SECONDS, CLUE_VALUES, FINAL_SECONDS, type Final, MIN_BET, type OpenClue, clueValue, isPlayed } from '../game/game.ts'
 import { money } from '../game/money.ts'
 import { PLACES } from '../game/places.ts'
 import type { ClueView, GameView } from '../game/view.ts'
 import { ClueText } from './ClueText.tsx'
 
-function answeringLabel({ buzzersOpened, buzzed, locked }: OpenClue, player: number) {
+function answeringLabel({ buzzed, locked }: OpenClue, player: number) {
   if (buzzed === player) return 'Buzzed in'
-  const place = buzzersOpened && PLACES[locked.indexOf(player)]
+  const place = PLACES[locked.indexOf(player)]
   return place ? `Locked in ${place}` : ''
 }
 
-export function GameOnBoard({ view }: { view: GameView }) {
+export function GameOnBoard({ view, hasBuzzers = false }: { view: GameView; hasBuzzers?: boolean }) {
   const { players, state, categories, clue, writtenAnswer } = view
   const { open, final } = state
   return (
     <main className="board">
       {open && clue ? (
-        <ClueOnBoard clue={clue} open={open} players={players} />
+        <ClueOnBoard clue={clue} open={open} players={players} hasBuzzers={hasBuzzers} />
       ) : final?.phase === 'result' ? (
         <Result final={final} players={players} scores={state.scores} />
       ) : final && clue ? (
@@ -42,7 +43,7 @@ export function GameOnBoard({ view }: { view: GameView }) {
       )}
       <ul className="board-scores">
         {players.map((name, player) => {
-          let label = open ? answeringLabel(open, player) : ''
+          let label = open && hasBuzzers ? answeringLabel(open, player) : ''
           if (!open && !final && player === state.picker) label = 'Picks the clue'
           if (final?.phase === 'category' && final.order.includes(player)) label = 'In the final'
           if (final?.phase === 'marking' && final.order[0] === player) label = 'Scoring now'
@@ -83,7 +84,7 @@ function FinalOnBoard({ clue: { title, content }, final, players, writtenAnswer 
           {final.phase === 'writing' ? (
             <>
               <p className="board-write">Write your answer.</p>
-              <Countdown endsAt={final.endsAt} />
+              <Countdown endsAt={final.endsAt} from={FINAL_SECONDS} />
             </>
           ) : (
             <>
@@ -102,10 +103,10 @@ function FinalOnBoard({ clue: { title, content }, final, players, writtenAnswer 
   )
 }
 
-type ClueProps = { clue: ClueView; open: OpenClue; players: string[] }
+type ClueProps = { clue: ClueView; open: OpenClue; players: string[]; hasBuzzers: boolean }
 
-function ClueOnBoard({ clue: { title, content }, open, players }: ClueProps) {
-  const { dailyDouble, buzzed } = open
+function ClueOnBoard({ clue: { title, content }, open, players, hasBuzzers }: ClueProps) {
+  const { dailyDouble, buzzersOpenAt, answerShown, endsAt } = open
   const picker = dailyDouble && players[dailyDouble.player]
   if (!content) {
     return (
@@ -120,10 +121,10 @@ function ClueOnBoard({ clue: { title, content }, open, players }: ClueProps) {
     <section className="board-clue">
       <p>{title} {dailyDouble && `· ${picker} bets`} <strong>{money(clueValue(open))}</strong></p>
       <ClueText content={content} />
-      {(buzzed !== null || areBuzzersOpen(open)) && (
-        <p className="board-buzzers">{buzzed === null ? 'Buzzers open' : `${players[buzzed]} buzzed in`}</p>
+      {hasBuzzers && !answerShown && buzzersOpenAt !== null && (
+        <p className="board-buzzers"><BuzzerStatus open={open} players={players} /></p>
       )}
-      {!open.answerShown && open.endsAt !== null && <Countdown endsAt={open.endsAt} />}
+      {!answerShown && endsAt !== null && <Countdown endsAt={endsAt} from={CLUE_SECONDS} />}
       {content.answer && <p className="board-answer">{content.answer.text}</p>}
     </section>
   )

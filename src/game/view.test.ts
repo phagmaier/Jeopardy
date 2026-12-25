@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import type { BankGame, Category } from '../bank/format.ts'
 import { type Game, makeMove } from './game.ts'
-import { pictureOnShow } from './view.ts'
+import { onDeviceClock, pictureOnShow, viewOf } from './view.ts'
 
 const picture = { file: 'picture.jpg', description: '', author: '', license: '', source: '' }
 const categories: Category[] = Array.from({ length: 6 }, (_, category) => ({
@@ -24,4 +24,10 @@ test('a Daily Double’s picture stays hidden until the bet is placed', () => {
   const opened = makeMove(newGame, { type: 'open', category: 0, row: 1 }, 0)
   expect(pictureOnShow(opened, bank)).toBeNull()
   expect(pictureOnShow(makeMove(opened, { type: 'bet', amount: 5 }, 0), bank)).toBe('picture.jpg')
+})
+
+test('a device whose clock is ahead sees the buzzers open and the countdown end by its own clock', () => {
+  const opened = makeMove({ ...newGame, isHostPlaying: true }, { type: 'open', category: 0, row: 0 }, 1000)
+  const view = viewOf(opened, bank, 'board', () => ({ url: '', description: '', credit: null }))
+  expect(onDeviceClock(view, 500).state.open).toMatchObject({ buzzersOpenAt: 4500, endsAt: 14_500 })
 })

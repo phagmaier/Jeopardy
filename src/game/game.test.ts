@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'vitest'
-import { type Game, type Step, canBuzz, setHostPlaying, stateOf, takeStep, undoSeenStep, undoStep } from './game.ts'
+import {
+  type Game, type Step, canBuzzOnceOpen, haveBuzzersOpened, makeMove, setHostPlaying, stateOf, takeStep, undoSeenStep, undoStep,
+} from './game.ts'
 
 const MAYA = 0
 const ROB = 1
@@ -24,6 +26,9 @@ const play = (steps: Step[], from = newGame()) =>
 
 const open = (category: number, row: number): Step => ({ type: 'open', category, row })
 const openAsPlayer = (category: number, row: number): Step => ({ type: 'open', category, row, isHostPlaying: true })
+const OPENED_AT = 1_000_000
+const openForBuzzes = (category: number, row: number, isHostPlaying = false): Step =>
+  ({ type: 'open', category, row, isHostPlaying, openedAt: OPENED_AT })
 const lock = (player: number): Step => ({ type: 'lock', player })
 const bet = (amount: number): Step => ({ type: 'bet', amount })
 const show: Step = { type: 'show' }
@@ -159,18 +164,24 @@ describe('steps that are refused', () => {
 describe('buzzers', () => {
   const namesThatCanBuzz = (game: Game) => {
     const { open, scores } = stateOf(game)
-    return open ? [...scores.keys()].filter(player => canBuzz(open, player)) : []
+    return open ? [...scores.keys()].filter(player => canBuzzOnceOpen(open, player)) : []
   }
 
-  test('nobody can buzz until the host opens the buzzers', () => {
-    const reading = play([open(0, 0)])
-    expect(takeStep(reading, buzz(MAYA))).toBe(reading)
-    expect(namesThatCanBuzz(reading)).toEqual([])
-    expect(namesThatCanBuzz(play([openBuzzers], reading))).toEqual([MAYA, ROB, COUCH])
+  test('opening a clue opens the buzzers and starts the clock at once', () => {
+    const { open } = stateOf(makeMove(newGame(), { type: 'open', category: 0, row: 0 }, OPENED_AT))
+    expect(open).toMatchObject({ buzzersOpenAt: OPENED_AT, endsAt: OPENED_AT + 10_000 })
+    expect(haveBuzzersOpened(open!, OPENED_AT)).toBe(true)
+  })
+
+  test('with the host playing, the buzzers and the clock both wait three seconds', () => {
+    const { open } = stateOf(makeMove(setHostPlaying(newGame(), true), { type: 'open', category: 0, row: 0 }, OPENED_AT))
+    expect(open).toMatchObject({ buzzersOpenAt: OPENED_AT + 3000, endsAt: OPENED_AT + 13_000 })
+    expect(haveBuzzersOpened(open!, OPENED_AT + 2999)).toBe(false)
+    expect(haveBuzzersOpened(open!, OPENED_AT + 3000)).toBe(true)
   })
 
   test('the first buzz closes the others out, and a miss lets in only the names that haven’t answered', () => {
-    const buzzed = play([open(0, 1), openBuzzers, buzz(ROB)])
+    const buzzed = play([openForBuzzes(0, 1), buzz(ROB)])
     expect(stateOf(buzzed)).toMatchObject({ scores: [0, 0, 0], open: { buzzed: ROB } })
     for (const player of [MAYA, ROB, COUCH]) expect(takeStep(buzzed, buzz(player))).toBe(buzzed)
 
@@ -186,12 +197,12 @@ describe('buzzers', () => {
   })
 
   test('marking a name by hand leaves the buzz with the name that has it', () => {
-    const state = stateOf(play([open(0, 0), openBuzzers, buzz(ROB), wrong(COUCH)]))
+    const state = stateOf(play([openForBuzzes(0, 0), buzz(ROB), wrong(COUCH)]))
     expect(state.open).toMatchObject({ buzzed: ROB, missed: [COUCH] })
   })
 
   test('with the host playing, buzzes and names locked in by hand share one order until the answer is shown', () => {
-    const locked = play([openAsPlayer(0, 2), openBuzzers, buzz(COUCH), lock(MAYA)])
+    const locked = play([openForBuzzes(0, 2, true), buzz(COUCH), lock(MAYA)])
     expect(stateOf(locked).open).toMatchObject({ locked: [COUCH, MAYA], buzzed: null })
     expect(namesThatCanBuzz(locked)).toEqual([ROB])
     expect(takeStep(locked, buzz(COUCH))).toBe(locked)
@@ -201,38 +212,39 @@ describe('buzzers', () => {
     expect(takeStep(shown, buzz(ROB))).toBe(shown)
   })
 
-  test.each<[string, Step[]]>([
-    ['between clues', []],
-    ['twice on one clue', [open(0, 0), openBuzzers]],
-    ['after the answer is shown', [open(0, 0), nobody]],
-    ['on a Daily Double', [open(4, 1), bet(100)]],
-  ])('the buzzers don’t open %s', (_, before) => {
-    const game = play(before)
-    expect(takeStep(game, openBuzzers)).toBe(game)
-  })
-
-  test('each clue starts with the buzzers closed', () => {
-    const next = play([open(0, 0), openBuzzers, buzz(ROB), right(ROB), close, open(0, 1)])
-    expect(namesThatCanBuzz(next)).toEqual([])
+  test('nobody can buzz on a Daily Double, whose clock starts with the bet', () => {
+    const picked = makeMove(newGame(), { type: 'open', category: 4, row: 1 }, OPENED_AT)
+    expect(stateOf(picked).open).toMatchObject({ buzzersOpenAt: null, endsAt: null })
+    const visible = makeMove(picked, { type: 'bet', amount: 100 }, OPENED_AT + 5000)
+    expect(stateOf(visible).open).toMatchObject({ buzzersOpenAt: null, endsAt: OPENED_AT + 15_000 })
+    expect(namesThatCanBuzz(visible)).toEqual([])
   })
 
   test('undoing the winning buzz opens the buzzers again', () => {
-    const undone = undoStep(play([open(0, 0), openBuzzers, buzz(ROB)]))
+    const undone = undoStep(play([openForBuzzes(0, 0), buzz(ROB)]))
     expect(namesThatCanBuzz(undone)).toEqual([MAYA, ROB, COUCH])
   })
 
   test('undoing the last step the host saw drops a later buzz only if it no longer fits', () => {
-    const missed = play([open(0, 0), openBuzzers, buzz(MAYA), wrong(MAYA)])
+    const missed = play([openForBuzzes(0, 0), buzz(MAYA), wrong(MAYA)])
     const restored = undoSeenStep(play([buzz(ROB)], missed), missed.steps.length)
     expect(stateOf(restored)).toMatchObject({ scores: [0, 0, 0], open: { buzzed: MAYA, missed: [] } })
 
-    const opened = play([open(0, 0), openBuzzers])
+    const opened = play([openForBuzzes(0, 0)])
     const closed = undoSeenStep(play([buzz(ROB)], opened), opened.steps.length)
-    expect(closed.steps).toEqual([open(0, 0)])
+    expect(closed.steps).toEqual([])
 
-    const locked = play([openAsPlayer(0, 0), openBuzzers, buzz(MAYA)])
+    const locked = play([openForBuzzes(0, 0, true), buzz(MAYA)])
     const kept = undoSeenStep(play([buzz(ROB)], locked), locked.steps.length)
     expect(stateOf(kept).open?.locked).toEqual([ROB])
+  })
+
+  test('a game saved when the host opened the buzzers and started the clock by hand still resumes', () => {
+    const saved = play([open(0, 0), openBuzzers, countdown, buzz(ROB), wrong(ROB)])
+    expect(stateOf(saved)).toMatchObject({ scores: [0, -200, 0], open: { endsAt: 11000 } })
+    expect(namesThatCanBuzz(saved)).toEqual([MAYA, COUCH])
+    const unopened = play([open(0, 0)])
+    expect(takeStep(unopened, buzz(ROB))).toBe(unopened)
   })
 })
 
@@ -410,8 +422,8 @@ test('undo goes back through every kind of step to the start', () => {
     open(5, 4), wrong(COUCH), wrong(ROB), wrong(MAYA), close,
     open(2, 2), nobody, close,
     openAsPlayer(3, 3), lock(ROB), lock(MAYA), show, wrong(ROB), right(MAYA), close,
-    open(1, 1), openBuzzers, buzz(ROB), wrong(ROB), buzz(MAYA), right(MAYA), close,
-    openAsPlayer(1, 2), openBuzzers, buzz(COUCH), show, right(COUCH), close,
+    openForBuzzes(1, 1), buzz(ROB), wrong(ROB), buzz(MAYA), right(MAYA), close,
+    openForBuzzes(1, 2, true), buzz(COUCH), show, right(COUCH), close,
   ]
   const before: ReturnType<typeof stateOf>[] = []
   let game = newGame()
