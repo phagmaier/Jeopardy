@@ -38,7 +38,7 @@ test('a Daily Double’s picture stays hidden until the bet is placed', () => {
 
 test('the awards are only sent once the game has a result', () => {
   const atResult = [{ type: 'final', startedAt: 0, isHostPlaying: false }, { type: 'show' }, { type: 'bet', amount: 5 }, { type: 'right', player: 0 }] satisfies Step[]
-  const awardsAfter = (steps: Step[]) => viewOf({ ...newGame, steps }, bank, 'host', 0, noPicture).awards
+  const awardsAfter = (steps: Step[]) => viewOf({ ...newGame, steps }, bank, 'host', noPicture).awards
   expect(awardsAfter([...bothBoards(), ...atResult.slice(0, -1)])).toEqual([])
   expect(awardsAfter([...bothBoards(), ...atResult])).toContainEqual({ kind: 'most-correct', players: [0], amount: 61, category: null })
 })
@@ -48,29 +48,27 @@ const noPicture = () => ({ url: '', description: '', credit: null })
 test.each([
   ['a clue with a locked answer', [{ type: 'open', category: 0, row: 0, isHostPlaying: true }, { type: 'lock', player: 0 }]],
   ['the final clue', [...bothBoards(), { type: 'final', startedAt: 0, isHostPlaying: true }]],
-] satisfies [string, Step[]][])('a playing host gets the answer to %s with everyone else, once the countdown ends', (_, steps) => {
-  const shown = makeMove({ ...newGame, isHostPlaying: true, steps }, { type: 'show' }, 1000)
+] satisfies [string, Step[]][])('a playing host gets the answer to %s with everyone else, once it is shown', (_, steps) => {
+  const answering = { ...newGame, isHostPlaying: true, steps }
+  const shown = makeMove(answering, { type: 'show' }, 1000)
   for (const audience of ['host', 'board'] as const) {
-    const during = viewOf(shown, bank, audience, 3999, noPicture)
-    expect(during).toMatchObject({ isAnswerComing: true, clue: { content: { answer: null } } })
-    const after = viewOf(shown, bank, audience, 4000, noPicture)
-    expect(after).toMatchObject({ isAnswerComing: false, clue: { content: { answer: { text: '' } } } })
+    expect(viewOf(answering, bank, audience, noPicture).clue?.content?.answer).toBeNull()
+    expect(viewOf(shown, bank, audience, noPicture)).toMatchObject({ clue: { content: { answer: { text: '' } } } })
   }
-  expect(onDeviceClock(viewOf(shown, bank, 'board', 1000, noPicture), 500).state.answerAt).toBe(4500)
 })
 
 test.each([false, true])('with host playing: %s, the board gets the answer immediately when nobody answered', isHostPlaying => {
   const opened = makeMove({ ...newGame, isHostPlaying }, { type: 'open', category: 0, row: 0 }, 0)
   const shown = makeMove(opened, { type: isHostPlaying ? 'show' : 'nobody' }, 1000)
   for (const audience of ['host', 'board'] as const) {
-    const before = viewOf(opened, bank, audience, 1000, noPicture)
+    const before = viewOf(opened, bank, audience, noPicture)
     expect(before.clue?.content?.answer).toEqual(audience === 'host' && !isHostPlaying ? expect.objectContaining({ text: '' }) : null)
-    expect(viewOf(shown, bank, audience, 1000, noPicture)).toMatchObject({ isAnswerComing: false, clue: { content: { answer: { text: '' } } } })
+    expect(viewOf(shown, bank, audience, noPicture)).toMatchObject({ clue: { content: { answer: { text: '' } } } })
   }
 })
 
 test('a device whose clock is ahead sees the buzzers open and the countdown end by its own clock', () => {
   const opened = makeMove({ ...newGame, isHostPlaying: true }, { type: 'open', category: 0, row: 0 }, 1000)
-  const view = viewOf(opened, bank, 'board', 1000, noPicture)
+  const view = viewOf(opened, bank, 'board', noPicture)
   expect(onDeviceClock(view, 500).state.open).toMatchObject({ buzzersOpenAt: 4500, endsAt: 14_500 })
 })

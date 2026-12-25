@@ -1,5 +1,4 @@
 import { DurableObject } from 'cloudflare:workers'
-import { stateOf } from '../../src/game/game.ts'
 import { pictureOnShow } from '../../src/game/view.ts'
 import { type Hello, NO_ROOM_CLOSE_CODE, PING, PONG, type ServerMessage, parseClientMessage } from '../room/messages.ts'
 import { type RoomState, type Viewer, applyAction, changeHost, newRoom, resumeRoom, viewFor } from '../room/room.ts'
@@ -15,8 +14,6 @@ const send = (socket: WebSocket, message: ServerMessage) => socket.send(JSON.str
 const deviceOn = (socket: WebSocket): Device | null => socket.deserializeAttachment()
 
 export class Room extends DurableObject<Cloudflare.Env> {
-  private answerTimer: ReturnType<typeof setTimeout> | null = null
-
   constructor(context: DurableObjectState, env: Cloudflare.Env) {
     super(context, env)
     context.setWebSocketAutoResponse(new WebSocketRequestResponsePair(PING, PONG))
@@ -63,7 +60,6 @@ export class Room extends DurableObject<Cloudflare.Env> {
       now: Date.now(),
       gameNumbers,
       connectedKeys: this.connectedKeys(),
-      answerCountdownSeconds: Number(this.env.ANSWER_COUNTDOWN_SECONDS),
     })
     if ('problem' in result) send(socket, { type: 'problem', problem: result.problem })
     const latest = 'problem' in result ? room : result
@@ -196,23 +192,15 @@ export class Room extends DurableObject<Cloudflare.Env> {
     if (room) this.announce(room)
   }
 
-  private announceAnswerInTime({ game }: RoomState, now: number) {
-    clearTimeout(this.answerTimer)
-    const answerAt = game && stateOf(game).answerAt
-    if (answerAt !== null && now < answerAt) this.answerTimer = setTimeout(() => this.announceLatest(), answerAt - now)
-  }
-
   private announce(room: RoomState) {
     const sentAt = Date.now()
     const surroundings = {
       bankGame,
       connectedKeys: this.connectedKeys(),
       urlOf: (file: string) => this.pictureUrl(room, file),
-      now: sentAt,
     }
     for (const { socket, device } of this.devices()) {
       send(socket, { type: 'room', room: viewFor(room, device, surroundings), sentAt })
     }
-    this.announceAnswerInTime(room, sentAt)
   }
 }

@@ -1,6 +1,6 @@
 import type { BankGame, Clue, Picture } from '../bank/format.ts'
 import { type Award, awardsOf } from './awards.ts'
-import { type Game, type GameState, isAnswerComing, isAnswerVisible, stateOf } from './game.ts'
+import { type Game, type GameState, isAnswerShown, stateOf } from './game.ts'
 import { type Look, looksOf } from './looks.ts'
 
 export type Audience = 'host' | 'board'
@@ -20,7 +20,6 @@ export type GameView = {
   state: GameState
   categories: string[]
   clue: ClueView | null
-  isAnswerComing: boolean
   writtenAnswer: string | null
   awards: Award[]
 }
@@ -58,7 +57,6 @@ export function viewOf(
   game: Game,
   bank: BankGame,
   audience: Audience,
-  now: number,
   showPicture: (picture: Picture, isRevealed: boolean) => PictureView,
   writtenAnswerBy: (player: number) => string | null = () => null,
 ): GameView {
@@ -66,7 +64,7 @@ export function viewOf(
   const titles = bank.boards.map(categories => categories.map(({ title }) => title))
   const state = stateOf(game)
   const current = currentClue(state, bank)
-  const isRevealed = isAnswerVisible(state, now)
+  const isRevealed = isAnswerShown(state)
   const picture = current?.clue.picture
   const onShow = playerOnShow(state)
   return {
@@ -87,7 +85,6 @@ export function viewOf(
           }
         : null,
     },
-    isAnswerComing: isAnswerComing(state, now),
     writtenAnswer: onShow === undefined ? null : writtenAnswerBy(onShow),
     awards: state.final?.phase === 'result' ? awardsOf(game, titles) : [],
   }
@@ -106,7 +103,6 @@ export function onDeviceClock(view: GameView, aheadOfServer: number): GameView {
     state: {
       ...view.state,
       open: open && { ...open, buzzersOpenAt: onDevice(open.buzzersOpenAt), endsAt: onDevice(open.endsAt) },
-      answerAt: onDevice(view.state.answerAt),
       final: final?.phase === 'writing' ? { ...final, endsAt: final.endsAt + aheadOfServer } : final,
     },
   }

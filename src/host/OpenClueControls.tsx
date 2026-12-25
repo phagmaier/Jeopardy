@@ -1,5 +1,4 @@
 import { useRef } from 'react'
-import { AnswerCountdown } from '../AnswerCountdown.tsx'
 import { BuzzerStatus } from '../BuzzerStatus.tsx'
 import { Countdown } from '../Countdown.tsx'
 import { type OpenClue, type Move, canClose, clueValue } from '../game/game.ts'
@@ -18,21 +17,18 @@ type Props = {
   content: ClueContent
   players: string[]
   open: OpenClue
-  answerAt: number | null
   step: number
   hasBuzzers: boolean
   onMove: (move: Move) => void
 }
 
-export function OpenClueControls({ title, content, players, open, answerAt, step, hasBuzzers, onMove }: Props) {
+export function OpenClueControls({ title, content, players, open, step, hasBuzzers, onMove }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   const nextButton = useRef<HTMLButtonElement>(null)
-  const isAnswerComing = answerAt !== null
-  const isAnswerVisible = open.answerShown && !isAnswerComing
-  useFocusWhenLost(open.answerShown ? nextButton : heading, step, isAnswerComing)
+  useFocusWhenLost(open.answerShown ? nextButton : heading, step)
 
   const secondsToOpen = useSecondsLeft(open.buzzersOpenAt ?? 0)
-  const isAnswerHidden = open.isHostPlaying && !isAnswerVisible
+  const isAnswerHidden = open.isHostPlaying && !open.answerShown
   const player = open.dailyDouble?.player
   const marked = canClose(open)
 
@@ -53,11 +49,10 @@ export function OpenClueControls({ title, content, players, open, answerAt, step
             )}
           </div>
         )}
-        {isAnswerComing && <div className="host-clock"><AnswerCountdown answerAt={answerAt} /></div>}
         <div className="answer" role="status">
           {content.answer ? (
             <>
-              {isAnswerVisible ? 'Answer revealed' : 'Answer · Host only'}
+              {open.answerShown ? 'Answer revealed' : 'Answer · Host only'}
               <AnswerDetails answer={content.answer} />
             </>
           ) : 'Answer hidden while you play'}
@@ -73,11 +68,10 @@ export function OpenClueControls({ title, content, players, open, answerAt, step
                 open={open}
                 hasBuzzers={hasBuzzers}
                 isWaitingForBuzzers={hasBuzzers && (open.buzzersOpenAt === null || secondsToOpen > 0)}
-                isAnswerComing={isAnswerComing}
                 nextButton={nextButton}
                 onMove={onMove}
               />
-            ) : <MarkControls players={players} open={open} isAnswerComing={isAnswerComing} nextButton={nextButton} onMove={onMove} />}
+            ) : <MarkControls players={players} open={open} nextButton={nextButton} onMove={onMove} />}
           </>
         ) : (
           <>
@@ -91,10 +85,10 @@ export function OpenClueControls({ title, content, players, open, answerAt, step
               )}
             </div>
             {isAnswerHidden && (
-              <button disabled={isAnswerComing} onClick={() => onMove({ type: 'show' })}>Show the answer after {players[player]} answers</button>
+              <button onClick={() => onMove({ type: 'show' })}>Show the answer after {players[player]} answers</button>
             )}
             {marked && (
-              <button ref={nextButton} disabled={isAnswerComing} onClick={() => onMove({ type: 'close' })}>Back to the board</button>
+              <button ref={nextButton} onClick={() => onMove({ type: 'close' })}>Back to the board</button>
             )}
           </>
         )}

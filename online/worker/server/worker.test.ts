@@ -344,45 +344,6 @@ test('when two devices buzz together, every screen names the same one', async ()
   for (const screen of screens) screen.close()
 })
 
-test('the server holds the answer back during the countdown, then sends it to every screen unasked', async () => {
-  const COUNTDOWN_SECONDS = 1
-  const timed = startServer({ answerCountdownSeconds: COUNTDOWN_SECONDS })
-  try {
-    const [hostKey, mayaKey] = [newDeviceKey(), newDeviceKey()]
-    const code = await timed.createRoom(hostKey)
-    const host = await timed.connect(code, hostKey)
-    const maya = await timed.connect(code, mayaKey)
-    const board = await timed.connect(code, hostKey, { isBoard: true })
-    maya.send({ type: 'join', name: 'Maya' })
-    host.send({ type: 'add', name: 'Rob' })
-    await host.waitFor(room => room.players.length === 2)
-    host.send({ type: 'host-playing', isHostPlaying: true })
-    host.send({ type: 'start' })
-    host.send({ type: 'move', after: 0, move: { type: 'open', category: 0, row: 0 } })
-    await host.waitFor(room => gameOn(room)?.step === 1)
-    host.send({ type: 'move', after: 1, move: { type: 'lock', player: 0 } })
-    await host.waitFor(room => gameOn(room)?.step === 2)
-    const shownAt = Date.now()
-    host.send({ type: 'move', after: 2, move: { type: 'show' } })
-
-    const screens = [host, maya, board]
-    const answerOn = (room: RoomView) => gameOn(room)?.clue?.content?.answer ?? null
-    await Promise.all(screens.map(screen => screen.waitFor(room => gameOn(room)?.isAnswerComing === true)))
-    const returned = await timed.connect(code, mayaKey)
-    await returned.waitFor(room => gameOn(room)?.isAnswerComing === true)
-    for (const screen of [...screens, returned]) expect(answerOn(screen.room()!)).toBeNull()
-
-    await Promise.all([...screens, returned].map(screen => screen.waitFor(room => answerOn(room) !== null)))
-    expect(Date.now() - shownAt).toBeGreaterThanOrEqual(COUNTDOWN_SECONDS * 1000)
-    for (const screen of [...screens, returned]) {
-      screen.close()
-      expect(gameOn(screen.room()!)).toMatchObject({ step: 3, isAnswerComing: false })
-    }
-  } finally {
-    await timed.server.close()
-  }
-})
-
 test('a picture is served only while its clue is on show', async () => {
   const played = await startRecordedGame(true)
   const { game, view, move, close } = played

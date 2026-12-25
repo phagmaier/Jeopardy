@@ -61,7 +61,7 @@ After a miss, the scoreboard marks who missed and who can still steal *(delegate
 **When the host is playing,** nobody can know whether an answer is right before it is shown, so answers are collected first:
 
 1. The host window hides the answer. Players answer aloud, and the host locks each name in, in the order they answered.
-2. The host shows the answer. Both windows reveal it at once if nobody locked in, or after the [countdown to the answer](#countdown-to-the-answer) if anyone did. No more names can be locked in once the host chooses to show it.
+2. The host shows the answer, and both windows [reveal it at once](#showing-the-answer). No more names can be locked in after that.
 3. The host marks the locked-in names in order. Each wrong one loses the value, and the first right one gains it. Later names are not scored.
 4. If nobody locked in, no scores change.
 
@@ -140,13 +140,11 @@ A 10-second countdown, or 15 seconds with [Family rules](#family-rules-and-short
 
 What it says then depends on the clue *(delegated)*. On a regular clue every screen says "Overtime" and that the host decides, because names can still answer and the buzzers still work until the host shows the answer. On a Daily Double and the final it says "Time's up", and in online play the final then stops accepting typing.
 
-### Countdown to the answer
+### Showing the answer
 
-The answer appears at once and the host can go straight back to the board when a mark ends the clue, when the host chooses **Nobody got it, show the answer**, or when a playing host shows the answer with nobody locked in.
+The answer appears on every screen as soon as the host shows it or a mark ends the clue, with no countdown. This covers regular clues, Daily Doubles and the final. The host can mark any locked-in answers straight away, and go back to the board as soon as nothing is left to mark.
 
-When the host shows an answer that still needs scoring, every screen counts down "Answer in 3". This covers locked-in answers, a playing host's Daily Double and the final answer. When the host is playing, the answer isn't in the host window's page until the reveal. A host who isn't playing already sees it.
-
-Only undo works during the countdown *(delegated)*. Marking, final bets and going back to the board wait until the answer has appeared.
+When the host is playing, the answer isn't in the host window's page until it is shown. A host who isn't playing already sees it.
 
 ### Score changes
 
@@ -170,7 +168,7 @@ The host chooses two things before the game starts, separately from each other, 
 - A right answer still adds the clue's value. A miss is still recorded, still uses up that name's one answer and still leaves the clue open to steal.
 - A wrong bet still costs the bet, on a Daily Double and in the final, because a bet that can't lose isn't a bet. Scores can go below zero that way or by a correction.
 - Everyone plays the final, whatever their score. Each name can bet from $0 to its score or $1,000, whichever is higher. The final is never skipped, and marking still goes from the lowest score to the highest.
-- The countdown to the answer stays at 3 seconds, and the final keeps its 30 seconds.
+- The final keeps its 30 seconds.
 
 **One board in detail:**
 
@@ -322,7 +320,7 @@ A game saved before looks existed shows the usual faces. So does one with a look
 
 If the bank no longer has a saved game's number, the save counts as unreadable. A game saved before the clue bank existed counts as game 1.
 
-The step that opens a clue records the time, and so does a bet. The buzzers and the countdown follow from those times. A buzz and a miss record the time too, for the [fastest buzz](#game-night-awards). The step that shows an answer records when the answer appears, and an answer shown in a game saved before that existed appears at once. Games saved when the host started the countdown by hand still resume, but a clue that was open at the time has no countdown. Undo it and open it again to get one.
+The step that opens a clue records the time, and so does a bet. The buzzers and the countdown follow from those times. A buzz and a miss record the time too, for the [fastest buzz](#game-night-awards). Games saved when answers had a countdown still resume, and their answers appear at once. Games saved when the host started the countdown by hand still resume, but a clue that was open at the time has no countdown. Undo it and open it again to get one.
 
 When resuming a game saved before Daily Doubles were added, the host assigns and saves positions among unopened clues. If none qualify on the first board, the first eligible clue made available by undo becomes its Daily Double.
 
@@ -467,7 +465,7 @@ The picture licenses require credit wherever the pictures are published. Once a 
 | One Cloudflare Worker serves the site and the connections, with one Durable Object for each room | Free for this size, and each room gets one place that decides the order of buzzes |
 | The server runs the same rules as the local game, from `src/game/game.ts` | One set of rules. It has no browser dependencies |
 | The server's arrival order decides who was first | Times reported by devices can be faked. A slow connection is a small disadvantage |
-| The server holds the answer back until the countdown to it ends, then sends it to every screen | Sending it at the start would put it in a playing host's page early |
+| An answer appears as soon as it is shown, with no countdown | The user asked for it, because the 3-second wait held up going back to the board |
 | Opening a clue opens the buzzers and starts the countdown, 3 seconds later if the host is playing or reading time is on | The user asked for it, so the host has one step fewer. The delay stops a playing host from losing out by having to click the clue first |
 
 ### Acceptance

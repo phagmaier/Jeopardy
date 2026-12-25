@@ -1,5 +1,5 @@
 import { ONLINE_KEY, markGamePlayed } from '../src/bank/playedGames.ts'
-import { revealsAnswer } from '../src/game/game.ts'
+import { isAnswerShown, revealsAnswer } from '../src/game/game.ts'
 import type { HostControls } from '../src/host/hostControls.ts'
 import { createDoubleClickGuard } from '../src/windows/doubleClickGuard.ts'
 import type { Action } from './room/messages.ts'
@@ -28,7 +28,7 @@ export function createHostControls({ view, act }: RoomConnection): OnlineHostCon
     if (room?.game?.state.final?.phase === 'result') markGamePlayed(room.gameNumber, ONLINE_KEY)
     const { revision, hostRevision, game } = room ?? {}
     const open = game?.state.open
-    const screen = JSON.stringify([hostRevision, game?.isHostPlaying, game?.hasReadingTime, Boolean(open), open?.dailyDouble?.bet, game?.isAnswerComing])
+    const screen = JSON.stringify([hostRevision, game?.isHostPlaying, game?.hasReadingTime, Boolean(open), open?.dailyDouble?.bet, game && isAnswerShown(game.state)])
     const isScreenReplaced = seenScreen !== screen
     if (seenRevision === revision && !isScreenReplaced) return
     seenRevision = revision

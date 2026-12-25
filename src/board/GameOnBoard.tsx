@@ -24,9 +24,8 @@ type Props = {
 export function GameOnBoard({ view, hasBuzzers = false, isConnected = true, onPick, onCue }: Props) {
   const scoreChanges = useScoreChanges(view)
   const { shown, sawItEnd } = useFinish(view, scoreChanges.changes, isConnected)
-  const { players, state, clue, isAnswerComing, writtenAnswer } = shown
+  const { players, state, clue, writtenAnswer } = shown
   const { open, final } = state
-  const answerAt = isAnswerComing ? state.answerAt : null
   const { arrival, settle } = useArrival(view, isConnected)
   const isExpanding = arrival === 'clue'
   const expansion = useTileExpansion(isExpanding, settle)
@@ -42,7 +41,6 @@ export function GameOnBoard({ view, hasBuzzers = false, isConnected = true, onPi
           <ClueOnBoard
             clue={clue}
             open={open}
-            answerAt={answerAt}
             players={players}
             hasBuzzers={hasBuzzers}
             isExpanding={isExpanding}
@@ -54,7 +52,6 @@ export function GameOnBoard({ view, hasBuzzers = false, isConnected = true, onPi
           clue={clue}
           final={final}
           allowance={finalAllowance(state)}
-          answerAt={answerAt}
           players={players}
           writtenAnswer={writtenAnswer}
           isArriving={arrival === 'final'}

@@ -40,7 +40,6 @@ export function GameControls({ gameNumber, view, controls, online }: Props) {
             content={clue.content}
             players={players}
             open={open}
-            answerAt={view.isAnswerComing ? state.answerAt : null}
             step={view.step}
             hasBuzzers={online !== undefined}
             onMove={controls.take}

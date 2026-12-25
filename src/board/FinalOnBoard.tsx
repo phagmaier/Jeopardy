@@ -1,4 +1,3 @@
-import { AnswerCountdown } from '../AnswerCountdown.tsx'
 import { Countdown } from '../Countdown.tsx'
 import { FINAL_SECONDS, type Final } from '../game/game.ts'
 import { money } from '../game/money.ts'
@@ -11,7 +10,6 @@ type FinalProps = {
   clue: ClueView
   final: Exclude<Final, { phase: 'result' }>
   allowance: number
-  answerAt: number | null
   players: string[]
   writtenAnswer: string | null
   isArriving: boolean
@@ -19,7 +17,7 @@ type FinalProps = {
 }
 
 export function FinalOnBoard(props: FinalProps) {
-  const { clue: { title, content }, final, allowance, answerAt, players, writtenAnswer, isArriving, onArrived } = props
+  const { clue: { title, content }, final, allowance, players, writtenAnswer, isArriving, onArrived } = props
   const className = classNames('board-clue', 'final-clue', final.phase === 'category' && 'final-title', isArriving && 'arriving')
   return (
     <section className={className} onAnimationEnd={whenAnimationEnds(onArrived)}>
@@ -42,7 +40,7 @@ export function FinalOnBoard(props: FinalProps) {
               <p className="board-write">Write your answer.</p>
               <Countdown endsAt={final.endsAt} from={FINAL_SECONDS} />
             </>
-          ) : answerAt !== null ? <AnswerCountdown answerAt={answerAt} /> : (
+          ) : (
             <>
               <p className="board-answer">{content.answer?.text}</p>
               {final.bet !== null && (

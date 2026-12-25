@@ -6,7 +6,6 @@ export const CLUE_VALUES = [FIRST_VALUES, FIRST_VALUES.map(value => value * 2)] 
 export const MIN_BET = 5
 export const READING_SECONDS = 3
 export const FINAL_SECONDS = 30
-export const ANSWER_COUNTDOWN_SECONDS = 3
 export const ROW_COUNT = FIRST_VALUES.length
 const BOARD_SIZE = CATEGORY_COUNT * ROW_COUNT
 export const MIN_PLAYERS = 2
@@ -15,7 +14,7 @@ export const MAX_PLAYERS = 6
 export type Board = 0 | 1
 export type CluePosition = { category: number; row: number }
 
-export type Step = { answerAt?: number } & (
+export type Step =
   | ({ type: 'open'; isHostPlaying?: boolean; hasReadingTime?: boolean; openedAt?: number } & CluePosition)
   | { type: 'countdown'; startedAt: number }
   | { type: 'final'; startedAt: number; isHostPlaying: boolean }
@@ -30,7 +29,6 @@ export type Step = { answerAt?: number } & (
   | { type: 'nobody' }
   | { type: 'close' }
   | { type: 'correct'; player: number; score: number }
-)
 
 export type Move =
   | ({ type: 'open' } & CluePosition)
@@ -100,7 +98,6 @@ export type GameState = {
   played: CluePosition[]
   open: OpenClue | null
   final: Final | null
-  answerAt: number | null
   mark: Mark | null
 }
 
@@ -136,11 +133,7 @@ export const betweenClues = ({ open, final }: GameState) =>
 export const isPicking = ({ open, final, picker }: GameState, player: number) =>
   !open && !final && picker === player
 
-const isAnswerShown = ({ open, final }: GameState) => open?.answerShown === true || final?.phase === 'marking'
-
-export const isAnswerComing = ({ answerAt }: GameState, now: number) => answerAt !== null && now < answerAt
-
-export const isAnswerVisible = (state: GameState, now: number) => isAnswerShown(state) && !isAnswerComing(state, now)
+export const isAnswerShown = ({ open, final }: GameState) => open?.answerShown === true || final?.phase === 'marking'
 
 export const canLockIn = (open: OpenClue, player: number) =>
   !open.dailyDouble && open.isHostPlaying && !open.answerShown && !open.locked.includes(player)
@@ -184,7 +177,6 @@ const isTimeOrMissing = (time: number | undefined) => time === undefined || Numb
 function isAllowed(state: GameState, step: Step): boolean {
   const { open, final } = state
   const isPlayer = (player: number) => isIndexBelow(player, state.scores.length)
-  if (!isTimeOrMissing(step.answerAt)) return false
   switch (step.type) {
     case 'countdown':
       return open !== null && !open.answerShown && open.dailyDouble?.bet !== null &&
@@ -338,12 +330,6 @@ function apply(state: GameState, step: Step, { dailyDoubles, rules, length }: Ga
   }
 }
 
-function answerTime(before: GameState, after: GameState, step: Step): number | null {
-  if (!isAnswerShown(after)) return null
-  if (isAnswerShown(before)) return before.answerAt
-  return step.answerAt ?? null
-}
-
 function markFrom({ open, final }: GameState, step: Step): Mark | null {
   if (step.type !== 'right' && step.type !== 'wrong') return null
   const isRight = step.type === 'right'
@@ -360,15 +346,13 @@ export function statesOf(game: Game): GameState[] {
     played: [],
     open: null,
     final: null,
-    answerAt: null,
     mark: null,
   }
   const states = [start]
   game.steps.forEach(step => {
     const state = states.at(-1)!
     if (!isAllowed(state, step)) throw new Error(`The rules don't allow ${JSON.stringify(step)} here`)
-    const next = apply(state, step, game)
-    states.push({ ...next, answerAt: answerTime(state, next, step), mark: markFrom(state, step) })
+    states.push({ ...apply(state, step, game), mark: markFrom(state, step) })
   })
   return states
 }
@@ -393,14 +377,7 @@ function stepFor({ isHostPlaying, hasReadingTime }: Game, move: Move, now: numbe
   }
 }
 
-export function makeMove(game: Game, move: Move, now: number, answerCountdownSeconds = ANSWER_COUNTDOWN_SECONDS): Game {
-  const state = stateOf(game)
-  if (isAnswerComing(state, now)) return game
-  if (move.type === 'show' && (state.final || state.open?.dailyDouble || state.open?.locked.length)) {
-    return takeStep(game, { type: 'show', answerAt: now + answerCountdownSeconds * 1000 })
-  }
-  return takeStep(game, stepFor(game, move, now))
-}
+export const makeMove = (game: Game, move: Move, now: number): Game => takeStep(game, stepFor(game, move, now))
 
 export function undoStep(game: Game): Game {
   const last = game.steps.at(-1)

@@ -25,23 +25,16 @@ export function createHostSession() {
   const view = createObservable<HostView>({ status: 'checking' })
   let send: (message: HostMessage) => void = () => {}
   const { noteChange, isSecondClick } = createDoubleClickGuard()
-  let answerTimer: number | undefined
 
   const change = (changes: Partial<RunningHost>) => {
     const current = view.get()
     if (current.status === 'running') view.set({ ...current, ...changes })
   }
 
-  const noteChangeWhenAnswerAppears = (answerAt: number | null) => {
-    clearTimeout(answerTimer)
-    if (answerAt !== null) answerTimer = window.setTimeout(noteChange, answerAt - Date.now())
-  }
-
   const setGame = (game: Game | null) => {
     if (view.get().status !== 'running') return
     const state = game && stateOf(game)
     noteChange()
-    noteChangeWhenAnswerAppears(state?.answerAt ?? null)
     const isGameSaved = saveGame(game)
     const isFinished = state?.final?.phase === 'result'
     const isPlayedMarkSaved = !game || !isFinished || markGameFinished(game)

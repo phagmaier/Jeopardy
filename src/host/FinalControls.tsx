@@ -1,5 +1,4 @@
 import { useRef } from 'react'
-import { AnswerCountdown } from '../AnswerCountdown.tsx'
 import { Awards } from '../Awards.tsx'
 import { Countdown } from '../Countdown.tsx'
 import { Result } from '../Result.tsx'
@@ -18,10 +17,10 @@ type Props = { gameNumber: number; view: GameView; final: Final; controls: HostC
 
 export function FinalControls({ gameNumber, view, final, controls, online }: Props) {
   const button = useRef<HTMLButtonElement>(null)
-  const { players, clue, isAnswerComing, writtenAnswer, state } = view
-  const { scores, answerAt } = state
+  const { players, clue, writtenAnswer, state } = view
+  const { scores } = state
   const allowance = finalAllowance(state)
-  useFocusWhenLost(button, view.step, isAnswerComing)
+  useFocusWhenLost(button, view.step)
   const { take, discard } = controls
 
   if (final.phase === 'result') {
@@ -78,19 +77,18 @@ export function FinalControls({ gameNumber, view, final, controls, online }: Pro
         <h1>
           {title}
           {final.phase === 'writing' && <Countdown endsAt={final.endsAt} from={FINAL_SECONDS} />}
-          {isAnswerComing && answerAt !== null && <AnswerCountdown answerAt={answerAt} />}
         </h1>
         <HostClue content={content} />
         <div className="answer" role="status">
           {content.answer ? (
             <>
-              {final.phase === 'writing' || isAnswerComing ? 'Answer · Host only' : 'Answer revealed'}
+              {final.phase === 'writing' ? 'Answer · Host only' : 'Answer revealed'}
               <AnswerDetails answer={content.answer} />
             </>
           ) : 'Answer hidden while you play'}
         </div>
       </section>
-      {final.phase === 'writing' || isAnswerComing ? (
+      {final.phase === 'writing' ? (
         <section className="panel scoring">
           <h2>Collect written answers</h2>
           {online && final.order.map(writer => (
@@ -103,7 +101,7 @@ export function FinalControls({ gameNumber, view, final, controls, online }: Pro
               ? 'Showing the answer stops anyone still typing. Collect any papers first.'
               : 'Wait until all papers are in before revealing the answer.'}
           </p>
-          <button ref={button} disabled={isAnswerComing} onClick={() => take({ type: 'show' })}>Show the answer</button>
+          <button ref={button} onClick={() => take({ type: 'show' })}>Show the answer</button>
         </section>
       ) : final.bet === null && online && device?.hasBet ? (
         <section className="panel scoring">

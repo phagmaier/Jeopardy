@@ -1,10 +1,10 @@
+import { localView } from '../bank/bank.ts'
 import type { Game } from '../game/game.ts'
 import { SoundControl } from '../sound/SoundControl.tsx'
 import { useSound } from '../sound/useSound.ts'
 import artwork from '../spotlight.svg'
 import type { BoardSession } from '../windows/boardSession.ts'
 import { useObservable } from '../windows/observable.ts'
-import { useLocalView } from '../windows/useLocalView.ts'
 import { GameOnBoard } from './GameOnBoard.tsx'
 import type { Cue } from './cues.ts'
 import { useFullScreenKey } from './useFullScreenKey.ts'
@@ -31,5 +31,5 @@ export function BoardWindow({ session }: { session: BoardSession }) {
 }
 
 function LocalGameOnBoard({ game, onCue }: { game: Game; onCue: (cue: Cue) => void }) {
-  return <GameOnBoard view={useLocalView(game, 'board')} onCue={onCue} />
+  return <GameOnBoard view={localView(game, 'board')} onCue={onCue} />
 }

@@ -77,6 +77,17 @@ test.each(['nobody', 'show'] as const)('the host can close immediately after %s 
   expect(host.take({ type: 'close' })).toBe(true)
 })
 
+test('a double-click on “Show the answer” doesn’t mark the first name', () => {
+  const host = createHostSession()
+  host.start({ ...newGame(), isHostPlaying: true, steps: [{ type: 'open', category: 0, row: 0, isHostPlaying: true }, { type: 'lock', player: MAYA }] })
+  vi.advanceTimersByTime(1000)
+  expect(host.take({ type: 'show' })).toBe(true)
+  expect(host.take({ type: 'right', player: MAYA })).toBe(false)
+  vi.advanceTimersByTime(500)
+  expect(host.take({ type: 'right', player: MAYA })).toBe(true)
+  expect(host.take({ type: 'close' })).toBe(true)
+})
+
 const savedScores = () => loadResults().results.map(({ players }) => players.map(({ score }) => score))
 
 test('finishing a game adds one result, and setting up a new game keeps it', () => {

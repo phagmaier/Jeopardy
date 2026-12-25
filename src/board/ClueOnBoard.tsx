@@ -1,5 +1,4 @@
 import type { Ref } from 'react'
-import { AnswerCountdown } from '../AnswerCountdown.tsx'
 import { BuzzerStatus } from '../BuzzerStatus.tsx'
 import { Countdown } from '../Countdown.tsx'
 import { MIN_BET, type OpenClue, clueValue } from '../game/game.ts'
@@ -13,14 +12,13 @@ import { classNames } from './classNames.ts'
 type ClueProps = {
   clue: ClueView
   open: OpenClue
-  answerAt: number | null
   players: string[]
   hasBuzzers: boolean
   isExpanding: boolean
   ref: Ref<HTMLElement>
 }
 
-export function ClueOnBoard({ clue: { title, content }, open, answerAt, players, hasBuzzers, isExpanding, ref }: ClueProps) {
+export function ClueOnBoard({ clue: { title, content }, open, players, hasBuzzers, isExpanding, ref }: ClueProps) {
   const { dailyDouble, buzzersOpenAt, answerShown, endsAt } = open
   const look = dailyDouble && (content ? 'wagered' : 'daily-double')
   const className = classNames('board-clue', look, isExpanding && 'expanding')
@@ -45,7 +43,6 @@ export function ClueOnBoard({ clue: { title, content }, open, answerAt, players,
       {!answerShown && endsAt !== null && (
         <Countdown endsAt={endsAt} from={open.seconds} overtime={dailyDouble ? undefined : 'Overtime. The host decides'} />
       )}
-      {answerAt !== null && <AnswerCountdown answerAt={answerAt} />}
       {content.answer && <p className="board-answer">{content.answer.text}</p>}
     </section>
   )

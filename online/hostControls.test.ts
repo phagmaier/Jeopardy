@@ -20,7 +20,6 @@ const game: GameView = {
   state: stateAfter(),
   categories: [],
   clue: null,
-  isAnswerComing: false,
   writtenAnswer: null,
   awards: [],
 }
@@ -97,17 +96,15 @@ test.each([
   expect(sent).toEqual([{ type: 'move', after: 2, move: { type: 'close' } }])
 })
 
-test('a click meant for the board or the countdown doesn’t act on the screen that replaces it', () => {
+test('a click meant for the board or “Show the answer” doesn’t act on the screen that replaces it', () => {
   const { controls, sent, receive } = hostPage()
-  const opened = { ...game, state: stateAfter({ type: 'open', category: 0, row: 0 }) }
-  receive({ revision: 1, game: opened })
+  const locked: Step[] = [{ type: 'open', category: 0, row: 0, isHostPlaying: true }, { type: 'lock', player: 0 }]
+  receive({ revision: 2, game: { ...game, state: stateAfter(...locked) } })
   expect(controls.take({ type: 'right', player: 0 })).toBe(false)
   vi.advanceTimersByTime(1000)
-  receive({ revision: 2, hostRevision: 2, game: { ...opened, isAnswerComing: true } })
-  vi.advanceTimersByTime(3000)
-  receive({ revision: 2, hostRevision: 2, game: opened })
+  receive({ revision: 3, hostRevision: 2, game: { ...game, state: stateAfter(...locked, { type: 'show' }) } })
   expect(controls.take({ type: 'right', player: 0 })).toBe(false)
-  vi.advanceTimersByTime(1000)
+  vi.advanceTimersByTime(500)
   expect(controls.take({ type: 'right', player: 0 })).toBe(true)
   expect(sent).toHaveLength(1)
 })

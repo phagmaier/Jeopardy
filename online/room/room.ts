@@ -220,7 +220,7 @@ const isOpen = ({ open }: GameState, { category, row }: CluePosition) => open?.c
 const withFinalEntries = (room: RoomState, finalEntries: FinalEntries): RoomState =>
   finalEntries === room.finalEntries ? room : { ...room, finalEntries }
 
-type Context = { now: number; gameNumbers: number[]; connectedKeys: Set<string>; answerCountdownSeconds: number }
+type Context = { now: number; gameNumbers: number[]; connectedKeys: Set<string> }
 
 type GameEntry = Extract<Action, { type: 'pick' | 'buzz' | 'daily-double-bet' | 'final-bet' | 'final-answer' }>
 
@@ -317,7 +317,7 @@ function moveFor(action: Extract<GameAction, { type: 'move' | 'show-entry' }>, r
   return amount === null ? null : { type: 'bet', amount }
 }
 
-function applyGameAction(room: RoomState, action: GameAction, { now, answerCountdownSeconds }: Context): RoomState | Problem {
+function applyGameAction(room: RoomState, action: GameAction, { now }: Context): RoomState | Problem {
   const { game, revision, hostRevision } = room
   if (!game) return NOT_NOW
   if (action.after > revision || action.after < hostRevision) return room
@@ -326,7 +326,7 @@ function applyGameAction(room: RoomState, action: GameAction, { now, answerCount
   if (action.type === 'undo') return withHostChange(room, undoSeenStep(game, game.steps.length - unseenSteps))
   const move = moveFor(action, room, game)
   if (unseenSteps > 0 && move && revealsAnswer(move)) return room
-  const changed = move ? makeMove(game, move, now, answerCountdownSeconds) : game
+  const changed = move ? makeMove(game, move, now) : game
   if (changed !== game) return withHostChange(room, changed)
   return unseenSteps > 0 ? room : NOT_NOW
 }
@@ -385,13 +385,12 @@ type Surroundings = {
   bankGame: (gameNumber: number) => BankGame
   connectedKeys: Set<string>
   urlOf: (pictureFile: string) => string
-  now: number
 }
 
 const creditFor = ({ author, license, source, changes }: Picture): PictureCredit => ({ author, license, source, changes })
 
 export function viewFor(room: RoomState, { key, isBoard }: Viewer, surroundings: Surroundings): RoomView {
-  const { bankGame, connectedKeys, urlOf, now } = surroundings
+  const { bankGame, connectedKeys, urlOf } = surroundings
   const { game, gameNumber, starterId, isHostPlaying, hasReadingTime, rules, length, revision, hostRevision } = room
   const state = game && stateOf(game)
   const finalEntry = (player: number) => state && entryOf(room.finalEntries, state, player)
@@ -401,7 +400,7 @@ export function viewFor(room: RoomState, { key, isBoard }: Viewer, surroundings:
     credit: isRevealed ? creditFor(picture) : null,
   })
   const gameFor = (audience: Audience) =>
-    game && viewOf(game, bankGame(gameNumber), audience, now, showPicture, player => finalEntry(player)?.answer.trim() || null)
+    game && viewOf(game, bankGame(gameNumber), audience, showPicture, player => finalEntry(player)?.answer.trim() || null)
   const shared: SharedView = {
     hasStarted: game !== null,
     isHostConnected: connectedKeys.has(room.hostKey),

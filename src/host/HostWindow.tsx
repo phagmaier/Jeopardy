@@ -1,8 +1,8 @@
 import { useState } from 'react'
+import { localView } from '../bank/bank.ts'
 import type { Game } from '../game/game.ts'
 import type { HostSession, RunningHost } from '../windows/hostSession.ts'
 import { useObservable } from '../windows/observable.ts'
-import { useLocalView } from '../windows/useLocalView.ts'
 import { GameControls } from './GameControls.tsx'
 import { SetupForm } from './SetupForm.tsx'
 import { ignoreHeldEnter } from './ignoreHeldEnter.ts'
@@ -68,5 +68,5 @@ function RunningHostWindow({ session, view }: { session: HostSession; view: Runn
 }
 
 function LocalGameControls({ game, session }: { game: Game; session: HostSession }) {
-  return <GameControls gameNumber={game.gameNumber} view={useLocalView(game, 'host')} controls={session} />
+  return <GameControls gameNumber={game.gameNumber} view={localView(game, 'host')} controls={session} />
 }

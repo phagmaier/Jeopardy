@@ -8,12 +8,11 @@ type Props = {
   open: OpenClue
   hasBuzzers: boolean
   isWaitingForBuzzers: boolean
-  isAnswerComing: boolean
   nextButton: RefObject<HTMLButtonElement | null>
   onMove: (move: Move) => void
 }
 
-export function LockInControls({ players, open, hasBuzzers, isWaitingForBuzzers, isAnswerComing, nextButton, onMove }: Props) {
+export function LockInControls({ players, open, hasBuzzers, isWaitingForBuzzers, nextButton, onMove }: Props) {
   const next = nextToMark(open)
   const outcome = (player: number) => {
     if (open.winner === player) return ', right'
@@ -55,7 +54,7 @@ export function LockInControls({ players, open, hasBuzzers, isWaitingForBuzzers,
                 Lock in answer
               </button>
             )}
-            {player === next && !isAnswerComing && (
+            {player === next && (
               <MarkButtons name={name} player={player} open={open} rightButton={nextButton} onMove={onMove} />
             )}
           </div>
@@ -64,7 +63,7 @@ export function LockInControls({ players, open, hasBuzzers, isWaitingForBuzzers,
       {open.answerShown ? (
         <button
           ref={next === undefined ? nextButton : undefined}
-          disabled={isAnswerComing || !canClose(open)}
+          disabled={!canClose(open)}
           onClick={() => onMove({ type: 'close' })}
         >
           Back to the board

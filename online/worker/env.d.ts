@@ -1,7 +1,6 @@
 declare namespace Cloudflare {
   interface Env {
     HOST_PASSWORD?: string
-    ANSWER_COUNTDOWN_SECONDS: string
     SILENCE_LIMIT_SECONDS: string
     UNUSED_ROOM_SECONDS: string
   }

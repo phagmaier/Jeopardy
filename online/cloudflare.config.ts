@@ -10,7 +10,6 @@ export default defineConfig({
     assets: { notFoundHandling: 'single-page-application', runWorkerFirst: ['/api/*'] },
     env: {
       HOST_PASSWORD: bindings.secret(),
-      ANSWER_COUNTDOWN_SECONDS: bindings.text('3'),
       SILENCE_LIMIT_SECONDS: bindings.text('12'),
       UNUSED_ROOM_SECONDS: bindings.text(String(DAY_IN_SECONDS)),
     },

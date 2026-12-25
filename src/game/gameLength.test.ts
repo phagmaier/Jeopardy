@@ -19,7 +19,7 @@ const newGame = (options: Partial<GameOptions>): Game => ({
 
 const play = (game: Game, ...moves: Move[]) =>
   moves.reduce((before, move) => {
-    const after = makeMove(before, move, NOW, 0)
+    const after = makeMove(before, move, NOW)
     expect(after, `${JSON.stringify(move)} should be allowed`).not.toBe(before)
     return after
   }, game)

@@ -29,7 +29,7 @@ function turnNote(open: OpenClue, player: number, hasBuzzers: boolean) {
 type Props = { view: GameView; scoreChanges: ScoreChanges; hasBuzzers: boolean }
 
 export function ScoresOnBoard({ view, scoreChanges: { changes, settle }, hasBuzzers }: Props) {
-  const { players, looks, state, isAnswerComing } = view
+  const { players, looks, state } = view
   const { open, final } = state
   const leaders = leadersOf(state.scores)
   return (
@@ -38,7 +38,7 @@ export function ScoresOnBoard({ view, scoreChanges: { changes, settle }, hasBuzz
         let label = open && hasBuzzers ? answeringLabel(open, player) : ''
         if (isPicking(state, player)) label = 'Picks the clue'
         if (final?.phase === 'category' && final.order.includes(player)) label = `Bets up to ${money(maximumFinalBet(state, player))}`
-        if (final?.phase === 'marking' && !isAnswerComing && final.order[0] === player) label = 'Scoring now'
+        if (final?.phase === 'marking' && final.order[0] === player) label = 'Scoring now'
         const change = changes.find(latest => latest.player === player)
         const mood = final?.phase === 'result' ? 'calm' : moodOf(state, player)
         return (
