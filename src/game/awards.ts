@@ -1,6 +1,6 @@
 import { type Game, type GameState, statesOf } from './game.ts'
 
-export type AwardKind = 'most-correct' | 'longest-streak' | 'biggest-comeback' | 'biggest-bet' | 'best-category'
+export type AwardKind = 'most-correct' | 'longest-streak' | 'biggest-comeback' | 'biggest-bet' | 'best-category' | 'fastest-buzz'
 export type Award = { kind: AwardKind; players: number[]; amount: number; category: string | null }
 
 type Answer = { player: number; isRight: boolean; bet: number | null; category: string | null }
@@ -60,13 +60,33 @@ function comeback(states: GameState[], player: number): number {
   return moments.some(moment => moment.isBehind && moment.earned === lowest) ? earned - lowest : 0
 }
 
-function award(kind: AwardKind, feats: Feat[], minimum: number): Award[] {
-  const amount = Math.max(...feats.map(feat => feat.amount))
-  if (amount < minimum) return []
+function correctBuzzTimes({ steps }: Game, states: GameState[]): Feat[] {
+  let openedAt: number | null = null
+  let times: (number | null)[] = []
+  return steps.flatMap((step, index) => {
+    const { open } = states[index]!
+    if (step.type === 'open') {
+      openedAt = states[index + 1]!.open?.buzzersOpenAt ?? null
+      times = []
+    }
+    if (step.type === 'wrong' && open?.buzzed === step.player) openedAt = step.markedAt ?? null
+    if (step.type === 'buzz') {
+      times[step.player] = openedAt === null || step.buzzedAt === undefined ? null : step.buzzedAt - openedAt
+    }
+    const time = open && step.type === 'right' ? times[step.player] ?? null : null
+    return step.type === 'right' && time !== null ? [{ player: step.player, amount: time }] : []
+  })
+}
+
+const atLeast = (minimum: number, feats: Feat[]) => feats.filter(({ amount }) => amount >= minimum)
+
+function award(kind: AwardKind, feats: Feat[], best = Math.max): Award[] {
+  if (feats.length === 0) return []
+  const amount = best(...feats.map(feat => feat.amount))
   const winners = feats.filter(feat => feat.amount === amount)
   const categories = new Set(winners.map(({ category }) => category))
   const [shared = null] = categories.size === 1 ? categories : []
-  return [{ kind, players: winners.map(({ player }) => player), amount, category: shared }]
+  return [{ kind, players: [...new Set(winners.map(({ player }) => player))], amount, category: shared }]
 }
 
 export function awardsOf(game: Game, titles: string[][]): Award[] {
@@ -76,10 +96,11 @@ export function awardsOf(game: Game, titles: string[][]): Award[] {
     game.players.map((_, player) => ({ player, ...featOf(answers.filter(answer => answer.player === player), player) }))
   const right = (own: Answer[]) => own.filter(({ isRight }) => isRight)
   return [
-    ...award('most-correct', feats(own => ({ amount: right(own).length })), 1),
-    ...award('longest-streak', feats(own => ({ amount: longestStreak(own) })), MIN_STREAK),
-    ...award('biggest-comeback', feats((_, player) => ({ amount: comeback(states, player) })), 1),
-    ...award('biggest-bet', feats(own => ({ amount: Math.max(0, ...right(own).map(({ bet }) => bet ?? 0)) })), 1),
-    ...award('best-category', feats(bestCategory), MIN_IN_CATEGORY),
+    ...award('most-correct', atLeast(1, feats(own => ({ amount: right(own).length })))),
+    ...award('longest-streak', atLeast(MIN_STREAK, feats(own => ({ amount: longestStreak(own) })))),
+    ...award('biggest-comeback', atLeast(1, feats((_, player) => ({ amount: comeback(states, player) })))),
+    ...award('biggest-bet', atLeast(1, feats(own => ({ amount: Math.max(0, ...right(own).map(({ bet }) => bet ?? 0)) })))),
+    ...award('best-category', atLeast(MIN_IN_CATEGORY, feats(bestCategory))),
+    ...award('fastest-buzz', correctBuzzTimes(game, states), Math.min),
   ]
 }

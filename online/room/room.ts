@@ -206,7 +206,7 @@ function applyGameEntry(room: RoomState, player: number, action: GameEntry, { no
     }
     case 'buzz': {
       const isInTime = isOpen(state, action) && state.open !== null && haveBuzzersOpened(state.open, now)
-      return isInTime ? withGuestChange(room, takeStep(game, { type: 'buzz', player })) : room
+      return isInTime ? withGuestChange(room, takeStep(game, { type: 'buzz', player, buzzedAt: now })) : room
     }
     case 'daily-double-bet': {
       const isPicker = isOpen(state, action) && state.open?.dailyDouble?.player === player

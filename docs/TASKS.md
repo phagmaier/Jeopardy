@@ -54,14 +54,6 @@ Spec: Clue bank. Start in `src/bank/format.ts`, `src/bank/checkBank.ts`, its tes
   - Depends on: JEO-021 and a family playthrough of the pilot. Compare participation, unanswered clues and disputed answers with the original trial if available.
   - Done when: record which topics, formats and picture frequency to keep. Plan each additional game separately rather than rewriting the whole bank.
 
-## M7 — Celebrate the finish
-
-Spec: Final clue, Look. Start in `src/Result.tsx`, `src/host/FinalControls.tsx` and `src/game/view.ts`.
-
-- [ ] JEO-025 — Add a fastest-buzz award for online games
-  - Buzz steps currently lack timestamps. Measure from buzzer opening to server receipt for a correct buzz, not from clue selection or a phone clock.
-  - Done when: early, wrong and undone buzzes don't win. Omit the award for local games and games without reliable timing data.
-
 ## M8 — Offer Family rules and shorter games
 
 Spec: Family rules and shorter games, Setup, Regular clues, Final clue, Countdown, Saved game, Online play. JEO-026 settled the rules and added the options to the saved game and the room, but nothing uses them yet. Start in `src/game/`, `src/windows/savedGame.test.ts`, `src/host/SetupForm.tsx`, `online/pages/HostLobby.tsx` and `online/room/`.

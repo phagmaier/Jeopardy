@@ -7,7 +7,8 @@ const TITLES: Record<AwardKind, string> = {
   'longest-streak': 'Longest streak',
   'biggest-comeback': 'Biggest comeback',
   'biggest-bet': 'Biggest bet won',
-  'best-category': 'Category champion',
+  'best-category': 'Best category',
+  'fastest-buzz': 'Fastest buzz',
 }
 
 function featOf({ kind, amount, category }: Award): string {
@@ -22,6 +23,8 @@ function featOf({ kind, amount, category }: Award): string {
       return money(amount)
     case 'best-category':
       return `${amount} right in ${category ?? 'one category'}`
+    case 'fastest-buzz':
+      return `${(amount / 1000).toFixed(2)} seconds`
   }
 }
 

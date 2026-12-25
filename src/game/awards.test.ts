@@ -136,3 +136,46 @@ describe('the best category', () => {
     expect(awardAfter([...wonBy(ROB, 0, 0), ...wonBy(ROB, 1, 0)], 'best-category')).toBeUndefined()
   })
 })
+
+describe('the fastest buzz', () => {
+  const OPENED_AT = 1_000_000
+  const openForBuzzes = (row: number, isHostPlaying = false): Step => ({ type: 'open', category: 0, row, isHostPlaying, openedAt: OPENED_AT })
+  const buzz = (player: number, after: number): Step => ({ type: 'buzz', player, buzzedAt: OPENED_AT + after })
+  const missAt = (player: number, after: number): Step => ({ type: 'wrong', player, markedAt: OPENED_AT + after })
+  const fastestAfter = (steps: Step[]) => awardAfter(steps, 'fastest-buzz')
+
+  test('counts only buzzes that were answered right', () => {
+    const steps = [
+      openForBuzzes(0), buzz(ROB, 900), right(ROB), close,
+      openForBuzzes(1), buzz(MAYA, 300), wrong(MAYA), nobody, close,
+      openForBuzzes(2), buzz(COUCH, 1400), right(COUCH), close,
+    ]
+    expect(fastestAfter(steps)).toEqual({ kind: 'fastest-buzz', players: [ROB], amount: 900, category: null })
+    expect(fastestAfter(steps.slice(4, 9))).toBeUndefined()
+  })
+
+  test('forgets a buzz that was undone', () => {
+    const undone = undoStep(undoStep(play([openForBuzzes(0), buzz(MAYA, 200), right(MAYA)])))
+    expect(awardIn(play([buzz(ROB, 2500), right(ROB)], undone), 'fastest-buzz')).toMatchObject({ players: [ROB], amount: 2500 })
+  })
+
+  test('times a steal from the miss that reopened the buzzers', () => {
+    const steal = [openForBuzzes(0), buzz(ROB, 900), missAt(ROB, 6000), buzz(COUCH, 6700), right(COUCH)]
+    expect(fastestAfter(steal)).toMatchObject({ players: [COUCH], amount: 700 })
+    const onPaper = [openForBuzzes(0), missAt(MAYA, 1000), buzz(ROB, 1500), right(ROB)]
+    expect(fastestAfter(onPaper)).toMatchObject({ players: [ROB], amount: 1500 })
+  })
+
+  test('starts after the delay when the host is playing, and ignores names locked in by hand', () => {
+    const steps: Step[] = [openForBuzzes(0, true), { type: 'lock', player: MAYA }, buzz(ROB, 3400), { type: 'show' }, wrong(MAYA), right(ROB)]
+    expect(fastestAfter(steps)).toMatchObject({ players: [ROB], amount: 400 })
+    expect(fastestAfter([...steps.slice(0, 4), right(MAYA)])).toBeUndefined()
+  })
+
+  test('is left out when the times are missing, as in a local game or one saved before they were kept', () => {
+    expect(fastestAfter([openForBuzzes(0), { type: 'buzz', player: ROB }, right(ROB)])).toBeUndefined()
+    expect(fastestAfter([open(0, 0), { type: 'open-buzzers' }, buzz(ROB, 500), right(ROB)])).toBeUndefined()
+    expect(fastestAfter([openForBuzzes(0), buzz(ROB, 900), wrong(ROB), buzz(COUCH, 6700), right(COUCH)])).toBeUndefined()
+    expect(fastestAfter(wonBy(ROB, 0, 0))).toBeUndefined()
+  })
+})

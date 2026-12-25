@@ -20,11 +20,11 @@ export type Step = { answerAt?: number } & (
   | { type: 'final'; startedAt: number; isHostPlaying: boolean }
   | { type: 'bet'; amount: number; placedAt?: number }
   | { type: 'open-buzzers' }
-  | { type: 'buzz'; player: number }
+  | { type: 'buzz'; player: number; buzzedAt?: number }
   | { type: 'lock'; player: number }
   | { type: 'show' }
   | { type: 'right'; player: number }
-  | { type: 'wrong'; player: number }
+  | { type: 'wrong'; player: number; markedAt?: number }
   | { type: 'nobody' }
   | { type: 'close' }
   | { type: 'correct'; player: number; score: number }
@@ -177,7 +177,7 @@ function isAllowed(state: GameState, step: Step): boolean {
     case 'open-buzzers':
       return open !== null && !open.dailyDouble && open.buzzersOpenAt === null && !open.answerShown
     case 'buzz':
-      return open !== null && isPlayer(step.player) && canBuzzOnceOpen(open, step.player)
+      return open !== null && isPlayer(step.player) && canBuzzOnceOpen(open, step.player) && isTimeOrMissing(step.buzzedAt)
     case 'lock':
       return open !== null && isPlayer(step.player) && canLockIn(open, step.player)
     case 'show':
@@ -185,6 +185,7 @@ function isAllowed(state: GameState, step: Step): boolean {
       return open !== null && open.isHostPlaying && !open.answerShown && open.dailyDouble?.bet !== null
     case 'right':
     case 'wrong':
+      if (step.type === 'wrong' && !isTimeOrMissing(step.markedAt)) return false
       if (final) return final.phase === 'marking' && final.bet !== null && step.player === final.order[0]
       return open !== null && isPlayer(step.player) && canMark(open, step.player)
     case 'nobody':
@@ -340,6 +341,8 @@ function stepFor({ isHostPlaying }: Game, move: Move, now: number): Step {
       return { ...move, isHostPlaying, openedAt: now }
     case 'bet':
       return { ...move, placedAt: now }
+    case 'wrong':
+      return { type: 'wrong', player: move.player, markedAt: now }
     case 'final':
       return { type: 'final', startedAt: now, isHostPlaying }
     default:
