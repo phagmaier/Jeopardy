@@ -142,7 +142,9 @@ What it says then depends on the clue *(delegated)*. On a regular clue every scr
 
 ### Countdown to the answer
 
-The user asked for a short countdown before an answer is displayed. Every answer, including the final one, appears 3 seconds after the step that shows it, and every screen counts down "Answer in 3". When the host is playing, the answer isn't in the host window's page until the countdown ends. A host who isn't playing already sees it.
+When a right or wrong mark ends a clue, including a Daily Double, the answer appears at once and the host can go straight back to the board.
+
+When the host chooses **Show the answer** or **Nobody got it, show the answer**, every screen counts down "Answer in 3". This includes the final answer. When the host is playing, the answer isn't in the host window's page until the countdown ends. A host who isn't playing already sees it.
 
 Only undo works during the countdown *(delegated)*. Marking, final bets and going back to the board wait until the answer has appeared.
 
@@ -209,7 +211,7 @@ The task list left sound effects for the user to opt in to. They were built whil
 
 ### Mistakes and interruptions
 
-- Every step can be undone, one at a time, back to the start of the game. This covers opening, locking in, showing, marking, bets and score corrections. Apart from undo, a click within half a second of the last change is ignored, so a double-click can't show an answer early *(delegated)*.
+- Every step can be undone, one at a time, back to the start of the game. This covers opening, locking in, showing, marking, bets and score corrections. Apart from undo and going back to the board after a mark, a click within half a second of the last change is ignored, so a double-click can't show an answer early *(delegated)*.
 - The host can correct any score directly between clues.
 - Refreshing or closing either window, or restarting the laptop, loses nothing. An unfinished game resumes by itself when the host window opens, and the host can abandon it after a warning *(delegated)*. If a newer version can't read it, the host window says so and keeps it until a new game starts.
 - If the browser can't save, the game still works and the host window says it won't survive a refresh.

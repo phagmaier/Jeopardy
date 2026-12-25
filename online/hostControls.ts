@@ -40,7 +40,9 @@ export function createHostControls({ view, act }: RoomConnection): OnlineHostCon
   return {
     take: move => {
       const { isSecondClick } = revealsAnswer(move) ? sinceAnyChange : sinceScreenReplaced
-      if (move.type !== 'lock' && isSecondClick()) return false
+      if (move.type !== 'lock' && isSecondClick()) {
+        if (move.type !== 'close' || !hostRoom()?.game?.state.mark) return false
+      }
       return actOnGame(after => ({ type: 'move', after, move }))
     },
     showEntry: () => {

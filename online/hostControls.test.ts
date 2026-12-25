@@ -86,6 +86,14 @@ test('a playing host can lock in one name straight after another', () => {
   expect(sent).toHaveLength(1)
 })
 
+test('the host can return to the board as soon as the room confirms a mark', () => {
+  const { controls, sent, receive } = hostPage()
+  const state = stateAfter({ type: 'open', category: 0, row: 0 }, { type: 'right', player: 0 })
+  receive({ revision: 2, hostRevision: 2, game: { ...game, state } })
+  controls.take({ type: 'close' })
+  expect(sent).toEqual([{ type: 'move', after: 2, move: { type: 'close' } }])
+})
+
 test('a click meant for the board or the countdown doesn’t act on the screen that replaces it', () => {
   const { controls, sent, receive } = hostPage()
   const opened = { ...game, state: stateAfter({ type: 'open', category: 0, row: 0 }) }

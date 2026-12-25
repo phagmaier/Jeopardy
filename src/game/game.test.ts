@@ -331,8 +331,16 @@ describe('the countdown to the answer', () => {
   test.each<[string, Step[], Move]>([
     ['a right answer', [open(0, 0)], { type: 'right', player: MAYA }],
     ['the last name’s miss', [open(0, 0), wrong(MAYA), wrong(ROB)], { type: 'wrong', player: COUCH }],
-    ['nobody getting it', [open(0, 0)], { type: 'nobody' }],
     ['a miss on a Daily Double', [open(4, 1), bet(5)], { type: 'wrong', player: MAYA }],
+  ])('%s reveals the answer and lets the host close the clue immediately', (_, before, move) => {
+    const marked = makeMove(play(before), move, SHOWN_AT)
+    expect(isAnswerVisible(stateOf(marked), SHOWN_AT)).toBe(true)
+    const closed = makeMove(marked, { type: 'close' }, SHOWN_AT)
+    expect(stateOf(closed).open).toBeNull()
+  })
+
+  test.each<[string, Step[], Move]>([
+    ['nobody getting it', [open(0, 0)], { type: 'nobody' }],
     ['a playing host showing it', [openAsPlayer(0, 0), lock(ROB)], { type: 'show' }],
   ])('%s shows the answer three seconds later', (_, before, move) => {
     const shown = makeMove(play(before), move, SHOWN_AT)

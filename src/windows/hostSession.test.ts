@@ -59,6 +59,15 @@ function openHostWindow(game?: Game) {
   }
 }
 
+test.each(['right', 'wrong'] as const)('the host can go straight back to the board after marking the last player %s', type => {
+  const host = createHostSession()
+  host.start({ ...newGame(), steps: [{ type: 'open', category: 0, row: 0 }, { type: 'wrong', player: MAYA }] })
+  vi.advanceTimersByTime(1000)
+  expect(host.take({ type, player: ROB })).toBe(true)
+  expect(host.take({ type: 'close' })).toBe(true)
+  expect(host.take({ type: 'open', category: 1, row: 0 })).toBe(false)
+})
+
 const savedScores = () => loadResults().results.map(({ players }) => players.map(({ score }) => score))
 
 test('finishing a game adds one result, and setting up a new game keeps it', () => {
