@@ -44,10 +44,10 @@ export function NameForm({ code, room, problem, act }: Props) {
         <section className="name-choices">
           <h2>{choicesHeading}</h2>
           <ul>
-            {players.map(({ id, name, devices }, player) => (
+            {players.map(({ id, name, look, devices }) => (
               <li key={id}>
                 <button type="button" onClick={() => act({ type: 'share', player: id })}>
-                  <PlayerFace player={player} />
+                  <PlayerFace look={look} />
                   <span>{name}</span>
                   {devices > 0 && <small>{hasStarted ? 'Ask to share' : 'Share'}</small>}
                 </button>

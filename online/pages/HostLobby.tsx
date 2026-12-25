@@ -5,9 +5,9 @@ import { GameOptionChoices } from '../../src/host/GameOptionChoices.tsx'
 import { ReadingTimeOption } from '../../src/host/ReadingTimeOption.tsx'
 import { useFocusWhenLost } from '../../src/host/useFocusWhenLost.ts'
 import { StarterChoice } from '../../src/StarterChoice.tsx'
-import { PlayerFace } from '../../src/PlayerFace.tsx'
+import { LookPicker } from '../../src/LookPicker.tsx'
 import type { Action } from '../room/messages.ts'
-import { type HostRoomView, nameProblem } from '../room/room.ts'
+import { type HostRoomView, looksOfOthers, nameProblem } from '../room/room.ts'
 import { AddNameForm } from './AddNameForm.tsx'
 import { GameChoice } from './GameChoice.tsx'
 import { Invite } from './Invite.tsx'
@@ -64,9 +64,15 @@ export function HostLobby({ code, room, problem, act }: Props) {
         )}
         {players.length > 0 && (
           <ul className="roster" aria-label="Names">
-            {players.map((player, index) => (
+            {players.map(player => (
               <li key={player.id} className="setup-row">
-                <PlayerFace player={index} />
+                <LookPicker
+                  name={player.name}
+                  look={player.look}
+                  others={looksOfOthers(players, player.id)}
+                  onChooseAvatar={avatar => act({ type: 'choose-avatar', player: player.id, avatar })}
+                  onChooseColor={color => act({ type: 'choose-color', player: player.id, color })}
+                />
                 <NameField
                   name={player.name}
                   onRename={name => rename(player.id, name)}

@@ -5,7 +5,7 @@
   .lobby .setup .setup-heading + p { margin-top: 4px; }
   .lobby .setup .roster { gap: calc(5px + var(--room) * .01); margin: calc(10px + var(--room) * .025) 0; }
   .lobby .setup .setup-row input[type=text] { height: calc(34px + var(--room) * .06); }
-  .lobby .setup .setup-row .face { width: 28px; height: 28px; }
+  .lobby .setup .look-button .face { width: 28px; height: 28px; }
   .lobby .setup .setup-row :is(.starter, .remove) { min-height: 34px; }
   .lobby .setup .roster:not(:has(.setup-row:nth-child(4))) { gap: 9px; }
   .lobby .setup .roster:not(:has(.setup-row:nth-child(4))) input[type=text] { height: calc(46px + var(--room) * .04); }

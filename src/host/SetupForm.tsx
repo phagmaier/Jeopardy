@@ -2,12 +2,13 @@ import { type FormEvent, useRef, useState } from 'react'
 import { gameNumbers } from '../bank/bank.ts'
 import { loadPlayedGames, suggestedGame } from '../bank/playedGames.ts'
 import { DEFAULT_OPTIONS, type Game, MAX_PLAYERS, MIN_PLAYERS, READING_SECONDS } from '../game/game.ts'
+import { type Look, freeLook, usualLooks } from '../game/looks.ts'
 import { MAX_NAME_LENGTH, createGame, tidyName } from '../game/setup.ts'
 import { ChampionGreeting } from '../history/ChampionGreeting.tsx'
 import { ResultsDialog } from '../history/ResultsDialog.tsx'
 import { championsAmong } from '../history/leaderboard.ts'
 import { loadResults } from '../history/savedResults.ts'
-import { PlayerFace } from '../PlayerFace.tsx'
+import { LookPicker } from '../LookPicker.tsx'
 import { StarterChoice } from '../StarterChoice.tsx'
 import artwork from '../spotlight.svg'
 import { GameOptionChoices } from './GameOptionChoices.tsx'
@@ -16,6 +17,7 @@ import { ReadingTimeOption } from './ReadingTimeOption.tsx'
 
 export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
   const [entries, setEntries] = useState<string[]>(() => Array(MIN_PLAYERS).fill(''))
+  const [looks, setLooks] = useState(() => usualLooks(MIN_PLAYERS))
   const [starter, setStarter] = useState(0)
   const [isHostPlaying, setHostPlaying] = useState(false)
   const [hasReadingTime, setReadingTime] = useState(false)
@@ -27,8 +29,17 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
   const [problem, setProblem] = useState<string | null>(null)
   const fields = useRef<HTMLInputElement[]>([])
 
+  const changeLook = (entry: number, change: Partial<Look>) =>
+    setLooks(looks.map((look, index) => (index === entry ? { ...look, ...change } : look)))
+
+  const add = () => {
+    setEntries([...entries, ''])
+    setLooks([...looks, freeLook(looks)])
+  }
+
   const remove = (entry: number) => {
     setEntries(entries.filter((_, index) => index !== entry))
+    setLooks(looks.filter((_, index) => index !== entry))
     if (entry === starter) setStarter(0)
     else if (entry < starter) setStarter(starter - 1)
     setProblem(null)
@@ -38,7 +49,7 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
   const start = (event: FormEvent) => {
     event.preventDefault()
     if (gameNumber === undefined) return setProblem('There are no games in the clue bank yet.')
-    const result = createGame(entries.map(tidyName), starter, gameNumber, { isHostPlaying, hasReadingTime, rules, length })
+    const result = createGame(entries.map(tidyName), starter, gameNumber, { isHostPlaying, hasReadingTime, rules, length }, looks)
     if ('problem' in result) return setProblem(result.problem)
     const isReplay = playedGames.includes(gameNumber)
     if (!isReplay || confirm(`Game ${gameNumber} has been played before. Play it again?`)) onStart(result.game)
@@ -74,7 +85,13 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
             const label = name.trim() || `Player ${entry + 1}`
             return (
               <div key={entry} className="setup-row">
-                <PlayerFace player={entry} />
+                <LookPicker
+                  name={label}
+                  look={looks[entry]!}
+                  others={looks.filter((_, index) => index !== entry)}
+                  onChooseAvatar={avatar => changeLook(entry, { avatar })}
+                  onChooseColor={color => changeLook(entry, { color })}
+                />
                 <input
                   type="text"
                   placeholder={`Player ${entry + 1}`}
@@ -94,7 +111,7 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
             )
           })}
           {entries.length < MAX_PLAYERS && (
-            <button type="button" className="add" onClick={() => setEntries([...entries, ''])}>
+            <button type="button" className="add" onClick={add}>
               <span aria-hidden="true">+</span> Add player
             </button>
           )}

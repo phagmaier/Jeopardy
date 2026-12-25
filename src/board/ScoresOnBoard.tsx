@@ -1,5 +1,6 @@
 import { type OpenClue, canSteal, isPicking, maximumFinalBet, speakerIn } from '../game/game.ts'
 import { money, moneyChange } from '../game/money.ts'
+import { moodOf, reactionTo } from '../game/moods.ts'
 import { PLACES } from '../game/places.ts'
 import { leadersOf } from '../game/standings.ts'
 import type { GameView } from '../game/view.ts'
@@ -28,7 +29,7 @@ function turnNote(open: OpenClue, player: number, hasBuzzers: boolean) {
 type Props = { view: GameView; scoreChanges: ScoreChanges; hasBuzzers: boolean }
 
 export function ScoresOnBoard({ view, scoreChanges: { changes, settle }, hasBuzzers }: Props) {
-  const { players, state, isAnswerComing } = view
+  const { players, looks, state, isAnswerComing } = view
   const { open, final } = state
   const leaders = leadersOf(state.scores)
   return (
@@ -39,11 +40,12 @@ export function ScoresOnBoard({ view, scoreChanges: { changes, settle }, hasBuzz
         if (final?.phase === 'category' && final.order.includes(player)) label = `Bets up to ${money(maximumFinalBet(state, player))}`
         if (final?.phase === 'marking' && !isAnswerComing && final.order[0] === player) label = 'Scoring now'
         const change = changes.find(latest => latest.player === player)
+        const mood = final?.phase === 'result' ? 'calm' : moodOf(state, player)
         return (
           <li key={name} className={change ? verdictOf(change) : label ? 'picking' : undefined}>
             <span>{name}</span>
             <strong>
-              <ScoreFace player={player} isLeading={leaders.includes(player)} />
+              <ScoreFace look={looks[player]!} mood={change ? reactionTo(change) : mood} isLeading={leaders.includes(player)} />
               {change ? (
                 <ScoreChangeOnBoard key={change.step} change={change} onEnd={() => settle(change)} />
               ) : <span>{money(state.scores[player] ?? 0)}</span>}

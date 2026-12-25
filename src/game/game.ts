@@ -1,3 +1,5 @@
+import type { Look } from './looks.ts'
+
 export const CATEGORY_COUNT = 6
 const FIRST_VALUES = [200, 400, 600, 800, 1000]
 export const CLUE_VALUES = [FIRST_VALUES, FIRST_VALUES.map(value => value * 2)] as const
@@ -60,6 +62,7 @@ export type Game = GameOptions & {
   id?: string
   gameNumber: number
   players: string[]
+  looks?: Look[]
   starter: number
   dailyDoubles: [CluePosition[], CluePosition[]]
   steps: Step[]

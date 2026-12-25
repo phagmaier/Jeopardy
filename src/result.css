@@ -64,7 +64,7 @@
   min-width: 0;
   font-size: min(1.7vw, 3vh);
 }
-.podium .face { width: 6.5vh; height: 6.5vh; color: var(--ink); }
+.podium .face { width: 6.5vh; height: 6.5vh; }
 .podium-name { max-width: 100%; font-weight: 800; overflow-wrap: anywhere; text-wrap: balance; }
 .podium-step {
   display: flex;

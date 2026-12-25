@@ -2,6 +2,7 @@ import { useCallback } from 'react'
 import { GameOnBoard } from '../../src/board/GameOnBoard.tsx'
 import { type CluePosition, MIN_BET, isPicking, maximumFinalBet } from '../../src/game/game.ts'
 import { money } from '../../src/game/money.ts'
+import { moodOf } from '../../src/game/moods.ts'
 import type { GameView } from '../../src/game/view.ts'
 import { BetForm } from '../../src/host/BetForm.tsx'
 import { ignoreHeldEnter } from '../../src/host/ignoreHeldEnter.ts'
@@ -34,7 +35,7 @@ export function PlayerGame({ code, room, game, isConnected, act }: Props) {
   return (
     <div className="player-game" onKeyDown={ignoreHeldEnter}>
       <header className="player-bar">
-        <PlayerFace player={player} />
+        <PlayerFace look={game.looks[player]!} mood={moodOf(game.state, player)} />
         <h1>{room.players[player]?.name}</h1>
         {!isConnected && <strong role="alert">Disconnected. Trying to get back in…</strong>}
         {isConnected && !room.isHostConnected && <HostGone code={code} />}

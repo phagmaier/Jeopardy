@@ -1,5 +1,6 @@
 import { betweenClues, isPicking } from '../game/game.ts'
 import { money } from '../game/money.ts'
+import { moodOf } from '../game/moods.ts'
 import type { GameView } from '../game/view.ts'
 import { PlayerFace } from '../PlayerFace.tsx'
 import { CluePicker } from './CluePicker.tsx'
@@ -14,7 +15,7 @@ import type { OnlineGame } from './onlineGame.ts'
 type Props = { gameNumber: number; view: GameView; controls: HostControls; online?: OnlineGame }
 
 export function GameControls({ gameNumber, view, controls, online }: Props) {
-  const { players, state, clue } = view
+  const { players, looks, state, clue } = view
   const { open, final } = state
   const finished = final?.phase === 'result'
   const between = betweenClues(state)
@@ -54,7 +55,7 @@ export function GameControls({ gameNumber, view, controls, online }: Props) {
         <ul aria-label="Scores" aria-live="polite">
           {players.map((name, player) => (
             <li key={name} className={isPicking(state, player) || (finished && final.winners.includes(player)) ? 'picking' : undefined}>
-              <PlayerFace player={player} />
+              <PlayerFace look={looks[player]!} mood={moodOf(state, player)} />
               <span>{name}</span>
               <strong>{money(state.scores[player] ?? 0)}</strong>
             </li>

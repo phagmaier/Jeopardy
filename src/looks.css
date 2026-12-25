@@ -1,0 +1,28 @@
+.look-button {
+  position: relative;
+  flex: none;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+}
+.look-button::after { content: ''; position: absolute; inset: -8px; }
+.look-button:enabled:active { translate: none; }
+.look-pencil { position: absolute; right: -5px; bottom: -4px; width: 17px; height: 17px; }
+
+.look-dialog > * + * { margin-top: 16px; }
+.look-dialog h2 { font-size: 24px; }
+.look-dialog h3 { margin: 0 0 8px; font-size: 16px; line-height: 1.2; }
+.look-dialog p { color: var(--muted); font-size: 15px; }
+.look-dialog .primary { width: 100%; }
+.look-choices { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.look-choices button { min-height: 0; padding: 4px; border-color: transparent; box-shadow: none; }
+.look-choices button[aria-pressed=true] { border-color: var(--purple); background: #e9e2ff; }
+.look-choices .face { width: 100%; height: auto; }
+
+@media (max-width: 620px) {
+  dialog.look-dialog { padding: 22px 18px; }
+  .look-choices { gap: 4px; }
+}

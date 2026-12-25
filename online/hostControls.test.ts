@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { DEFAULT_OPTIONS, type Step, stateOf } from '../src/game/game.ts'
+import { usualLooks } from '../src/game/looks.ts'
 import type { GameView } from '../src/game/view.ts'
 import { createObservable } from '../src/windows/observable.ts'
 import { createHostControls } from './hostControls.ts'
@@ -13,6 +14,7 @@ const stateAfter = (...steps: Step[]) =>
   stateOf({ ...DEFAULT_OPTIONS, version: 1, gameNumber: 1, players, starter: 0, dailyDoubles: [[dailyDouble], []], steps })
 const game: GameView = {
   players,
+  looks: usualLooks(players.length),
   isHostPlaying: false, hasReadingTime: false,
   step: 0,
   state: stateAfter(),

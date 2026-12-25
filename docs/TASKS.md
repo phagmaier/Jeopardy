@@ -34,14 +34,6 @@ Spec: Clue bank. Start in `src/bank/format.ts`, `src/bank/checkBank.ts`, its tes
   - Depends on: a family playthrough of game 11, the pilot, which is ready to play. Compare participation, unanswered clues and disputed answers with the original trial if available.
   - Done when: record which topics, formats and picture frequency to keep. Plan each additional game separately rather than rewriting the whole bank.
 
-## M10 — Give teams a recognizable identity
-
-Spec: Setup, Look, Online play → Starting and joining. Start in `src/PlayerFace.tsx`, the setup screens and `src/board/GameOnBoard.tsx`.
-
-- [ ] JEO-034 — Let teams choose their look
-  - Offer avatar and color choices for each name, shared by teammates. Add happy, nervous and disappointed expressions for the appropriate game moments.
-  - Done when: choices survive renaming, refresh and reconnect on all screens. Old saves still have recognizable faces.
-
 ## When changing clues
 
 - Have someone who hasn't seen the source check the new clue from its text, looking for wrong facts, second correct answers and facts that go stale.

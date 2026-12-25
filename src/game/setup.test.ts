@@ -1,9 +1,18 @@
 import { expect, test, vi } from 'vitest'
+import { type Look, usualLooks } from './looks.ts'
 import { createGame } from './setup.ts'
 
 test('blank rows are dropped and the starter follows its name', () => {
   expect(createGame(['', ' Maya ', '', 'Rob', '', ''], 3, 7)).toMatchObject({
     game: { players: ['Maya', 'Rob'], starter: 1, gameNumber: 7 },
+  })
+})
+
+test('each look follows its name when blank rows are dropped', () => {
+  const [first, blank, last] = usualLooks(3)
+  const looks: Look[] = [{ ...first!, avatar: 'cat' }, blank!, last!]
+  expect(createGame(['Maya', ' ', 'Rob'], 0, 1, {}, looks)).toMatchObject({
+    game: { players: ['Maya', 'Rob'], looks: [{ avatar: 'cat', color: 'violet' }, last] },
   })
 })
 

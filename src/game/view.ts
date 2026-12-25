@@ -1,6 +1,7 @@
 import type { BankGame, Clue, Picture } from '../bank/format.ts'
 import { type Award, awardsOf } from './awards.ts'
 import { type Game, type GameState, isAnswerComing, isAnswerVisible, stateOf } from './game.ts'
+import { type Look, looksOf } from './looks.ts'
 
 export type Audience = 'host' | 'board'
 export type PictureCredit = Pick<Picture, 'author' | 'license' | 'source' | 'changes'>
@@ -12,6 +13,7 @@ export type ClueView = { title: string; content: ClueContent | null }
 
 export type GameView = {
   players: string[]
+  looks: Look[]
   isHostPlaying: boolean
   hasReadingTime: boolean
   step: number
@@ -69,6 +71,7 @@ export function viewOf(
   const onShow = playerOnShow(state)
   return {
     players,
+    looks: looksOf(game),
     isHostPlaying,
     hasReadingTime,
     step: steps.length,

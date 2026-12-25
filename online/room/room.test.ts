@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import type { BankGame, Category, Clue } from '../../src/bank/format.ts'
 import { DEFAULT_OPTIONS, type Move, READING_SECONDS } from '../../src/game/game.ts'
+import { type Look, usualLooks } from '../../src/game/looks.ts'
 import { type Action, parseClientMessage } from './messages.ts'
 import {
   type HostRoomView, MAX_DEVICES, type PlayerRoomView, type RoomState, applyAction as applyActionIn, changeHost, newRoom, resumeRoom,
@@ -47,6 +48,8 @@ const problemOf = (room: RoomState, key: string, action: Action) => {
   const result = applyAction(room, key, action)
   return 'problem' in result ? result.problem : null
 }
+
+const looksIn = (room: RoomState, key: string) => viewFor(room, key, everyone).players.map(({ look }) => look)
 
 const twoPlayers = () => play(['phone-1', { type: 'join', name: ' Maya ' }], ['phone-2', { type: 'join', name: 'Rob' }])
 
@@ -113,6 +116,48 @@ test('a renamed name keeps its device and can change its own case', () => {
   const renamed = applyAction(room, HOST, { type: 'rename', player: idOf(room, 'Maya'), name: 'MAYA' }) as RoomState
   expect(namesIn(renamed, HOST)).toEqual(['MAYA', 'Rob'])
   expect(viewFor(renamed, 'phone-1', everyone)).toMatchObject({ role: 'player', you: idOf(room, 'Maya') })
+})
+
+test('devices sharing a name choose its look together, and every screen sees it', () => {
+  const shared = applyAction(twoPlayers(), 'phone-3', { type: 'share', player: 1 }) as RoomState
+  const withAvatar = applyAction(shared, 'phone-1', { type: 'choose-avatar', player: 1, avatar: 'cat' }) as RoomState
+  const chosen = applyAction(withAvatar, 'phone-3', { type: 'choose-color', player: 1, color: 'lime' }) as RoomState
+  for (const key of [HOST, 'phone-1', 'phone-2', 'phone-3', 'visitor']) {
+    expect(looksIn(chosen, key)).toEqual([{ avatar: 'cat', color: 'lime' }, { avatar: 'winker', color: 'mint' }])
+  }
+})
+
+test('a look stays with its name through renaming, leaving, rejoining and another name’s removal, and no two names share one', () => {
+  const chosen = applyAction(twoPlayers(), 'phone-2', { type: 'choose-avatar', player: 2, avatar: 'robot' }) as RoomState
+  const robsLook: Look = { avatar: 'robot', color: 'mint' }
+  const steps: [string, Action][] = [
+    [HOST, { type: 'rename', player: 2, name: 'Robert' }],
+    ['phone-2', { type: 'leave' }],
+    ['phone-3', { type: 'join', name: 'Robert' }],
+    [HOST, { type: 'remove', player: 1 }],
+    [HOST, { type: 'add', name: 'Lee' }],
+  ]
+  const room = steps.reduce((before, [key, action]) => applyAction(before, key, action) as RoomState, chosen)
+  expect(looksIn(room, 'phone-3')).toEqual([robsLook, { avatar: 'winker', color: 'violet' }])
+})
+
+test('the host changes any name’s look, but a player can’t change another’s or take what another name has', () => {
+  const room = twoPlayers()
+  expect(problemOf(room, HOST, { type: 'choose-color', player: 2, color: 'brown' })).toBeNull()
+  expect(problemOf(room, 'phone-1', { type: 'choose-color', player: 2, color: 'brown' })).not.toBeNull()
+  expect(problemOf(room, 'phone-3', { type: 'choose-color', player: 1, color: 'brown' })).not.toBeNull()
+  for (const key of [HOST, 'phone-1']) {
+    expect(problemOf(room, key, { type: 'choose-color', player: 1, color: 'mint' })).not.toBeNull()
+    expect(problemOf(room, key, { type: 'choose-avatar', player: 1, avatar: 'winker' })).not.toBeNull()
+  }
+})
+
+test('a look the game doesn’t have is turned away with the message', () => {
+  const choice: Action = { type: 'choose-avatar', player: 1, avatar: 'lion' }
+  expect(parseClientMessage(JSON.stringify(choice))).toEqual(choice)
+  expect(parseClientMessage(JSON.stringify({ ...choice, avatar: 'dragon' }))).toBeNull()
+  expect(parseClientMessage(JSON.stringify({ ...choice, player: 'one' }))).toBeNull()
+  expect(parseClientMessage(JSON.stringify({ type: 'choose-color', player: 1, color: '#ff0000' }))).toBeNull()
 })
 
 test('removing a name frees its device to join again', () => {
@@ -199,6 +244,17 @@ test('a game starts with the names, the starter and the host’s choice from the
     isHostPlaying: true,
     state: { picker: 1, scores: [0, 0, 0], open: null },
   })
+})
+
+test('the looks from the lobby last the whole game, a reconnect and the return to the lobby', () => {
+  const room = started(['phone-1', { type: 'choose-avatar', player: 1, avatar: 'dog' }])
+  const looks = looksIn(room, HOST)
+  expect(looks[0]).toEqual({ avatar: 'dog', color: 'violet' })
+  const resumed = resumeRoom(JSON.parse(JSON.stringify(room)), [3, 4])
+  expect(viewFor(resumed, 'phone-1', everyone)).toMatchObject({ game: { looks } })
+  expect(problemOf(resumed, 'phone-1', { type: 'choose-color', player: 1, color: 'red' })).not.toBeNull()
+  expect(problemOf(resumed, HOST, { type: 'choose-color', player: 1, color: 'red' })).not.toBeNull()
+  expect(looksIn(applyAction(resumed, HOST, { type: 'discard', after: resumed.revision }) as RoomState, HOST)).toEqual(looks)
 })
 
 test('a game needs two names and starts only once', () => {
@@ -775,6 +831,18 @@ test('a room saved before the game options existed resumes with the original rul
   const resumed = resumeRoom(older, [3, 4])
   expect(resumed).toEqual(room)
   expect(resumed.game).toMatchObject(DEFAULT_OPTIONS)
+})
+
+test('a room saved before looks existed, or with one this version doesn’t know, shows the usual faces', () => {
+  const room = started()
+  const older: RoomState = JSON.parse(JSON.stringify(room, (key, value) => (['look', 'looks'].includes(key) ? undefined : value)))
+  const unknown = JSON.parse(JSON.stringify(room).replaceAll('"winker"', '"dragon"'))
+  for (const saved of [older, unknown]) {
+    const resumed = resumeRoom(saved, [3, 4])
+    expect(hostView(resumed).hasLostGame).toBe(false)
+    expect(looksIn(resumed, HOST)).toEqual(usualLooks(3))
+    expect(hostView(resumed).game?.looks).toEqual(usualLooks(3))
+  }
 })
 
 test('a room stops storing devices at its limit, forgets refused ones first, and still serves the ones it has', () => {

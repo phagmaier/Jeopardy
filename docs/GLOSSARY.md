@@ -24,6 +24,10 @@ The person running the host window. A playing host is also one of the names in t
 
 One entry on the scoreboard, either a person or a team.
 
+## Look
+
+The face and color that stand for a name on every screen. The code calls the face an avatar, because it also has moods.
+
 ## Reading time
 
 The 3 seconds between a regular clue appearing and its buzzers and countdown starting. Always there when the host plays, and optional when they don't.

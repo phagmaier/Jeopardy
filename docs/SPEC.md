@@ -25,6 +25,7 @@ Added after the first version: optional [sound effects](#sound-effects), and pla
 ### Setup
 
 - The host enters 2 to 6 different names, each up to 20 characters *(delegated)*. Use **Add player** for more than two and select the star beside the name that starts.
+- Each name has a look, which is a face and a color *(delegated)*. Names start with different ones, and selecting the face beside a name opens a choice of others. A face or color that another name has isn't offered, so no two names look alike.
 - The next unplayed game is suggested. Games appear only as numbers, so the list gives nothing away. A finished game is marked as played and can be replayed after a warning.
 - The host chooses the [rules and the length](#family-rules-and-shorter-games), and the form says what the chosen rules change. Classic and two boards are chosen at first.
 - "Host is playing too" is off at first. It can be changed during setup and between clues, but not while a clue is open.
@@ -226,6 +227,7 @@ The user chose a purple board with gold values, paired with a paper-colored host
 - Background detail stays at the edges, away from text, and none of these looks adds a click or takes answering time. With reduced motion they look the same without moving.
 - The banner and the final's entrance play only on a screen that saw the step happen, like the [opening of a clue](#regular-clues). Refreshing, reconnecting or undoing goes straight to the current state.
 - Each score has its name's face beside it *(delegated)*. The highest score wears a crown, and so does every name tied for it. Nobody wears one while all the scores are level, as at the start.
+- Faces react the same way on every screen *(delegated)*: happy after a right answer and disappointed after a miss, until the clue closes, and nervous from a Daily Double or final bet until the answer is marked. At the end the winners are happy. Undo takes a reaction back, and nothing waits for one.
 - The name that picks next has a gold panel that says "Picks the clue", so it can't be confused with the crown *(delegated)*. Names stay in the order they were entered, and a panel keeps its size and place when a crown or a label appears.
 - Six names, five-figure scores and negative scores fit without being cut off.
 - Meaning never depends on color alone, and animation respects the reduced motion setting.
@@ -304,9 +306,11 @@ Only public domain or freely licensed pictures. Each is stored with the game, is
 
 ## Saved game
 
-A saved game holds the number of the bank game, the names, who starts, whether the host is playing, the [rules and length](#family-rules-and-shorter-games), the Daily Double positions for both boards, and every step taken in order. The step that opens a clue also records whether the host was playing and whether reading time was on, so changing either option later doesn't affect it. A bet is a separate step. Undoing it hides the clue again without moving the Daily Double.
+A saved game holds the number of the bank game, the names and their looks, who starts, whether the host is playing, the [rules and length](#family-rules-and-shorter-games), the Daily Double positions for both boards, and every step taken in order. The step that opens a clue also records whether the host was playing and whether reading time was on, so changing either option later doesn't affect it. A bet is a separate step. Undoing it hides the clue again without moving the Daily Double.
 
 The current board, scores, played clues and who picks next are worked out by replaying the steps through the rules in `src/game/game.ts`. Undo removes the last step and resuming replays them all. Changing the rules or the shape of a step can therefore make an unfinished game unreadable.
+
+A game saved before looks existed shows the usual faces. So does one with a look this version doesn't know, because a face isn't worth losing a game over *(delegated)*.
 
 A game saved before the clue bank existed resumes as game 1. If the bank no longer has a saved game's number, the save counts as unreadable.
 
@@ -357,6 +361,7 @@ The local game must keep working with `pnpm start` and no internet connection, a
 1. The host enters the host password, picks a game, and gets a room with a five-character code, a link and a QR code. Codes leave out characters that are easily confused.
 2. A player opens the link or enters the code, then types a name or picks one the host has already entered. Several devices can share a name, for a team, but only by picking it: typing a name that already has a device is refused, so two people called Sam don't end up as one player by accident. The limits on names stay the same.
 3. The host sees who is connected, can add a name that has no device, rename or remove one, and picks who starts, the rules and the length. The first name starts unless the host picks another. A player can go back and use another name, and the old one stays until the host removes it. That button is hidden while the buzzer, a bet form or the final answer is showing, so a stray press can't take a player out in the middle of a clue. Names are fixed once the game starts.
+   In the lobby, anyone playing under a name can change its [look](#setup) from their own device, and devices sharing a name share its look *(delegated)*. The host can change any name's look, which is how a name without a device gets one. A look stays with its name when the name is renamed, joined from another device or reconnected, and into the next game. Looks are fixed once the game starts.
 4. After the start, a device can join only under an existing name. The host has to approve it if that name already has a device. A refused device is told, and can ask again.
 5. **Set up a new game** and **Abandon game** return everyone to the lobby with the same names and code, where the host can pick another game.
 

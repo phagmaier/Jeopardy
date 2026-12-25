@@ -10,6 +10,7 @@
 @import './result.css';
 @import './history/history.css';
 @import './sound/sound.css';
+@import './looks.css';
 
 @font-face {
   font-family: Bricolage;
@@ -139,7 +140,7 @@ h1[tabindex] { outline: none; }
   background: white;
 }
 .setup-row:has(input[type=text]:focus) { border-color: var(--purple); box-shadow: 0 0 0 3px #6941e720; }
-.face { flex: none; width: 34px; height: 34px; }
+.face { flex: none; width: 34px; height: 34px; color: var(--ink); }
 .setup-row input[type=text] {
   flex: 1;
   min-width: 0;

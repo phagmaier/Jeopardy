@@ -1,4 +1,5 @@
 import { type CluePosition, GAME_LENGTHS, type GameOptions, type Move, RULES } from '../../src/game/game.ts'
+import { AVATARS, type Avatar, LOOK_COLORS, type LookColor } from '../../src/game/looks.ts'
 import type { WrittenAnswer } from './finalEntries.ts'
 import type { RoomView } from './room.ts'
 
@@ -15,6 +16,8 @@ export type Action =
   | { type: 'rename'; player: number; name: string }
   | { type: 'remove'; player: number }
   | { type: 'starter'; player: number }
+  | { type: 'choose-avatar'; player: number; avatar: Avatar }
+  | { type: 'choose-color'; player: number; color: LookColor }
   | { type: 'choose-game'; gameNumber: number }
   | { type: 'choose-rules'; rules: GameOptions['rules'] }
   | { type: 'choose-length'; length: GameOptions['length'] }
@@ -86,7 +89,7 @@ function parseMove(value: unknown): Move | null {
 export function parseClientMessage(text: string): ClientMessage | null {
   const {
     type, key, isBoard, page, attempt, name, player, gameNumber, isHostPlaying, hasReadingTime, rules, length, request, after, move, category,
-    row, amount, text: answer, isDone, edit,
+    row, amount, text: answer, isDone, edit, avatar, color,
   } = readJson(text)
   switch (type) {
     case 'hello':
@@ -103,6 +106,14 @@ export function parseClientMessage(text: string): ClientMessage | null {
       return isNumber(player) ? { type, player } : null
     case 'rename':
       return isNumber(player) && typeof name === 'string' ? { type, player, name } : null
+    case 'choose-avatar': {
+      const chosen = AVATARS.find(known => known === avatar)
+      return isNumber(player) && chosen ? { type, player, avatar: chosen } : null
+    }
+    case 'choose-color': {
+      const chosen = LOOK_COLORS.find(known => known === color)
+      return isNumber(player) && chosen ? { type, player, color: chosen } : null
+    }
     case 'pick':
     case 'buzz':
       return isNumber(category) && isNumber(row) ? { type, category, row } : null

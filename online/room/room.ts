@@ -3,12 +3,13 @@ import {
   type CluePosition, DEFAULT_OPTIONS, type Game, type GameOptions, type GameState, MAX_PLAYERS, type Move, haveBuzzersOpened, isPicking,
   makeMove, revealsAnswer, setHostPlaying, setReadingTime, stateOf, takeStep, undoSeenStep,
 } from '../../src/game/game.ts'
+import { type Look, freeLook, isLook, isTaken, withUsableLooks } from '../../src/game/looks.ts'
 import { MAX_NAME_LENGTH, comparableName, createGame, hasValidOptions } from '../../src/game/setup.ts'
 import { type Audience, type GameView, type PictureCredit, viewOf } from '../../src/game/view.ts'
 import { type FinalEntries, type FinalEntry, betToShow, entryOf, placeBet, writeAnswer } from './finalEntries.ts'
 import type { Action } from './messages.ts'
 
-type RoomPlayer = { id: number; name: string; devices: string[] }
+type RoomPlayer = { id: number; name: string; look: Look; devices: string[] }
 type DeviceRequest = { id: number; key: string; player: number; isRefused: boolean }
 
 export type RoomState = GameOptions & {
@@ -28,7 +29,7 @@ export type RoomState = GameOptions & {
 
 export type Viewer = { key: string; isBoard: boolean }
 
-export type PlayerView = { id: number; name: string; devices: number; connected: number }
+export type PlayerView = { id: number; name: string; look: Look; devices: number; connected: number }
 
 type SharedView = { players: PlayerView[]; hasStarted: boolean; isHostConnected: boolean }
 
@@ -57,8 +58,9 @@ type Problem = { problem: string }
 export const MAX_DEVICES = 40
 
 const NAME_GONE: Problem = { problem: 'That name is no longer in the game.' }
-const NAMES_FIXED: Problem = { problem: 'The names are fixed once the game starts.' }
+const NAMES_FIXED: Problem = { problem: 'Names and looks are fixed once the game starts.' }
 const HOST_ONLY: Problem = { problem: 'Only the host can do that.' }
+const LOOK_TAKEN: Problem = { problem: 'Another name has just taken that. Pick something else.' }
 const NOT_NOW: Problem = { problem: 'That can’t be done now.' }
 const TOO_MANY_DEVICES: Problem = { problem: 'Too many devices have joined this game. Ask the host to make room.' }
 
@@ -87,14 +89,22 @@ function isReadable(game: Game): boolean {
   }
 }
 
-const withOptions = (stored: RoomState): RoomState => ({
+const withLooks = (players: RoomPlayer[]) =>
+  players.reduce<RoomPlayer[]>((earlier, player) => {
+    const others = earlier.map(({ look }) => look)
+    const hasOwnLook = isLook(player.look) && !isTaken(player.look, others)
+    return [...earlier, hasOwnLook ? player : { ...player, look: freeLook(others) }]
+  }, [])
+
+const upToDate = (stored: RoomState): RoomState => ({
   ...DEFAULT_OPTIONS,
   ...stored,
-  game: stored.game && { ...DEFAULT_OPTIONS, ...stored.game },
+  players: withLooks(stored.players),
+  game: stored.game && withUsableLooks({ ...DEFAULT_OPTIONS, ...stored.game }),
 })
 
 export function resumeRoom(stored: RoomState, gameNumbers: number[]): RoomState {
-  const saved = withOptions(stored)
+  const saved = upToDate(stored)
   const isInBank = gameNumbers.includes(saved.gameNumber)
   if (isInBank && (!saved.game || isReadable(saved.game))) return saved
   return {
@@ -129,7 +139,7 @@ const changePlayer = (room: RoomState, id: number, changes: Partial<RoomPlayer>)
   withPlayers(room, room.players.map(player => (player.id === id ? { ...player, ...changes } : player)))
 
 const addPlayer = (room: RoomState, name: string, devices: string[]) => {
-  const player = { id: room.nextId, name: name.trim(), devices }
+  const player = { id: room.nextId, name: name.trim(), look: freeLook(room.players.map(({ look }) => look)), devices }
   return withPlayers({ ...room, nextId: room.nextId + 1 }, [...room.players, player])
 }
 
@@ -185,6 +195,17 @@ function rename(room: RoomState, renamed: RoomPlayer, name: string): RoomState |
   return problem ? { problem } : changePlayer(room, renamed.id, { name: name.trim() })
 }
 
+export const looksOfOthers = (players: { id: number; look: Look }[], player: number) =>
+  players.filter(({ id }) => id !== player).map(({ look }) => look)
+
+type LookAction = Extract<Action, { type: 'choose-avatar' | 'choose-color' }>
+
+function chooseLook(room: RoomState, { id, look }: RoomPlayer, action: LookAction): RoomState | Problem {
+  if (room.game) return NAMES_FIXED
+  const change = action.type === 'choose-avatar' ? { avatar: action.avatar } : { color: action.color }
+  return isTaken(change, looksOfOthers(room.players, id)) ? LOOK_TAKEN : changePlayer(room, id, { look: { ...look, ...change } })
+}
+
 const withGuestChange = (room: RoomState, game: Game): RoomState =>
   game === room.game ? room : { ...room, game, revision: room.revision + 1 }
 
@@ -235,6 +256,9 @@ function applyGuestAction(room: RoomState, key: string, action: Action, context:
     case 'leave':
       if (!current) return withoutRequest(room, key)
       return releaseName(room, current, key)
+    case 'choose-avatar':
+    case 'choose-color':
+      return current?.id === action.player ? chooseLook(room, current, action) : HOST_ONLY
     case 'pick':
     case 'buzz':
     case 'daily-double-bet':
@@ -249,7 +273,9 @@ function applyGuestAction(room: RoomState, key: string, action: Action, context:
 function start(room: RoomState): RoomState | Problem {
   const { players, starterId, gameNumber, isHostPlaying, hasReadingTime, rules, length, nextId } = room
   const starter = players.findIndex(({ id }) => id === starterId)
-  const result = createGame(players.map(({ name }) => name), starter, gameNumber, { isHostPlaying, hasReadingTime, rules, length })
+  const names = players.map(({ name }) => name)
+  const looks = players.map(({ look }) => look)
+  const result = createGame(names, starter, gameNumber, { isHostPlaying, hasReadingTime, rules, length }, looks)
   if ('problem' in result) return result
   return { ...room, game: result.game, finalEntries: {}, hasLostGame: false, gameId: nextId, nextId: nextId + 1 }
 }
@@ -340,6 +366,7 @@ function applyHostAction(room: RoomState, action: Action, context: Context): Roo
   }
   const chosen = room.players.find(({ id }) => id === action.player)
   if (!chosen) return NAME_GONE
+  if (action.type === 'choose-avatar' || action.type === 'choose-color') return chooseLook(room, chosen, action)
   if (action.type === 'rename') return rename(room, chosen, action.name)
   if (action.type === 'starter') return { ...room, starterId: chosen.id }
   return withPlayers(room, room.players.filter(player => player !== chosen))
@@ -372,9 +399,10 @@ export function viewFor(room: RoomState, { key, isBoard }: Viewer, surroundings:
   const shared: SharedView = {
     hasStarted: game !== null,
     isHostConnected: connectedKeys.has(room.hostKey),
-    players: room.players.map(({ id, name, devices }) => ({
+    players: room.players.map(({ id, name, look, devices }) => ({
       id,
       name,
+      look,
       devices: devices.length,
       connected: devices.filter(device => connectedKeys.has(device)).length,
     })),

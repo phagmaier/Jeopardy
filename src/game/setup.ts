@@ -2,6 +2,7 @@ import {
   CATEGORY_COUNT, CLUE_VALUES, type CluePosition, DEFAULT_OPTIONS, GAME_LENGTHS, type Game, type GameOptions, MAX_PLAYERS, MIN_PLAYERS, RULES,
   includesClue,
 } from './game.ts'
+import type { Look } from './looks.ts'
 
 export const MAX_NAME_LENGTH = 20
 
@@ -48,6 +49,7 @@ export function createGame(
   starterEntry: number,
   gameNumber: number,
   options: Partial<GameOptions> = {},
+  entryLooks?: Look[],
 ): { game: Game } | { problem: string } {
   const names = entries.map(entry => entry.trim())
   const players = names.filter(name => name !== '')
@@ -55,7 +57,8 @@ export function createGame(
   if (!hasValidPlayers(players)) return { problem: 'Each name has to be different.' }
   if (!names[starterEntry]) return { problem: 'Pick who starts from the names you entered.' }
   const starter = names.slice(0, starterEntry).filter(name => name !== '').length
+  const looks = entryLooks && { looks: entryLooks.filter((_, entry) => names[entry] !== '') }
   return {
-    game: { ...DEFAULT_OPTIONS, ...options, version: 1, gameNumber, players, starter, dailyDoubles: placeDailyDoubles(), steps: [] },
+    game: { ...DEFAULT_OPTIONS, ...options, version: 1, gameNumber, players, ...looks, starter, dailyDoubles: placeDailyDoubles(), steps: [] },
   }
 }

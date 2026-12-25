@@ -1,5 +1,6 @@
 import { bankGame } from '../bank/bank.ts'
 import { DEFAULT_OPTIONS, type Game, stateOf } from '../game/game.ts'
+import { withUsableLooks } from '../game/looks.ts'
 import { hasValidDailyDoubles, hasValidOptions, hasValidPlayers, placeDailyDoubles } from '../game/setup.ts'
 
 const STORAGE_KEY = 'trivia-night:game'
@@ -21,7 +22,7 @@ export function parseGame(text: string | null): { game: Game; migrated: boolean 
     if (migrated) game.dailyDoubles = placeDailyDoubles(game.steps.filter(step => step.type === 'open'))
     if (!hasValidDailyDoubles(game)) return null
     stateOf(game)
-    return { game, migrated }
+    return { game: withUsableLooks(game), migrated }
   } catch {
     return null
   }

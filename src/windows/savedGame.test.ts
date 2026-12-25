@@ -1,5 +1,6 @@
 import { expect, test, vi } from 'vitest'
 import { DEFAULT_OPTIONS, type Game, type Step, stateOf, undoStep } from '../game/game.ts'
+import { type Look, looksOf, usualLooks } from '../game/looks.ts'
 import { loadGame, parseGame } from './savedGame.ts'
 
 const game: Game = {
@@ -41,6 +42,27 @@ test('games already saved on the laptop stay readable', () => {
     played: [{ category: 0, row: 1 }],
     open: { category: 5, row: 4, isHostPlaying: false, locked: [], missed: [], winner: null, answerShown: true },
   })
+})
+
+test('chosen looks survive saving, and a game saved without any shows the usual faces', () => {
+  const looks: Look[] = [{ avatar: 'robot', color: 'lime' }, { avatar: 'smiley', color: 'violet' }]
+  expect(parseGame(JSON.stringify({ ...game, looks }))?.game).toEqual({ ...game, looks })
+  const older = parseGame(JSON.stringify(game))?.game
+  expect(older && looksOf(older)).toEqual(usualLooks(2))
+})
+
+test.each([
+  ['an avatar this version doesn’t know', [{ avatar: 'dragon', color: 'lime' }, { avatar: 'cat', color: 'red' }]],
+  ['a color this version doesn’t know', [{ avatar: 'bear', color: 'plaid' }, { avatar: 'cat', color: 'red' }]],
+  ['one look for two names', [{ avatar: 'bear', color: 'lime' }]],
+  ['the same avatar twice', [{ avatar: 'bear', color: 'lime' }, { avatar: 'bear', color: 'red' }]],
+  ['the same color twice', [{ avatar: 'bear', color: 'lime' }, { avatar: 'cat', color: 'lime' }]],
+  ['something that isn’t a list', 'bear'],
+  ['a missing look', [null, { avatar: 'cat', color: 'red' }]],
+])('a game saved with %s still resumes, with the usual faces', (_, looks) => {
+  const restored = parseGame(JSON.stringify({ ...game, looks }))?.game
+  expect(restored).toEqual(game)
+  expect(restored && looksOf(restored)).toEqual(usualLooks(2))
 })
 
 test('only the host persists legacy placements and refresh keeps them before any move', () => {
