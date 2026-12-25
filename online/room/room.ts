@@ -1,6 +1,6 @@
 import type { BankGame, Picture } from '../../src/bank/format.ts'
 import {
-  type CluePosition, type Game, type GameState, MAX_PLAYERS, type Move, haveBuzzersOpened, makeMove, revealsAnswer,
+  type CluePosition, type Game, type GameState, MAX_PLAYERS, type Move, haveBuzzersOpened, isPicking, makeMove, revealsAnswer,
   setHostPlaying, stateOf, takeStep, undoSeenStep,
 } from '../../src/game/game.ts'
 import { MAX_NAME_LENGTH, comparableName, createGame } from '../../src/game/setup.ts'
@@ -186,13 +186,18 @@ const withFinalEntries = (room: RoomState, finalEntries: FinalEntries): RoomStat
 
 type Context = { now: number; gameNumbers: number[]; connectedKeys: Set<string>; answerCountdownSeconds: number }
 
-type GameEntry = Extract<Action, { type: 'buzz' | 'daily-double-bet' | 'final-bet' | 'final-answer' }>
+type GameEntry = Extract<Action, { type: 'pick' | 'buzz' | 'daily-double-bet' | 'final-bet' | 'final-answer' }>
 
-function applyGameEntry(room: RoomState, player: number, action: GameEntry, { now }: Context): RoomState {
+function applyGameEntry(room: RoomState, player: number, action: GameEntry, { now, connectedKeys }: Context): RoomState {
   const { game, finalEntries } = room
   if (!game) return room
   const state = stateOf(game)
   switch (action.type) {
+    case 'pick': {
+      const { category, row } = action
+      const mayPick = game.isHostPlaying && isPicking(state, player) && connectedKeys.has(room.hostKey)
+      return mayPick ? withGuestChange(room, makeMove(game, { type: 'open', category, row }, now)) : room
+    }
     case 'buzz': {
       const isInTime = isOpen(state, action) && state.open !== null && haveBuzzersOpened(state.open, now)
       return isInTime ? withGuestChange(room, takeStep(game, { type: 'buzz', player })) : room
@@ -221,6 +226,7 @@ function applyGuestAction(room: RoomState, key: string, action: Action, context:
     case 'leave':
       if (!current) return withoutRequest(room, key)
       return releaseName(room, current, key)
+    case 'pick':
     case 'buzz':
     case 'daily-double-bet':
     case 'final-bet':
@@ -284,6 +290,7 @@ function applyHostAction(room: RoomState, action: Action, context: Context): Roo
     case 'join':
     case 'share':
     case 'leave':
+    case 'pick':
     case 'buzz':
     case 'daily-double-bet':
     case 'final-bet':

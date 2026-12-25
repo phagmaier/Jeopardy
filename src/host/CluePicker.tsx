@@ -4,10 +4,10 @@ import { money } from '../game/money.ts'
 import type { GameView } from '../game/view.ts'
 import { useFocusWhenLost } from './useFocusWhenLost.ts'
 
-type Props = { view: GameView; onMove: (move: Move) => void }
+type Props = { view: GameView; isPickerConnected: boolean; onMove: (move: Move) => void }
 
-export function CluePicker({ view, onMove }: Props) {
-  const { players, state, categories, step } = view
+export function CluePicker({ view, isPickerConnected, onMove }: Props) {
+  const { players, isHostPlaying, state, categories, step } = view
   const values = CLUE_VALUES[state.board]
   const heading = useRef<HTMLHeadingElement>(null)
   useFocusWhenLost(heading, step)
@@ -17,6 +17,9 @@ export function CluePicker({ view, onMove }: Props) {
         <h1 ref={heading} tabIndex={-1}>{players[state.picker]} picks a clue</h1>
         <span>Board {state.board + 1} · {categories.length * values.length - state.played.length} left</span>
       </div>
+      {isHostPlaying && isPickerConnected && (
+        <p className="round-note">{players[state.picker]} can pick on their own device, or you can open the clue here.</p>
+      )}
       <div className="host-grid">
         {categories.map(title => (
           <h2 key={title}>{title}</h2>

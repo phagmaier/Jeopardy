@@ -75,9 +75,12 @@ test('a playing host can lock in one name straight after another', () => {
   expect(sent).toHaveLength(1)
 })
 
-test('a click during the countdown doesn’t act on the screen that replaces it', () => {
+test('a click meant for the board or the countdown doesn’t act on the screen that replaces it', () => {
   const { controls, sent, receive } = hostPage()
   const opened = { ...game, state: stateAfter({ type: 'open', category: 0, row: 0 }) }
+  receive({ revision: 1, game: opened })
+  expect(controls.take({ type: 'right', player: 0 })).toBe(false)
+  vi.advanceTimersByTime(1000)
   receive({ revision: 2, hostRevision: 2, game: { ...opened, isAnswerComing: true } })
   vi.advanceTimersByTime(3000)
   receive({ revision: 2, hostRevision: 2, game: opened })

@@ -46,6 +46,7 @@
   letter-spacing: -.025em;
   text-shadow: .12vw .15vw var(--ink);
 }
+button.board-cell { min-height: 0; border: 0; line-height: inherit; }
 .board-cell:empty { background: #33294f; box-shadow: none; }
 .board-clue {
   flex-direction: column;

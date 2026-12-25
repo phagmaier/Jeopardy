@@ -406,8 +406,42 @@ const MAYA = 0
 const ROB = 1
 const LEE = 2
 
+const hostPlays: [string, Action] = [HOST, { type: 'host-playing', isHostPlaying: true }]
+const pickFrom = (room: RoomState, key: string, position = place(room), connectedKeys = everyKey) =>
+  applyAction(room, key, { type: 'pick', ...position }, NOW, connectedKeys) as RoomState
+
+test('with the host playing, the name whose turn it is opens a clue from its own device', () => {
+  const room = started(hostPlays)
+  const picked = pickFrom(room, 'phone-1')
+  expect(openClueIn(picked)).toMatchObject({ ...place(room), isHostPlaying: true, buzzersOpenAt: AFTER_DELAY })
+  const closed = moveAll(buzzFrom(picked, 'phone-2'), { type: 'show' }, { type: 'right', player: ROB }, { type: 'close' })
+  const next = { category: place(room).category, row: place(room).row + 1 }
+  expect(pickFrom(closed, 'phone-1', next)).toBe(closed)
+  expect(pickFrom(closed, 'phone-2', place(room))).toBe(closed)
+  expect(openClueIn(pickFrom(closed, 'phone-2', next))).toMatchObject(next)
+})
+
+test('a pick does nothing out of turn, off the board, over an open clue, or while the host is away or only running the game', () => {
+  const room = started(hostPlays)
+  for (const key of ['phone-2', 'phone-3', HOST]) expect(pickFrom(room, key)).toBe(room)
+  expect(pickFrom(room, 'phone-1', { category: 6, row: 0 })).toBe(room)
+  expect(pickFrom(room, 'phone-1', place(room), new Set(['phone-1', 'phone-2']))).toBe(room)
+  const picked = pickFrom(room, 'phone-1')
+  expect(pickFrom(picked, 'phone-1', { category: 5, row: 0 })).toBe(picked)
+  const hostOnlyRuns = started()
+  expect(pickFrom(hostOnlyRuns, 'phone-1')).toBe(hostOnlyRuns)
+})
+
+test('when the picker and the host open a clue together, the first to arrive counts, and undo takes it back', () => {
+  const room = started(hostPlays)
+  const picked = pickFrom(room, 'phone-1')
+  expect(applyAction(picked, HOST, { type: 'move', after: room.revision, move: { type: 'open', category: 5, row: 0 } })).toBe(picked)
+  const undone = applyAction(picked, HOST, { type: 'undo', after: picked.revision }) as RoomState
+  expect(hostView(undone).game!.state.open).toBeNull()
+})
+
 test('during the countdown no screen has the answer, and the host can’t mark until it ends', () => {
-  const locked = buzzFrom(readyToBuzz([HOST, { type: 'host-playing', isHostPlaying: true }]), 'phone-1')
+  const locked = buzzFrom(readyToBuzz(hostPlays), 'phone-1')
   const show: Action = { type: 'move', after: locked.revision, move: { type: 'show' } }
   const shown = applyAction(locked, HOST, show, AFTER_DELAY, everyKey, 3) as RoomState
   const answerAt = AFTER_DELAY + 3000

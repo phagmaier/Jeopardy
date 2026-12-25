@@ -98,6 +98,7 @@ ul.roster { padding: 0; list-style: none; }
 .player-bar :is([role=alert], .host-gone), .board-offline { color: var(--gold); font-size: 15px; }
 .player-bar .host-gone { flex: 0 1 auto; min-width: 0; font-weight: 800; line-height: 1.15; }
 .player-bar a { color: inherit; }
+.player-bar .pick-prompt { padding: 3px 12px; border-radius: 20px; background: var(--gold); color: var(--ink); font-size: 16px; }
 .player-game .board { height: auto; min-height: 0; padding-top: 10px; }
 .board-offline {
   position: fixed;
@@ -132,7 +133,8 @@ ul.roster { padding: 0; list-style: none; }
 
 @media (max-aspect-ratio: 1/1) {
   .player-bar { flex-wrap: wrap; }
-  .player-bar .host-gone { order: 1; flex-basis: 100%; }
+  .player-bar :is(.host-gone, .pick-prompt) { order: 1; flex-basis: 100%; }
+  .player-bar .pick-prompt { text-align: center; }
   .buzzer-area, .entry-area { padding: 0 10px 10px; }
   .entry-area { align-content: start; }
   .player-game:has(.answer-form) { grid-template-rows: auto auto minmax(0, 1fr); }

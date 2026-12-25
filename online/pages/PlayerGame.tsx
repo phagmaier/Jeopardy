@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { GameOnBoard } from '../../src/board/GameOnBoard.tsx'
-import { MIN_BET } from '../../src/game/game.ts'
+import { type CluePosition, MIN_BET, isPicking } from '../../src/game/game.ts'
 import { money } from '../../src/game/money.ts'
 import type { GameView } from '../../src/game/view.ts'
 import { BetForm } from '../../src/host/BetForm.tsx'
@@ -23,10 +23,12 @@ export function PlayerGame({ code, room, game, isConnected, act }: Props) {
   const isBetting = open?.dailyDouble?.player === player && open.dailyDouble.bet === null
   const isInFinal = (final?.phase === 'category' || final?.phase === 'writing') && final.order.includes(player)
   const finalBet = room.finalEntry?.bet ?? null
+  const canPick = game.isHostPlaying && isPicking(game.state, player) && isConnected && room.isHostConnected
 
   const buzz = useCallback(() => {
     if (category !== undefined && row !== undefined) act({ type: 'buzz', category, row })
   }, [act, category, row])
+  const pick = (position: CluePosition) => act({ type: 'pick', ...position })
   const sendAnswer = useCallback((answer: WrittenAnswer) => act({ type: 'final-answer', ...answer }), [act])
 
   return (
@@ -36,11 +38,12 @@ export function PlayerGame({ code, room, game, isConnected, act }: Props) {
         <h1>{room.players[player]?.name}</h1>
         {!isConnected && <strong role="alert">Disconnected. Trying to get back in…</strong>}
         {isConnected && !room.isHostConnected && <HostGone code={code} />}
+        {canPick && <strong className="pick-prompt" role="status">Pick a clue</strong>}
         {isConnected && !canAnswer && !isBetting && !isInFinal && (
           <button type="button" onClick={() => act({ type: 'leave' })}>Use another name</button>
         )}
       </header>
-      <GameOnBoard view={game} hasBuzzers />
+      <GameOnBoard view={game} hasBuzzers onPick={canPick ? pick : undefined} />
       {canAnswer && (
         <Buzzer open={open} players={game.players} player={player} isConnected={isConnected} onBuzz={buzz} />
       )}

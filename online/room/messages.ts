@@ -6,6 +6,7 @@ export type Action =
   | { type: 'join'; name: string }
   | { type: 'share'; player: number }
   | { type: 'leave' }
+  | ({ type: 'pick' } & CluePosition)
   | ({ type: 'buzz' } & CluePosition)
   | ({ type: 'daily-double-bet'; amount: number } & CluePosition)
   | { type: 'final-bet'; amount: number }
@@ -97,6 +98,7 @@ export function parseClientMessage(text: string): ClientMessage | null {
       return isNumber(player) ? { type, player } : null
     case 'rename':
       return isNumber(player) && typeof name === 'string' ? { type, player, name } : null
+    case 'pick':
     case 'buzz':
       return isNumber(category) && isNumber(row) ? { type, category, row } : null
     case 'daily-double-bet':

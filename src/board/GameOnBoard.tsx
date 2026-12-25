@@ -4,7 +4,7 @@ import { BuzzerStatus } from '../BuzzerStatus.tsx'
 import { Countdown } from '../Countdown.tsx'
 import { Result } from '../Result.tsx'
 import {
-  CLUE_SECONDS, CLUE_VALUES, FINAL_SECONDS, type Final, MIN_BET, type OpenClue, clueValue, isPicking, isPlayed,
+  CLUE_SECONDS, CLUE_VALUES, type CluePosition, FINAL_SECONDS, type Final, MIN_BET, type OpenClue, clueValue, isPicking, isPlayed,
 } from '../game/game.ts'
 import { money } from '../game/money.ts'
 import { PLACES } from '../game/places.ts'
@@ -17,9 +17,9 @@ function answeringLabel({ buzzed, locked }: OpenClue, player: number) {
   return place ? `Locked in ${place}` : ''
 }
 
-type Props = { view: GameView; hasBuzzers?: boolean }
+type Props = { view: GameView; hasBuzzers?: boolean; onPick?: (position: CluePosition) => void }
 
-export function GameOnBoard({ view, hasBuzzers = false }: Props) {
+export function GameOnBoard({ view, hasBuzzers = false, onPick }: Props) {
   const { players, state, categories, clue, isAnswerComing, writtenAnswer } = view
   const { open, final } = state
   const answerAt = isAnswerComing ? state.answerAt : null
@@ -38,11 +38,20 @@ export function GameOnBoard({ view, hasBuzzers = false }: Props) {
           ))}
           {CLUE_VALUES[state.board].map((value, row) => (
             <Fragment key={value}>
-              {categories.map((title, category) => (
-                <div key={title} className="board-cell">
-                  {!isPlayed(state, { category, row }) && money(value)}
-                </div>
-              ))}
+              {categories.map((title, category) => {
+                const isAvailable = !isPlayed(state, { category, row })
+                return isAvailable && onPick ? (
+                  <button
+                    key={title}
+                    type="button"
+                    className="board-cell"
+                    aria-label={`${title}, ${money(value)}`}
+                    onClick={() => onPick({ category, row })}
+                  >
+                    {money(value)}
+                  </button>
+                ) : <div key={title} className="board-cell">{isAvailable && money(value)}</div>
+              })}
             </Fragment>
           ))}
         </section>

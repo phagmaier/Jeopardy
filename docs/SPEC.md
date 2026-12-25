@@ -37,7 +37,9 @@ Planned for later: playing from separate devices, with buzzers and web hosting. 
 
 ### Regular clues
 
-Clues are worth $200 to $1,000 on the first board and $400 to $2,000 on the second. The player who last answered correctly picks next, and the board shows who that is. If nobody answers correctly, the same player picks again. The host opens the clue.
+Clues are worth $200 to $1,000 on the first board and $400 to $2,000 on the second. The player who last answered correctly picks next, and the board shows who that is. If nobody answers correctly, the same player picks again.
+
+The picker names the clue and the host opens it. In online play with the host playing, the picker can open it from their own device instead, as described under [Picking a clue](#picking-a-clue).
 
 Closing the last clue on the first board takes both windows straight to the second board. Scores and who picks next carry over. Undo returns to the last clue on the first board.
 
@@ -74,7 +76,7 @@ The highest score wins, and a tie is a shared win *(delegated)*. If nobody has m
 
 ### Countdown
 
-A 10-second countdown starts by itself when the host opens a regular clue, and when the bet makes a Daily Double visible. If the host is playing, a regular clue's countdown waits at 10 for 3 seconds first. It disappears once the answer is shown. The final clue has a 30-second countdown. Both windows show the same countdown, including after a refresh. When it runs out it says so but changes nothing else, so the host stays in charge.
+A 10-second countdown starts by itself when a regular clue opens, and when the bet makes a Daily Double visible. If the host is playing, a regular clue's countdown waits at 10 for 3 seconds first. It disappears once the answer is shown. The final clue has a 30-second countdown. Both windows show the same countdown, including after a refresh. When it runs out it says so but changes nothing else, so the host stays in charge.
 
 ### Countdown to the answer
 
@@ -187,7 +189,7 @@ The local game must keep working with `pnpm start` and no internet connection, a
 | Screen | Who has it | What it can do |
 | --- | --- | --- |
 | Host | One device, normally the laptop | Everything the host window does now, plus managing who has joined |
-| Player | Each person who joined | Shows the board, clue, scores and whose turn it is, with a large buzzer and forms for the player's own bets and final answer. |
+| Player | Each person who joined | Shows the board, clue, scores and whose turn it is, with a large buzzer and forms for the player's own bets and final answer. When the host is playing, the picker chooses the clue on it |
 | Board | Any number, such as the TV | The current board window, joined by code. Takes no input, even in the host's browser. Before the start it shows the code, link and QR code |
 
 ### Starting and joining
@@ -202,10 +204,21 @@ A device is one browser. It keeps a random key, and the room recognizes the host
 
 Without the host password nobody can create a room, because whoever hosts can see the answers. Password tries are limited to about 10 a minute from one network. A room stores up to 40 devices, so a stranger with the code can't fill it without end.
 
+### Picking a clue
+
+When the host is playing, the name whose turn it is picks a clue by selecting it on the board on their own device. The user asked for this. The rest of this section is *(delegated)*:
+
+- The picker's screen says "Pick a clue". On every other player's screen, and on the board screen, the board can't be selected.
+- The host can still open the clue, for a name without a device or a phone that has dropped out. The first of the two to arrive counts.
+- The host can undo a pick, which gives the same player the choice again. For half a second after a pick arrives, the host's clicks are ignored except undo and locking in, because the board has just been replaced.
+- Nobody can pick while the host is disconnected, so a playing host doesn't miss a clue.
+
+When the host isn't playing, only the host opens clues.
+
 ### Buzzing in
 
-1. The host picks the clue the player asks for. It appears on every screen, and the buzzers open and the countdown starts at once.
-2. If the host is playing, both wait 3 seconds, and every screen counts down to the buzzers opening. This gives the host a fair chance after clicking the clue. A press before that does nothing and has no penalty.
+1. The clue is opened, by the host or by the picker. It appears on every screen, and the buzzers open and the countdown starts at once.
+2. If the host is playing, both wait 3 seconds, and every screen counts down to the buzzers opening. This gives a playing host, or whoever picked, a fair chance after selecting the clue. A press before that does nothing and has no penalty.
 3. The first press to reach the server wins. Every screen shows that name, and the other buzzers close.
 4. The host marks the answer. A right answer ends the clue. After a wrong one, the buzzers open again for the names that haven't answered.
 
@@ -275,6 +288,7 @@ The picture licenses require credit wherever the pictures are published. Once a 
 - A host and three phones, one of them on mobile data, play a whole game from joining to the winner, with and without the host playing.
 - When two devices buzz close together, every screen names the same winner.
 - After a wrong answer, that name can't buzz again on the clue and the others can.
+- With the host playing, the name whose turn it is can open a clue from its own device, and no other player can.
 - An automated check reads everything sent to each kind of screen during a full game and finds no answer, unopened clue, Daily Double position, or other player's bet or final answer before it may be seen.
 - The files served by the public site contain no clue or answer.
 - A player's device can't mark answers, change a score, or act for another name, even by sending messages directly.

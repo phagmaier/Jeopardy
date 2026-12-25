@@ -170,6 +170,11 @@ async function startRecordedGame(isHostPlaying: boolean) {
     await wait(buzzersOpenAt! + CLOCK_MARGIN_MS - Date.now())
     return takesStep(() => player.send({ type: 'buzz', category, row }))
   }
+  const pick = (category: number, row: number) => {
+    const isPlayerPicking = isHostPlaying && view().state.picker === PLAYER_ENTRY.player
+    if (!isPlayerPicking) return move({ type: 'open', category, row })
+    return takesStep(() => player.send({ type: 'pick', category, row }))
+  }
   const betOnDailyDouble = (amount: number) => {
     const { category, row, dailyDouble } = view().state.open!
     if (dailyDouble!.player === PAPER_PLAYER) return move({ type: 'bet', amount })
@@ -186,7 +191,7 @@ async function startRecordedGame(isHostPlaying: boolean) {
     host.allow(place, 'source')
   }
   const close = () => Object.values(screens).forEach(screen => screen.close())
-  return { game, secrets, screens, gameScreens, view, move, buzz, betOnDailyDouble, showEntry, allow, showClue, showAnswer, checkNothingEarly, close }
+  return { game, secrets, screens, gameScreens, view, move, pick, buzz, betOnDailyDouble, showEntry, allow, showClue, showAnswer, checkNothingEarly, close }
 }
 
 type RecordedGame = Awaited<ReturnType<typeof startRecordedGame>>
@@ -231,9 +236,9 @@ async function playFinal({ screens, view, move, showEntry, allow, showClue, show
 }
 
 async function playClue(played: RecordedGame, isHostPlaying: boolean, place: string, category: number, row: number) {
-  const { view, move, buzz, betOnDailyDouble, gameScreens, showClue, showAnswer, checkNothingEarly } = played
+  const { view, move, pick, buzz, betOnDailyDouble, gameScreens, showClue, showAnswer, checkNothingEarly } = played
   gameScreens.forEach(screen => screen.allowPosition(category, row))
-  await move({ type: 'open', category, row })
+  await pick(category, row)
   const { dailyDouble } = view().state.open!
   if (dailyDouble) {
     checkNothingEarly()

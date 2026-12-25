@@ -46,7 +46,7 @@ export function GameControls({ gameNumber, view, controls, online }: Props) {
         ) : final ? (
           <FinalControls gameNumber={gameNumber} view={view} final={final} controls={controls} online={online} />
         ) : (
-          <CluePicker view={view} onMove={controls.take} />
+          <CluePicker view={view} isPickerConnected={isPickerConnected} onMove={controls.take} />
         )}
       </main>
       <footer className="host-totals">
