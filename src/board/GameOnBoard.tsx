@@ -1,5 +1,5 @@
 import { Result } from '../Result.tsx'
-import type { CluePosition } from '../game/game.ts'
+import { type CluePosition, finalAllowance } from '../game/game.ts'
 import type { GameView } from '../game/view.ts'
 import { BoardGrid } from './BoardGrid.tsx'
 import { ClueOnBoard } from './ClueOnBoard.tsx'
@@ -44,6 +44,7 @@ export function GameOnBoard({ view, hasBuzzers = false, isConnected = true, onPi
         <FinalOnBoard
           clue={clue}
           final={final}
+          allowance={finalAllowance(state)}
           answerAt={answerAt}
           players={players}
           writtenAnswer={writtenAnswer}

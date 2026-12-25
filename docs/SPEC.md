@@ -26,6 +26,7 @@ Added after the first version: playing from separate devices, with buzzers and w
 
 - The host enters 2 to 6 different names, each up to 20 characters *(delegated)*. Use **Add player** for more than two and select the star beside the name that starts.
 - The next unplayed game is suggested. Games appear only as numbers, so the list gives nothing away. A finished game is marked as played and can be replayed after a warning.
+- The host chooses the [rules and the length](#family-rules-and-shorter-games), and the form says what the chosen rules change. Classic and two boards are chosen at first.
 - "Host is playing too" is off at first. It can be changed during setup and between clues, but not while a clue is open.
 - "Reading time" is off at first, and can be changed at the same times *(delegated)*. It gives a host who isn't playing the 3-second wait described under [Countdown](#countdown). A host who plays always has that wait, so the option then says it's on instead of offering a switch.
 
@@ -44,7 +45,7 @@ The picker names the clue and the host opens it. In online play with the host pl
 
 On the board and on players' devices, the chosen tile grows into the clue, or into the Daily Double's bet screen, in 0.4 seconds *(delegated)*. It looks the same whoever opened the clue. The timer, the buzzers and the bet form are in place from the start, and nothing is sent earlier because of it. A screen that didn't see the clue open, because it was refreshed, was disconnected or is showing an undone step, goes straight to the clue. So does every screen with reduced motion.
 
-Closing the last clue on the first board takes both windows straight to the second board. Scores and who picks next carry over. Undo returns to the last clue on the first board. A **Values doubled** banner shows over the new board for 3 seconds *(delegated)*. A clue can be picked while it shows, and a game with only one board never shows it.
+Closing the last clue on the first board takes both windows straight to the second board, or to the final in a one-board game. Scores and who picks next carry over. Undo returns to the last clue on the first board. A **Values doubled** banner shows over the new board for 3 seconds *(delegated)*. A clue can be picked while it shows, and a game with only one board never shows it.
 
 Whoever is first is decided by the people in the room. A right answer adds the clue's value, and a wrong one subtracts it. Scores can go below zero. Each name gets one answer per clue. The game doesn't enforce "What is…" phrasing.
 
@@ -72,7 +73,7 @@ After a miss, the scoreboard marks who missed and who can still steal *(delegate
 
 ### Final clue
 
-1. The category is shown. Only names with more than $0 take part, and each writes down a whole-dollar bet from $0 to their score. A score correction here updates who takes part.
+1. The category is shown. Only names with more than $0 take part, and each writes down a whole-dollar bet from $0 to their score. The board shows each name's limit under its score. A score correction here updates who takes part.
 2. Opening the clue starts the 30-second countdown. Players write their answers.
 3. Once all papers are in, the host shows the answer. This is the same whether or not the host is playing, and the host window hides the answer until then if they are.
 4. The host records each bet and marks it right or wrong, from the lowest score to the highest going into the final. Equal scores go in setup order. A right answer adds the bet and a wrong one subtracts it. Recording a bet and marking the answer can be undone separately.
@@ -81,7 +82,7 @@ The highest score wins, and a tie is a shared win *(delegated)*. If nobody has m
 
 ### Countdown
 
-A 10-second countdown starts by itself when a regular clue opens, and when the bet makes a Daily Double visible. If the host is playing or reading time is on, a regular clue's countdown waits at 10 for 3 seconds first, so the full answer time is still to come. A Daily Double never waits. It disappears once the answer is shown. The final clue has a 30-second countdown. Both windows show the same countdown, including after a refresh. When it runs out it changes nothing, so the host stays in charge.
+A 10-second countdown, or 15 seconds with [Family rules](#family-rules-and-shorter-games), starts by itself when a regular clue opens, and when the bet makes a Daily Double visible. If the host is playing or reading time is on, a regular clue's countdown waits at its full time for 3 seconds first, so the full answer time is still to come. A Daily Double never waits. It disappears once the answer is shown. The final clue has a 30-second countdown. Both windows show the same countdown, including after a refresh. When it runs out it changes nothing, so the host stays in charge.
 
 What it says then depends on the clue *(delegated)*. On a regular clue every screen says "Overtime" and that the host decides, because names can still answer and the buzzers still work until the host shows the answer. On a Daily Double and the final it says "Time's up", and in online play the final then stops accepting typing.
 
@@ -280,7 +281,7 @@ The local game must keep working with `pnpm start` and no internet connection, a
 
 1. The host enters the host password, picks a game, and gets a room with a five-character code, a link and a QR code. Codes leave out characters that are easily confused.
 2. A player opens the link or enters the code, then types a name or picks one the host has already entered. Several devices can share a name, for a team, but only by picking it: typing a name that already has a device is refused, so two people called Sam don't end up as one player by accident. The limits on names stay the same.
-3. The host sees who is connected, can add a name that has no device, rename or remove one, and picks who starts. The first name starts unless the host picks another. A player can go back and use another name, and the old one stays until the host removes it. That button is hidden while the buzzer, a bet form or the final answer is showing, so a stray press can't take a player out in the middle of a clue. Names are fixed once the game starts.
+3. The host sees who is connected, can add a name that has no device, rename or remove one, and picks who starts, the rules and the length. The first name starts unless the host picks another. A player can go back and use another name, and the old one stays until the host removes it. That button is hidden while the buzzer, a bet form or the final answer is showing, so a stray press can't take a player out in the middle of a clue. Names are fixed once the game starts.
 4. After the start, a device can join only under an existing name. The host has to approve it if that name already has a device. A refused device is told, and can ask again.
 5. **Set up a new game** and **Abandon game** return everyone to the lobby with the same names and code, where the host can pick another game.
 
@@ -336,7 +337,7 @@ A buzz can land just as the host clicks something. A Daily Double bet from a dev
 
 **Final clue:**
 
-1. While the category is showing, each name in the final can bet on its device and change the bet until the host opens the clue. If the host undoes that, bets can change again. A bet that arrives after that doesn't count, and neither does one that a score correction has left above the name's score.
+1. While the category is showing, each name in the final can bet on its device and change the bet until the host opens the clue. If the host undoes that, bets can change again. A bet that arrives after that doesn't count, and neither does one that a score correction has left above the name's limit.
 2. While the countdown runs, each name types an answer of up to 60 characters. Every change is sent as it is typed, and sent again after a reconnection if it didn't arrive, so an unfinished answer is kept as typed when time runs out. **Done** tells the host that the name has finished, and the answer can still be changed until then. Showing the answer early stops the typing.
 3. The host sees who has bet and who has finished, but not the bets or answers.
 4. When a name's turn comes to be marked, the host selects **Show … bet and answer**. The bet and the typed answer then appear on every screen, and the host marks it. Showing and marking can be undone separately.

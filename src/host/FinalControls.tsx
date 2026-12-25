@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { AnswerCountdown } from '../AnswerCountdown.tsx'
 import { Countdown } from '../Countdown.tsx'
 import { Result } from '../Result.tsx'
-import { FINAL_SECONDS, type Final } from '../game/game.ts'
+import { FINAL_SECONDS, type Final, finalAllowance, maximumFinalBet } from '../game/game.ts'
 import { money } from '../game/money.ts'
 import type { GameView } from '../game/view.ts'
 import { AnswerDetails } from './AnswerDetails.tsx'
@@ -17,7 +17,9 @@ type Props = { gameNumber: number; view: GameView; final: Final; controls: HostC
 
 export function FinalControls({ gameNumber, view, final, controls, online }: Props) {
   const button = useRef<HTMLButtonElement>(null)
-  const { players, clue, isAnswerComing, writtenAnswer, state: { scores, answerAt } } = view
+  const { players, clue, isAnswerComing, writtenAnswer, state } = view
+  const { scores, answerAt } = state
+  const allowance = finalAllowance(state)
   useFocusWhenLost(button, view.step, isAnswerComing)
   const { take, discard } = controls
 
@@ -40,7 +42,9 @@ export function FinalControls({ gameNumber, view, final, controls, online }: Pro
           <p className="answer">
             {online
               ? 'Names on devices bet there. Everyone else writes down a bet before the clue opens.'
-              : 'Write down a bet from $0 to your score before the clue opens.'}
+              : allowance > 0
+                ? `Everyone plays. Write down a bet from $0 to your score, or to ${money(allowance)} if that’s more, before the clue opens.`
+                : 'Write down a bet from $0 to your score before the clue opens.'}
           </p>
         </section>
         <section className="panel scoring">
@@ -51,7 +55,7 @@ export function FinalControls({ gameNumber, view, final, controls, online }: Pro
                 {players[player]}
                 {online && <small>{betLabel(online.devices[player]!)}</small>}
               </span>
-              <strong>$0 to {money(scores[player]!)}</strong>
+              <strong>$0 to {money(maximumFinalBet(state, player))}</strong>
             </div>
           ))}
           <button ref={button} onClick={() => take({ type: 'final' })}>
@@ -110,7 +114,7 @@ export function FinalControls({ gameNumber, view, final, controls, online }: Pro
           name={name}
           note={device && device.presence !== 'none' ? `${name} didn’t bet on their device. Ask for their bet.` : undefined}
           minimum={0}
-          maximum={scores[player]!}
+          maximum={maximumFinalBet(state, player)}
           submitLabel="Record bet"
           onBet={amount => take({ type: 'bet', amount })}
         />

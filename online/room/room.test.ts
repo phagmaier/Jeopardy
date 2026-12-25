@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import type { BankGame, Category, Clue } from '../../src/bank/format.ts'
 import { DEFAULT_OPTIONS, type Move, READING_SECONDS } from '../../src/game/game.ts'
-import type { Action } from './messages.ts'
+import { type Action, parseClientMessage } from './messages.ts'
 import {
   type HostRoomView, MAX_DEVICES, type PlayerRoomView, type RoomState, applyAction as applyActionIn, changeHost, newRoom, resumeRoom,
   viewFor as viewForViewer,
@@ -212,6 +212,21 @@ test('the host picks from the games in the bank, but not during a game', () => {
   expect(hostView(chosen).gameNumber).toBe(4)
   expect(problemOf(chosen, HOST, { type: 'choose-game', gameNumber: 99 })).not.toBeNull()
   expect(problemOf(started(), HOST, { type: 'choose-game', gameNumber: 4 })).not.toBeNull()
+})
+
+test('only the host chooses the rules, before the game starts, and a returning phone gets their timer', () => {
+  const chooseFamily: Action = { type: 'choose-rules', rules: 'family' }
+  expect(parseClientMessage(JSON.stringify(chooseFamily))).toEqual(chooseFamily)
+  expect(parseClientMessage(JSON.stringify({ type: 'choose-rules', rules: 'house' }))).toBeNull()
+  expect(problemOf(twoPlayers(), 'phone-1', chooseFamily)).not.toBeNull()
+  expect(problemOf(started(), HOST, chooseFamily)).not.toBeNull()
+
+  const room = started([HOST, chooseFamily])
+  expect(hostView(room)).toMatchObject({ rules: 'family' })
+  const missed = moveAll(room, { type: 'open', ...positionWithoutDailyDouble(room) }, { type: 'wrong', player: 0 })
+  const returned = viewFor(resumeRoom(JSON.parse(JSON.stringify(missed)), [3, 4]), 'phone-1', everyone)
+  expect(returned).toMatchObject({ game: { state: { scores: [0, 0, 0], open: { seconds: 15, endsAt: NOW + 15_000 } } } })
+  expect(hostView(applyAction(missed, HOST, { type: 'discard', after: missed.revision }) as RoomState).rules).toBe('family')
 })
 
 test.each<[string, Action]>([
@@ -538,9 +553,10 @@ test('undo and ending the game still work when a Daily Double bet lands just bef
   expect(openClueIn(betFrom(undone, 'phone-1', 5)).dailyDouble!.bet).toBe(5)
 })
 
-function finalWithScores(scores: number[]): RoomState {
-  let room = started()
-  for (const doubles of room.game!.dailyDoubles) {
+function finalWithScores(scores: number[], ...before: [key: string, action: Action][]): RoomState {
+  let room = started(...before)
+  const { dailyDoubles, length } = room.game!
+  for (const doubles of length === 'short' ? dailyDoubles.slice(0, 1) : dailyDoubles) {
     for (let category = 0; category < 6; category++) {
       for (let row = 0; row < 5; row++) {
         const isDouble = doubles.some(double => double.category === category && double.row === row)
@@ -614,6 +630,33 @@ test('a final bet outside the limits, or from a name that isn’t in the final, 
   expect(finalBet(category, HOST, 0)).toBe(category)
   const opened = moveAll(category, { type: 'final' })
   expect(finalAnswer(opened, HOST, 'Nope')).toBe(opened)
+})
+
+test('with Family rules a phone below zero bets in the final, up to $1,000 or its score', () => {
+  const category = finalWithScores([-400, 0, 3000], [HOST, { type: 'choose-rules', rules: 'family' }])
+  for (const amount of [-1, 1001]) expect(finalBet(category, 'phone-1', amount)).toBe(category)
+  expect(ownEntry(finalBet(category, 'phone-2', 0), 'phone-2').bet).toBe(0)
+  const raised = finalBet(moveAll(category, { type: 'correct', player: MAYA, score: 1200 }), 'phone-1', 1200)
+  expect(ownEntry(raised, 'phone-1').bet).toBe(1200)
+  const lowered = moveAll(raised, { type: 'correct', player: MAYA, score: -400 })
+  expect(ownEntry(lowered, 'phone-1').bet).toBeNull()
+  const bet = finalBet(lowered, 'phone-1', 1000)
+  const marked = moveAll(showEntry(moveAll(bet, { type: 'final' }, { type: 'show' })) as RoomState, { type: 'wrong', player: MAYA })
+  expect(hostView(marked).game!.state).toMatchObject({ scores: [-1400, 0, 3000], final: { phase: 'marking', order: [ROB, LEE] } })
+})
+
+test('a one-board room goes to the final after its only board, and a returning phone can still bet', () => {
+  const chooseShort: Action = { type: 'choose-length', length: 'short' }
+  expect(parseClientMessage(JSON.stringify(chooseShort))).toEqual(chooseShort)
+  expect(parseClientMessage(JSON.stringify({ type: 'choose-length', length: 3 }))).toBeNull()
+  expect(problemOf(twoPlayers(), 'phone-1', chooseShort)).not.toBeNull()
+  expect(problemOf(started(), HOST, chooseShort)).not.toBeNull()
+
+  const category = finalWithScores([3000, 0, 0], [HOST, chooseShort])
+  expect(hostView(category)).toMatchObject({ length: 'short', game: { state: { board: 0, final: { phase: 'category', order: [MAYA] } } } })
+  const resumed = resumeRoom(JSON.parse(JSON.stringify(category)), [3, 4])
+  expect(viewFor(resumed, 'phone-1', everyone)).toMatchObject({ game: { state: { final: { phase: 'category' } } } })
+  expect(ownEntry(finalBet(resumed, 'phone-1', 3000), 'phone-1').bet).toBe(3000)
 })
 
 test('a final bet stops counting when a score correction leaves it too high', () => {

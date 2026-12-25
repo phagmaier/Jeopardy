@@ -54,20 +54,6 @@ Spec: Final clue, Look. Start in `src/Result.tsx`, `src/host/FinalControls.tsx` 
   - Depends on: JEO-024. Buzz steps currently lack timestamps. Measure from buzzer opening to server receipt for a correct buzz, not from clue selection or a phone clock.
   - Done when: early, wrong and undone buzzes don't win. Omit the award for local games and games without reliable timing data.
 
-## M8 — Offer Family rules and shorter games
-
-Spec: Family rules and shorter games, Setup, Regular clues, Final clue, Countdown, Saved game, Online play. JEO-026 settled the rules and added the options to the saved game and the room, but nothing uses them yet. Start in `src/game/`, `src/windows/savedGame.test.ts`, `src/host/SetupForm.tsx`, `online/pages/HostLobby.tsx` and `online/room/`.
-
-- [ ] JEO-027 — Add a Family preset alongside Classic
-  - Offer no deduction for ordinary misses and 15 seconds per regular clue. Keep the three-second answer reveal. Explain the differences before starting.
-  - Done when: local and online players can still steal after a miss. All screens use the chosen timer and scoring after refresh or reconnect. Existing saves and default Classic games retain their original rules.
-- [ ] JEO-028 — Let everyone play the Family final
-  - Depends on: JEO-027. Apply the agreed wager allowance on paper and devices. Show each player's actual limits.
-  - Done when: zero and negative scores can participate, out-of-range wagers are rejected, and score corrections, ties and undo work. Classic still requires a positive score.
-- [ ] JEO-029 — Offer a one-board game
-  - Let the host choose one board plus the final or the full game independently of scoring mode.
-  - Done when: closing the last tile leads to the correct phase for both lengths. Undo, resume, online rejoin and played marks follow the chosen length.
-
 ## M10 — Give teams a recognizable identity
 
 Spec: Setup, Look, Online play → Starting and joining. Start in `src/PlayerFace.tsx`, the setup screens and `src/board/GameOnBoard.tsx`.

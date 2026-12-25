@@ -1,4 +1,4 @@
-import type { GameState } from '../../src/game/game.ts'
+import { type GameState, maximumFinalBet } from '../../src/game/game.ts'
 
 export type FinalEntry = { bet: number | null; answer: string; isAnswerDone: boolean; answerEdit: number | null }
 export type FinalEntries = Record<number, FinalEntry>
@@ -7,16 +7,16 @@ export type WrittenAnswer = { text: string; isDone: boolean; edit: number }
 export const MAX_ANSWER_LENGTH = 60
 const IN_FLIGHT_MS = 1000
 
-export function entryOf(entries: FinalEntries, { scores }: GameState, player: number): FinalEntry {
+export function entryOf(entries: FinalEntries, state: GameState, player: number): FinalEntry {
   const entry = entries[player] ?? { bet: null, answer: '', isAnswerDone: false, answerEdit: null }
-  const isTooHigh = entry.bet !== null && entry.bet > (scores[player] ?? 0)
+  const isTooHigh = entry.bet !== null && entry.bet > maximumFinalBet(state, player)
   return isTooHigh ? { ...entry, bet: null } : entry
 }
 
 export function placeBet(entries: FinalEntries, state: GameState, player: number, bet: number): FinalEntries {
-  const { final, scores } = state
+  const { final } = state
   if (final?.phase !== 'category' || !final.order.includes(player)) return entries
-  if (!Number.isSafeInteger(bet) || bet < 0 || bet > scores[player]!) return entries
+  if (!Number.isSafeInteger(bet) || bet < 0 || bet > maximumFinalBet(state, player)) return entries
   return { ...entries, [player]: { ...entryOf(entries, state, player), bet } }
 }
 

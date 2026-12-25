@@ -10,6 +10,7 @@ import { whenAnimationEnds } from './whenAnimationEnds.ts'
 type FinalProps = {
   clue: ClueView
   final: Exclude<Final, { phase: 'result' }>
+  allowance: number
   answerAt: number | null
   players: string[]
   writtenAnswer: string | null
@@ -17,7 +18,8 @@ type FinalProps = {
   onArrived: () => void
 }
 
-export function FinalOnBoard({ clue: { title, content }, final, answerAt, players, writtenAnswer, isArriving, onArrived }: FinalProps) {
+export function FinalOnBoard(props: FinalProps) {
+  const { clue: { title, content }, final, allowance, answerAt, players, writtenAnswer, isArriving, onArrived } = props
   const className = classNames('board-clue', 'final-clue', final.phase === 'category' && 'final-title', isArriving && 'arriving')
   return (
     <section className={className} onAnimationEnd={whenAnimationEnds(onArrived)}>
@@ -25,7 +27,11 @@ export function FinalOnBoard({ clue: { title, content }, final, answerAt, player
         <>
           <p>Final clue</p>
           <h1>{title}</h1>
-          <p>In the final? Bet from $0 to your score.</p>
+          <p>
+            {allowance > 0
+              ? `Everyone’s in. Bet from $0 to your score, or to ${money(allowance)} if that’s more.`
+              : 'In the final? Bet from $0 to your score.'}
+          </p>
         </>
       ) : (
         <>
