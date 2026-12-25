@@ -48,7 +48,9 @@ export function OpenClueControls({ title, content, players, open, answerAt, step
             {hasBuzzers && open.buzzersOpenAt !== null && (
               <strong role="status"><BuzzerStatus open={open} players={players} /></strong>
             )}
-            {open.endsAt !== null && <Countdown endsAt={open.endsAt} from={CLUE_SECONDS} />}
+            {open.endsAt !== null && (
+              <Countdown endsAt={open.endsAt} from={CLUE_SECONDS} overtime={open.dailyDouble ? undefined : 'Overtime. You decide when to stop'} />
+            )}
           </div>
         )}
         {isAnswerComing && <div className="host-clock"><AnswerCountdown answerAt={answerAt} /></div>}

@@ -51,6 +51,8 @@ Whoever is first is decided by the people in the room. A right answer adds the c
 2. After a wrong answer, any name that hasn't answered can try.
 3. The answer is shown on the board after a right answer, after every name has missed, or when the host says nobody got it.
 
+After a miss, the scoreboard marks who missed and who can still steal *(delegated)*.
+
 **When the host is playing,** nobody can know whether an answer is right before it is shown, so answers are collected first:
 
 1. The host window hides the answer. Players answer aloud, and the host locks each name in, in the order they answered.
@@ -76,7 +78,9 @@ The highest score wins, and a tie is a shared win *(delegated)*. If nobody has m
 
 ### Countdown
 
-A 10-second countdown starts by itself when a regular clue opens, and when the bet makes a Daily Double visible. If the host is playing, a regular clue's countdown waits at 10 for 3 seconds first. It disappears once the answer is shown. The final clue has a 30-second countdown. Both windows show the same countdown, including after a refresh. When it runs out it says so but changes nothing else, so the host stays in charge.
+A 10-second countdown starts by itself when a regular clue opens, and when the bet makes a Daily Double visible. If the host is playing, a regular clue's countdown waits at 10 for 3 seconds first. It disappears once the answer is shown. The final clue has a 30-second countdown. Both windows show the same countdown, including after a refresh. When it runs out it changes nothing, so the host stays in charge.
+
+What it says then depends on the clue *(delegated)*. On a regular clue every screen says "Overtime" and that the host decides, because names can still answer and the buzzers still work until the host shows the answer. On a Daily Double and the final it says "Time's up", and in online play the final then stops accepting typing.
 
 ### Countdown to the answer
 
@@ -291,6 +295,8 @@ When the host isn't playing, only the host opens clues.
 2. If the host is playing, both wait 3 seconds, and every screen counts down to the buzzers opening. This gives a playing host, or whoever picked, a fair chance after selecting the clue. A press before that does nothing and has no penalty.
 3. The first press to reach the server wins. Every screen shows that name, and the other buzzers close.
 4. The host marks the answer. A right answer ends the clue. After a wrong one, the buzzers open again for the names that haven't answered.
+
+The board and the host show the answering name in a gold label. After a miss they name who can steal, or say the buzzers are open to steal if that is more than two names. The scoreboard marks each name as missed or able to steal, and each phone tells its own player. After the countdown the buzzers keep working and every screen says it's overtime.
 
 **When the host is playing,** each buzz locks that name in, in the order received, and the buzzers stay open until the host shows the answer. The host buzzes from the host window, by locking in their own name. Nobody can be locked in there before the buzzers open, so the host gets no head start. Marking then works as it does now.
 

@@ -27,7 +27,9 @@ export function ClueOnBoard({ clue: { title, content }, open, answerAt, players,
       {hasBuzzers && !answerShown && buzzersOpenAt !== null && (
         <p className="board-buzzers"><BuzzerStatus open={open} players={players} /></p>
       )}
-      {!answerShown && endsAt !== null && <Countdown endsAt={endsAt} from={CLUE_SECONDS} />}
+      {!answerShown && endsAt !== null && (
+        <Countdown endsAt={endsAt} from={CLUE_SECONDS} overtime={dailyDouble ? undefined : 'Overtime. The host decides'} />
+      )}
       {answerAt !== null && <AnswerCountdown answerAt={answerAt} />}
       {content.answer && <p className="board-answer">{content.answer.text}</p>}
     </section>

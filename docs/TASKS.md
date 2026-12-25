@@ -83,9 +83,6 @@ Spec: Family rules and shorter games, Setup, Regular clues, Final clue, Countdow
 
 Spec: Countdown, Online play → Buzzing in. Start in `src/BuzzerStatus.tsx`, `online/pages/Buzzer.tsx`, `src/host/LockInControls.tsx` and `online/room/room.ts`.
 
-- [ ] JEO-030 — Make the first buzz and overtime obvious
-  - Emphasize the answering name on the TV. Regular buzzers currently still work after “Time’s up”. Keep the host in charge and label that state as overtime rather than implying play has stopped.
-  - Done when: the TV, host and phones agree on who buzzed, who can steal and when no one is eligible. The final still stops accepting typing at zero.
 - [ ] JEO-031 — Offer a reading period before buzzing
   - Let a non-playing host opt into the existing three-second wait. Keep the fairness delay when the host plays.
   - Done when: all screens show when to buzz, early presses have no effect or penalty, and the full answer time starts when buzzing opens. Daily Doubles stay picker-only.

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import {
-  DEFAULT_OPTIONS, type Game, type Move, type Step, canBuzzOnceOpen, haveBuzzersOpened, isAnswerVisible, makeMove, setHostPlaying, stateOf, takeStep, undoSeenStep, undoStep,
+  DEFAULT_OPTIONS, type Game, type Move, type Step, canBuzzOnceOpen, canSteal, haveBuzzersOpened, isAnswerVisible, makeMove, setHostPlaying, stateOf, takeStep, undoSeenStep, undoStep,
 } from './game.ts'
 
 const MAYA = 0
@@ -194,6 +194,19 @@ describe('buzzers', () => {
     expect(stateOf(stolen).scores).toEqual([0, -400, 400])
     expect(namesThatCanBuzz(stolen)).toEqual([])
     expect(takeStep(stolen, buzz(MAYA))).toBe(stolen)
+  })
+
+  test('only a miss leaves something to steal, for the names that haven’t answered and while nobody is answering', () => {
+    const stealers = (...steps: Step[]) => {
+      const { open, scores } = stateOf(play(steps))
+      return [...scores.keys()].filter(player => canSteal(open!, player))
+    }
+    expect(stealers(openForBuzzes(0, 0))).toEqual([])
+    expect(stealers(openForBuzzes(0, 0), buzz(ROB), wrong(ROB))).toEqual([MAYA, COUCH])
+    expect(stealers(openForBuzzes(0, 0), buzz(ROB), wrong(ROB), buzz(MAYA))).toEqual([])
+    expect(stealers(openForBuzzes(0, 0), buzz(ROB), wrong(ROB), right(MAYA))).toEqual([])
+    expect(stealers(openForBuzzes(0, 0, true), buzz(ROB))).toEqual([])
+    expect(stealers(open(4, 1), bet(5), wrong(MAYA))).toEqual([])
   })
 
   test('marking a name by hand leaves the buzz with the name that has it', () => {

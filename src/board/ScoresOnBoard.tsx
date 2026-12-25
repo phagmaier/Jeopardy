@@ -1,4 +1,4 @@
-import { type OpenClue, isPicking } from '../game/game.ts'
+import { type OpenClue, canSteal, isPicking } from '../game/game.ts'
 import { money, moneyChange } from '../game/money.ts'
 import { PLACES } from '../game/places.ts'
 import type { GameView } from '../game/view.ts'
@@ -9,6 +9,11 @@ function answeringLabel({ buzzed, locked }: OpenClue, player: number) {
   if (buzzed === player) return 'Buzzed in'
   const place = PLACES[locked.indexOf(player)]
   return place ? `Locked in ${place}` : ''
+}
+
+function turnNote(open: OpenClue, player: number) {
+  if (open.missed.includes(player)) return 'Missed'
+  return canSteal(open, player) ? 'Can steal' : ''
 }
 
 export function ScoresOnBoard({ view, hasBuzzers }: { view: GameView; hasBuzzers: boolean }) {
@@ -32,7 +37,7 @@ export function ScoresOnBoard({ view, hasBuzzers }: { view: GameView; hasBuzzers
                 <ScoreChangeOnBoard key={change.step} change={change} onEnd={() => settle(change)} />
               ) : money(state.scores[player] ?? 0)}
             </strong>
-            <span className="picker-label">{label}</span>
+            <span className="picker-label">{label || (open && turnNote(open, player))}</span>
           </li>
         )
       })}

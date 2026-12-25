@@ -1,0 +1,21 @@
+.board-buzzers:has(.answering-name) { color: white; font-size: min(2.6vw, 4.8vh); }
+.answering-name {
+  display: inline-block;
+  max-width: 100%;
+  padding: .3em .8em .35em;
+  border-radius: .5em;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.board-clue .answering-name strong { margin: 0; color: inherit; font-size: 1.3em; }
+.host-clock .answering-name { padding: 2px 12px 3px; border-radius: 10px; font-size: 18px; }
+.host-clock .answering-name strong { color: inherit; font-size: inherit; }
+.board .countdown.overtime, .host-clock .countdown.overtime {
+  background: transparent;
+  color: var(--gold);
+  box-shadow: inset 0 0 0 .1em;
+}
+.host-clock .countdown.overtime { padding: 4px 14px; font-size: 17px; }
+.board .countdown.overtime { font-size: min(2.3vw, 4.1vh); }

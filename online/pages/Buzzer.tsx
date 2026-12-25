@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { type OpenClue, canBuzzOnceOpen } from '../../src/game/game.ts'
+import { type OpenClue, canBuzzOnceOpen, canSteal } from '../../src/game/game.ts'
 import { PLACES } from '../../src/game/places.ts'
 import { useSecondsLeft } from '../../src/useSecondsLeft.ts'
 
@@ -17,9 +17,15 @@ function labelFor({ open, players, player, isConnected }: Props, secondsToOpen: 
   return secondsToOpen > 0 ? `Buzzers open in ${secondsToOpen}` : 'Buzz'
 }
 
+function noteFor({ open, player }: Props, isOvertime: boolean): string {
+  if (isOvertime) return 'Overtime. The host decides'
+  return canSteal(open, player) ? 'You can steal' : ''
+}
+
 export function Buzzer(props: Props) {
   const { open, player, isConnected, onBuzz } = props
   const secondsToOpen = useSecondsLeft(open.buzzersOpenAt ?? 0)
+  const isOvertime = useSecondsLeft(open.endsAt ?? 0) <= 0 && open.endsAt !== null
   const isReady = isConnected && canBuzzOnceOpen(open, player) && secondsToOpen <= 0
   const isAnswering = open.buzzed === player || open.locked.includes(player) || open.dailyDouble?.player === player
 
@@ -47,6 +53,7 @@ export function Buzzer(props: Props) {
         }}
       >
         {labelFor(props, secondsToOpen)}
+        {isReady && <small className="buzzer-note">{noteFor(props, isOvertime)}</small>}
         {isReady && <small className="key-hint">or press Space</small>}
       </button>
     </div>

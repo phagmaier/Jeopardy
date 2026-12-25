@@ -87,6 +87,9 @@ ul.roster { padding: 0; list-style: none; }
 .buzzer:enabled:active { translate: none; box-shadow: inset 0 3px #c08d00; }
 .buzzer:disabled { background: #33294f; border-color: #ffffff66; color: white; font-size: clamp(18px, 2vw, 32px); opacity: 1; }
 .buzzer.answering { background: #95eed0; border-color: var(--ink); color: var(--ink); }
+.buzzer .buzzer-note { font-size: clamp(16px, 1.4vw, 24px); font-weight: 800; }
+.buzzer .buzzer-note:empty { display: none; }
+.buzzer:has(.buzzer-note:not(:empty)) { gap: 2px; padding-bottom: 14px; }
 .buzzer .key-hint { font-size: 15px; font-weight: 500; }
 .entry-area { display: grid; align-content: center; min-width: 0; padding: 0 2vw 2.5vh 0; color: var(--ink); }
 .entry-area .bet-form { gap: 12px; padding: 18px; border-radius: 18px; box-shadow: none; }
@@ -160,6 +163,7 @@ ul.roster { padding: 0; list-style: none; }
   .player-game .board-pictured img { max-height: min(30dvh, 100%); border-radius: 8px; }
   .player-game .board-pictured .picture-credit { grid-column: 1; }
   .player-game .countdown { font-size: 22px; }
+  .player-game .countdown.overtime { font-size: 18px; }
   .player-game .result { gap: 14px; border-radius: 12px; font-size: 18px; }
   .player-game .result h1 { font-size: clamp(26px, 8vw, 54px); }
   .player-game .board-scores {

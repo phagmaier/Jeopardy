@@ -143,6 +143,12 @@ export const canBuzzOnceOpen = (open: OpenClue, player: number) =>
   open.buzzersOpenAt !== null && open.buzzed === null && !open.answerShown &&
   (open.isHostPlaying ? canLockIn(open, player) : canMark(open, player))
 
+export const namesThatCanBuzz = (open: OpenClue, players: string[]) =>
+  players.filter((_, player) => canBuzzOnceOpen(open, player))
+
+export const canSteal = (open: OpenClue, player: number) =>
+  !open.isHostPlaying && open.missed.length > 0 && canBuzzOnceOpen(open, player)
+
 export const canClose = (open: OpenClue) => open.answerShown && nextToMark(open) === undefined
 
 const isIndexBelow = (index: number, limit: number) =>

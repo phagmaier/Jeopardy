@@ -1,6 +1,9 @@
 import { useSecondsLeft } from './useSecondsLeft.ts'
 
-export function Countdown({ endsAt, from }: { endsAt: number; from: number }) {
+type Props = { endsAt: number; from: number; overtime?: string | undefined }
+
+export function Countdown({ endsAt, from, overtime }: Props) {
   const seconds = Math.min(from, useSecondsLeft(endsAt))
-  return <span className="countdown" role="timer">{seconds > 0 ? `${seconds}s` : 'Time’s up'}</span>
+  if (seconds > 0) return <span className="countdown" role="timer">{seconds}s</span>
+  return <span className={overtime ? 'countdown overtime' : 'countdown'} role="timer">{overtime ?? 'Time’s up'}</span>
 }

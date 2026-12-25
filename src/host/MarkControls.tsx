@@ -1,5 +1,5 @@
 import type { RefObject } from 'react'
-import type { OpenClue, Move } from '../game/game.ts'
+import { type OpenClue, type Move, canSteal } from '../game/game.ts'
 import { MarkButtons } from './MarkButtons.tsx'
 
 type Props = {
@@ -15,7 +15,7 @@ export function MarkControls({ players, open, isAnswerComing, nextButton, onMove
     if (open.winner === player) return 'Right'
     if (open.missed.includes(player)) return 'Wrong'
     if (open.buzzed === player) return 'Buzzed in'
-    return ''
+    return canSteal(open, player) ? 'Can steal' : ''
   }
 
   return (
