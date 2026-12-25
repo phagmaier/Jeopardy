@@ -1,0 +1,747 @@
+{
+  "number": 25,
+  "mix": "rotating",
+  "boards": [
+    [
+      {
+        "topic": "music",
+        "title": "Music Royalty",
+        "clues": [
+          {
+            "text": "He shook his hips on “Hound Dog” and became the King of Rock and Roll",
+            "answer": "Elvis Presley",
+            "accept": [
+              "Elvis",
+              "Presley"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Elvis_Presley",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This King of Pop started out singing with his brothers, on hits like “ABC”",
+            "answer": "Michael Jackson",
+            "accept": [
+              "MJ"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Michael_Jackson",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Respect” was a hit in 1967 for this Queen of Soul",
+            "answer": "Aretha Franklin",
+            "accept": [
+              "Aretha",
+              "Franklin"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Aretha_Franklin",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-1.jpg",
+              "description": "A black-and-white portrait of a young woman resting her chin on her hand",
+              "author": "Atlantic Records",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Aretha_Franklin_1968.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Jennifer Lopez played this Queen of Tejano music in a 1997 movie",
+            "answer": "Selena",
+            "accept": [
+              "Selena Quintanilla",
+              "Selena Quintanilla-Pérez"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Selena",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Papa’s Got a Brand New Bag” is a hit by this Godfather of Soul",
+            "answer": "James Brown",
+            "accept": [
+              "Brown"
+            ],
+            "source": "https://en.wikipedia.org/wiki/James_Brown",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "cartoons",
+        "title": "Toon Sidekicks",
+        "clues": [
+          {
+            "text": "SpongeBob’s best friend is this pink fellow who lives under a rock and isn’t very smart",
+            "answer": "Patrick Star",
+            "accept": [
+              "Patrick"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Patrick_Star",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Simba learns “Hakuna Matata” from these two friends, a meerkat and a warthog",
+            "answer": "Timon and Pumbaa",
+            "accept": [
+              "Pumbaa and Timon",
+              "Timon & Pumbaa"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Timon_and_Pumbaa",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Yogi has this small friend in a bow tie who says the ranger won’t like it",
+            "answer": "Boo-Boo Bear",
+            "accept": [
+              "Boo-Boo",
+              "Boo Boo",
+              "Boo Boo Bear"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Boo-Boo_Bear",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“What are we gonna do tonight?” Pinky asks this lab mouse, who always plans to take over the world",
+            "answer": "The Brain",
+            "accept": [
+              "Brain"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Pinky_and_the_Brain",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Eddie Murphy is the voice of this tiny red dragon who tags along with Mulan",
+            "answer": "Mushu",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Mulan_(1998_film)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "pop culture",
+        "title": "Game On!",
+        "clues": [
+          {
+            "text": "“Gotta catch ’em all” is the motto of this series, starring a yellow mouse named Pikachu",
+            "answer": "Pokémon",
+            "accept": [
+              "Pokemon",
+              "Pocket Monsters"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Pokémon",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Use a slingshot to knock down some green pigs in this 2009 phone game",
+            "answer": "Angry Birds",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Angry_Birds",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Pieces like these fall faster and faster in this puzzle game from the Soviet Union",
+            "answer": "Tetris",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Tetris",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-3.jpg",
+              "description": "Five different flat shapes, each made of four equal squares",
+              "author": "Anypodetos",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:All_5_free_tetrominoes.svg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "In 1972, people lined up to play this Atari game: two paddles, one square ball",
+            "answer": "Pong",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Pong",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In this Nintendo series, you owe Tom Nook, a raccoon-like shopkeeper, for your house",
+            "answer": "Animal Crossing",
+            "accept": [
+              "Animal Crossing: New Horizons"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Animal_Crossing",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "everyday knowledge",
+        "title": "Get in Shape",
+        "clues": [
+          {
+            "text": "A stop sign has this shape",
+            "answer": "An octagon",
+            "accept": [
+              "Octagon",
+              "Octagonal"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Stop_sign",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The U.S. military’s huge headquarters is named for its shape, which is this",
+            "answer": "A pentagon",
+            "accept": [
+              "Pentagon",
+              "The Pentagon",
+              "Pentagonal"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Pentagon",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Bees build with this shape",
+            "answer": "A hexagon",
+            "accept": [
+              "Hexagon",
+              "Hexagons",
+              "Hexagonal"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Honeycomb",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-4.jpg",
+              "description": "A bee walks across rows of yellow wax cells",
+              "author": "Matthew T Rader",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Western_honey_bee_on_a_honeycomb.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Break a square cracker from corner to corner, and you get two “right” ones of these",
+            "answer": "Triangles",
+            "accept": [
+              "Triangle",
+              "Right triangles",
+              "A triangle",
+              "A right triangle"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Right_triangle",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Mathematicians call the shape of a doughnut this. It sounds like a sign of the zodiac",
+            "answer": "A torus",
+            "accept": [
+              "Torus",
+              "Toroid"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Torus",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "brands",
+        "title": "Who’s Your Founder?",
+        "clues": [
+          {
+            "text": "Two childhood friends took a mail-in class on making ice cream, then opened this Vermont business",
+            "answer": "Ben & Jerry’s",
+            "accept": [
+              "Ben and Jerry’s",
+              "Ben & Jerrys"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ben_&_Jerry's",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Henry sold horseradish before ketchup, and he put “57 Varieties” on this company’s labels",
+            "answer": "Heinz",
+            "accept": [
+              "H. J. Heinz",
+              "Kraft Heinz"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Heinz",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "William and Arthur gave their last names to this Milwaukee motorcycle company",
+            "answer": "Harley-Davidson",
+            "accept": [
+              "Harley",
+              "Harley Davidson"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Harley-Davidson",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Earl invented these airtight plastic bowls, and Brownie Wise sold them at home parties",
+            "answer": "Tupperware",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Tupperware",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Marcel Bich dropped one letter from his last name for this company, which sells cheap pens",
+            "answer": "Bic",
+            "accept": [
+              "BIC"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bic_(company)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "history",
+        "title": "Roaring Twenties",
+        "clues": [
+          {
+            "text": "Making and selling alcohol was against the law for the whole decade, thanks to this",
+            "answer": "Prohibition",
+            "accept": [
+              "The 18th Amendment",
+              "The Eighteenth Amendment",
+              "The Volstead Act",
+              "Volstead Act"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Prohibition_in_the_United_States",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "When liquor was against the law, people went to one of these secret bars for a drink",
+            "answer": "A speakeasy",
+            "accept": [
+              "Speakeasy",
+              "Speakeasies"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Speakeasy",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Young women like this one, with short hair and shorter dresses, had this name",
+            "answer": "Flappers",
+            "accept": [
+              "Flapper",
+              "A flapper"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Flapper",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-6.jpg",
+              "description": "An old photo of a woman with short, dark hair and a beaded dress with a fringe",
+              "author": "Bain News Service",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Alicejoyce1926full_crop.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Charles Lindbergh flew this plane alone across the Atlantic in 1927",
+            "answer": "The Spirit of St. Louis",
+            "accept": [
+              "Spirit of St. Louis",
+              "Spirit of Saint Louis"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Spirit_of_St._Louis",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "John Scopes, a Tennessee teacher, went on trial in 1925 for teaching this",
+            "answer": "Evolution",
+            "accept": [
+              "Darwinism",
+              "The theory of evolution",
+              "Human evolution"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Scopes_trial",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "food and cooking",
+        "title": "Daily Bread",
+        "clues": [
+          {
+            "text": "This flaky, buttery roll is shaped like a crescent moon, which is what its French name means",
+            "answer": "A croissant",
+            "accept": [
+              "Croissant",
+              "Croissants"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Croissant",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Scoop up curry with this soft, puffy flatbread from a clay oven. Its name is Persian for “bread”",
+            "answer": "Naan",
+            "accept": [
+              "Nan",
+              "Garlic naan"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Naan",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Many Jewish families eat this braided bread on the Sabbath",
+            "answer": "Challah",
+            "accept": [
+              "Hallah"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Challah",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-1.jpg",
+              "description": "A long, shiny brown loaf of twisted bread topped with sesame seeds",
+              "author": "Aviv Hod",
+              "license": "CC BY 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Challah_Bread_Six_Braid_1.JPG",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "This Italian bread with a flat, wide shape is named for a slipper",
+            "answer": "Ciabatta",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Ciabatta",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In Ethiopia, dinner is served on top of this spongy, sour flatbread, so you can eat your plate",
+            "answer": "Injera",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Injera",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "television",
+        "title": "Island Time",
+        "clues": [
+          {
+            "text": "Seven people left on “a three-hour tour” and got stuck on this sitcom",
+            "answer": "Gilligan’s Island",
+            "accept": [
+              "Gilligan’s"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Gilligan's_Island",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Survivors of Oceanic Flight 815 find a hatch, a smoke monster and polar bears on this show",
+            "answer": "Lost",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Lost_(TV_series)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“De plane! De plane!” Tattoo shouted at the start of this show about guests who got their wishes",
+            "answer": "Fantasy Island",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Fantasy_Island",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Single people move into a villa and couple up on this reality show, which began in Britain",
+            "answer": "Love Island",
+            "accept": [
+              "Love Island USA",
+              "Love Island UK"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Love_Island_(franchise)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The 1990s sitcom “Wings” was set at a tiny airport on this Massachusetts island",
+            "answer": "Nantucket",
+            "accept": [
+              "Nantucket Island"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Wings_(1990_TV_series)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "chain restaurants",
+        "title": "Your Table Is Ready",
+        "clues": [
+          {
+            "text": "“Eatin’ Good in the Neighborhood” was the slogan of this bar and grill",
+            "answer": "Applebee’s",
+            "accept": [
+              "Applebees",
+              "Applebee’s Neighborhood Grill & Bar"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Applebee's",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The name of this chain, with its red and white stripes, sounds like the end of a workweek",
+            "answer": "TGI Fridays",
+            "accept": [
+              "T.G.I. Friday’s",
+              "Fridays",
+              "TGIF",
+              "TGI Friday’s"
+            ],
+            "source": "https://en.wikipedia.org/wiki/TGI_Fridays",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“No rules, just right” was the slogan of this chain with an Australian theme. It’s from Tampa, Florida",
+            "answer": "Outback Steakhouse",
+            "accept": [
+              "Outback"
+            ],
+            "source": "https://www.prnewswire.com/news-releases/outback-steakhouse-breaks-the-rules-with-new-no-rules-just-right-campaign-222331081.html",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This chain has a huge menu, but it’s named for the dessert that David Overton’s mother baked",
+            "answer": "The Cheesecake Factory",
+            "accept": [
+              "Cheesecake Factory"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Cheesecake_Factory",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This chain was once called BW3. The third W was for “weck,” this kind of roll",
+            "answer": "Buffalo Wild Wings",
+            "accept": [
+              "BWW",
+              "B-Dubs",
+              "BDubs",
+              "Buffalo Wild Wings & Weck"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Buffalo_Wild_Wings",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-3.jpg",
+              "description": "A roast beef sandwich on a bun topped with coarse salt and seeds",
+              "author": "Nickgray",
+              "license": "CC BY-SA 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Small_-_Beef_on_Weck.jpg",
+              "changes": "resized"
+            }
+          }
+        ]
+      },
+      {
+        "topic": "animals",
+        "title": "Under the Sea",
+        "clues": [
+          {
+            "text": "This striped fish is safe from the stings of its home, a sea anemone",
+            "answer": "A clownfish",
+            "accept": [
+              "Clownfish",
+              "Clown fish",
+              "Anemonefish",
+              "Anemone fish",
+              "Clown anemonefish"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Amphiprioninae",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-4.jpg",
+              "description": "Two bright orange fish with white bands swim among green tentacles",
+              "author": "Nick Hobgood",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Amphiprion_ocellaris_(Clown_anemonefish)_by_Nick_Hobgood.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Lose an arm? No problem. These sea animals usually have five, and many can grow a new one",
+            "answer": "Starfish",
+            "accept": [
+              "Sea star",
+              "Sea stars",
+              "A starfish",
+              "A sea star"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Starfish",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The “unicorn of the sea” is this Arctic whale. Its horn is really a tooth",
+            "answer": "The narwhal",
+            "accept": [
+              "Narwhal",
+              "A narwhal",
+              "Narwhals"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Narwhal",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Florida boaters slow down for this gentle, plant-eating “sea cow”",
+            "answer": "The manatee",
+            "accept": [
+              "Manatee",
+              "A manatee",
+              "Manatees",
+              "West Indian manatee"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Manatee",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "It’s the biggest fish in the ocean, but it eats mostly plankton. Its name includes two kinds of animals",
+            "answer": "The whale shark",
+            "accept": [
+              "Whale shark",
+              "A whale shark",
+              "Whale sharks"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Whale_shark",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "Olympics",
+        "title": "Strange but Golden",
+        "clues": [
+          {
+            "text": "In 2016, the diving pool in Rio suddenly turned this color",
+            "answer": "Green",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Diving_at_the_2016_Summer_Olympics",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Steven Bradbury of Australia was last near the end of a 2002 skating race. He won because the others did this",
+            "answer": "Fell",
+            "accept": [
+              "Fell down",
+              "They fell",
+              "Crashed",
+              "They crashed",
+              "Wiped out",
+              "They all fell",
+              "Fell over"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Steven_Bradbury",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "At the 1936 Games, Haiti and Liechtenstein found out that they had the same one of these",
+            "answer": "A flag",
+            "accept": [
+              "Flag",
+              "Flags",
+              "The same flag",
+              "National flag"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Flag_of_Liechtenstein",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A shirtless, shiny athlete put this Pacific island country in the news at the 2016 opening ceremony",
+            "answer": "Tonga",
+            "accept": [
+              "Kingdom of Tonga"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Pita_Taufatofua",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 1976, rain put out the Olympic flame in Montreal. A worker relit it with this small everyday item",
+            "answer": "A cigarette lighter",
+            "accept": [
+              "Cigarette lighter",
+              "Lighter",
+              "A lighter"
+            ],
+            "source": "https://en.wikipedia.org/wiki/1976_Summer_Olympics",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "celebrities",
+        "title": "Comedy Legends",
+        "clues": [
+          {
+            "text": "This comic was sweet, silly Rose on “The Golden Girls,” and hosted “Saturday Night Live” at 88",
+            "answer": "Betty White",
+            "accept": [
+              "White"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Betty_White",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A conveyor belt of chocolates got the best of this redhead in a 1952 TV episode",
+            "answer": "Lucille Ball",
+            "accept": [
+              "Ball",
+              "Lucy",
+              "Lucy Ricardo",
+              "Lucille"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Job_Switching",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-6.jpg",
+              "description": "A color portrait of a woman with curly red hair, in a white lace jacket",
+              "author": "CBS Television",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:LDBALL1950s.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "She ended each episode of her variety show by tugging her ear, a hello to her grandmother",
+            "answer": "Carol Burnett",
+            "accept": [
+              "Burnett"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Carol_Burnett",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 1972, this comic had seven words you can never say on television",
+            "answer": "George Carlin",
+            "accept": [
+              "Carlin"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Seven_dirty_words",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“It’s always something,” said Roseanne Roseannadanna, played by this star of “Saturday Night Live”",
+            "answer": "Gilda Radner",
+            "accept": [
+              "Radner"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Gilda_Radner",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "travel",
+    "title": "Time Traveler",
+    "clue": {
+      "text": "Fly from Tokyo to Honolulu, and you land “before” you took off, because you cross this",
+      "answer": "The International Date Line",
+      "accept": [
+        "International Date Line",
+        "The Date Line",
+        "Date Line",
+        "Dateline"
+      ],
+      "source": "https://en.wikipedia.org/wiki/International_Date_Line",
+      "checked": "2026-12-24"
+    }
+  }
+}

@@ -1,0 +1,719 @@
+{
+  "number": 18,
+  "mix": "rotating",
+  "boards": [
+    [
+      {
+        "topic": "pop culture",
+        "title": "Sunday Funnies",
+        "clues": [
+          {
+            "text": "Charlie Brown’s beagle sits on his doghouse and pretends to be a World War I pilot. Name him",
+            "answer": "Snoopy",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Snoopy",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A 6-year-old boy and his stuffed tiger share this comic strip",
+            "answer": "Calvin and Hobbes",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Calvin_and_Hobbes",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Blondie’s husband is famous for naps and very tall sandwiches. What’s his first name?",
+            "answer": "Dagwood",
+            "accept": [
+              "Dagwood Bumstead"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Dagwood_Bumstead",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Gary Larson drew this one-panel comic, full of cows, cavemen and scientists",
+            "answer": "The Far Side",
+            "accept": [
+              "Far Side"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Far_Side",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Arf!” says this dog, whose best friend is Little Orphan Annie",
+            "answer": "Sandy",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Little_Orphan_Annie",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "science",
+        "title": "Body of Knowledge",
+        "clues": [
+          {
+            "text": "This muscle in your chest beats about 100,000 times a day",
+            "answer": "The heart",
+            "accept": [
+              "Heart",
+              "Your heart"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Heart",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "It covers you from head to toe, weighs several pounds, and is always shedding dead cells",
+            "answer": "Skin",
+            "accept": [
+              "The skin",
+              "Your skin"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Human_skin",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Hit your “funny bone,” and it isn’t a bone that hurts. It’s one of these",
+            "answer": "A nerve",
+            "accept": [
+              "Nerve",
+              "The ulnar nerve"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ulnar_nerve",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "You’re probably sitting on this, the largest muscle in your body",
+            "answer": "The gluteus maximus",
+            "accept": [
+              "Gluteus maximus",
+              "Glutes",
+              "The glutes",
+              "Butt muscle"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Gluteus_maximus",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This layer at the back of your eye turns light into signals for the brain",
+            "answer": "The retina",
+            "accept": [
+              "Retina"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Retina",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-2.jpg",
+              "description": "A round orange-red image with a bright spot and thin branching blood vessels",
+              "author": "Mikael Häggström",
+              "license": "CC0",
+              "source": "https://commons.wikimedia.org/wiki/File:Fundus_photograph_of_normal_left_eye.jpg",
+              "changes": "resized"
+            }
+          }
+        ]
+      },
+      {
+        "topic": "everyday knowledge",
+        "title": "Fear Factors",
+        "clues": [
+          {
+            "text": "Little Miss Muffet might have had arachnophobia, a fear of these",
+            "answer": "Spiders",
+            "accept": [
+              "Spider",
+              "Arachnids"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Arachnophobia",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Don’t look down if you have acrophobia, the fear of these",
+            "answer": "Heights",
+            "accept": [
+              "High places",
+              "Height"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Acrophobia",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Coulrophobia can ruin a trip to the circus, because it’s the fear of these",
+            "answer": "Clowns",
+            "accept": [
+              "Clown"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Coulrophobia",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "People with triskaidekaphobia are glad that many buildings skip this floor number",
+            "answer": "13",
+            "accept": [
+              "Thirteen",
+              "13th"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Triskaidekaphobia",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A mail carrier with cynophobia, the fear of these, would have a hard job",
+            "answer": "Dogs",
+            "accept": [
+              "Dog"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Cynophobia",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "television",
+        "title": "Spinoff City",
+        "clues": [
+          {
+            "text": "Before it had its own show, this yellow family was in short cartoons on “The Tracey Ullman Show”",
+            "answer": "The Simpsons",
+            "accept": [
+              "Simpsons"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Simpsons",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Kelsey Grammer’s psychiatrist left Boston and “Cheers” for Seattle in this sitcom",
+            "answer": "Frasier",
+            "accept": [
+              "Frasier Crane"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Frasier",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Bob Odenkirk plays Jimmy McGill, a lawyer in Albuquerque, on this show named for his later ads",
+            "answer": "Better Call Saul",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Better_Call_Saul",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Robin Williams first played an alien on “Happy Days,” then moved to Boulder, Colorado, in this sitcom",
+            "answer": "Mork & Mindy",
+            "accept": [
+              "Mork and Mindy"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mork_&_Mindy",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Housekeeper Mrs. Garrett left “Diff’rent Strokes” to look after girls at a boarding school on this show",
+            "answer": "The Facts of Life",
+            "accept": [
+              "Facts of Life"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Facts_of_Life_(TV_series)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "brands",
+        "title": "Cereal Stars",
+        "clues": [
+          {
+            "text": "“They’re Gr-r-reat!” says this cat, who sells Frosted Flakes",
+            "answer": "Tony the Tiger",
+            "accept": [
+              "Tony"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tony_the_Tiger",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Follow your nose!” says the toucan who sells this cereal",
+            "answer": "Froot Loops",
+            "accept": [
+              "Fruit Loops"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Toucan_Sam",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-5.jpg",
+              "description": "A clear bowl of milk and small, brightly colored rings of cereal, with a spoon",
+              "author": "Evan-Amos",
+              "license": "CC0",
+              "source": "https://commons.wikimedia.org/wiki/File:Froot-Loops-Cereal-Bowl.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "“Silly rabbit!” kids say in the ads when a rabbit tries to get this cereal",
+            "answer": "Trix",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Trix_Rabbit",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This cereal with a leprechaun on the box has marshmallows shaped like clovers and horseshoes",
+            "answer": "Lucky Charms",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Lucky_Charms",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This sailor on a cereal box has the fancy first names Horatio Magellan",
+            "answer": "Cap’n Crunch",
+            "accept": [
+              "Captain Crunch"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Cap'n_Crunch",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "sayings",
+        "title": "In Fancier Words",
+        "clues": [
+          {
+            "text": "What saying is this? “A feathered creature that rises at dawn catches breakfast”",
+            "answer": "The early bird gets the worm",
+            "accept": [
+              "The early bird catches the worm",
+              "Early bird gets the worm"
+            ],
+            "source": "https://en.wiktionary.org/wiki/the_early_bird_gets_the_worm",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "What saying is this? “Avoid weeping about dairy that has been tipped over”",
+            "answer": "Don’t cry over spilled milk",
+            "accept": [
+              "Don’t cry over spilt milk",
+              "No use crying over spilled milk",
+              "There’s no use crying over spilt milk"
+            ],
+            "source": "https://en.wiktionary.org/wiki/cry_over_spilt_milk",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "What saying is this? “Nosiness was fatal to the feline”",
+            "answer": "Curiosity killed the cat",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Curiosity_killed_the_cat",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "What saying is this? “An excess of chefs ruins the soup”",
+            "answer": "Too many cooks spoil the broth",
+            "accept": [
+              "Too many cooks in the kitchen",
+              "Too many cooks",
+              "Too many cooks spoil the soup"
+            ],
+            "source": "https://en.wiktionary.org/wiki/too_many_cooks_spoil_the_broth",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "What saying is this? “Cookware under observation refuses to bubble”",
+            "answer": "A watched pot never boils",
+            "accept": [
+              "A watched kettle never boils"
+            ],
+            "source": "https://en.wiktionary.org/wiki/a_watched_pot_never_boils",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "celebrities",
+        "title": "All in the Family",
+        "clues": [
+          {
+            "text": "She and her big sister, Venus, won Olympic gold in tennis doubles three times",
+            "answer": "Serena Williams",
+            "accept": [
+              "Serena"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Serena_Williams",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-1.jpg",
+              "description": "A tennis player in a headband and pink skirt gets ready to serve",
+              "author": "Edwin Martinez",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Serena_Williams_US_Open_2013.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "Kevin, Joe and Nick are the first names in this pop band",
+            "answer": "The Jonas Brothers",
+            "accept": [
+              "Jonas Brothers",
+              "The Jonases"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Jonas_Brothers",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "These twins took turns playing baby Michelle on “Full House”",
+            "answer": "Mary-Kate and Ashley Olsen",
+            "accept": [
+              "The Olsen twins",
+              "The Olsens",
+              "Olsen twins"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mary-Kate_and_Ashley_Olsen",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Her father made “The Godfather,” and she won an Oscar for writing “Lost in Translation”",
+            "answer": "Sofia Coppola",
+            "accept": [
+              "Coppola"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Sofia_Coppola",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Warren Beatty’s big sister won an Oscar for “Terms of Endearment.” Name her",
+            "answer": "Shirley MacLaine",
+            "accept": [
+              "MacLaine"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Shirley_MacLaine",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "cartoons",
+        "title": "That’s All, Folks!",
+        "clues": [
+          {
+            "text": "“What’s up, Doc?” asks this carrot-chewing cartoon star",
+            "answer": "Bugs Bunny",
+            "accept": [
+              "Bugs"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bugs_Bunny",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A cartoon coyote keeps chasing this fast desert bird. “Beep, beep!”",
+            "answer": "The Road Runner",
+            "accept": [
+              "Roadrunner",
+              "Road Runner",
+              "A roadrunner"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Wile_E._Coyote_and_the_Road_Runner",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-2.jpg",
+              "description": "A brown and white streaked bird with a crest and a long tail walks on red sand",
+              "author": "Jessie Eastland",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:The_Greater_Roadrunner_Walking.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "“I tawt I taw a puddy tat!” says this little yellow canary",
+            "answer": "Tweety",
+            "accept": [
+              "Tweety Bird",
+              "Tweetie Pie"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tweety",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Wile E. Coyote buys rockets, anvils and other gadgets that never work from this made-up company",
+            "answer": "Acme",
+            "accept": [
+              "Acme Corporation"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Acme_Corporation",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In a Roman-style helmet, he wants to blow up the Earth because it blocks his view of Venus",
+            "answer": "Marvin the Martian",
+            "accept": [
+              "Marvin"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Marvin_the_Martian",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "Olympics",
+        "title": "Postcards From Paris",
+        "clues": [
+          {
+            "text": "At the 2024 Games, Stephen Nedoroscik took these off before he got on the pommel horse",
+            "answer": "His glasses",
+            "accept": [
+              "Glasses",
+              "Eyeglasses",
+              "Spectacles"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Stephen_Nedoroscik",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This street dance from the Bronx became an Olympic sport at the 2024 Games",
+            "answer": "Breaking",
+            "accept": [
+              "Breakdancing",
+              "Break dancing",
+              "Breakdance"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Breaking_at_the_2024_Summer_Olympics",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Norwegian swimmer Henrik Christiansen went viral in 2024 for his love of this chocolate Olympic Village treat",
+            "answer": "Muffins",
+            "accept": [
+              "Muffin",
+              "A muffin",
+              "Chocolate muffins"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Henrik_Christiansen_(swimmer)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The 2024 cauldron rose above Paris each evening. It hung beneath one of these",
+            "answer": "A balloon",
+            "accept": [
+              "A hot-air balloon",
+              "Hot-air balloon",
+              "Balloon",
+              "A helium balloon"
+            ],
+            "source": "https://en.wikipedia.org/wiki/2024_Summer_Olympics_cauldron",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Surfers at the 2024 Games rode waves on this island, nearly 10,000 miles from Paris",
+            "answer": "Tahiti",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Surfing_at_the_2024_Summer_Olympics",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-3.jpg",
+              "description": "A surfer rides inside the curl of a huge blue wave",
+              "author": "The Last Minute",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Teahupoo1.jpg",
+              "changes": "resized"
+            }
+          }
+        ]
+      },
+      {
+        "topic": "NFL",
+        "title": "Team Players",
+        "clues": [
+          {
+            "text": "The star on its helmet stands for Texas, and fans call it “America’s Team”",
+            "answer": "The Dallas Cowboys",
+            "accept": [
+              "Dallas",
+              "Cowboys",
+              "Dallas Cowboys"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Dallas_Cowboys",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 2014, this Missouri team’s fans hit a record 142.2 decibels at Arrowhead Stadium",
+            "answer": "The Kansas City Chiefs",
+            "accept": [
+              "Kansas City",
+              "Chiefs",
+              "Kansas City Chiefs"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Arrowhead_Stadium",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This team is named for people who rushed west to look for gold",
+            "answer": "The San Francisco 49ers",
+            "accept": [
+              "San Francisco",
+              "49ers",
+              "Niners",
+              "San Francisco 49ers"
+            ],
+            "source": "https://en.wikipedia.org/wiki/San_Francisco_49ers",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-4.jpg",
+              "description": "An old photo of men and a small girl among rocks and wooden equipment by a river",
+              "author": "George H. Johnson",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Mining_on_the_American_River_near_Sacramento,_circa_1852.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Fans of this striped team chant “Who dey think gonna beat dem?”",
+            "answer": "The Cincinnati Bengals",
+            "accept": [
+              "Cincinnati",
+              "Bengals",
+              "Cincinnati Bengals"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Cincinnati_Bengals",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 1963, before moving near LaGuardia Airport, this team changed its name from the Titans",
+            "answer": "The New York Jets",
+            "accept": [
+              "Jets",
+              "New York Jets"
+            ],
+            "source": "https://en.wikipedia.org/wiki/New_York_Jets",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "food and cooking",
+        "title": "Use Your Noodle",
+        "clues": [
+          {
+            "text": "These pasta pillows are often square and stuffed with cheese or meat",
+            "answer": "Ravioli",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Ravioli",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "These flat ribbons go with a creamy sauce named for Alfredo, who ran a restaurant in Rome",
+            "answer": "Fettuccine",
+            "accept": [
+              "Fettuccini",
+              "Fettuccine Alfredo"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Fettuccine_Alfredo",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In Italian, this pasta’s name means “butterflies.” Many Americans call it bow ties",
+            "answer": "Farfalle",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Farfalle",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-5.jpg",
+              "description": "A pile of dry yellow pasta pieces, pinched in the middle with zigzag ends",
+              "author": "Travis K. Witt",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Farfalle_Pasta.JPG",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "This long pasta looks like spaghetti that got flattened. Its name means “little tongues”",
+            "answer": "Linguine",
+            "accept": [
+              "Linguini"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Linguine",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This pasta from southern Italy is named for its shape, like “little ears”",
+            "answer": "Orecchiette",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Orecchiette",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "movies",
+        "title": "Sports on Screen",
+        "clues": [
+          {
+            "text": "Sylvester Stallone ran up these steps in Philadelphia in this 1976 movie",
+            "answer": "Rocky",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Rocky_Steps",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-6.jpg",
+              "description": "A wide stone staircase leads up to a large building with columns",
+              "author": "su1droot",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Philadelphia_Museum_of_Art_Pennsylvania_USA.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "“There’s no crying in baseball!” yells Tom Hanks in this movie about a 1940s women’s team",
+            "answer": "A League of Their Own",
+            "accept": [
+              "League of Their Own"
+            ],
+            "source": "https://en.wikipedia.org/wiki/A_League_of_Their_Own",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Adam Sandler plays a failed hockey player who can hit a golf ball a mile in this comedy",
+            "answer": "Happy Gilmore",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Happy_Gilmore",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“You’re killing me, Smalls!” comes from this 1993 movie about kids, baseball and a scary dog",
+            "answer": "The Sandlot",
+            "accept": [
+              "Sandlot"
+            ],
+            "source": "https://www.dictionary.com/e/slang/you-39-re-killin-me-smalls/",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Gene Hackman coaches a tiny Indiana high school’s basketball team in this 1986 movie",
+            "answer": "Hoosiers",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Hoosiers_(film)",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "famous people from history",
+    "title": "Day Job, Night Job",
+    "clue": {
+      "text": "This silversmith also worked as a dentist, but he’s famous for one night in 1775",
+      "answer": "Paul Revere",
+      "accept": [
+        "Revere"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Paul_Revere",
+      "checked": "2026-12-24",
+      "picture": {
+        "file": "final-clue.jpg",
+        "description": "A painting of a man in a white shirt and dark vest, holding a silver teapot and his chin",
+        "author": "John Singleton Copley",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:J_S_Copley_-_Paul_Revere_(cropped).jpg",
+        "changes": "resized"
+      }
+    }
+  }
+}

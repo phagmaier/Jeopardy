@@ -1,0 +1,713 @@
+{
+  "number": 21,
+  "mix": "rotating",
+  "boards": [
+    [
+      {
+        "topic": "pop culture",
+        "title": "Once Upon a Shelf",
+        "clues": [
+          {
+            "text": "The Man with the Yellow Hat is always getting this monkey out of trouble",
+            "answer": "Curious George",
+            "accept": [
+              "George"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Curious_George",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In this picture book, a hungry bug eats an apple, two pears, three plums and a lot more",
+            "answer": "The Very Hungry Caterpillar",
+            "accept": [
+              "The Hungry Caterpillar",
+              "Very Hungry Caterpillar"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Very_Hungry_Caterpillar",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A spider saves a pig’s life by writing words like “terrific” over his pen in this book",
+            "answer": "Charlotte’s Web",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Charlotte's_Web",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In this book, Max puts on a wolf suit, is sent to bed, and sails off to be king of some monsters",
+            "answer": "Where the Wild Things Are",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Where_the_Wild_Things_Are",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In a 1955 book, a small boy named Harold draws his own adventure with this",
+            "answer": "A purple crayon",
+            "accept": [
+              "Purple crayon",
+              "Crayon",
+              "A crayon",
+              "The purple crayon"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Harold_and_the_Purple_Crayon",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "music",
+        "title": "Dynamic Duos",
+        "clues": [
+          {
+            "text": "“I Got You Babe” was a No. 1 hit in 1965 for this pair",
+            "answer": "Sonny & Cher",
+            "accept": [
+              "Sonny and Cher"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Sonny_&_Cher",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-2.jpg",
+              "description": "A black-and-white photo of a man and a woman with long dark hair in front of an airplane",
+              "author": "Joop van Bilsen / Anefo",
+              "license": "CC0",
+              "source": "https://commons.wikimedia.org/wiki/File:SonnyCher1966.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "“Mrs. Robinson” and “Bridge over Troubled Water” were hits for this pair",
+            "answer": "Simon & Garfunkel",
+            "accept": [
+              "Simon and Garfunkel"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Simon_&_Garfunkel",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "George Michael and Andrew Ridgeley sang “Wake Me Up Before You Go-Go” as this duo",
+            "answer": "Wham!",
+            "accept": [
+              "Wham"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Wham!",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Annie Lennox and Dave Stewart had a 1983 hit with “Sweet Dreams” under this name",
+            "answer": "Eurythmics",
+            "accept": [
+              "The Eurythmics"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Eurythmics",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This Philadelphia pair had hits with “Rich Girl,” “Private Eyes” and “Maneater”",
+            "answer": "Hall & Oates",
+            "accept": [
+              "Hall and Oates",
+              "Daryl Hall and John Oates",
+              "Daryl Hall & John Oates"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Hall_&_Oates",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "sayings",
+        "title": "Body Language",
+        "clues": [
+          {
+            "text": "A groom who suddenly gets too nervous for the wedding has “cold” these",
+            "answer": "Feet",
+            "accept": [
+              "Cold feet"
+            ],
+            "source": "https://en.wiktionary.org/wiki/cold_feet",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Wish an actor good luck before a show by telling them to break this",
+            "answer": "A leg",
+            "accept": [
+              "Leg",
+              "Break a leg"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Break_a_leg",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "If all your houseplants are healthy, people say you have a green one of these",
+            "answer": "A thumb",
+            "accept": [
+              "Thumb",
+              "Green thumb",
+              "A green thumb"
+            ],
+            "source": "https://en.wiktionary.org/wiki/green_thumb",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "When you’re too quiet, someone may ask if the cat has got this",
+            "answer": "Your tongue",
+            "accept": [
+              "Tongue",
+              "My tongue",
+              "Cat got your tongue"
+            ],
+            "source": "https://en.wiktionary.org/wiki/cat_got_someone%27s_tongue",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "If you spend far too much on something, you “pay through” this",
+            "answer": "The nose",
+            "accept": [
+              "Nose",
+              "Your nose",
+              "Pay through the nose"
+            ],
+            "source": "https://en.wiktionary.org/wiki/pay_through_the_nose",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "brands",
+        "title": "Attention, Shoppers",
+        "clues": [
+          {
+            "text": "Sam Walton opened his first store with this name in Rogers, Arkansas, in 1962",
+            "answer": "Walmart",
+            "accept": [
+              "Wal-Mart"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Walmart",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "At this members-only warehouse store, a hot dog and a soda cost $1.50 in 1985 and in 2026",
+            "answer": "Costco",
+            "accept": [
+              "Costco Wholesale"
+            ],
+            "source": "https://fortune.com/2026/03/21/costco-hot-dog-price-1-50-ceo-confirms/",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Workers at this grocery chain are known for wearing shirts like these",
+            "answer": "Trader Joe’s",
+            "accept": [
+              "Trader Joes"
+            ],
+            "source": "https://www.tastingtable.com/907944/why-do-trader-joes-employees-wear-hawaiian-shirts",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-4.jpg",
+              "description": "Smiling astronauts in colorful flowered shirts float in a circle with their heads together",
+              "author": "NASA",
+              "license": "Public domain",
+              "source": "https://images.nasa.gov/details/iss002e7172",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "Shoppers ran to find the flashing blue light, which meant a surprise sale at this store",
+            "answer": "Kmart",
+            "accept": [
+              "K-Mart"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Kmart",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This clothing chain opened its first store in 1969. Its name came from the “generation” kind",
+            "answer": "Gap",
+            "accept": [
+              "The Gap",
+              "Gap Inc."
+            ],
+            "source": "https://en.wikipedia.org/wiki/Gap_Inc.",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "Olympics",
+        "title": "What’s My Event?",
+        "clues": [
+          {
+            "text": "You run with a long, bendy stick and use it to fling yourself over a high bar",
+            "answer": "Pole vault",
+            "accept": [
+              "The pole vault",
+              "Pole vaulting"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Pole_vault",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Players hit this instead of a ball in an Olympic sport. Name the sport",
+            "answer": "Badminton",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Shuttlecock",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-5.jpg",
+              "description": "Four white cones of feathers with round white tips",
+              "author": "Arne Nordmann",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Shuttlecocks_Yonex_Aerosensa_20.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Tuck a 16-pound metal ball against your neck, then push it as far as you can",
+            "answer": "Shot put",
+            "accept": [
+              "The shot put",
+              "Shotput"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Shot_put",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Eight people do the hard work and face backward, while a coxswain steers and yells at them",
+            "answer": "Rowing",
+            "accept": [
+              "Crew"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Eight_(rowing)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In the keirin, a motorbike sets the pace for the first laps. Then athletes sprint in this sport",
+            "answer": "Cycling",
+            "accept": [
+              "Track cycling",
+              "Bicycle racing",
+              "Bike racing",
+              "Biking",
+              "Bicycling"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Keirin",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "travel",
+        "title": "Flight Plan",
+        "clues": [
+          {
+            "text": "“Fly the friendly skies” with this airline, which shares its name with the first word of our country’s name",
+            "answer": "United",
+            "accept": [
+              "United Airlines"
+            ],
+            "source": "https://en.wikipedia.org/wiki/United_Airlines",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Love Field in Dallas is home to this airline, with a heart as its logo",
+            "answer": "Southwest",
+            "accept": [
+              "Southwest Airlines"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Southwest_Airlines",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A kangaroo flies on the tail of every plane at this Australian airline",
+            "answer": "Qantas",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Qantas",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Germany’s largest airline has this kind of bird on its planes. Name the airline",
+            "answer": "Lufthansa",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Lufthansa",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-6.jpg",
+              "description": "A large gray bird with a long neck and long legs flies over a flock",
+              "author": "Вых Пыхманн",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Common_crane_in_flight.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "This airline with a blue globe logo flew the Beatles to New York in 1964. It shut down in 1991",
+            "answer": "Pan Am",
+            "accept": [
+              "Pan American",
+              "Pan American World Airways"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Pan_Am",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "television",
+        "title": "TV Dads",
+        "clues": [
+          {
+            "text": "“D’oh!” This dad works at a nuclear power plant and loves donuts",
+            "answer": "Homer Simpson",
+            "accept": [
+              "Homer"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Homer_Simpson",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Real estate agent Phil Dunphy thinks he’s a very cool dad on this sitcom",
+            "answer": "Modern Family",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Modern_Family",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Archie Bunker yelled at everyone from his favorite chair in Queens on this 1970s sitcom",
+            "answer": "All in the Family",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/All_in_the_Family",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Michael Landon was Pa, a farmer and father, on this show set in Walnut Grove, Minnesota",
+            "answer": "Little House on the Prairie",
+            "accept": [
+              "Little House"
+            ],
+            "source": "https://museum.tv/tv-encyclopedia-10/little-house-on-the-prairie",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Mike Brady had this job, so it makes sense that he designed his big family’s house",
+            "answer": "Architect",
+            "accept": [
+              "An architect"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Brady_Bunch",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "cartoons",
+        "title": "Toon Towns",
+        "clues": [
+          {
+            "text": "SpongeBob’s pineapple is in this town on the ocean floor",
+            "answer": "Bikini Bottom",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Cartman, Kenny, Kyle and Stan live in this snowy Colorado town that gave their show its name",
+            "answer": "South Park",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/South_Park",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Family Guy” takes place in Quahog, a made-up town in this tiny state",
+            "answer": "Rhode Island",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Family_Guy",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Scrooge McDuck and his money bin are in this city",
+            "answer": "Duckburg",
+            "accept": [
+              "Duckberg"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Duckburg",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Rocky the flying squirrel and Bullwinkle the moose live in this chilly Minnesota town",
+            "answer": "Frostbite Falls",
+            "accept": [
+              "Frostbite Falls, Minnesota"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Adventures_of_Rocky_and_Bullwinkle_and_Friends",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "food and cooking",
+        "title": "Chef Speak",
+        "clues": [
+          {
+            "text": "Turn down the heat and keep the pot just below a boil. Now your soup is doing this",
+            "answer": "Simmering",
+            "accept": [
+              "Simmer",
+              "A simmer"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Simmering",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Cook it fast in a little hot fat. The name of this method is French for “jumped”",
+            "answer": "Sauté",
+            "accept": [
+              "Saute",
+              "Sautéing",
+              "Sauteing"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Sautéing",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This is the name for cutting vegetables into thin matchsticks",
+            "answer": "Julienne",
+            "accept": [
+              "Julienning",
+              "Julienned",
+              "Allumette",
+              "French cut"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Julienning",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-3.jpg",
+              "description": "Thin strips of white and orange vegetables on a dark metal tray",
+              "author": "HungryHuy",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Julienned,_sliced_carrot_and_daikon_do_chua.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Cook flour and butter together to make this thickener for gravy, gumbo or mac and cheese",
+            "answer": "A roux",
+            "accept": [
+              "Roux"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Roux",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Before they cook, chefs measure and chop everything. This French phrase means “setting into place”",
+            "answer": "Mise en place",
+            "accept": [],
+            "source": "https://en.wiktionary.org/wiki/mise_en_place",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "history",
+        "title": "What a Disaster!",
+        "clues": [
+          {
+            "text": "This “unsinkable” ship hit an iceberg and sank on its first trip",
+            "answer": "The Titanic",
+            "accept": [
+              "Titanic",
+              "RMS Titanic"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Titanic",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "An earthquake shook this California city in 1906, and then fires burned for days",
+            "answer": "San Francisco",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/1906_San_Francisco_earthquake",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Drought and wind buried 1930s farms like this one. Name this disaster",
+            "answer": "The Dust Bowl",
+            "accept": [
+              "Dust Bowl",
+              "Dirty Thirties",
+              "The Dirty Thirties"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Dust_Bowl",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-4.jpg",
+              "description": "An old photo of a farmyard with a car and tools half buried in dirt",
+              "author": "Sloan",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Dust_Bowl_-_Dallas,_South_Dakota_1936.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "In 1919, a tank burst in Boston, and a giant wave of this sticky syrup rolled down the street",
+            "answer": "Molasses",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Great_Molasses_Flood",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This Indonesian volcano blew up in 1883, and people heard it almost 3,000 miles away",
+            "answer": "Krakatoa",
+            "accept": [
+              "Krakatau"
+            ],
+            "source": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "celebrities",
+        "title": "Oh, Canada!",
+        "clues": [
+          {
+            "text": "This rubber-faced Canadian starred in “Ace Ventura,” “The Mask” and “Liar Liar”",
+            "answer": "Jim Carrey",
+            "accept": [
+              "Carrey"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Jim_Carrey",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“The Power of Love” and “Because You Loved Me” are No. 1 hits by this singer from Quebec",
+            "answer": "Céline Dion",
+            "accept": [
+              "Celine Dion",
+              "Celine",
+              "Dion"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Celine_Dion",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This country star had a big hit with “Man! I Feel Like a Woman!”",
+            "answer": "Shania Twain",
+            "accept": [
+              "Shania",
+              "Twain"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Shania_Twain",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-5.jpg",
+              "description": "A singer with long blond hair and a black cowboy hat sings into a microphone",
+              "author": "Raph_PH",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Shania_Twain_Glaston2024_2806_300624_(22_of_173)_(53838020769)_(cropped).jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "In 2021, at age 90, this Montreal-born actor really did go to space. He’d already been a TV captain",
+            "answer": "William Shatner",
+            "accept": [
+              "Shatner"
+            ],
+            "source": "https://en.wikipedia.org/wiki/William_Shatner",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This comic from Ottawa was a Blues Brother, a Conehead and a Ghostbuster",
+            "answer": "Dan Aykroyd",
+            "accept": [
+              "Aykroyd"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Dan_Aykroyd",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "everyday knowledge",
+        "title": "Doctor’s Note",
+        "clues": [
+          {
+            "text": "Halitosis is the medical word for this, which is why people chew mints",
+            "answer": "Bad breath",
+            "accept": [
+              "Stinky breath"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bad_breath",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The patella, the round bone in the middle of this picture, has this everyday name",
+            "answer": "The kneecap",
+            "accept": [
+              "Kneecap",
+              "Knee cap"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Patella",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-6.jpg",
+              "description": "An X-ray of a leg where the bones of the thigh and the shin meet",
+              "author": "Mikael Häggström",
+              "license": "CC0",
+              "source": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_anteroposterior_projection.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "A doctor may write “contusion,” but you’d call that black-and-blue mark this",
+            "answer": "A bruise",
+            "accept": [
+              "Bruise"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bruise",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Singultus” is the medical word for this. Try holding your breath, or ask someone to scare you",
+            "answer": "Hiccups",
+            "accept": [
+              "The hiccups",
+              "Hiccup",
+              "Hiccoughs"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Hiccup",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Doctors call this part of your foot the hallux. You may have stubbed it",
+            "answer": "The big toe",
+            "accept": [
+              "Big toe",
+              "Your big toe",
+              "Great toe"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Toe",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "animals",
+    "title": "At the Crime Scene",
+    "clue": {
+      "text": "This Australian animal isn’t a primate, but its fingerprints look a lot like a person’s",
+      "answer": "A koala",
+      "accept": [
+        "Koala",
+        "Koalas",
+        "Koala bear"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fingerprint",
+      "checked": "2026-12-24"
+    }
+  }
+}

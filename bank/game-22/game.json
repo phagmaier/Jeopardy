@@ -1,0 +1,699 @@
+{
+  "number": 22,
+  "mix": "rotating",
+  "boards": [
+    [
+      {
+        "topic": "television",
+        "title": "School’s in Session",
+        "clues": [
+          {
+            "text": "Zack, Kelly, Slater and Screech were students at Bayside High on this show",
+            "answer": "Saved by the Bell",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Saved_by_the_Bell",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The New Directions club at a high school in Lima, Ohio, sang hits every week on this show",
+            "answer": "Glee",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Glee_(TV_series)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Quinta Brunson plays a cheerful Philadelphia teacher on this comedy that she created",
+            "answer": "Abbott Elementary",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Abbott_Elementary",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Cory Matthews could never get away from this teacher and next-door neighbor on “Boy Meets World”",
+            "answer": "Mr. Feeny",
+            "accept": [
+              "George Feeny",
+              "Feeny"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Boy_Meets_World",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A teacher returned to his old Brooklyn school to face the Sweathogs, John Travolta included, on this show",
+            "answer": "Welcome Back, Kotter",
+            "accept": [
+              "Kotter"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Welcome_Back,_Kotter",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "chain restaurants",
+        "title": "Drive-Thru Window",
+        "clues": [
+          {
+            "text": "“America Runs on” this coffee and doughnut chain, says its slogan",
+            "answer": "Dunkin’",
+            "accept": [
+              "Dunkin’ Donuts",
+              "Dunkin",
+              "Dunkin Donuts"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Dunkin'_Donuts",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 2008, this sandwich chain started selling footlongs for $5",
+            "answer": "Subway",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Subway_(restaurant)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Freaky fast” is the promise of this sandwich chain, which a teenager opened in 1983",
+            "answer": "Jimmy John’s",
+            "accept": [
+              "Jimmy Johns"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Jimmy_John's",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Canadians get coffee and doughnuts at this chain, which has the name of a hockey player who helped start it",
+            "answer": "Tim Hortons",
+            "accept": [
+              "Tim Horton’s",
+              "Tim’s",
+              "Timmies",
+              "Tim Horton"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tim_Hortons",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Order a ButterBurger and a cup of frozen custard at this chain from Wisconsin",
+            "answer": "Culver’s",
+            "accept": [
+              "Culvers"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Culver's",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "science",
+        "title": "Space Case",
+        "clues": [
+          {
+            "text": "Galileo saw what looked like ears on this planet in 1610. They were its rings",
+            "answer": "Saturn",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Rings_of_Saturn",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The Great Red Spot is a huge storm on this planet, the largest in our solar system",
+            "answer": "Jupiter",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Great_Red_Spot",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-3.jpg",
+              "description": "A round planet with brown and white bands and a reddish oval spot",
+              "author": "NASA/STScI",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Jupiter_OPAL_2024.png",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "In 2006, Pluto stopped counting as a full planet and became this kind instead",
+            "answer": "A dwarf planet",
+            "accept": [
+              "Dwarf planet",
+              "Dwarf"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Pluto",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Astronomers used math to figure out where this blue planet should be, then found it in 1846",
+            "answer": "Neptune",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Neptune",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This spiral galaxy, a neighbor of our Milky Way, is named for a princess in a Greek myth",
+            "answer": "Andromeda",
+            "accept": [
+              "The Andromeda Galaxy",
+              "Andromeda Galaxy",
+              "M31"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Andromeda_Galaxy",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "pop culture",
+        "title": "Wizarding 101",
+        "clues": [
+          {
+            "text": "Harry Potter’s famous scar has this shape",
+            "answer": "A lightning bolt",
+            "accept": [
+              "Lightning bolt",
+              "Lightning",
+              "A bolt of lightning"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Harry_Potter_(character)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "At Hogwarts, students ride brooms and chase the Golden Snitch in this sport",
+            "answer": "Quidditch",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Quidditch",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Harry catches the train to Hogwarts at King’s Cross station on a platform with this number",
+            "answer": "9¾",
+            "accept": [
+              "Nine and three-quarters",
+              "Platform 9¾",
+              "Platform nine and three-quarters",
+              "9 3/4"
+            ],
+            "source": "https://en.wikipedia.org/wiki/London_King's_Cross_railway_station",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Dobby the house-elf goes free when his master is tricked into giving him this piece of clothing",
+            "answer": "A sock",
+            "accept": [
+              "Sock",
+              "Harry’s sock"
+            ],
+            "source": "https://www.hp-lexicon.org/event/may-30-1993-dobby-the-house-elf-is-freed-from/",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Hagrid gave this cute name to the giant three-headed dog that guards a trapdoor",
+            "answer": "Fluffy",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Magical_creatures_in_Harry_Potter",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "everyday knowledge",
+        "title": "Money Talks",
+        "clues": [
+          {
+            "text": "Kids drop coins in the back of this. Hope you brought a hammer",
+            "answer": "A piggy bank",
+            "accept": [
+              "Piggy bank",
+              "Piggybank"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Piggy_bank",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-5.jpg",
+              "description": "A white china animal with painted eyes and flowers and a slot in its back",
+              "author": "GeorgHH",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Sparschwein_Haspa02.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "The money you spend in Japan is also a word for a strong wish",
+            "answer": "Yen",
+            "accept": [
+              "The yen",
+              "A yen"
+            ],
+            "source": "https://en.wiktionary.org/wiki/yen",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The “C” in “C-note” is a Roman numeral. A C-note is a bill worth this much",
+            "answer": "A hundred dollars",
+            "accept": [
+              "One hundred dollars",
+              "A hundred",
+              "One hundred",
+              "A hundred bucks"
+            ],
+            "source": "https://en.wikipedia.org/wiki/United_States_one-hundred-dollar_bill",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A shave and a haircut cost “two bits” in the old rhyme. That’s this many cents",
+            "answer": "25",
+            "accept": [
+              "Twenty-five",
+              "25 cents",
+              "A quarter"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bit_(money)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A sawhorse with X-shaped ends gave this bill its old nickname, a “sawbuck”",
+            "answer": "The $10 bill",
+            "accept": [
+              "$10",
+              "Ten dollars",
+              "Ten bucks",
+              "Ten-dollar bill",
+              "A ten-dollar bill"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Sawbuck",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "college football",
+        "title": "Fight Songs",
+        "clues": [
+          {
+            "text": "“Boomer Sooner” is played over and over at this university’s home games in Norman",
+            "answer": "Oklahoma",
+            "accept": [
+              "University of Oklahoma",
+              "OU"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Boomer_Sooner",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Buckeye Battle Cry” is one of the fight songs at this university in Columbus",
+            "answer": "Ohio State",
+            "accept": [
+              "The Ohio State University",
+              "OSU",
+              "Ohio State University"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Buckeye_Battle_Cry",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Fans in orange sing “Rocky Top,” a bluegrass song about the hills, at this university in Knoxville",
+            "answer": "Tennessee",
+            "accept": [
+              "University of Tennessee",
+              "UT"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Rocky_Top",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Fight On” is the fight song of this Los Angeles university. Its mascot is a horse named Traveler",
+            "answer": "USC",
+            "accept": [
+              "Southern California",
+              "University of Southern California",
+              "Southern Cal"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Traveler_(mascot)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“I’m a Ramblin’ Wreck” is a song from this engineering school in Atlanta",
+            "answer": "Georgia Tech",
+            "accept": [
+              "Georgia Institute of Technology"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ramblin'_Wreck_from_Georgia_Tech",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "food and cooking",
+        "title": "Street Eats",
+        "clues": [
+          {
+            "text": "Dough is twisted into a loose knot and topped with coarse salt to make this snack, a favorite in Germany",
+            "answer": "A pretzel",
+            "accept": [
+              "Pretzel",
+              "Pretzels",
+              "Soft pretzel"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Pretzel",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Chickpeas are ground up, shaped into balls and fried to make this Middle Eastern food",
+            "answer": "Falafel",
+            "accept": [
+              "Felafel"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Falafel",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-1.jpg",
+              "description": "Rows of round, dark brown, crispy balls of food",
+              "author": "Popo le Chien",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Falafels_2.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Canadians cover french fries with cheese curds and gravy to make this",
+            "answer": "Poutine",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Poutine",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Grilled meat on a stick, served with peanut sauce, goes by this name in Indonesia and Thailand",
+            "answer": "Satay",
+            "accept": [
+              "Sate",
+              "Chicken satay"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Satay",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This thick, stuffed corn cake is the national dish of El Salvador",
+            "answer": "Pupusa",
+            "accept": [
+              "A pupusa",
+              "Pupusas"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Pupusa",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "Olympics",
+        "title": "Making a Splash",
+        "clues": [
+          {
+            "text": "Goalies guard a floating net in this Olympic team sport",
+            "answer": "Water polo",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Water_polo",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-2.jpg",
+              "description": "Swimmers in caps splash near a goal while one stretches to block an orange ball",
+              "author": "Juan Fernández",
+              "license": "CC BY-SA 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Water_polo-2.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Swimmers kick like frogs in this stroke, the slowest of the four at the Games",
+            "answer": "The breaststroke",
+            "accept": [
+              "Breaststroke"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Breaststroke",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Greg Louganis won gold in 1984 and 1988 in this sport, where the best make almost no splash",
+            "answer": "Diving",
+            "accept": [
+              "Platform diving",
+              "Springboard diving"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Greg_Louganis",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Johnny Weissmuller won five gold medals for swimming, then swung through the movies as this jungle hero",
+            "answer": "Tarzan",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Johnny_Weissmuller",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Hawaiian swimmer Duke Kahanamoku won gold in 1912, then showed the world this other water sport",
+            "answer": "Surfing",
+            "accept": [
+              "Surfboarding"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Duke_Kahanamoku",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "movies",
+        "title": "Movie Musicals",
+        "clues": [
+          {
+            "text": "Danny and Sandy sing “You’re the One That I Want” at the end of this 1978 movie",
+            "answer": "Grease",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Grease_(film)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Dick Van Dyke had this sooty job in this 1964 movie. Name the movie",
+            "answer": "Mary Poppins",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Mary_Poppins_(film)",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-3.jpg",
+              "description": "A man with a round brush over his shoulder stands on top of a roof",
+              "author": "Thunk",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Chimney_sweep_modern.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Hugh Jackman plays P.T. Barnum in this 2017 circus musical",
+            "answer": "The Greatest Showman",
+            "accept": [
+              "Greatest Showman"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Greatest_Showman",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Gene Kelly swings around a lamppost with an umbrella in this 1952 musical",
+            "answer": "Singin’ in the Rain",
+            "accept": [
+              "Singing in the Rain"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Singin'_in_the_Rain",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Liza Minnelli won an Oscar for playing Sally Bowles, a singer in 1930s Berlin, in this movie",
+            "answer": "Cabaret",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Cabaret_(1972_film)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "brands",
+        "title": "Car Show",
+        "clues": [
+          {
+            "text": "A black horse on its hind legs is the logo of this Italian sports car company",
+            "answer": "Ferrari",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Ferrari",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The Mustang, the Model T and the F-150 truck are all from this company",
+            "answer": "Ford",
+            "accept": [
+              "Ford Motor Company"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ford_Motor_Company",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This Swedish company put the modern three-point seat belt in its cars in 1959, then shared the patent",
+            "answer": "Volvo",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Volvo_Cars",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This carmaker’s name is Japanese for this star cluster, which is also on its logo",
+            "answer": "Subaru",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Subaru",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-4.jpg",
+              "description": "A group of bright blue stars surrounded by hazy light",
+              "author": "Yaumgui24",
+              "license": "CC BY 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:The_Pleiades_Epsilon-180ED_extender_1.5x_ASI2600MC_Pro.png",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "August Horch couldn’t use his own name, so he picked its Latin version, “listen,” for this company",
+            "answer": "Audi",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Audi",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "celebrities",
+        "title": "Voice Lessons",
+        "clues": [
+          {
+            "text": "Donkey talks nonstop in “Shrek,” thanks to the voice of this comedian",
+            "answer": "Eddie Murphy",
+            "accept": [
+              "Murphy"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Shrek",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Dory forgets everything in “Finding Nemo.” This comic, a talk show host from 2003 to 2022, is her voice",
+            "answer": "Ellen DeGeneres",
+            "accept": [
+              "Ellen",
+              "DeGeneres"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ellen_DeGeneres",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“To infinity and beyond!” This star of “The Santa Clause” gave Buzz Lightyear his voice",
+            "answer": "Tim Allen",
+            "accept": [
+              "Allen"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tim_Allen",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This Broadway star of “Wicked” is also the voice of Elsa in “Frozen”",
+            "answer": "Idina Menzel",
+            "accept": [
+              "Menzel"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Idina_Menzel",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-5.jpg",
+              "description": "A woman with long dark hair, in a red jacket with a fabric flower",
+              "author": "PhilipRomanoPhoto",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:IdinaMenzel-byPhilipRomano.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "He’s the growly voice of Batman in “The Lego Movie” and played a magician on “Arrested Development”",
+            "answer": "Will Arnett",
+            "accept": [
+              "Arnett"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Will_Arnett",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "wordplay",
+        "title": "Say It Twice",
+        "clues": [
+          {
+            "text": "One is the number after seven. The other is what you did to your lunch. Name both sound-alikes",
+            "answer": "Eight and ate",
+            "accept": [
+              "Ate and eight"
+            ],
+            "source": "https://en.wiktionary.org/wiki/eight",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "One raced a tortoise. The other may be on top of your head. Name both sound-alikes",
+            "answer": "Hare and hair",
+            "accept": [
+              "Hair and hare"
+            ],
+            "source": "https://en.wiktionary.org/wiki/hare",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A king sits on this. A pitch has been this. Name both sound-alikes",
+            "answer": "Throne and thrown",
+            "accept": [
+              "Thrown and throne"
+            ],
+            "source": "https://en.wiktionary.org/wiki/throne",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-6.jpg",
+              "description": "Three tall, carved wooden chairs with red cushions, between two flags",
+              "author": "Makaristos",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Canadian-Senate-thrones.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "One goes in a bowl with milk. The other is a story told in parts. Name both sound-alikes",
+            "answer": "Cereal and serial",
+            "accept": [
+              "Serial and cereal"
+            ],
+            "source": "https://en.wiktionary.org/wiki/cereal",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "One runs a school. The other is a rule you live by. Name both sound-alikes",
+            "answer": "Principal and principle",
+            "accept": [
+              "Principle and principal"
+            ],
+            "source": "https://en.wiktionary.org/wiki/principal",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "geography",
+    "title": "Meet the Neighbors",
+    "clue": {
+      "text": "Brazil touches every other country in South America except these two",
+      "answer": "Chile and Ecuador",
+      "accept": [
+        "Ecuador and Chile"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Brazil",
+      "checked": "2026-12-24"
+    }
+  }
+}

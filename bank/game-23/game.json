@@ -1,0 +1,736 @@
+{
+  "number": 23,
+  "mix": "rotating",
+  "boards": [
+    [
+      {
+        "topic": "celebrities",
+        "title": "Last Name Basis",
+        "clues": [
+          {
+            "text": "Janet, Michael and Samuel L. all have this last name",
+            "answer": "Jackson",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Jackson_(surname)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Pretty Woman” star Julia, her brother Eric and his daughter Emma share this last name",
+            "answer": "Roberts",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Emma_Roberts",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Emma of “La La Land,” Sharon of “Casino” and director Oliver have this last name",
+            "answer": "Stone",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Stone_(surname)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Rock star Tina, CNN founder Ted and movie star Lana share this last name",
+            "answer": "Turner",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Turner_(surname)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Tootsie” star Dustin and “Capote” star Philip Seymour share this last name",
+            "answer": "Hoffman",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Philip_Seymour_Hoffman",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "food and cooking",
+        "title": "Fruit Stand",
+        "clues": [
+          {
+            "text": "Leave this fruit out in the sun, and it turns into a raisin",
+            "answer": "A grape",
+            "accept": [
+              "Grape",
+              "Grapes"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Raisin",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Dry this fruit, and you get a prune",
+            "answer": "A plum",
+            "accept": [
+              "Plum",
+              "Plums"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Prune",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This fruit grows on a cactus and shares its name with a fire-breathing beast",
+            "answer": "Dragon fruit",
+            "accept": [
+              "Dragonfruit",
+              "Pitaya",
+              "Pitahaya"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Pitaya",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-2.jpg",
+              "description": "A bright pink fruit with green scales, and one cut open to show white flesh with black seeds",
+              "author": "SMasters",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Pitaya_cross_section_ed2.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "This little orange fruit got its name from Tangier, a port in Morocco",
+            "answer": "A tangerine",
+            "accept": [
+              "Tangerine",
+              "Tangerines"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tangerine",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This spiky fruit from Southeast Asia smells so bad that Singapore bans it on the subway",
+            "answer": "Durian",
+            "accept": [
+              "Durians",
+              "The durian"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Durian",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "geography",
+        "title": "Just Add Water",
+        "clues": [
+          {
+            "text": "It’s the largest ocean, and it covers about a third of the planet",
+            "answer": "The Pacific",
+            "accept": [
+              "Pacific",
+              "Pacific Ocean",
+              "The Pacific Ocean"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Pacific_Ocean",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Honeymooners put on ponchos and ride boats to this giant waterfall between New York and Ontario",
+            "answer": "Niagara Falls",
+            "accept": [
+              "Niagara",
+              "Horseshoe Falls"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Niagara_Falls",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Opened in 1914, it saves ships a trip around South America",
+            "answer": "The Panama Canal",
+            "accept": [
+              "Panama Canal"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Panama_Canal",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-3.jpg",
+              "description": "The front of a huge ship, loaded with containers, beside a concrete wall and small silver engines on rails",
+              "author": "DeVerm",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Gatun_locks_showing_the_%22mule%22_locomotives_at_work.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "It’s easy to float in this large Utah lake, because it’s saltier than the ocean",
+            "answer": "Great Salt Lake",
+            "accept": [
+              "The Great Salt Lake"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Great_Salt_Lake",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "More than a mile deep, this lake in Siberia is the deepest in the world",
+            "answer": "Lake Baikal",
+            "accept": [
+              "Baikal"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Lake_Baikal",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "brands",
+        "title": "Clean Sweep",
+        "clues": [
+          {
+            "text": "This bald, muscular man with one earring wants to help you mop the floor",
+            "answer": "Mr. Clean",
+            "accept": [
+              "Mister Clean"
+            ],
+            "source": "https://1000logos.net/mr-clean-logo/",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "After oil spills, rescuers have washed birds with this blue dish soap",
+            "answer": "Dawn",
+            "accept": [
+              "Dawn dish soap"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Dawn_(brand)",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-4.jpg",
+              "description": "A worker in goggles and orange gloves washes a big brown bird over a sink",
+              "author": "Brian Epstein, International Bird Rescue Research Center",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Gulf-Spill-2010-Washing-Oiled-Pelican-26.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Bakers, cleaners and smelly refrigerators all use this famous brand of baking soda",
+            "answer": "Arm & Hammer",
+            "accept": [
+              "Arm and Hammer"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Arm_&_Hammer",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This paper towel brand put a lumberjack in a plaid shirt on the package",
+            "answer": "Brawny",
+            "accept": [],
+            "source": "https://madegooddesigns.com/brawny-brand-guidelines/",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Old ads bragged that this white soap floats and is “99 and 44/100 percent pure”",
+            "answer": "Ivory",
+            "accept": [
+              "Ivory soap"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ivory_(soap)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "Olympics",
+        "title": "And the Host Is…",
+        "clues": [
+          {
+            "text": "Hollywood’s home got the 2028 Games. It also hosted in 1932 and 1984",
+            "answer": "Los Angeles",
+            "accept": [
+              "LA",
+              "Los Angeles, California"
+            ],
+            "source": "https://en.wikipedia.org/wiki/2028_Summer_Olympics",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Beach volleyball was on Copacabana Beach at the 2016 Games, hosted by this city",
+            "answer": "Rio de Janeiro",
+            "accept": [
+              "Rio"
+            ],
+            "source": "https://en.wikipedia.org/wiki/2016_Summer_Olympics",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This city hosted the 2000 Games, with the triathlon at its famous opera house",
+            "answer": "Sydney",
+            "accept": [
+              "Sydney, Australia"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Triathlon_at_the_2000_Summer_Olympics",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-5.jpg",
+              "description": "A building with white roofs shaped like sails on the water at dusk, with an arched bridge behind",
+              "author": "Adam.J.W.C.",
+              "license": "CC BY-SA 2.5",
+              "source": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House,_botanic_gardens_1.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Divers at the 1992 Games looked like they were flying over the skyline of this Spanish city",
+            "answer": "Barcelona",
+            "accept": [
+              "Barcelona, Spain"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Piscina_Municipal_de_Montjuïc",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Norway hosted the 1994 Winter Games in this small town with a name that ends in a tool",
+            "answer": "Lillehammer",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/1994_Winter_Olympics",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "sayings",
+        "title": "Food for Thought",
+        "clues": [
+          {
+            "text": "Something very easy is “a piece of” this dessert",
+            "answer": "Cake",
+            "accept": [
+              "A piece of cake",
+              "Piece of cake"
+            ],
+            "source": "https://en.wiktionary.org/wiki/piece_of_cake",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "If you give away a secret, you “spill” these",
+            "answer": "The beans",
+            "accept": [
+              "Beans",
+              "Spill the beans"
+            ],
+            "source": "https://en.wiktionary.org/wiki/spill_the_beans",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Stay calm under pressure, and people say you’re “as cool as” this vegetable",
+            "answer": "A cucumber",
+            "accept": [
+              "Cucumber",
+              "Cool as a cucumber"
+            ],
+            "source": "https://en.wiktionary.org/wiki/cool_as_a_cucumber",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "If everybody wants to buy it, it’s “selling like” these, another name for pancakes",
+            "answer": "Hotcakes",
+            "accept": [
+              "Hot cakes",
+              "Selling like hotcakes"
+            ],
+            "source": "https://en.wiktionary.org/wiki/sell_like_hot_cakes",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Rich people from old families are “the upper” this part of a loaf of bread",
+            "answer": "Crust",
+            "accept": [
+              "Upper crust",
+              "The upper crust",
+              "The crust"
+            ],
+            "source": "https://en.wiktionary.org/wiki/upper_crust",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "everyday knowledge",
+        "title": "Key Questions",
+        "clues": [
+          {
+            "text": "It’s the longest key on a keyboard, and it has no letter on it",
+            "answer": "The space bar",
+            "accept": [
+              "Space bar",
+              "Spacebar",
+              "Space"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Space_bar",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The French use this keyboard. What’s ours called, after its first six letters?",
+            "answer": "QWERTY",
+            "accept": [
+              "A QWERTY keyboard",
+              "Qwerty"
+            ],
+            "source": "https://en.wikipedia.org/wiki/QWERTY",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-1.jpg",
+              "description": "A drawing of a computer keyboard, with the letters A, Z, E, R, T and Y in the top row",
+              "author": "Ggal",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:French_notebook.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Oops! On a PC, press Ctrl and Z to do this",
+            "answer": "Undo",
+            "accept": [
+              "Undo it",
+              "Undo something",
+              "Undo your last action"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Undo",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Hold down Shift and hit the number 1 to get this very excited punctuation mark",
+            "answer": "An exclamation point",
+            "accept": [
+              "Exclamation point",
+              "Exclamation mark",
+              "An exclamation mark",
+              "!"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Exclamation_mark",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Without looking, touch typists can find the F and J keys by feel, because the keys have these",
+            "answer": "Bumps",
+            "accept": [
+              "Small bumps",
+              "Ridges",
+              "Raised bumps",
+              "Raised lines",
+              "Raised bars",
+              "Small ridges",
+              "Nubs",
+              "Dots"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Touch_typing",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "television",
+        "title": "TV in Orbit",
+        "clues": [
+          {
+            "text": "Captain Kirk, Mr. Spock and the starship Enterprise first flew on this show in 1966",
+            "answer": "Star Trek",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Star_Trek:_The_Original_Series",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The hero of this British show travels through time and space in one of these",
+            "answer": "Doctor Who",
+            "accept": [
+              "Dr. Who"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Police_box",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-2.jpg",
+              "description": "A tall blue booth with small windows and double doors on a city street",
+              "author": "Rept0n1x",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Police_Box,_Glasgow_-_DSC06282.JPG",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "This furry alien from Melmac moved in with the Tanner family and wanted to eat their cat",
+            "answer": "ALF",
+            "accept": [
+              "Gordon Shumway"
+            ],
+            "source": "https://en.wikipedia.org/wiki/ALF_(TV_series)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Danger!” the robot on “Lost in Space” warned this boy. Give his first and last name",
+            "answer": "Will Robinson",
+            "accept": [
+              "Danger, Will Robinson"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Danger,_Will_Robinson",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Rod Serling led viewers into “another dimension” at the start of this creepy series",
+            "answer": "The Twilight Zone",
+            "accept": [
+              "Twilight Zone"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Twilight_Zone_(1959_TV_series)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "famous people from history",
+        "title": "In Their Own Words",
+        "clues": [
+          {
+            "text": "“I have a dream,” he told a huge crowd in Washington in August 1963",
+            "answer": "Martin Luther King Jr.",
+            "accept": [
+              "Martin Luther King",
+              "MLK",
+              "Dr. King",
+              "King"
+            ],
+            "source": "https://en.wikipedia.org/wiki/I_Have_a_Dream",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Give me liberty, or give me death!” is the famous line from this Virginian’s 1775 speech",
+            "answer": "Patrick Henry",
+            "accept": [
+              "Henry"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Give_me_liberty_or_give_me_death!",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“We shall fight on the beaches,” he said in 1940, soon after he took office",
+            "answer": "Winston Churchill",
+            "accept": [
+              "Churchill"
+            ],
+            "source": "https://en.wikipedia.org/wiki/We_shall_fight_on_the_beaches",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-3.jpg",
+              "description": "A black-and-white portrait of a stern man in a dark suit and bow tie, with a hand on his hip",
+              "author": "Yousuf Karsh",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Sir_Winston_Churchill_-_19086236948_(restored).jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "“I came, I saw, I conquered,” this Roman wrote about a quick win in battle",
+            "answer": "Julius Caesar",
+            "accept": [
+              "Caesar"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Veni,_vidi,_vici",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“I think, therefore I am,” wrote this French thinker in the 1600s",
+            "answer": "René Descartes",
+            "accept": [
+              "Descartes",
+              "Rene Descartes"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Cogito,_ergo_sum",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "animals",
+        "title": "Best in Show",
+        "clues": [
+          {
+            "text": "This spotted dog used to run beside fire engines and became a firehouse mascot",
+            "answer": "A Dalmatian",
+            "accept": [
+              "Dalmatian",
+              "Dalmatians"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Dalmatian_(dog)",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-4.jpg",
+              "description": "The head of a white dog with black spots and black ears",
+              "author": "Mllefantine",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Female_dalmatian_head_shot.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "One of the world’s smallest dogs, this breed is named for a state in Mexico",
+            "answer": "A Chihuahua",
+            "accept": [
+              "Chihuahua",
+              "Chihuahuas"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Chihuahua_(state)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Queen Elizabeth II owned more than 30 of these short-legged dogs",
+            "answer": "Corgis",
+            "accept": [
+              "Corgi",
+              "A corgi",
+              "Welsh corgi",
+              "Pembroke Welsh corgi"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Queen_Elizabeth's_corgis",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Monks in the Swiss Alps used these huge dogs to find travelers lost in the snow",
+            "answer": "St. Bernards",
+            "accept": [
+              "St. Bernard",
+              "A St. Bernard",
+              "Saint Bernard",
+              "Saint Bernards"
+            ],
+            "source": "https://en.wikipedia.org/wiki/St._Bernard_(dog_breed)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This long, low dog’s German name means “badger dog”",
+            "answer": "The dachshund",
+            "accept": [
+              "Dachshund",
+              "A dachshund",
+              "Dachshunds",
+              "Wiener dog"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Dachshund",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "pop culture",
+        "title": "Totally Nineties",
+        "clues": [
+          {
+            "text": "People thought these small stuffed animals, with heart-shaped tags, would make them rich",
+            "answer": "Beanie Babies",
+            "accept": [
+              "Beanie Baby",
+              "Beanies"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Beanie_Babies",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This egg-shaped digital pet from Japan got sick if you didn’t feed it",
+            "answer": "Tamagotchi",
+            "accept": [
+              "A Tamagotchi",
+              "Tamagotchis"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tamagotchi",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Friday night meant a trip to this blue-and-yellow store to rent a movie",
+            "answer": "Blockbuster",
+            "accept": [
+              "Blockbuster Video"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Blockbuster_(retailer)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Millions of free CDs came in the mail from this company that got people online",
+            "answer": "AOL",
+            "accept": [
+              "America Online"
+            ],
+            "source": "https://en.wikipedia.org/wiki/AOL",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Stare at the busy pictures in this series of books until a 3D shape pops out",
+            "answer": "Magic Eye",
+            "accept": [
+              "Magic Eye pictures",
+              "Magic Eyes"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Magic_Eye",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "music",
+        "title": "Group Project",
+        "clues": [
+          {
+            "text": "Scary, Sporty, Baby, Ginger and Posh sang “Wannabe” together in this group",
+            "answer": "The Spice Girls",
+            "accept": [
+              "Spice Girls"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Spice_Girls",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“I Want It That Way” was a huge 1999 hit for this boy band from Orlando",
+            "answer": "The Backstreet Boys",
+            "accept": [
+              "Backstreet Boys"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Backstreet_Boys",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This South Korean group of seven hit No. 1 in the U.S. in 2020 with “Dynamite”",
+            "answer": "BTS",
+            "accept": [
+              "Bangtan Boys",
+              "Bangtan Sonyeondan"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Dynamite_(BTS_song)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Diana Ross was the lead singer on “Stop! In the Name of Love” with this Motown trio",
+            "answer": "The Supremes",
+            "accept": [
+              "Supremes",
+              "Diana Ross and the Supremes",
+              "Diana Ross & the Supremes"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Supremes",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“I’ve got sunshine on a cloudy day,” sang this group on its 1965 No. 1 hit “My Girl”",
+            "answer": "The Temptations",
+            "accept": [
+              "Temptations"
+            ],
+            "source": "https://en.wikipedia.org/wiki/My_Girl_(The_Temptations_song)",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "US presidents",
+    "title": "Two Big Jobs",
+    "clue": {
+      "text": "He was president, then chief justice. Like John F. Kennedy, he’s buried in Arlington National Cemetery",
+      "answer": "William Howard Taft",
+      "accept": [
+        "Taft",
+        "William H. Taft"
+      ],
+      "source": "https://en.wikipedia.org/wiki/William_Howard_Taft",
+      "checked": "2026-12-24"
+    }
+  }
+}

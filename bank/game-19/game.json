@@ -1,0 +1,720 @@
+{
+  "number": 19,
+  "mix": "rotating",
+  "boards": [
+    [
+      {
+        "topic": "brands",
+        "title": "Candy Counter",
+        "clues": [
+          {
+            "text": "American soldiers ate these candy-coated chocolates in World War II. Blue ones arrived in 1995",
+            "answer": "M&M’s",
+            "accept": [
+              "M&M",
+              "M and M’s"
+            ],
+            "source": "https://en.wikipedia.org/wiki/M&M's",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Taste the Rainbow,” say the ads for this chewy, fruity candy",
+            "answer": "Skittles",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Skittles_(confectionery)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Gimme a break” is the jingle for this chocolate wafer bar that you snap into pieces",
+            "answer": "Kit Kat",
+            "accept": [
+              "KitKat",
+              "A Kit Kat"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Kit_Kat",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In a classic ad, a boy asks an owl how many licks it takes to get to the center of this candy",
+            "answer": "A Tootsie Pop",
+            "accept": [
+              "Tootsie Pop",
+              "Tootsie Roll Pop",
+              "Tootsie Pops"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tootsie_Pop",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Its maker said this candy bar was named for a president’s daughter, not a baseball star",
+            "answer": "Baby Ruth",
+            "accept": [
+              "A Baby Ruth"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Baby_Ruth",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "travel",
+        "title": "Park Here",
+        "clues": [
+          {
+            "text": "The Colorado River took millions of years to carve this Arizona landmark",
+            "answer": "The Grand Canyon",
+            "accept": [
+              "Grand Canyon"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Grand_Canyon",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-2.jpg",
+              "description": "Layers of red and orange rock glow in low sunlight above a deep valley",
+              "author": "Tobias Alt",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_NP-Arizona-USA.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "This park with thousands of geysers and hot springs became the world’s first national park in 1872",
+            "answer": "Yellowstone",
+            "accept": [
+              "Yellowstone National Park"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Yellowstone_National_Park",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Look for alligators in this Florida park, known as the “River of Grass”",
+            "answer": "The Everglades",
+            "accept": [
+              "Everglades",
+              "Everglades National Park"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Everglades",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Rock climbers head to El Capitan and Half Dome in this California park",
+            "answer": "Yosemite",
+            "accept": [
+              "Yosemite National Park"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Yosemite_National_Park",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In this Maine park, you can watch one of the country’s first sunrises from Cadillac Mountain",
+            "answer": "Acadia",
+            "accept": [
+              "Acadia National Park"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Cadillac_Mountain",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "celebrities",
+        "title": "Late-Night Crowd",
+        "clues": [
+          {
+            "text": "This former “Saturday Night Live” cast member took over “The Tonight Show” in 2014",
+            "answer": "Jimmy Fallon",
+            "accept": [
+              "Fallon"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Jimmy_Fallon",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This British host drove Adele and Paul McCartney around for “Carpool Karaoke”",
+            "answer": "James Corden",
+            "accept": [
+              "Corden"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Carpool_Karaoke",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "He read a Top Ten list on his late-night shows from 1985 to 2015",
+            "answer": "David Letterman",
+            "accept": [
+              "Letterman",
+              "Dave"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Late_Show_Top_Ten_List",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This tall redhead wrote for “The Simpsons” before he hosted “Late Night”",
+            "answer": "Conan O’Brien",
+            "accept": [
+              "Conan",
+              "O’Brien"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Conan_O'Brien",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-3.jpg",
+              "description": "A smiling man with swept-up red hair, in a dark suit and striped tie",
+              "author": "Montclair Film",
+              "license": "CC BY 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Conan_O%27Brien_2025.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "As Carnac the Magnificent, this “Tonight Show” host guessed answers to questions in sealed envelopes",
+            "answer": "Johnny Carson",
+            "accept": [
+              "Carson"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Carnac_the_Magnificent",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "everyday knowledge",
+        "title": "Save the Date",
+        "clues": [
+          {
+            "text": "This is the only month that is ever shorter than 30 days",
+            "answer": "February",
+            "accept": [
+              "Feb"
+            ],
+            "source": "https://en.wikipedia.org/wiki/February",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Spring forward, fall back” helps people remember what to do when this starts and ends",
+            "answer": "Daylight saving time",
+            "accept": [
+              "Daylight savings",
+              "Daylight savings time",
+              "Daylight time"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Daylight_saving_time",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A day of the week is named for this Norse god with a hammer",
+            "answer": "Thor",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Thursday",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "People in Britain call this many days a fortnight",
+            "answer": "14",
+            "accept": [
+              "Fourteen",
+              "14 days",
+              "Two weeks"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Fortnight",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Its name comes from the Latin word for “seven,” but it’s the ninth month",
+            "answer": "September",
+            "accept": [
+              "Sept"
+            ],
+            "source": "https://en.wikipedia.org/wiki/September",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "animals",
+        "title": "Wild Records",
+        "clues": [
+          {
+            "text": "Nothing runs faster than this spotted cat, which can go from zero to 60 in seconds",
+            "answer": "A cheetah",
+            "accept": [
+              "Cheetah",
+              "The cheetah",
+              "Cheetahs"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Cheetah",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "It’s bigger than any dinosaur we know of, and it eats tiny krill",
+            "answer": "The blue whale",
+            "accept": [
+              "Blue whale",
+              "A blue whale",
+              "Blue whales"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Blue_whale",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This slow mover climbs down from its tree about once a week to go to the bathroom",
+            "answer": "A sloth",
+            "accept": [
+              "Sloth",
+              "Sloths",
+              "Three-toed sloth"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Sloth",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-5.jpg",
+              "description": "A shaggy gray animal with a dark eye mask and long claws clings to a tree trunk",
+              "author": "Daniella Maraschiello",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Bicho-pregui%C3%A7a_3.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "The world’s largest lizard has a venomous bite and is named for its Indonesian island",
+            "answer": "The Komodo dragon",
+            "accept": [
+              "Komodo dragon",
+              "A Komodo dragon",
+              "Komodo"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Komodo_dragon",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This bird can top 200 miles an hour when it dives for prey, faster than any other animal",
+            "answer": "The peregrine falcon",
+            "accept": [
+              "Peregrine falcon",
+              "A peregrine falcon",
+              "Peregrine"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "Olympics",
+        "title": "Legends of the Games",
+        "clues": [
+          {
+            "text": "In 1996, this boxing champion surprised the world by lighting the cauldron in Atlanta",
+            "answer": "Muhammad Ali",
+            "accept": [
+              "Ali",
+              "Cassius Clay"
+            ],
+            "source": "https://en.wikipedia.org/wiki/1996_Summer_Olympics_opening_ceremony",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "He won four gold medals in Berlin in 1936, with Hitler in the stadium",
+            "answer": "Jesse Owens",
+            "accept": [
+              "Owens",
+              "James Cleveland Owens"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Jesse_Owens",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-6.jpg",
+              "description": "An old photo of a smiling young athlete in a dark tank top",
+              "author": "Acme News Photos",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Jesse_Owens_1936.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "She landed a vault on a badly hurt ankle in 1996, and her coach carried her to the podium",
+            "answer": "Kerri Strug",
+            "accept": [
+              "Strug"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Kerri_Strug",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Known for her speed and long, painted nails, this sprinter won three gold medals in 1988",
+            "answer": "Florence Griffith Joyner",
+            "accept": [
+              "FloJo",
+              "Flo-Jo",
+              "Griffith Joyner"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Florence_Griffith_Joyner",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "He won the 1912 pentathlon and decathlon, then played pro baseball and football",
+            "answer": "Jim Thorpe",
+            "accept": [
+              "Thorpe"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Jim_Thorpe",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "food and cooking",
+        "title": "Spice Rack",
+        "clues": [
+          {
+            "text": "Sprinkle it on your oatmeal or your toast. It’s the dried bark of a tree",
+            "answer": "Cinnamon",
+            "accept": [
+              "Cinnamon sticks"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Cinnamon",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-1.jpg",
+              "description": "A close-up of thin, reddish brown rolls of bark",
+              "author": "Thiry",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Baton_de_cannelle.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Drop this whole leaf in your soup or stew, but take it out before you serve",
+            "answer": "A bay leaf",
+            "accept": [
+              "Bay leaf",
+              "Bay leaves",
+              "Bay"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bay_leaf",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "People grate this seed onto their eggnog at Christmas",
+            "answer": "Nutmeg",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Nutmeg",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This root turns curry and ballpark mustard bright yellow",
+            "answer": "Turmeric",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Turmeric",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The leaves are called cilantro in the U.S., and the seeds are this spice",
+            "answer": "Coriander",
+            "accept": [
+              "Coriander seed",
+              "Coriander seeds"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Coriander",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "television",
+        "title": "TV Sleuths",
+        "clues": [
+          {
+            "text": "Angela Lansbury played a mystery writer who kept finding bodies in Cabot Cove, Maine, on this show",
+            "answer": "Murder, She Wrote",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Murder,_She_Wrote",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Tony Shalhoub is a San Francisco detective who is afraid of germs and nearly everything else on this show",
+            "answer": "Monk",
+            "accept": [
+              "Mr. Monk",
+              "Adrian Monk"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Monk_(TV_series)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Tom Selleck had a Hawaiian shirt, a mustache and a car like this on this show",
+            "answer": "Magnum, P.I.",
+            "accept": [
+              "Magnum",
+              "Magnum PI"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Magnum,_P.I.",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-2.jpg",
+              "description": "A low, red two-seat sports car parked in the sun",
+              "author": "Pat Loika",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:LBCC_2013_-_Magnum_P.I._Ferrari_308_GTSI_(11028091104).jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "Before “Die Hard,” Bruce Willis solved cases and argued with Cybill Shepherd on this 1980s show",
+            "answer": "Moonlighting",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Moonlighting_(TV_series)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A bald New York detective sucked lollipops and asked, “Who loves ya, baby?” on this 1970s show",
+            "answer": "Kojak",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Kojak",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "music",
+        "title": "First Lines",
+        "clues": [
+          {
+            "text": "“Is this the real life? Is this just fantasy?” is how this Queen song begins",
+            "answer": "Bohemian Rhapsody",
+            "accept": [],
+            "source": "https://www.songfacts.com/lyrics/queen/bohemian-rhapsody",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Just a small-town girl” is how this 1981 Journey song begins",
+            "answer": "Don’t Stop Believin’",
+            "accept": [
+              "Don’t Stop Believing"
+            ],
+            "source": "https://www.npr.org/2019/09/16/760315306/journey-dont-stop-believin-american-anthem",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Hello darkness, my old friend” is the first line of this Simon & Garfunkel song",
+            "answer": "The Sound of Silence",
+            "accept": [
+              "Sound of Silence",
+              "The Sounds of Silence"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Sound_of_Silence",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“There’s a lady who’s sure all that glitters is gold” is the start of this Led Zeppelin song",
+            "answer": "Stairway to Heaven",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/All_that_glitters_is_not_gold",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“I hear the train a-comin’” is how this Johnny Cash song about a prisoner begins",
+            "answer": "Folsom Prison Blues",
+            "accept": [
+              "Folsom Prison"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Folsom_Prison_Blues",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "US presidents",
+        "title": "Presidential Firsts",
+        "clues": [
+          {
+            "text": "In 1974, he became the first president to resign",
+            "answer": "Richard Nixon",
+            "accept": [
+              "Nixon"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Richard_Nixon",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 1960, he became the first Catholic elected president",
+            "answer": "John F. Kennedy",
+            "accept": [
+              "JFK",
+              "Kennedy",
+              "Jack Kennedy"
+            ],
+            "source": "https://en.wikipedia.org/wiki/John_F._Kennedy",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 1892, he became the first president to win the job back after losing it",
+            "answer": "Grover Cleveland",
+            "accept": [
+              "Cleveland"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Grover_Cleveland",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-4.jpg",
+              "description": "An old portrait of a man with a thick mustache and a dark suit",
+              "author": "Unknown author",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Grover_Cleveland_-_NARA_-_518139_(cropped)_(2).jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "He was the first president who was never elected president or vice president",
+            "answer": "Gerald Ford",
+            "accept": [
+              "Ford",
+              "Jerry Ford"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Gerald_Ford",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The first president born after the Declaration of Independence, he grew up speaking Dutch in New York",
+            "answer": "Martin Van Buren",
+            "accept": [
+              "Van Buren"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Martin_Van_Buren",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "pop culture",
+        "title": "On Broadway",
+        "clues": [
+          {
+            "text": "A hip-hop musical made this first Treasury secretary a star in 2015. Name the show",
+            "answer": "Hamilton",
+            "accept": [
+              "Alexander Hamilton"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Hamilton_(musical)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Before Dorothy dropped in, a green girl named Elphaba went to school with Glinda in this musical",
+            "answer": "Wicked",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Wicked_(musical)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Grizabella, once glamorous, sings “Memory” in this musical with whiskers and tails",
+            "answer": "Cats",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Cats_(musical)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A masked man haunts the theater shown here in this long-running musical",
+            "answer": "The Phantom of the Opera",
+            "accept": [
+              "Phantom of the Opera",
+              "Phantom"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Phantom_of_the_Opera_(1986_musical)",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-5.jpg",
+              "description": "A grand stone building with rows of columns, gold statues and a green dome",
+              "author": "Peter Rivera",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Paris_Opera_full_frontal_architecture,_May_2009.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "“One singular sensation” is sung by dancers at an audition in this 1975 musical",
+            "answer": "A Chorus Line",
+            "accept": [
+              "Chorus Line"
+            ],
+            "source": "https://en.wikipedia.org/wiki/A_Chorus_Line",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "chain restaurants",
+        "title": "Order Up!",
+        "clues": [
+          {
+            "text": "Cheddar Bay Biscuits are free with dinner at this seafood chain",
+            "answer": "Red Lobster",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Red_Lobster",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This chain says it created orange chicken, the dish shown here, in 1987",
+            "answer": "Panda Express",
+            "accept": [
+              "Panda"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Panda_Express",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-6.jpg",
+              "description": "A white bowl of glazed, golden pieces of meat with citrus slices on top",
+              "author": "Evan Swigart",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Flickr_preppybyday_4786746354--Orange_chicken.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Rock in a chair on the front porch and shop at the country store before you eat at this chain",
+            "answer": "Cracker Barrel",
+            "accept": [
+              "Cracker Barrel Old Country Store"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Cracker_Barrel",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This burrito chain’s name comes from an Aztec word for a smoked pepper",
+            "answer": "Chipotle",
+            "accept": [
+              "Chipotle Mexican Grill"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Chipotle_Mexican_Grill",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Despite its name, this steakhouse chain opened its first restaurant in Clarksville, Indiana, in 1993",
+            "answer": "Texas Roadhouse",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Texas_Roadhouse",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "movies",
+    "title": "Eleven Oscars",
+    "clue": {
+      "text": "By 2020, only three movies had won 11 Oscars: “Ben-Hur,” “Titanic” and this 2003 fantasy",
+      "answer": "The Return of the King",
+      "accept": [
+        "The Lord of the Rings: The Return of the King",
+        "Lord of the Rings",
+        "The Lord of the Rings",
+        "Return of the King",
+        "Lord of the Rings 3"
+      ],
+      "source": "https://en.wikipedia.org/wiki/List_of_Academy_Award_records",
+      "checked": "2026-12-24"
+    }
+  }
+}

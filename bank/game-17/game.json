@@ -1,0 +1,690 @@
+{
+  "number": 17,
+  "mix": "rotating",
+  "boards": [
+    [
+      {
+        "topic": "television",
+        "title": "Hey, Neighbor!",
+        "clues": [
+          {
+            "text": "He slides through Jerry’s apartment door without knocking on “Seinfeld”",
+            "answer": "Kramer",
+            "accept": [
+              "Cosmo Kramer",
+              "Cosmo"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Cosmo_Kramer",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Hi-diddly-ho!” This cheerful neighbor drives Homer Simpson up the wall",
+            "answer": "Ned Flanders",
+            "accept": [
+              "Flanders",
+              "Ned"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ned_Flanders",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "With his big glasses and suspenders, he asked, “Did I do that?” on “Family Matters”",
+            "answer": "Steve Urkel",
+            "accept": [
+              "Urkel",
+              "Steven Urkel"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Steve_Urkel",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A backyard fence hid most of this wise neighbor’s face on “Home Improvement”",
+            "answer": "Wilson",
+            "accept": [
+              "Wilson W. Wilson Jr.",
+              "Mr. Wilson"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Home_Improvement_(TV_series)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "On “I Love Lucy,” the Ricardos’ landlords and best friends were Fred and Ethel, who had this last name",
+            "answer": "Mertz",
+            "accept": [
+              "The Mertzes",
+              "Mertzes"
+            ],
+            "source": "https://en.wikipedia.org/wiki/I_Love_Lucy",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "food and cooking",
+        "title": "Rise and Dine",
+        "clues": [
+          {
+            "text": "Pour batter into a hot iron with a grid, and you get this breakfast food with pockets for syrup",
+            "answer": "A waffle",
+            "accept": [
+              "Waffles",
+              "Waffle",
+              "Belgian waffle"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Waffle",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Boil a ring of dough before you bake it, and you get this deli breakfast. What is it?",
+            "answer": "A bagel",
+            "accept": [
+              "Bagel",
+              "Bagels"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bagel",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-2.jpg",
+              "description": "A shiny, golden brown ring of bread with a hole in the middle",
+              "author": "Evan-Amos",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Bagel-Plain-Alt.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Ham, poached eggs and hollandaise on an English muffin make this dish that shares a name with a traitor",
+            "answer": "Eggs Benedict",
+            "accept": [
+              "Eggs Benny",
+              "Egg Benedict"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Eggs_Benedict",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A Swiss doctor created this mix of uncooked oats, fruit and nuts around 1900 for his patients",
+            "answer": "Muesli",
+            "accept": [
+              "Bircher muesli",
+              "Birchermüesli"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Muesli",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Crack your eggs into a pan of spicy tomato sauce to make this North African dish",
+            "answer": "Shakshuka",
+            "accept": [
+              "Shakshouka",
+              "Chakchouka"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Shakshuka",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "brands",
+        "title": "Brand-Name Basis",
+        "clues": [
+          {
+            "text": "People with runny noses ask for this brand, even when they’ll take any tissue",
+            "answer": "Kleenex",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Kleenex",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A Johnson & Johnson worker invented this in 1920 because his wife kept cutting her fingers",
+            "answer": "Band-Aid",
+            "accept": [
+              "Band-Aids",
+              "Bandaid"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Band-Aid",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Burrs stuck to a dog’s fur gave a Swiss engineer the idea for this fastener",
+            "answer": "Velcro",
+            "accept": [
+              "Hook and loop"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Velcro",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-3.jpg",
+              "description": "A close-up of a row of tiny black plastic hooks",
+              "author": "Kamranki",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Hook_and_loop_fastener_-_macro_photograph_of_%22hooks%22.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "A pie company’s tins inspired the name of this flying disc, once sold as the Pluto Platter",
+            "answer": "Frisbee",
+            "accept": [
+              "A Frisbee"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Frisbee",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "An Italian family that once made airplane propellers gave its name to this bubbly tub",
+            "answer": "Jacuzzi",
+            "accept": [
+              "A Jacuzzi"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Jacuzzi",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "animals",
+        "title": "Oh, Baby!",
+        "clues": [
+          {
+            "text": "A baby kangaroo has the same name as this “Friends” character who asks, “How you doin’?”",
+            "answer": "Joey",
+            "accept": [
+              "A joey",
+              "Joey Tribbiani"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Kangaroo",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A baby goat is called this, and maybe you were too",
+            "answer": "A kid",
+            "accept": [
+              "Kid",
+              "Kids"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Goat",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This baby elephant shares its name with a part of your leg",
+            "answer": "A calf",
+            "accept": [
+              "Calf",
+              "Calves"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Elephant",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-4.jpg",
+              "description": "A small gray animal with a trunk nibbles on a bush",
+              "author": "C.J.Hatton",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Baby_Sri_Lankan_Elephant_at_Yala_National_Park.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "The “ugly duckling” was really one of these, a baby swan",
+            "answer": "A cygnet",
+            "accept": [
+              "Cygnet",
+              "Cygnets"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Swan",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Mix a pug and a beagle to get this name, also used for a baby platypus or echidna",
+            "answer": "A puggle",
+            "accept": [
+              "Puggle",
+              "Puggles"
+            ],
+            "source": "https://en.wiktionary.org/wiki/puggle",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "movies",
+        "title": "Read the Poster",
+        "clues": [
+          {
+            "text": "“Houston, we have a problem,” said the posters for this 1995 movie about a trip to the moon gone wrong",
+            "answer": "Apollo 13",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Houston,_we_have_a_problem",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Protecting the Earth from the scum of the universe” was the slogan of this 1997 comedy",
+            "answer": "Men in Black",
+            "accept": [
+              "MIB"
+            ],
+            "source": "https://en.wikiquote.org/wiki/Men_in_Black_(film)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“In space no one can hear you scream” warned the posters for this 1979 movie",
+            "answer": "Alien",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Alien_(film)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Love means never having to say you’re sorry” helped sell this 1970 tearjerker set at Harvard",
+            "answer": "Love Story",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Love_means_never_having_to_say_you're_sorry",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Be afraid. Be very afraid” sold this 1986 movie about a scientist who shares a machine with a bug",
+            "answer": "The Fly",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/The_Fly_(1986_film)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "everyday knowledge",
+        "title": "Board Meeting",
+        "clues": [
+          {
+            "text": "Climb up one and slide down the other in this board game with 100 squares",
+            "answer": "Chutes and Ladders",
+            "accept": [
+              "Snakes and Ladders",
+              "Shoots and Ladders"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Snakes_and_ladders",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This is the only chess piece that can jump over the others. What is it called?",
+            "answer": "The knight",
+            "accept": [
+              "Knight",
+              "A knight"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Knight_(chess)",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-6.jpg",
+              "description": "A wooden game piece carved in the shape of a horse's head",
+              "author": "Bubba73 (Jud McCranie)",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:StauntonKnight2.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Take out the patient’s funny bone, but don’t touch the sides, in this buzzing game",
+            "answer": "Operation",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Operation_(game)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This stack-the-blocks game got its name from the Swahili word for “build”",
+            "answer": "Jenga",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Jenga",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Players race 15 checkers around 24 narrow triangles in this very old dice game",
+            "answer": "Backgammon",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Backgammon",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "pop culture",
+        "title": "Secret Identities",
+        "clues": [
+          {
+            "text": "Mild-mannered reporter Clark Kent becomes this hero once he loses the glasses",
+            "answer": "Superman",
+            "accept": [
+              "The Man of Steel",
+              "Kal-El"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Superman",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "One bite in a science lab gave teenager Peter Parker this other identity",
+            "answer": "Spider-Man",
+            "accept": [
+              "Spiderman",
+              "The Amazing Spider-Man"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Spider-Man",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Billionaire inventor Tony Stark built a suit of armor to become this hero",
+            "answer": "Iron Man",
+            "accept": [
+              "Ironman"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Iron_Man",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Selina Kyle, a burglar who loves jewels, is this sometime enemy and sometime love of Batman",
+            "answer": "Catwoman",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Catwoman",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Matt Murdock, a blind lawyer from Hell’s Kitchen, fights crime at night in a red suit as this hero",
+            "answer": "Daredevil",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Daredevil_(Marvel_Comics_character)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "Olympics",
+        "title": "Name That Sport",
+        "clues": [
+          {
+            "text": "Players sweep the ice with brooms to help a heavy stone slide in this winter sport",
+            "answer": "Curling",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Curling",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The foil, the épée and the sabre are the three weapons used in this sport",
+            "answer": "Fencing",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Fencing",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Skiers stop to shoot at targets in this winter sport. Miss, and you pay for it",
+            "answer": "Biathlon",
+            "accept": [
+              "The biathlon"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Biathlon",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-2.jpg",
+              "description": "A person in a racing suit lies on a mat in the snow and aims a rifle, with skis on",
+              "author": "Miho",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Sylvie_Becaert_-_22-01-2010_-_Shooting.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Horses trot in place and seem to dance in this event, sometimes called horse ballet",
+            "answer": "Dressage",
+            "accept": [],
+            "source": "https://www.goodmorningamerica.com/news/story/olympics-guide-dressage-ann-romneys-horse-ballet-16905857",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Runners in this 3,000-meter track race jump over barriers and a pit of water",
+            "answer": "The steeplechase",
+            "accept": [
+              "Steeplechase",
+              "3,000-meter steeplechase"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Steeplechase_(athletics)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "music",
+        "title": "What’s Her Name?",
+        "clues": [
+          {
+            "text": "Crowds shout “So good! So good!” when they sing this 1969 Neil Diamond song",
+            "answer": "Sweet Caroline",
+            "accept": [
+              "Caroline"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Sweet_Caroline",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Dolly Parton begs this woman with auburn hair not to take her man",
+            "answer": "Jolene",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Jolene_(song)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Michael Jackson sang in 1983 that this woman is “not my lover”",
+            "answer": "Billie Jean",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Billie_Jean",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A 1982 hit by the band Toto says “meet you all the way” to this woman",
+            "answer": "Rosanna",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Rosanna_(song)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Eric Clapton played on this 1970s rock classic that starts with a wild guitar riff and ends with piano",
+            "answer": "Layla",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Layla",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "celebrities",
+        "title": "Role Call",
+        "clues": [
+          {
+            "text": "He played Forrest Gump and Captain Sully, and he gave Sheriff Woody his voice",
+            "answer": "Tom Hanks",
+            "accept": [
+              "Hanks"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tom_Hanks",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Mork from Ork, Mrs. Doubtfire and the Genie in “Aladdin” were all played by this comedian",
+            "answer": "Robin Williams",
+            "accept": [
+              "Williams"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Robin_Williams",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Miranda Priestly, Julia Child and Donna in “Mamma Mia!” are three of her roles",
+            "answer": "Meryl Streep",
+            "accept": [
+              "Streep"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Meryl_Streep",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-4.jpg",
+              "description": "A smiling woman with long blond hair and dark-framed glasses",
+              "author": "Montclair Film",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Meryl_Streep_December_2018.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "She fought aliens as Ripley, and ghosts as Dana Barrett. Name this actress",
+            "answer": "Sigourney Weaver",
+            "accept": [
+              "Weaver"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Sigourney_Weaver",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "He was Morpheus in “The Matrix,” Ike Turner in a movie about Tina, and Cowboy Curtis on “Pee-wee’s Playhouse”",
+            "answer": "Laurence Fishburne",
+            "accept": [
+              "Larry Fishburne",
+              "Fishburne"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Laurence_Fishburne",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "wordplay",
+        "title": "Same Both Ways",
+        "clues": [
+          {
+            "text": "One word for 12 o’clock in the middle of the day. It reads the same forward and backward",
+            "answer": "Noon",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Noon",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "You move this small boat with a two-ended paddle. It reads the same both ways",
+            "answer": "A kayak",
+            "accept": [
+              "Kayak",
+              "Kayaks"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Kayak",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-5.jpg",
+              "description": "A person paddles a narrow red boat on bright blue-green water near a hilly shore",
+              "author": "Shogun~enwiki",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Sea_Kayaking_Wilsons_Promontory.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "A police officer points this at your car to find out how fast you’re going",
+            "answer": "Radar",
+            "accept": [
+              "A radar",
+              "Radar gun"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Radar",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A carpenter sets this on a shelf and checks the bubble",
+            "answer": "A level",
+            "accept": [
+              "Level",
+              "Spirit level",
+              "Bubble level"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Spirit_level",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This spinning part holds a helicopter in the air",
+            "answer": "The rotor",
+            "accept": [
+              "Rotor",
+              "A rotor",
+              "Rotors"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Helicopter",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "geography",
+        "title": "State Your Case",
+        "clues": [
+          {
+            "text": "This state is more than twice the size of Texas",
+            "answer": "Alaska",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Alaska",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Its Lower Peninsula is shaped like a mitten, so people from here point to a hand to show where they live",
+            "answer": "Michigan",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Michigan",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Utah, Colorado, New Mexico and this state all meet at the Four Corners",
+            "answer": "Arizona",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Four_Corners",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Old Faithful is in this state, which has fewer people than Washington, D.C.",
+            "answer": "Wyoming",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Wyoming",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-6.jpg",
+              "description": "A tall column of steam and hot water shoots up from bare ground under a blue sky",
+              "author": "Dietmar Rabich",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Yellowstone_National_Park_(WY,_USA),_Old_Faithful_Geyser_--_2022_--_2599.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "This small state was the first to approve the U.S. Constitution, on December 7, 1787",
+            "answer": "Delaware",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Delaware",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "history",
+    "title": "Beat the Clock",
+    "clue": {
+      "text": "In 1889, she set out to beat this character’s time in a novel. It took her 72 days",
+      "answer": "Phileas Fogg",
+      "accept": [
+        "Fogg"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Nellie_Bly",
+      "checked": "2026-12-24",
+      "picture": {
+        "file": "final-clue.jpg",
+        "description": "An old portrait of a young woman with short bangs and a high lace collar",
+        "author": "H. J. Myers",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Nellie_Bly_2.jpg",
+        "changes": "resized"
+      }
+    }
+  }
+}

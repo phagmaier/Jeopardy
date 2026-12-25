@@ -1,0 +1,693 @@
+{
+  "number": 26,
+  "mix": "rotating",
+  "boards": [
+    [
+      {
+        "topic": "everyday knowledge",
+        "title": "What’s Your Sign?",
+        "clues": [
+          {
+            "text": "The lion is the symbol of this zodiac sign, for late July and most of August",
+            "answer": "Leo",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Leo_(astrology)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Two of everything? Twins are the symbol of this zodiac sign",
+            "answer": "Gemini",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Gemini_(astrology)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Two fish, swimming in opposite directions, are the symbol of this zodiac sign",
+            "answer": "Pisces",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Pisces_(astrology)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This object is the symbol of this zodiac sign, for people born around early October",
+            "answer": "Libra",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Libra_(astrology)",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-1.jpg",
+              "description": "A brass stand with two small pans hanging from a crossbar, with a set of weights",
+              "author": "Poussin jean",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Balance_%C3%A0_tabac_1850.JPG",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "An archer who is half human and half horse is the symbol of this zodiac sign",
+            "answer": "Sagittarius",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Sagittarius_(astrology)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "movies",
+        "title": "Don’t Go in There!",
+        "clues": [
+          {
+            "text": "“Do you like scary movies?” asks a caller in a ghost mask in this 1996 movie",
+            "answer": "Scream",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Scream_(1996_film)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Freddy Krueger gets teenagers in their dreams in this 1984 movie. Don’t fall asleep!",
+            "answer": "A Nightmare on Elm Street",
+            "accept": [
+              "Nightmare on Elm Street"
+            ],
+            "source": "https://en.wikipedia.org/wiki/A_Nightmare_on_Elm_Street",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Campers at Crystal Lake should worry about this unlucky date, the title of a 1980 movie",
+            "answer": "Friday the 13th",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Friday_the_13th_(1980_film)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“They’re here,” says little Carol Anne, with her hands on the TV, in this 1982 movie",
+            "answer": "Poltergeist",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Poltergeist_(1982_film)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In this 1978 movie, the killer wears a cheap Captain Kirk mask that was painted white",
+            "answer": "Halloween",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Halloween_(1978_film)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "television",
+        "title": "Meet the Family",
+        "clues": [
+          {
+            "text": "“Here’s the story of a lovely lady” and this whole TV family. What’s their last name?",
+            "answer": "Brady",
+            "accept": [
+              "The Brady Bunch",
+              "The Bradys",
+              "Bradys"
+            ],
+            "source": "https://en.wikiquote.org/wiki/The_Brady_Bunch",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-3.jpg",
+              "description": "A 1973 photo of two parents, six children and a housekeeper",
+              "author": "ABC Television",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Brady_Bunch_full_cast_1973.JPG",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "On “Full House,” three men raise three girls in San Francisco. This is the girls’ last name",
+            "answer": "Tanner",
+            "accept": [
+              "The Tanners",
+              "Tanners"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Full_House",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Tony, Carmela, Meadow and A.J. are this New Jersey family on HBO",
+            "answer": "Soprano",
+            "accept": [
+              "The Sopranos",
+              "Sopranos",
+              "The Soprano family"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Sopranos",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "David, Alexis, Moira and Johnny lose their money and move to Schitt’s Creek. This is their last name",
+            "answer": "Rose",
+            "accept": [
+              "The Roses",
+              "Roses"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Schitt's_Creek",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "On “Arrested Development,” Michael tries to hold this family and its frozen banana stand together",
+            "answer": "Bluth",
+            "accept": [
+              "The Bluths",
+              "Bluths",
+              "The Bluth family"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Arrested_Development",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "brands",
+        "title": "Toy Box",
+        "clues": [
+          {
+            "text": "Mattel sold the first one in 1959, in a black-and-white swimsuit. Ken came along in 1961",
+            "answer": "Barbie",
+            "accept": [
+              "A Barbie",
+              "Barbie doll",
+              "A Barbie doll"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Barbie",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "These tiny metal cars came out in 1968 and raced down bright orange tracks",
+            "answer": "Hot Wheels",
+            "accept": [
+              "Hotwheels"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Hot_Wheels",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“More than meets the eye,” these toy robots turn into cars, trucks and planes",
+            "answer": "Transformers",
+            "accept": [
+              "The Transformers",
+              "Transformer"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Transformers_(toy_line)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Turn two knobs to draw a picture, then shake this red toy to erase it",
+            "answer": "Etch A Sketch",
+            "accept": [
+              "Etch-a-Sketch",
+              "Etch-A-Sketch"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Etch_A_Sketch",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Since 1963, kids have made tiny cakes in this toy. The heat came from light bulbs",
+            "answer": "The Easy-Bake Oven",
+            "accept": [
+              "Easy-Bake Oven",
+              "Easy Bake Oven",
+              "Easy-Bake"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Easy-Bake_Oven",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "celebrities",
+        "title": "Actors Who Direct",
+        "clues": [
+          {
+            "text": "This star of old Westerns also directed “Unforgiven” and “Million Dollar Baby”",
+            "answer": "Clint Eastwood",
+            "accept": [
+              "Eastwood"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Clint_Eastwood",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-5.jpg",
+              "description": "A smiling older man with gray hair and an open collar",
+              "author": "Raffi Asdourian",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Clint_Eastwood_at_2010_New_York_Film_Festival.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "He directed the 2018 version of “A Star Is Born” and starred in it with Lady Gaga",
+            "answer": "Bradley Cooper",
+            "accept": [
+              "Cooper"
+            ],
+            "source": "https://en.wikipedia.org/wiki/A_Star_Is_Born_(2018_film)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Opie on “The Andy Griffith Show” grew up to direct “Apollo 13” and “A Beautiful Mind”",
+            "answer": "Ron Howard",
+            "accept": [
+              "Howard",
+              "Ronny Howard"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ron_Howard",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "He directed and starred in “Argo,” which won the Oscar for best picture",
+            "answer": "Ben Affleck",
+            "accept": [
+              "Affleck"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Argo_(2012_film)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Laverne on “Laverne & Shirley,” she went on to direct “Big” and “A League of Their Own”",
+            "answer": "Penny Marshall",
+            "accept": [
+              "Marshall"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Penny_Marshall",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "science",
+        "title": "Chemistry Class",
+        "clues": [
+          {
+            "text": "It’s the “H” in H2O",
+            "answer": "Hydrogen",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Hydrogen",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This shiny metal has the chemical symbol Au, from its Latin name",
+            "answer": "Gold",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Gold",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-6.jpg",
+              "description": "A large, lumpy, shiny yellow chunk of metal",
+              "author": "James St. John",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Gold_nugget_(Australia)_4_(16848647509).jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Fe is the symbol for this metal, which rusts and makes your blood red",
+            "answer": "Iron",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Iron",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Na, for natrium, is the symbol of this element. You eat it in table salt",
+            "answer": "Sodium",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Sodium",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Its symbol is W, for wolfram, and it’s the metal in the thin, glowing wire of old light bulbs",
+            "answer": "Tungsten",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Tungsten",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "Olympics",
+        "title": "Golden Nicknames",
+        "clues": [
+          {
+            "text": "Jordan, Bird and Magic were on this team that crushed everyone in basketball in 1992",
+            "answer": "The Dream Team",
+            "accept": [
+              "Dream Team"
+            ],
+            "source": "https://en.wikipedia.org/wiki/1992_United_States_men's_Olympic_basketball_team",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This snowboarder’s red hair earned him the nickname “the Flying Tomato”",
+            "answer": "Shaun White",
+            "accept": [
+              "White"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Shaun_White",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-1.jpg",
+              "description": "An athlete in snow gear and Olympic bib number 2 raises both arms",
+              "author": "U.S. Mission Korea",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Shaun_White_27913015_(cropped).jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "The Magnificent Seven won America’s first women’s team gold in this sport in 1996",
+            "answer": "Gymnastics",
+            "accept": [
+              "Artistic gymnastics",
+              "Women’s gymnastics"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Magnificent_Seven_(gymnastics)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This Australian swimmer’s nickname came from a torpedo. He won three golds at 17, with size 17 feet",
+            "answer": "Ian Thorpe",
+            "accept": [
+              "Thorpe",
+              "Thorpedo",
+              "The Thorpedo"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ian_Thorpe",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Brian Boitano beat Brian Orser in “the Battle of the Brians” in 1988. Name the sport",
+            "answer": "Figure skating",
+            "accept": [
+              "Skating",
+              "Ice skating",
+              "Men’s figure skating"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Battle_of_the_Brians",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "food and cooking",
+        "title": "Soup’s On!",
+        "clues": [
+          {
+            "text": "Is it white or red? New England and Manhattan disagree about this seafood soup",
+            "answer": "Clam chowder",
+            "accept": [
+              "Chowder"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Clam_chowder",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "College students know the cheap, instant kind of this Japanese noodle soup",
+            "answer": "Ramen",
+            "accept": [
+              "Instant ramen",
+              "Ramen noodles"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ramen",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "You don’t need to heat up this Spanish soup of tomatoes, cucumbers and peppers. It’s served cold",
+            "answer": "Gazpacho",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Gazpacho",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Beets give this Ukrainian soup its color",
+            "answer": "Borscht",
+            "accept": [
+              "Borsch",
+              "Borshch"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Borscht",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-2.jpg",
+              "description": "A white bowl of deep red soup with white cream and green herbs on top",
+              "author": "liz west",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Borscht_served.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "This hot-and-sour Thai soup often has shrimp and lemongrass",
+            "answer": "Tom yum",
+            "accept": [
+              "Tom yam",
+              "Tom yum goong",
+              "Tom yum soup"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Tom_yum",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "geography",
+        "title": "Postcard Countries",
+        "clues": [
+          {
+            "text": "Your postcard shows the Great Sphinx. You’re in this country",
+            "answer": "Egypt",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Your postcard shows Christ the Redeemer, arms open, high above a beach city. You’re in this country",
+            "answer": "Brazil",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Your postcard shows someone upside down, kissing the Blarney Stone. You’re in this country",
+            "answer": "Ireland",
+            "accept": [
+              "The Republic of Ireland"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Blarney_Stone",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This castle helped inspire Sleeping Beauty’s at Disneyland. It’s in this country",
+            "answer": "Germany",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Neuschwanstein_Castle",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-3.jpg",
+              "description": "A white castle with tall, thin towers stands on a hill covered with trees",
+              "author": "Carsten Steger",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Neuschwanstein_Castle_(view_from_the_northwest).jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Your postcard shows Victoria Falls, but Zambia is on the other side. You’re in this country",
+            "answer": "Zimbabwe",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Victoria_Falls",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "college basketball",
+        "title": "Campus Nicknames",
+        "clues": [
+          {
+            "text": "Rock Chalk! The Jayhawks play for this state’s university in Lawrence",
+            "answer": "Kansas",
+            "accept": [
+              "University of Kansas",
+              "KU"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Kansas_Jayhawks_men's_basketball",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Hoosiers are people from this state, and also the teams at its university in Bloomington",
+            "answer": "Indiana",
+            "accept": [
+              "Indiana University",
+              "IU"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Indiana_Hoosiers_men's_basketball",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A newspaper called this school’s burly football players “Boiler Makers” after a big win in 1891",
+            "answer": "Purdue",
+            "accept": [
+              "Purdue University"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Purdue_Boilermakers",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Fans call this small school from Spokane, Washington, “the Zags”",
+            "answer": "Gonzaga",
+            "accept": [
+              "Gonzaga University"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Gonzaga_Bulldogs",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The Wildcats of this school near Philadelphia won the 2016 basketball title with a shot at the buzzer",
+            "answer": "Villanova",
+            "accept": [
+              "Villanova University",
+              "Nova"
+            ],
+            "source": "https://en.wikipedia.org/wiki/2016_NCAA_Division_I_men's_basketball_championship_game",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "pop culture",
+        "title": "Page-Turners",
+        "clues": [
+          {
+            "text": "Katniss Everdeen takes her little sister’s place in a deadly contest in this book",
+            "answer": "The Hunger Games",
+            "accept": [
+              "Hunger Games"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Hunger_Games_(novel)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Bella Swan moves to rainy Forks, Washington, and falls for a vampire in this 2005 book",
+            "answer": "Twilight",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Twilight_(Meyer_novel)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A murder in this painting’s museum sets off this 2003 thriller",
+            "answer": "The Da Vinci Code",
+            "accept": [
+              "Da Vinci Code"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Da_Vinci_Code",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-5.jpg",
+              "description": "An old painting of a woman with long dark hair, folded hands and a slight smile",
+              "author": "Leonardo da Vinci",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Amy vanishes on her fifth anniversary, and her husband, Nick, is the suspect in this 2012 book",
+            "answer": "Gone Girl",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Gone_Girl_(novel)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Kya, the “Marsh Girl” of North Carolina, is accused of murder in this 2018 bestseller",
+            "answer": "Where the Crawdads Sing",
+            "accept": [
+              "Crawdads"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Where_the_Crawdads_Sing",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "sayings",
+        "title": "Lost in Translation",
+        "clues": [
+          {
+            "text": "The French say “when chickens have teeth.” Americans say this about something that will never happen",
+            "answer": "When pigs fly",
+            "accept": [
+              "When pigs have wings",
+              "When hell freezes over",
+              "When pigs can fly"
+            ],
+            "source": "https://en.wikipedia.org/wiki/When_pigs_fly",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Italians “catch two pigeons with one bean.” In English, we say this",
+            "answer": "Kill two birds with one stone",
+            "accept": [
+              "Two birds with one stone",
+              "Killing two birds with one stone"
+            ],
+            "source": "https://en.wiktionary.org/wiki/kill_two_birds_with_one_stone",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In Spain, people say “speaking of the king of Rome” when that person walks in. In English, we say this",
+            "answer": "Speak of the devil",
+            "accept": [
+              "Speaking of the devil",
+              "Talk of the devil"
+            ],
+            "source": "https://en.wiktionary.org/wiki/hablando_del_rey_de_Roma",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“It sounds like Chinese to me,” a confused person in Spain may say. In English, we say it’s this",
+            "answer": "All Greek to me",
+            "accept": [
+              "It’s all Greek to me",
+              "It’s Greek to me",
+              "Greek",
+              "Greek to me"
+            ],
+            "source": "https://en.wiktionary.org/wiki/sonar_a_chino",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Don’t wake the sleeping cat,” say the French. In English, we use a different animal and say this",
+            "answer": "Let sleeping dogs lie",
+            "accept": [],
+            "source": "https://en.wiktionary.org/wiki/let_sleeping_dogs_lie",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "history",
+    "title": "Heads or Tails?",
+    "clue": {
+      "text": "Two brothers flipped a coin in December 1903. The winner went first but stalled. Name these brothers",
+      "answer": "The Wright brothers",
+      "accept": [
+        "Wright brothers",
+        "Orville and Wilbur Wright",
+        "Wilbur and Orville Wright",
+        "The Wrights",
+        "Wright"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Wright_Flyer",
+      "checked": "2026-12-24"
+    }
+  }
+}

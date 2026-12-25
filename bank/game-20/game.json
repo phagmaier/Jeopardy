@@ -1,0 +1,732 @@
+{
+  "number": 20,
+  "mix": "rotating",
+  "boards": [
+    [
+      {
+        "topic": "food and cooking",
+        "title": "Sandwich Board",
+        "clues": [
+          {
+            "text": "The “B” in a BLT stands for this",
+            "answer": "Bacon",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/BLT",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Corned beef, Swiss cheese, sauerkraut and rye bread make this hot deli sandwich",
+            "answer": "A Reuben",
+            "accept": [
+              "Reuben",
+              "Reuben sandwich"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Reuben_sandwich",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This New Orleans sandwich on French bread is often filled with fried shrimp or oysters",
+            "answer": "A po’boy",
+            "accept": [
+              "Po’boy",
+              "Po’ boy",
+              "Poor boy",
+              "Po-boy"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Po'_boy",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This sandwich pairs a French baguette with pickled carrots, cilantro and chiles",
+            "answer": "Banh mi",
+            "accept": [
+              "Bánh mì",
+              "A banh mi",
+              "Vietnamese sandwich"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bánh_mì",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-1.jpg",
+              "description": "A long sandwich filled with meat, shredded vegetables, green herbs and sliced peppers",
+              "author": "Stu Spivack",
+              "license": "CC BY-SA 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Put a fried egg on this French ham-and-cheese “mister,” and it becomes a “madame”",
+            "answer": "Croque monsieur",
+            "accept": [
+              "A croque monsieur",
+              "Croque-monsieur"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Croque_monsieur",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "pop culture",
+        "title": "Slang Through Time",
+        "clues": [
+          {
+            "text": "If someone calls you the GOAT, be flattered. The letters stand for this",
+            "answer": "Greatest of all time",
+            "accept": [
+              "The greatest of all time"
+            ],
+            "source": "https://en.wiktionary.org/wiki/GOAT",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Something great can be called “the bee’s knees” or “the cat’s” these clothes",
+            "answer": "Pajamas",
+            "accept": [
+              "Pyjamas",
+              "The cat’s pajamas",
+              "PJs"
+            ],
+            "source": "https://www.dictionary.com/browse/cat-s-pajamas",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Ten-four, good” this! Truckers said it on their CB radios in the 1970s",
+            "answer": "Buddy",
+            "accept": [
+              "Good buddy"
+            ],
+            "source": "https://en.wikipedia.org/wiki/CB_slang",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In the 1982 hit “Valley Girl,” Moon Zappa said to gag her with this",
+            "answer": "A spoon",
+            "accept": [
+              "Spoon",
+              "Gag me with a spoon"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Moon_Zappa",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Rizz” was Oxford’s word of the year for 2023. It’s short for this word for charm",
+            "answer": "Charisma",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Rizz",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "geography",
+        "title": "Capital Gains",
+        "clues": [
+          {
+            "text": "Red double-decker buses drive past Big Ben in this capital city",
+            "answer": "London",
+            "accept": [
+              "London, England"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Big_Ben",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Go dance the tango in this city, the capital of Argentina",
+            "answer": "Buenos Aires",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Buenos_Aires",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "These colorful houses are in this city, also the home of “The Little Mermaid”",
+            "answer": "Copenhagen",
+            "accept": [
+              "Copenhagen, Denmark"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Nyhavn",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-3.jpg",
+              "description": "A row of bright yellow, red and blue houses along a canal full of boats and people",
+              "author": "Dicklyon",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Nyhavn_in_August,_awash_with_tourists.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "Iceland’s capital uses hot water from under the ground to heat its homes. Name it",
+            "answer": "Reykjavík",
+            "accept": [
+              "Reykjavik"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Reykjavík",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Lions and giraffes roam a national park just minutes from downtown in this Kenyan capital",
+            "answer": "Nairobi",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Nairobi_National_Park",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "television",
+        "title": "Game Show Shouts",
+        "clues": [
+          {
+            "text": "“Come on down!” You’re the next contestant on this game show",
+            "answer": "The Price Is Right",
+            "accept": [
+              "Price Is Right"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Price_Is_Right",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "People in costumes trade for boxes and curtains on this show, and hope they don’t get a Zonk",
+            "answer": "Let’s Make a Deal",
+            "accept": [
+              "Make a Deal"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Let's_Make_a_Deal",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Survey says!” It’s time to see if your answer is on the board on this show",
+            "answer": "Family Feud",
+            "accept": [
+              "Feud",
+              "The Feud"
+            ],
+            "source": "https://www.legacy.com/news/survey-says-we-miss-richard-dawson",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“You are the weakest link,” said host Anne Robinson, before she added this one word",
+            "answer": "Goodbye",
+            "accept": [
+              "Good-bye",
+              "Bye"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Weakest_Link_(American_game_show)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Big bucks, no” these! Players on “Press Your Luck” didn’t want the red cartoon creatures",
+            "answer": "Whammies",
+            "accept": [
+              "Whammy",
+              "A Whammy",
+              "The Whammy",
+              "No Whammies"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Press_Your_Luck",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "movies",
+        "title": "Love at First Laugh",
+        "clues": [
+          {
+            "text": "Tom Hanks and Meg Ryan fall in love by email in this 1998 movie",
+            "answer": "You’ve Got Mail",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/You've_Got_Mail",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Toula’s dad thinks Windex can fix anything in this 2002 comedy",
+            "answer": "My Big Fat Greek Wedding",
+            "accept": [
+              "Big Fat Greek Wedding"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Windex",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Movie star Julia Roberts walks into Hugh Grant’s travel bookshop in this 1999 movie",
+            "answer": "Notting Hill",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Notting_Hill_(film)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Sandra Bullock tells Ryan Reynolds to marry her so she can stay in the U.S. in this 2009 movie",
+            "answer": "The Proposal",
+            "accept": [
+              "Proposal"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Proposal_(2009_film)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Snap out of it!” yells Cher, with a slap for Nicolas Cage, in this 1987 movie",
+            "answer": "Moonstruck",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Moonstruck",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "Olympics",
+        "title": "Snow Business",
+        "clues": [
+          {
+            "text": "Olympians do flips and spins above a giant U-shaped ramp of snow in this sport",
+            "answer": "Snowboarding",
+            "accept": [
+              "Snowboard",
+              "Halfpipe",
+              "Snowboard halfpipe",
+              "Half-pipe"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Snowboarding_at_the_Winter_Olympics",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-6.jpg",
+              "description": "An athlete in a helmet and goggles flies sideways above a wall of snow",
+              "author": "Martin Rulsch",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:2020-01-20_Snowboarding_at_the_2020_Winter_Youth_Olympics_%E2%80%93_Women%27s_Halfpipe_%E2%80%93_Final_%E2%80%93_1st_run_(Martin_Rulsch)_25.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Lie on your back, point your feet downhill, and hang on in this sled sport",
+            "answer": "Luge",
+            "accept": [
+              "The luge"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Luge",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Milan and this ski town in the mountains shared the job of hosting the 2026 Winter Games",
+            "answer": "Cortina d’Ampezzo",
+            "accept": [
+              "Cortina"
+            ],
+            "source": "https://en.wikipedia.org/wiki/2026_Winter_Olympics",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In this jump, named for a Norwegian skater, you take off facing forward",
+            "answer": "An axel",
+            "accept": [
+              "The axel",
+              "Axel",
+              "Axel jump",
+              "Triple axel",
+              "Quad axel"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Axel_jump",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "New to the Olympics in 2026, this sport has athletes climb a mountain on skis, then race back down",
+            "answer": "Ski mountaineering",
+            "accept": [
+              "Skimo"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ski_mountaineering_at_the_2026_Winter_Olympics",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "reality shows",
+        "title": "Get Real",
+        "clues": [
+          {
+            "text": "Teams of two follow clues around the world, one airport at a time, on this show",
+            "answer": "The Amazing Race",
+            "accept": [
+              "Amazing Race"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Amazing_Race_(American_TV_series)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Mark Cuban spent over a decade on this show, where people pitch businesses to rich investors",
+            "answer": "Shark Tank",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Shark_Tank",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Fishing crews on this show risk stormy Alaskan seas to haul in these crabs",
+            "answer": "Deadliest Catch",
+            "accept": [
+              "The Deadliest Catch"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Deadliest_Catch",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-1.jpg",
+              "description": "A person in an orange rain jacket holds up a huge, spiny red shellfish with long legs",
+              "author": "National Oceanic and Atmospheric Administration",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Redkingcrab.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Chip and Joanna Gaines turned old Waco houses into dream homes on this show",
+            "answer": "Fixer Upper",
+            "accept": [
+              "Fixer-Upper"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Fixer_Upper_(TV_series)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 1992, seven strangers moved into a New York loft and MTV taped it all for this show",
+            "answer": "The Real World",
+            "accept": [
+              "Real World",
+              "The Real World: New York"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Real_World_(TV_series)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "celebrities",
+        "title": "Song and Screen",
+        "clues": [
+          {
+            "text": "The star of “Men in Black” won a Grammy in 1989 for a song about how parents don’t understand",
+            "answer": "Will Smith",
+            "accept": [
+              "The Fresh Prince"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Parents_Just_Don't_Understand",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This rapper with a royal name was Matron “Mama” Morton in the movie “Chicago”",
+            "answer": "Queen Latifah",
+            "accept": [
+              "Latifah",
+              "Dana Owens"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Queen_Latifah",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This rapper from N.W.A wrote and starred in “Friday”",
+            "answer": "Ice Cube",
+            "accept": [
+              "O’Shea Jackson"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ice_Cube",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This singer won an Oscar for his role in the 1953 movie “From Here to Eternity”",
+            "answer": "Frank Sinatra",
+            "accept": [
+              "Sinatra",
+              "Ol’ Blue Eyes"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Frank_Sinatra",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-2.jpg",
+              "description": "A black-and-white portrait of a man in a fedora and a dark suit, looking at the camera",
+              "author": "Capitol Records",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Frank_Sinatra_(1957_studio_portrait_close-up).jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "The Goblin King in “Labyrinth” was played by this singer, who also created Ziggy Stardust",
+            "answer": "David Bowie",
+            "accept": [
+              "Bowie"
+            ],
+            "source": "https://en.wikipedia.org/wiki/David_Bowie",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "brands",
+        "title": "Plugged In",
+        "clues": [
+          {
+            "text": "This Japanese company put music in your pocket with the Walkman in 1979",
+            "answer": "Sony",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Walkman",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Robots like this one vacuum your floor. Which brand made them famous?",
+            "answer": "Roomba",
+            "accept": [
+              "iRobot",
+              "A Roomba"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Roomba",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-3.jpg",
+              "description": "A round, flat, dark gray machine on a wood floor",
+              "author": "Kārlis Dambrāns from Latvia",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:IRobot_Roomba_870_(15860914940).jpg",
+              "changes": "brand name removed and resized"
+            }
+          },
+          {
+            "text": "Its tiny keys looked like seeds, so this early smartphone was named for a fruit",
+            "answer": "BlackBerry",
+            "accept": [
+              "Blackberry",
+              "A BlackBerry"
+            ],
+            "source": "https://en.wikipedia.org/wiki/BlackBerry",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This Finnish company made toilet paper and rubber boots long before the game Snake was on its phones",
+            "answer": "Nokia",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Nokia",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "George Eastman made up this camera company’s name because he liked the letter K",
+            "answer": "Kodak",
+            "accept": [
+              "Eastman Kodak"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Kodak",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "wordplay",
+        "title": "Word Mash-Ups",
+        "clues": [
+          {
+            "text": "Too late for breakfast and too early for lunch, this meal borrows from both words",
+            "answer": "Brunch",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Brunch",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This utensil’s name is a mash-up of the names of two other utensils",
+            "answer": "A spork",
+            "accept": [
+              "Spork",
+              "Sporks"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Spork",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-4.jpg",
+              "description": "A hand holds a metal eating utensil with a rounded bowl and short prongs",
+              "author": "Jason L. Gohlke",
+              "license": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Spork.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "This dirty city air got its name from two words, and one of them is “smoke”",
+            "answer": "Smog",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Smog",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Drive up, park by your door and sleep. This word blends “motor” with another word for a place to stay",
+            "answer": "Motel",
+            "accept": [
+              "A motel",
+              "Motels"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Motel",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Modulator” and “demodulator” were squeezed together to name this box that gets you online",
+            "answer": "A modem",
+            "accept": [
+              "Modem",
+              "Modems"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Modem",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "everyday knowledge",
+        "title": "Toolbox Talk",
+        "clues": [
+          {
+            "text": "A hammer’s claw is made for pulling these out of wood",
+            "answer": "Nails",
+            "accept": [
+              "A nail",
+              "Nail"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Claw_hammer",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This bent tool with six sides often comes in the box with your new furniture",
+            "answer": "An Allen wrench",
+            "accept": [
+              "Allen wrench",
+              "Allen key",
+              "Hex key",
+              "Hex wrench",
+              "Allen tool"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Hex_key",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-5.jpg",
+              "description": "A ring of bent metal tools in different sizes on a table",
+              "author": "Leon Brooks",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Set_of_eight_hex_allen_keys_on_ring_on_table.jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "A Phillips screwdriver fits a cross-shaped hole. This older kind fits a single line",
+            "answer": "Flathead",
+            "accept": [
+              "Flat-head",
+              "Flat",
+              "Flat blade",
+              "Slotted",
+              "Slot",
+              "Standard",
+              "Straight",
+              "Flathead screwdriver"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Screwdriver",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Push this tool along a board to shave off thin curls of wood. It shares its name with something that flies",
+            "answer": "A plane",
+            "accept": [
+              "Plane",
+              "Hand plane",
+              "Wood plane"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Plane_(tool)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A leather worker pokes holes with this pointed tool. It sounds like “all”",
+            "answer": "An awl",
+            "accept": [
+              "Awl",
+              "Scratch awl",
+              "Stitching awl"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Stitching_awl",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "NBA",
+        "title": "Name That Team",
+        "clues": [
+          {
+            "text": "This team got its name in Minnesota, its home until 1960. It makes a lot less sense in Los Angeles",
+            "answer": "The Lakers",
+            "accept": [
+              "Los Angeles Lakers",
+              "Lakers",
+              "LA Lakers"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Los_Angeles_Lakers",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Toronto named its new team after a dinosaur soon after “Jurassic Park” came out",
+            "answer": "The Toronto Raptors",
+            "accept": [
+              "Raptors",
+              "Toronto Raptors",
+              "The Raptors"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Toronto_Raptors",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This team came from San Diego in 1971, and its name was a perfect fit for the home of Mission Control",
+            "answer": "The Houston Rockets",
+            "accept": [
+              "Rockets",
+              "Houston Rockets",
+              "Houston",
+              "The Rockets"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Houston_Rockets",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The team in the U.S. capital dropped the name Bullets in 1997 for this more magical one",
+            "answer": "The Wizards",
+            "accept": [
+              "Washington Wizards",
+              "Wizards"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Washington_Wizards",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This team’s bear name fit its first home, Vancouver. In 2001 it moved to Tennessee and kept it",
+            "answer": "The Memphis Grizzlies",
+            "accept": [
+              "Grizzlies",
+              "Memphis Grizzlies",
+              "Memphis",
+              "The Grizzlies"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Memphis_Grizzlies",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "science",
+    "title": "Moonless Nights",
+    "clue": {
+      "text": "The solar system has eight planets, and all but these two have at least one moon",
+      "answer": "Mercury and Venus",
+      "accept": [
+        "Venus and Mercury"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Natural_satellite",
+      "checked": "2026-12-24"
+    }
+  }
+}
