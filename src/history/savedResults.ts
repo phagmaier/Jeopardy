@@ -52,6 +52,13 @@ function saveResults(results: GameResult[]): boolean {
   }
 }
 
+export function removeResult(id: string): boolean {
+  const { results, isUnreadable } = loadResults()
+  return !isUnreadable && saveResults(results.filter(result => result.id !== id))
+}
+
+export const eraseResults = (): boolean => saveResults([])
+
 export function updateSavedResult(game: Game, now: number): boolean {
   const bank = bankGame(game.gameNumber)
   const result = bank ? resultOf(game, bank, now) : null

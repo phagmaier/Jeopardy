@@ -2,10 +2,9 @@ import { useRef } from 'react'
 import { bankGame, gameNumbers } from '../bank/bank.ts'
 import { FINAL_CLUE_PLACE, cluePlace } from '../bank/cluePlace.ts'
 import type { Clue, Picture } from '../bank/format.ts'
+import { sentenceCase } from '../sentenceCase.ts'
 
 type PlacedPicture = { place: string; picture: Picture }
-
-const sentenceCase = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
 const placedPicture = (place: string, { picture }: Clue): PlacedPicture[] => (picture ? [{ place, picture }] : [])
 

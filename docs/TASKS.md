@@ -47,9 +47,6 @@ Spec: Setup, Look, Online play → Starting and joining. Start in `src/PlayerFac
 
 ## M11 — Optional extras (outline)
 
-- [ ] JEO-035 — Keep a local family leaderboard
-  - Spec: Saved game, Final clue. Decide how to distinguish recurring teams from unrelated players with the same name and whether to separate modes. Start with a local results history, then wins, games, best score, accuracy, strongest category, winning streak and a defending-champion greeting.
-  - Before implementation, split recording from display and cover replay, undoing a result and finishing again without double-counting. Keep history separate from unfinished games and played marks.
 - [ ] JEO-036 — Try optional original sound effects
   - Spec: Scope currently excludes sound effects. Only proceed if the owner opts in and original or licensed effects are available.
   - Try a buzzer, right/wrong cues and a victory cue. One screen plays them, with mute and volume controls. Keep all cues visible, work offline and leave the game silent when muted.

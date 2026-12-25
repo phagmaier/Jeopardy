@@ -3,6 +3,10 @@ import { gameNumbers } from '../bank/bank.ts'
 import { loadPlayedGames, suggestedGame } from '../bank/playedGames.ts'
 import { DEFAULT_OPTIONS, type Game, MAX_PLAYERS, MIN_PLAYERS, READING_SECONDS } from '../game/game.ts'
 import { MAX_NAME_LENGTH, createGame, tidyName } from '../game/setup.ts'
+import { ChampionGreeting } from '../history/ChampionGreeting.tsx'
+import { ResultsDialog } from '../history/ResultsDialog.tsx'
+import { championsAmong } from '../history/leaderboard.ts'
+import { loadResults } from '../history/savedResults.ts'
 import { PlayerFace } from '../PlayerFace.tsx'
 import { StarterChoice } from '../StarterChoice.tsx'
 import artwork from '../spotlight.svg'
@@ -18,6 +22,7 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
   const [rules, setRules] = useState(DEFAULT_OPTIONS.rules)
   const [length, setLength] = useState(DEFAULT_OPTIONS.length)
   const [playedGames] = useState(loadPlayedGames)
+  const [savedResults, setSavedResults] = useState(loadResults)
   const [gameNumber, setGameNumber] = useState(() => suggestedGame(gameNumbers, playedGames))
   const [problem, setProblem] = useState<string | null>(null)
   const fields = useRef<HTMLInputElement[]>([])
@@ -43,7 +48,11 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
     <main className="lobby">
       <div className="lobby-side">
         <img className="artwork" src={artwork} alt="Trivia Night" />
-        <PictureCredits playedGames={playedGames} />
+        <ChampionGreeting champions={championsAmong(entries, savedResults.results)} />
+        <div className="lobby-links">
+          <ResultsDialog saved={savedResults} onChange={() => setSavedResults(loadResults())} />
+          <PictureCredits playedGames={playedGames} />
+        </div>
       </div>
       <form className="panel setup" onSubmit={start} onChange={() => setProblem(null)}>
         <div className="setup-heading">

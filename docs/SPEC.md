@@ -123,13 +123,15 @@ An answer here is the same as for the [awards](#game-night-awards): any answer m
 | Games | Finished games the name played |
 | Best score | The highest final score, kept apart for Classic and Family and for one and two boards, because those scores can't be compared |
 | Accuracy | Right answers out of all the name's answers, once it has given 10 |
-| Strongest topic | The topic with the highest share of right answers, among topics where the name has given at least 5. The [topic](GLOSSARY.md#topic) is used because category titles never repeat between games. If two are level, the one with more right answers counts, then the one it answered first |
+| Strongest topic | The topic with the highest share of right answers, among topics where the name has given at least 5 and got one right. The [topic](GLOSSARY.md#topic) is used because category titles never repeat between games. If two are level, the one with more right answers counts, then the one it answered first |
 | Best streak | The most wins in a row, counting only games the name played. A shared win keeps it going |
 | Defending champion | Whoever won the game that finished last, including everyone who shared it |
 
 Names are listed by most wins, then by fewest games, then alphabetically.
 
-**Damaged results:** if the saved results can't be read, nothing is added to them or written over them. Setting up, playing and finishing work as usual, and the host window says the results aren't up to date.
+**Where it shows:** a Results button beside the picture credits on the setup screen opens the leaderboard and the list of games, newest first. Each game shows every name's place and score, and a button that removes it after a confirmation. While names are entered, setup welcomes back a defending champion. It names up to two who shared the win, and gives only the number for more. The greeting never makes the setup screen scroll.
+
+**Damaged results:** if the saved results can't be read, nothing is added to them or written over them. Setting up, playing and finishing work as usual, and the host window says a finished game may be missing from the results. The host can erase unreadable results from the Results button, after a confirmation.
 
 ### Countdown
 
