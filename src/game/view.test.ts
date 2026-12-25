@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { BankGame, Category } from '../bank/format.ts'
-import { type Game, type Step, makeMove } from './game.ts'
+import { DEFAULT_OPTIONS, type Game, type Step, makeMove } from './game.ts'
 import { onDeviceClock, pictureOnShow, viewOf } from './view.ts'
 
 const picture = { file: 'picture.jpg', description: '', author: '', license: '', source: '' }
@@ -11,11 +11,11 @@ const categories: Category[] = Array.from({ length: 6 }, (_, category) => ({
 }))
 const bank: BankGame = { number: 1, boards: [categories, categories], final: { topic: 'NBA', title: '', clue: categories[0]!.clues[0]! } }
 const newGame: Game = {
+  ...DEFAULT_OPTIONS,
   version: 1,
   gameNumber: 1,
   players: ['Maya', 'Rob'],
   starter: 0,
-  isHostPlaying: false,
   dailyDoubles: [[{ category: 0, row: 1 }], [{ category: 1, row: 1 }, { category: 2, row: 4 }]],
   steps: [],
 }

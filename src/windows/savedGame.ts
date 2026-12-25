@@ -1,16 +1,17 @@
 import { bankGame } from '../bank/bank.ts'
-import { type Game, stateOf } from '../game/game.ts'
-import { hasValidDailyDoubles, hasValidPlayers, placeDailyDoubles } from '../game/setup.ts'
+import { DEFAULT_OPTIONS, type Game, stateOf } from '../game/game.ts'
+import { hasValidDailyDoubles, hasValidOptions, hasValidPlayers, placeDailyDoubles } from '../game/setup.ts'
 
 const STORAGE_KEY = 'trivia-night:game'
 
 export function parseGame(text: string | null): { game: Game; migrated: boolean } | null {
   if (text === null) return null
   try {
-    const game: Game = { isHostPlaying: false, gameNumber: 1, ...JSON.parse(text) }
+    const game: Game = { ...DEFAULT_OPTIONS, gameNumber: 1, ...JSON.parse(text) }
     const isUsable =
       game.version === 1 &&
       Number.isInteger(game.gameNumber) &&
+      hasValidOptions(game) &&
       hasValidPlayers(game.players) &&
       Number.isInteger(game.starter) &&
       game.players[game.starter] !== undefined

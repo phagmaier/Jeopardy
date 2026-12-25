@@ -1,9 +1,9 @@
 import type { BankGame, Picture } from '../../src/bank/format.ts'
 import {
-  type CluePosition, type Game, type GameState, MAX_PLAYERS, type Move, haveBuzzersOpened, isPicking, makeMove, revealsAnswer,
-  setHostPlaying, stateOf, takeStep, undoSeenStep,
+  type CluePosition, DEFAULT_OPTIONS, type Game, type GameOptions, type GameState, MAX_PLAYERS, type Move, haveBuzzersOpened, isPicking,
+  makeMove, revealsAnswer, setHostPlaying, stateOf, takeStep, undoSeenStep,
 } from '../../src/game/game.ts'
-import { MAX_NAME_LENGTH, comparableName, createGame } from '../../src/game/setup.ts'
+import { MAX_NAME_LENGTH, comparableName, createGame, hasValidOptions } from '../../src/game/setup.ts'
 import { type Audience, type GameView, type PictureCredit, viewOf } from '../../src/game/view.ts'
 import { type FinalEntries, type FinalEntry, betToShow, entryOf, placeBet, writeAnswer } from './finalEntries.ts'
 import type { Action } from './messages.ts'
@@ -11,12 +11,11 @@ import type { Action } from './messages.ts'
 type RoomPlayer = { id: number; name: string; devices: string[] }
 type DeviceRequest = { id: number; key: string; player: number; isRefused: boolean }
 
-export type RoomState = {
+export type RoomState = GameOptions & {
   gameNumber: number
   hostKey: string
   players: RoomPlayer[]
   starterId: number | null
-  isHostPlaying: boolean
   requests: DeviceRequest[]
   game: Game | null
   gameId: number
@@ -61,11 +60,11 @@ const NOT_NOW: Problem = { problem: 'That can’t be done now.' }
 const TOO_MANY_DEVICES: Problem = { problem: 'Too many devices have joined this game. Ask the host to make room.' }
 
 export const newRoom = (hostKey: string, gameNumber: number): RoomState => ({
+  ...DEFAULT_OPTIONS,
   gameNumber,
   hostKey,
   players: [],
   starterId: null,
-  isHostPlaying: false,
   requests: [],
   game: null,
   gameId: 0,
@@ -79,13 +78,20 @@ export const newRoom = (hostKey: string, gameNumber: number): RoomState => ({
 function isReadable(game: Game): boolean {
   try {
     stateOf(game)
-    return true
+    return hasValidOptions(game)
   } catch {
     return false
   }
 }
 
-export function resumeRoom(saved: RoomState, gameNumbers: number[]): RoomState {
+const withOptions = (stored: RoomState): RoomState => ({
+  ...DEFAULT_OPTIONS,
+  ...stored,
+  game: stored.game && { ...DEFAULT_OPTIONS, ...stored.game },
+})
+
+export function resumeRoom(stored: RoomState, gameNumbers: number[]): RoomState {
+  const saved = withOptions(stored)
   const isInBank = gameNumbers.includes(saved.gameNumber)
   if (isInBank && (!saved.game || isReadable(saved.game))) return saved
   return {
@@ -238,9 +244,9 @@ function applyGuestAction(room: RoomState, key: string, action: Action, context:
 }
 
 function start(room: RoomState): RoomState | Problem {
-  const { players, starterId, gameNumber, isHostPlaying, nextId } = room
+  const { players, starterId, gameNumber, isHostPlaying, hasReadingTime, rules, length, nextId } = room
   const starter = players.findIndex(({ id }) => id === starterId)
-  const result = createGame(players.map(({ name }) => name), starter, gameNumber, isHostPlaying)
+  const result = createGame(players.map(({ name }) => name), starter, gameNumber, { isHostPlaying, hasReadingTime, rules, length })
   if ('problem' in result) return result
   return { ...room, game: result.game, finalEntries: {}, hasLostGame: false, gameId: nextId, nextId: nextId + 1 }
 }

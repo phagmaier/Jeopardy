@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { BankGame, Category, Clue } from '../../src/bank/format.ts'
-import { HOST_PLAYING_DELAY_SECONDS, type Move } from '../../src/game/game.ts'
+import { DEFAULT_OPTIONS, HOST_PLAYING_DELAY_SECONDS, type Move } from '../../src/game/game.ts'
 import type { Action } from './messages.ts'
 import {
   type HostRoomView, MAX_DEVICES, type PlayerRoomView, type RoomState, applyAction as applyActionIn, changeHost, newRoom, resumeRoom,
@@ -679,9 +679,20 @@ test('a game this version can’t read sends everyone back to the lobby with the
 
 test('a readable game resumes unchanged, and a room whose game left the bank falls back to one that exists', () => {
   const room = started()
-  expect(resumeRoom(room, [3, 4])).toBe(room)
+  expect(resumeRoom(room, [3, 4])).toEqual(room)
   expect(resumeRoom(room, [4, 5])).toMatchObject({ gameNumber: 4, game: null, hasLostGame: true })
   expect(resumeRoom(twoPlayers(), [4, 5])).toMatchObject({ gameNumber: 4, hasLostGame: false })
+})
+
+test('a room saved before the game options existed resumes with the original rules', () => {
+  const room = started()
+  const withoutOptions = <Saved,>(saved: Saved): Saved =>
+    JSON.parse(JSON.stringify(saved, (key, value) => (['hasReadingTime', 'rules', 'length'].includes(key) ? undefined : value)))
+  const older = withoutOptions(room)
+  expect(older.game).not.toHaveProperty('rules')
+  const resumed = resumeRoom(older, [3, 4])
+  expect(resumed).toEqual(room)
+  expect(resumed.game).toMatchObject(DEFAULT_OPTIONS)
 })
 
 test('a room stops storing devices at its limit, forgets refused ones first, and still serves the ones it has', () => {

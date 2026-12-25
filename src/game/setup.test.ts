@@ -31,7 +31,7 @@ test('setup randomizes one Daily Double then two in distinct categories, never i
 })
 
 test('the host can join before the first pick', () => {
-  const result = createGame(['Maya', 'Rob'], 0, 1, true)
+  const result = createGame(['Maya', 'Rob'], 0, 1, { isHostPlaying: true })
   expect(result).toMatchObject({ game: { isHostPlaying: true } })
 })
 

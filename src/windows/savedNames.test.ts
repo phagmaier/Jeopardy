@@ -1,15 +1,15 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import config from '../../vite.config.ts'
 import { ONLINE_KEY, markGamePlayed } from '../bank/playedGames.ts'
-import type { Game } from '../game/game.ts'
+import { DEFAULT_OPTIONS, type Game } from '../game/game.ts'
 import { saveGame } from './savedGame.ts'
 
 const game: Game = {
+  ...DEFAULT_OPTIONS,
   version: 1,
   gameNumber: 1,
   players: ['Maya', 'Rob'],
   starter: 0,
-  isHostPlaying: false,
   dailyDoubles: [[{ category: 0, row: 1 }], [{ category: 1, row: 1 }, { category: 2, row: 4 }]],
   steps: [],
 }

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import {
-  type Game, type Move, type Step, canBuzzOnceOpen, haveBuzzersOpened, isAnswerVisible, makeMove, setHostPlaying, stateOf, takeStep, undoSeenStep, undoStep,
+  DEFAULT_OPTIONS, type Game, type Move, type Step, canBuzzOnceOpen, haveBuzzersOpened, isAnswerVisible, makeMove, setHostPlaying, stateOf, takeStep, undoSeenStep, undoStep,
 } from './game.ts'
 
 const MAYA = 0
@@ -8,11 +8,11 @@ const ROB = 1
 const COUCH = 2
 
 const newGame = (): Game => ({
+  ...DEFAULT_OPTIONS,
   version: 1,
   gameNumber: 1,
   players: ['Maya', 'Rob', 'The Couch'],
   starter: MAYA,
-  isHostPlaying: false,
   dailyDoubles: [[{ category: 4, row: 1 }], [{ category: 1, row: 2 }, { category: 4, row: 4 }]],
   steps: [],
 })

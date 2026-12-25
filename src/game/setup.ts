@@ -1,4 +1,7 @@
-import { CATEGORY_COUNT, CLUE_VALUES, type CluePosition, type Game, MAX_PLAYERS, MIN_PLAYERS, includesClue } from './game.ts'
+import {
+  CATEGORY_COUNT, CLUE_VALUES, type CluePosition, DEFAULT_OPTIONS, GAME_LENGTHS, type Game, type GameOptions, MAX_PLAYERS, MIN_PLAYERS, RULES,
+  includesClue,
+} from './game.ts'
 
 export const MAX_NAME_LENGTH = 20
 
@@ -27,6 +30,9 @@ export function hasValidDailyDoubles({ dailyDoubles, steps }: Game) {
   return first.length === 1 && first.every(position => includesClue(eligible, position))
 }
 
+export const hasValidOptions = ({ isHostPlaying, hasReadingTime, rules, length }: GameOptions) =>
+  typeof isHostPlaying === 'boolean' && typeof hasReadingTime === 'boolean' && RULES.includes(rules) && GAME_LENGTHS.includes(length)
+
 export const comparableName = (name: string) => name.toLocaleLowerCase()
 
 export const hasValidPlayers = (players: string[]) =>
@@ -39,7 +45,7 @@ export function createGame(
   entries: string[],
   starterEntry: number,
   gameNumber: number,
-  isHostPlaying = false,
+  options: Partial<GameOptions> = {},
 ): { game: Game } | { problem: string } {
   const names = entries.map(entry => entry.trim())
   const players = names.filter(name => name !== '')
@@ -47,5 +53,7 @@ export function createGame(
   if (!hasValidPlayers(players)) return { problem: 'Each name has to be different.' }
   if (!names[starterEntry]) return { problem: 'Pick who starts from the names you entered.' }
   const starter = names.slice(0, starterEntry).filter(name => name !== '').length
-  return { game: { version: 1, gameNumber, players, starter, isHostPlaying, dailyDoubles: placeDailyDoubles(), steps: [] } }
+  return {
+    game: { ...DEFAULT_OPTIONS, ...options, version: 1, gameNumber, players, starter, dailyDoubles: placeDailyDoubles(), steps: [] },
+  }
 }

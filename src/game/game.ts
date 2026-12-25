@@ -38,13 +38,24 @@ export type Move =
   | { type: 'show' | 'nobody' | 'close' }
   | { type: 'correct'; player: number; score: number }
 
-export type Game = {
+export const RULES = ['classic', 'family'] as const
+export const GAME_LENGTHS = ['full', 'short'] as const
+
+export type GameOptions = {
+  isHostPlaying: boolean
+  hasReadingTime: boolean
+  rules: (typeof RULES)[number]
+  length: (typeof GAME_LENGTHS)[number]
+}
+
+export const DEFAULT_OPTIONS: GameOptions = { isHostPlaying: false, hasReadingTime: false, rules: 'classic', length: 'full' }
+
+export type Game = GameOptions & {
   version: 1
   gameNumber: number
   players: string[]
   starter: number
   dailyDoubles: [CluePosition[], CluePosition[]]
-  isHostPlaying: boolean
   steps: Step[]
 }
 

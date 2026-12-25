@@ -70,19 +70,16 @@ Spec: Final clue, Look. Start in `src/Result.tsx`, `src/host/FinalControls.tsx` 
 
 ## M8 — Offer Family rules and shorter games
 
-Spec: Setup, Regular clues, Final clue, Countdown, Saved game, Online play. Start in `src/game/`, `src/windows/savedGame.test.ts`, `src/host/SetupForm.tsx`, `online/pages/HostLobby.tsx` and `online/room/`.
+Spec: Family rules and shorter games, Setup, Regular clues, Final clue, Countdown, Saved game, Online play. JEO-026 settled the rules and added the options to the saved game and the room, but nothing uses them yet. Start in `src/game/`, `src/windows/savedGame.test.ts`, `src/host/SetupForm.tsx`, `online/pages/HostLobby.tsx` and `online/room/`.
 
-- [ ] JEO-026 — Agree on the house rules and save compatibility
-  - Before changing replay, write acceptance cases for review using an existing Classic save and examples of both game lengths. Decide the minimum final allowance for low scores, whether wrong wagers still cost points, and how a short game affects played marks and unused clues.
-  - Done when: the owner has approved the examples, including a negative score, nobody above zero, a tie, undo across rounds and reconnecting to a running room.
 - [ ] JEO-027 — Add a Family preset alongside Classic
-  - Depends on: JEO-026. Offer no deduction for ordinary misses and 15 seconds per regular clue. Keep the three-second answer reveal. Explain the differences before starting.
+  - Offer no deduction for ordinary misses and 15 seconds per regular clue. Keep the three-second answer reveal. Explain the differences before starting.
   - Done when: local and online players can still steal after a miss. All screens use the chosen timer and scoring after refresh or reconnect. Existing saves and default Classic games retain their original rules.
 - [ ] JEO-028 — Let everyone play the Family final
   - Depends on: JEO-027. Apply the agreed wager allowance on paper and devices. Show each player's actual limits.
   - Done when: zero and negative scores can participate, out-of-range wagers are rejected, and score corrections, ties and undo work. Classic still requires a positive score.
 - [ ] JEO-029 — Offer a one-board game
-  - Depends on: JEO-026. Let the host choose one board plus the final or the full game independently of scoring mode.
+  - Let the host choose one board plus the final or the full game independently of scoring mode.
   - Done when: closing the last tile leads to the correct phase for both lengths. Undo, resume, online rejoin and played marks follow the chosen length.
 
 ## M9 — Make buzzer rules clear

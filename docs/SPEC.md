@@ -90,6 +90,43 @@ When an answer is marked, that name's score on the board turns green or red and 
 
 Only a new mark does this. Refreshing the board, undoing a step or correcting a score goes straight to the totals, and undoing a mark removes its highlight at once. A screen that missed several steps while disconnected also goes straight to the totals. With reduced motion, the change appears and disappears without moving.
 
+### Family rules and shorter games
+
+The user asked for the rest of the family-night plan to be carried out without checking back, so everything in this section is *(delegated)*. The examples below are the agreed cases. Change them here first if a rule should be different.
+
+The host chooses two things before the game starts, separately from each other, and neither can change during a game:
+
+| Choice | Default | Alternative |
+| --- | --- | --- |
+| Rules | **Classic**, as described everywhere else in this spec | **Family**: a miss on a regular clue costs nothing, regular clues and Daily Doubles have 15 seconds instead of 10, and everyone plays the final |
+| Length | **Full game**: two boards and the final | **One board**: the first board and the final |
+
+**Family rules in detail:**
+
+- A right answer still adds the clue's value. A miss is still recorded, still uses up that name's one answer and still leaves the clue open to steal.
+- A wrong bet still costs the bet, on a Daily Double and in the final, because a bet that can't lose isn't a bet. Scores can go below zero that way or by a correction.
+- Everyone plays the final, whatever their score. Each name can bet from $0 to its score or $1,000, whichever is higher. The final is never skipped, and marking still goes from the lowest score to the highest.
+- The countdown to the answer stays at 3 seconds, and the final keeps its 30 seconds.
+
+**One board in detail:**
+
+- The first board's values, $200 to $1,000, and its one Daily Double. Closing the last clue goes straight to the final, and undo returns to that clue.
+- Finishing marks the whole game as played, because the final clue has been used. The second board's 30 clues stay unseen until somebody replays that game number, which still asks first.
+
+**Saved games:** a game saved before these choices existed is Classic and full length, and so is a new game unless the host chooses otherwise. A saved game with a choice this version doesn't know counts as unreadable.
+
+| Case | Classic | Family |
+| --- | --- | --- |
+| Maya, at $0, misses a $600 clue and Rob steals it | Maya −$600, Rob $600 | Maya $0, Rob $600 |
+| Maya, at −$200, picks a Daily Double on the first board | Bets $5 to $1,000. Betting $300 and missing leaves −$500 | The same |
+| Scores of $4,000, $300 and −$400 go into the final | Only the first two play, betting up to $4,000 and $300 | All three play, betting up to $4,000, $1,000 and $1,000 |
+| The −$400 name bets $1,000 | Not in the final | Right gives $600, wrong gives −$1,400 |
+| Nobody is above $0 before the final | The final is skipped and the highest score wins | The final is played, and everyone can bet up to $1,000 |
+| Two names finish level | A shared win | The same |
+| The host undoes once as the second board appears | The last clue on the first board is open again, with its scores | The same |
+| The host undoes once as the final begins in a one-board game | The last clue on the only board is open again | The same |
+| A phone reconnects to a running room | It gets the room's rules, timer and limits | The same |
+
 ### Mistakes and interruptions
 
 - Every step can be undone, one at a time, back to the start of the game. This covers opening, locking in, showing, marking, bets and score corrections. Apart from undo, a click within half a second of the last change is ignored, so a double-click can't show an answer early *(delegated)*.
@@ -152,7 +189,7 @@ Only public domain or freely licensed pictures. Each is stored with the game, is
 
 ## Saved game
 
-A saved game holds the number of the bank game, the names, who starts, whether the host is playing, the Daily Double positions for both boards, and every step taken in order. The step that opens a clue also records whether the host was playing, so changing the option later doesn't affect it. A bet is a separate step. Undoing it hides the clue again without moving the Daily Double.
+A saved game holds the number of the bank game, the names, who starts, whether the host is playing, the [rules and length](#family-rules-and-shorter-games), the Daily Double positions for both boards, and every step taken in order. The step that opens a clue also records whether the host was playing, so changing the option later doesn't affect it. A bet is a separate step. Undoing it hides the clue again without moving the Daily Double.
 
 The current board, scores, played clues and who picks next are worked out by replaying the steps through the rules in `src/game/game.ts`. Undo removes the last step and resuming replays them all. Changing the rules or the shape of a step can therefore make an unfinished game unreadable.
 

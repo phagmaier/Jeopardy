@@ -1,8 +1,9 @@
 import { expect, test, vi } from 'vitest'
-import { type Game, type Step, stateOf, undoStep } from '../game/game.ts'
+import { DEFAULT_OPTIONS, type Game, type Step, stateOf, undoStep } from '../game/game.ts'
 import { loadGame, parseGame } from './savedGame.ts'
 
 const game: Game = {
+  ...DEFAULT_OPTIONS,
   version: 1,
   gameNumber: 1,
   players: ['Maya', 'Rob'],
@@ -32,7 +33,7 @@ test('games already saved on the laptop stay readable', () => {
     '{"type":"open","category":0,"row":1},{"type":"wrong","player":0},{"type":"right","player":1},{"type":"close"},' +
     '{"type":"correct","player":0,"score":100},{"type":"open","category":5,"row":4},{"type":"nobody"}]}'
   const restored = parseGame(saved)?.game
-  expect(restored?.isHostPlaying).toBe(false)
+  expect(restored).toMatchObject(DEFAULT_OPTIONS)
   expect(restored?.gameNumber).toBe(1)
   expect(restored && stateOf(restored)).toMatchObject({
     scores: [100, 400],
@@ -101,6 +102,8 @@ test.each([
   ['another version', JSON.stringify({ ...game, version: 2 })],
   ['a missing starter', JSON.stringify({ ...game, starter: 2 })],
   ['a starter saved as text', JSON.stringify({ ...game, starter: '1' })],
+  ['unknown rules', JSON.stringify({ ...game, rules: 'house' })],
+  ['an unknown length', JSON.stringify({ ...game, length: 3 })],
   ['a broken game number', JSON.stringify({ ...game, gameNumber: 'one' })],
   ['no first-board Daily Double with eligible clues', JSON.stringify({ ...game, dailyDoubles: [[], game.dailyDoubles[1]] })],
   ['a Daily Double in the cheapest row', JSON.stringify({ ...game, dailyDoubles: [[{ category: 1, row: 0 }], game.dailyDoubles[1]] })],
