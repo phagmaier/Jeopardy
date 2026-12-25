@@ -18,6 +18,7 @@ const game: GameView = {
   state: stateAfter(),
   categories: [],
   clue: null,
+  isAnswerComing: false,
   writtenAnswer: null,
 }
 const room: HostRoomView = {
@@ -71,6 +72,18 @@ test('a playing host can lock in one name straight after another', () => {
   const { controls, sent, receive } = hostPage()
   receive({ revision: 2, hostRevision: 2 })
   expect(controls.take({ type: 'lock', player: 0 })).toBe(true)
+  expect(sent).toHaveLength(1)
+})
+
+test('a click during the countdown doesn’t act on the screen that replaces it', () => {
+  const { controls, sent, receive } = hostPage()
+  const opened = { ...game, state: stateAfter({ type: 'open', category: 0, row: 0 }) }
+  receive({ revision: 2, hostRevision: 2, game: { ...opened, isAnswerComing: true } })
+  vi.advanceTimersByTime(3000)
+  receive({ revision: 2, hostRevision: 2, game: opened })
+  expect(controls.take({ type: 'close' })).toBe(false)
+  vi.advanceTimersByTime(1000)
+  expect(controls.take({ type: 'close' })).toBe(true)
   expect(sent).toHaveLength(1)
 })
 

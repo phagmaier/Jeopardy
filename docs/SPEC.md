@@ -47,12 +47,12 @@ Whoever is first is decided by the people in the room. A right answer adds the c
 
 1. The host marks an answer right or wrong.
 2. After a wrong answer, any name that hasn't answered can try.
-3. The answer appears on the board after a right answer, after every name has missed, or when the host says nobody got it.
+3. The answer is shown on the board after a right answer, after every name has missed, or when the host says nobody got it.
 
 **When the host is playing,** nobody can know whether an answer is right before it is shown, so answers are collected first:
 
 1. The host window hides the answer. Players answer aloud, and the host locks each name in, in the order they answered.
-2. The host shows the answer, which appears in both windows together. No more names can be locked in.
+2. The host shows the answer, which appears in both windows together after the [countdown to the answer](#countdown-to-the-answer). No more names can be locked in once that starts.
 3. The host marks the locked-in names in order. Each wrong one loses the value, and the first right one gains it. Later names are not scored.
 4. If nobody locked in, no scores change.
 
@@ -75,6 +75,12 @@ The highest score wins, and a tie is a shared win *(delegated)*. If nobody has m
 ### Countdown
 
 A 10-second countdown starts by itself when the host opens a regular clue, and when the bet makes a Daily Double visible. If the host is playing, a regular clue's countdown waits at 10 for 3 seconds first. It disappears once the answer is shown. The final clue has a 30-second countdown. Both windows show the same countdown, including after a refresh. When it runs out it says so but changes nothing else, so the host stays in charge.
+
+### Countdown to the answer
+
+The user asked for a short countdown before an answer is displayed. Every answer, including the final one, appears 3 seconds after the step that shows it, and every screen counts down "Answer in 3". When the host is playing, the answer isn't in the host window's page until the countdown ends. A host who isn't playing already sees it.
+
+Only undo works during the countdown *(delegated)*. Marking, final bets and going back to the board wait until the answer has appeared.
 
 ### Mistakes and interruptions
 
@@ -144,7 +150,7 @@ The current board, scores, played clues and who picks next are worked out by rep
 
 A game saved before the clue bank existed resumes as game 1. If the bank no longer has a saved game's number, the save counts as unreadable.
 
-The step that opens a clue records the time, and so does a bet. The buzzers and the countdown follow from those times. Games saved when the host started them by hand still resume, but a clue that was open at the time has no countdown. Undo it and open it again to get one.
+The step that opens a clue records the time, and so does a bet. The buzzers and the countdown follow from those times. The step that shows an answer records when the answer appears, and an answer shown in a game saved before that existed appears at once. Games saved when the host started the countdown by hand still resume, but a clue that was open at the time has no countdown. Undo it and open it again to get one.
 
 When resuming a game saved before Daily Doubles were added, the host assigns and saves positions among unopened clues. If none qualify on the first board, the first eligible clue made available by undo becomes its Daily Double.
 
@@ -181,7 +187,7 @@ The local game must keep working with `pnpm start` and no internet connection, a
 | Screen | Who has it | What it can do |
 | --- | --- | --- |
 | Host | One device, normally the laptop | Everything the host window does now, plus managing who has joined |
-| Player | Each person who joined | Shows the board, clue, scores and whose turn it is, with a large buzzer and forms for the player's own bets and final answer |
+| Player | Each person who joined | Shows the board, clue, scores and whose turn it is, with a large buzzer and forms for the player's own bets and final answer. |
 | Board | Any number, such as the TV | The current board window, joined by code. Takes no input, even in the host's browser. Before the start it shows the code, link and QR code |
 
 ### Starting and joining
@@ -261,6 +267,7 @@ The picture licenses require credit wherever the pictures are published. Once a 
 | One Cloudflare Worker serves the site and the connections, with one Durable Object for each room | Free for this size, and each room gets one place that decides the order of buzzes |
 | The server runs the same rules as the local game, from `src/game/game.ts` | One set of rules. It has no browser dependencies |
 | The server's arrival order decides who was first | Times reported by devices can be faked. A slow connection is a small disadvantage |
+| The server holds the answer back until the countdown to it ends, then sends it to every screen | Sending it at the start would put it in a playing host's page early |
 | Opening a clue opens the buzzers and starts the countdown, 3 seconds later if the host is playing | The user asked for it, so the host has one step fewer. The delay stops a playing host from losing out by having to click the clue first |
 
 ### Acceptance

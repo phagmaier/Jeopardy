@@ -5,15 +5,16 @@ import type { RoomView } from '../../room/room.ts'
 
 export const PASSWORD = 'correct horse'
 
-type Settings = { password?: string; silenceLimitSeconds?: number; unusedRoomSeconds?: number }
+type Settings = { password?: string; silenceLimitSeconds?: number; unusedRoomSeconds?: number; answerCountdownSeconds?: number }
 type HostBody = { password?: string; gameNumber?: number; key?: string }
 
 let addressesUsed = 0
 const freshAddress = () => `192.0.2.${(addressesUsed += 1)}`
 
-export function startServer({ password = PASSWORD, silenceLimitSeconds, unusedRoomSeconds }: Settings = {}) {
+export function startServer({ password = PASSWORD, silenceLimitSeconds, unusedRoomSeconds, answerCountdownSeconds = 0 }: Settings = {}) {
   const envOverrides = {
     HOST_PASSWORD: bindings.text(password),
+    ANSWER_COUNTDOWN_SECONDS: bindings.text(String(answerCountdownSeconds)),
     ...(silenceLimitSeconds && { SILENCE_LIMIT_SECONDS: bindings.text(String(silenceLimitSeconds)) }),
     ...(unusedRoomSeconds && { UNUSED_ROOM_SECONDS: bindings.text(String(unusedRoomSeconds)) }),
   }

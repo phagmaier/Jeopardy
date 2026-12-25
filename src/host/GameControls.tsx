@@ -1,4 +1,4 @@
-import { betweenClues } from '../game/game.ts'
+import { betweenClues, isPicking } from '../game/game.ts'
 import { money } from '../game/money.ts'
 import type { GameView } from '../game/view.ts'
 import { PlayerFace } from '../PlayerFace.tsx'
@@ -17,6 +17,7 @@ export function GameControls({ gameNumber, view, controls, online }: Props) {
   const { open, final } = state
   const finished = final?.phase === 'result'
   const between = betweenClues(state)
+  const isPickerConnected = online?.devices[state.picker]?.presence === 'connected'
   const abandon = () => {
     if (confirm('Abandon this game? The scores will be lost, and this can’t be undone.')) controls.discard()
   }
@@ -28,7 +29,7 @@ export function GameControls({ gameNumber, view, controls, online }: Props) {
             title={clue.title}
             picker={players[state.picker] ?? ''}
             maximum={open.dailyDouble.maximum}
-            isPickerConnected={online?.devices[state.picker]?.presence === 'connected'}
+            isPickerConnected={isPickerConnected}
             onMove={controls.take}
           />
         ) : open && clue?.content ? (
@@ -37,6 +38,7 @@ export function GameControls({ gameNumber, view, controls, online }: Props) {
             content={clue.content}
             players={players}
             open={open}
+            answerAt={view.isAnswerComing ? state.answerAt : null}
             step={view.step}
             hasBuzzers={online !== undefined}
             onMove={controls.take}
@@ -50,7 +52,7 @@ export function GameControls({ gameNumber, view, controls, online }: Props) {
       <footer className="host-totals">
         <ul aria-label="Scores" aria-live="polite">
           {players.map((name, player) => (
-            <li key={name} className={(!open && !final && state.picker === player) || (finished && final.winners.includes(player)) ? 'picking' : undefined}>
+            <li key={name} className={isPicking(state, player) || (finished && final.winners.includes(player)) ? 'picking' : undefined}>
               <PlayerFace player={player} />
               <span>{name}</span>
               <strong>{money(state.scores[player] ?? 0)}</strong>

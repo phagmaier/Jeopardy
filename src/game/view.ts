@@ -1,5 +1,5 @@
 import type { BankGame, Clue, Picture } from '../bank/format.ts'
-import { type Game, type GameState, stateOf } from './game.ts'
+import { type Game, type GameState, isAnswerComing, isAnswerVisible, stateOf } from './game.ts'
 
 export type Audience = 'host' | 'board'
 export type PictureCredit = Pick<Picture, 'author' | 'license' | 'source' | 'changes'>
@@ -16,10 +16,11 @@ export type GameView = {
   state: GameState
   categories: string[]
   clue: ClueView | null
+  isAnswerComing: boolean
   writtenAnswer: string | null
 }
 
-type CurrentClue = { title: string; clue: Clue; isReadable: boolean; isRevealed: boolean; isHostPlaying: boolean }
+type CurrentClue = { title: string; clue: Clue; isReadable: boolean; isHostPlaying: boolean }
 
 function currentClue({ open, final }: GameState, bank: BankGame): CurrentClue | null {
   if (open) {
@@ -28,7 +29,6 @@ function currentClue({ open, final }: GameState, bank: BankGame): CurrentClue | 
       title,
       clue: clues[open.row]!,
       isReadable: open.dailyDouble?.bet !== null,
-      isRevealed: open.answerShown,
       isHostPlaying: open.isHostPlaying,
     }
   }
@@ -36,12 +36,11 @@ function currentClue({ open, final }: GameState, bank: BankGame): CurrentClue | 
   return {
     ...bank.final,
     isReadable: final.phase !== 'category',
-    isRevealed: final.phase === 'marking',
-    isHostPlaying: final.phase === 'writing' && final.isHostPlaying,
+    isHostPlaying: final.phase !== 'category' && final.isHostPlaying,
   }
 }
 
-function answerFor(audience: Audience, { clue, isRevealed, isHostPlaying }: CurrentClue): AnswerView | null {
+function answerFor(audience: Audience, { clue, isHostPlaying }: CurrentClue, isRevealed: boolean): AnswerView | null {
   if (!isRevealed && (audience !== 'host' || isHostPlaying)) return null
   const { answer, accept, source, checked } = clue
   return { text: answer, notes: audience === 'host' ? { accept, source, checked } : null }
@@ -54,12 +53,14 @@ export function viewOf(
   game: Game,
   bank: BankGame,
   audience: Audience,
+  now: number,
   showPicture: (picture: Picture, isRevealed: boolean) => PictureView,
   writtenAnswerBy: (player: number) => string | null = () => null,
 ): GameView {
   const { players, isHostPlaying, steps } = game
   const state = stateOf(game)
   const current = currentClue(state, bank)
+  const isRevealed = isAnswerVisible(state, now)
   const picture = current?.clue.picture
   const onShow = playerOnShow(state)
   return {
@@ -73,11 +74,12 @@ export function viewOf(
       content: current.isReadable
         ? {
             text: current.clue.text,
-            picture: picture ? showPicture(picture, current.isRevealed) : null,
-            answer: answerFor(audience, current),
+            picture: picture ? showPicture(picture, isRevealed) : null,
+            answer: answerFor(audience, current, isRevealed),
           }
         : null,
     },
+    isAnswerComing: isAnswerComing(state, now),
     writtenAnswer: onShow === undefined ? null : writtenAnswerBy(onShow),
   }
 }
@@ -95,6 +97,7 @@ export function onDeviceClock(view: GameView, aheadOfServer: number): GameView {
     state: {
       ...view.state,
       open: open && { ...open, buzzersOpenAt: onDevice(open.buzzersOpenAt), endsAt: onDevice(open.endsAt) },
+      answerAt: onDevice(view.state.answerAt),
       final: final?.phase === 'writing' ? { ...final, endsAt: final.endsAt + aheadOfServer } : final,
     },
   }

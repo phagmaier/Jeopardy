@@ -5,6 +5,7 @@ export const MIN_BET = 5
 export const CLUE_SECONDS = 10
 export const HOST_PLAYING_DELAY_SECONDS = 3
 export const FINAL_SECONDS = 30
+export const ANSWER_COUNTDOWN_SECONDS = 3
 export const ROW_COUNT = FIRST_VALUES.length
 const BOARD_SIZE = CATEGORY_COUNT * ROW_COUNT
 export const MIN_PLAYERS = 2
@@ -13,7 +14,7 @@ export const MAX_PLAYERS = 6
 export type Board = 0 | 1
 export type CluePosition = { category: number; row: number }
 
-export type Step =
+export type Step = { answerAt?: number } & (
   | ({ type: 'open'; isHostPlaying?: boolean; openedAt?: number } & CluePosition)
   | { type: 'countdown'; startedAt: number }
   | { type: 'final'; startedAt: number; isHostPlaying: boolean }
@@ -27,12 +28,15 @@ export type Step =
   | { type: 'nobody' }
   | { type: 'close' }
   | { type: 'correct'; player: number; score: number }
+)
 
 export type Move =
   | ({ type: 'open' } & CluePosition)
   | { type: 'final' }
   | { type: 'bet'; amount: number }
-  | Exclude<Step, { type: 'open' | 'countdown' | 'final' | 'bet' | 'open-buzzers' | 'buzz' }>
+  | { type: 'lock' | 'right' | 'wrong'; player: number }
+  | { type: 'show' | 'nobody' | 'close' }
+  | { type: 'correct'; player: number; score: number }
 
 export type Game = {
   version: 1
@@ -60,7 +64,7 @@ export type OpenClue = CluePosition & {
 export type Final =
   | { phase: 'category'; order: number[] }
   | { phase: 'writing'; order: number[]; endsAt: number; isHostPlaying: boolean }
-  | { phase: 'marking'; order: number[]; bet: number | null }
+  | { phase: 'marking'; order: number[]; bet: number | null; isHostPlaying: boolean }
   | { phase: 'result'; winners: number[]; skipped: boolean }
 
 export type GameState = {
@@ -70,6 +74,7 @@ export type GameState = {
   played: CluePosition[]
   open: OpenClue | null
   final: Final | null
+  answerAt: number | null
 }
 
 export const clueValue = (open: OpenClue) => open.dailyDouble?.bet ?? CLUE_VALUES[open.board][open.row] ?? 0
@@ -93,6 +98,15 @@ function finalCategory(scores: number[]): Final {
 
 export const betweenClues = ({ open, final }: GameState) =>
   !open && (!final || final.phase === 'category')
+
+export const isPicking = ({ open, final, picker }: GameState, player: number) =>
+  !open && !final && picker === player
+
+const isAnswerShown = ({ open, final }: GameState) => open?.answerShown === true || final?.phase === 'marking'
+
+export const isAnswerComing = ({ answerAt }: GameState, now: number) => answerAt !== null && now < answerAt
+
+export const isAnswerVisible = (state: GameState, now: number) => isAnswerShown(state) && !isAnswerComing(state, now)
 
 export const canLockIn = (open: OpenClue, player: number) =>
   !open.dailyDouble && open.isHostPlaying && !open.answerShown && !open.locked.includes(player)
@@ -125,6 +139,7 @@ const isTimeOrMissing = (time: number | undefined) => time === undefined || Numb
 function isAllowed(state: GameState, step: Step): boolean {
   const { open, final } = state
   const isPlayer = (player: number) => isIndexBelow(player, state.scores.length)
+  if (!isTimeOrMissing(step.answerAt)) return false
   switch (step.type) {
     case 'countdown':
       return open !== null && !open.answerShown && open.dailyDouble?.bet !== null &&
@@ -205,14 +220,15 @@ function apply(state: GameState, step: Step, dailyDoubles: Game['dailyDoubles'])
     return { ...state, final: { phase: 'writing', order: final.order, isHostPlaying: step.isHostPlaying, endsAt } }
   }
   if (final?.phase === 'writing') {
-    return { ...state, final: { phase: 'marking', order: final.order, bet: null } }
+    const { order, isHostPlaying } = final
+    return { ...state, final: { phase: 'marking', order, bet: null, isHostPlaying } }
   }
   if (final?.phase === 'marking') {
     if (step.type === 'bet') return { ...state, final: { ...final, bet: step.amount } }
     const change = step.type === 'right' ? final.bet! : -final.bet!
     const scores = withScore(state.scores, final.order[0]!, score => score + change)
     const order = final.order.slice(1)
-    return { ...state, scores, final: order.length ? { phase: 'marking', order, bet: null } : result(scores, false) }
+    return { ...state, scores, final: order.length ? { ...final, order, bet: null } : result(scores, false) }
   }
   if (!open || step.type === 'final') return state
   switch (step.type) {
@@ -266,6 +282,12 @@ function apply(state: GameState, step: Step, dailyDoubles: Game['dailyDoubles'])
   }
 }
 
+function answerTime(before: GameState, after: GameState, step: Step): number | null {
+  if (!isAnswerShown(after)) return null
+  if (isAnswerShown(before)) return before.answerAt
+  return step.answerAt ?? null
+}
+
 export function stateOf(game: Game): GameState {
   const start: GameState = {
     board: 0,
@@ -274,10 +296,12 @@ export function stateOf(game: Game): GameState {
     played: [],
     open: null,
     final: null,
+    answerAt: null,
   }
   return game.steps.reduce((state, step) => {
     if (!isAllowed(state, step)) throw new Error(`The rules don't allow ${JSON.stringify(step)} here`)
-    return apply(state, step, game.dailyDoubles)
+    const next = apply(state, step, game.dailyDoubles)
+    return { ...next, answerAt: answerTime(state, next, step) }
   }, start)
 }
 
@@ -297,7 +321,14 @@ function stepFor({ isHostPlaying }: Game, move: Move, now: number): Step {
   }
 }
 
-export const makeMove = (game: Game, move: Move, now: number): Game => takeStep(game, stepFor(game, move, now))
+export function makeMove(game: Game, move: Move, now: number, answerCountdownSeconds = ANSWER_COUNTDOWN_SECONDS): Game {
+  const before = stateOf(game)
+  if (isAnswerComing(before, now)) return game
+  const step = stepFor(game, move, now)
+  const moved = takeStep(game, step)
+  const showsAnswer = !isAnswerShown(before) && isAnswerShown(stateOf(moved))
+  return showsAnswer ? takeStep(game, { ...step, answerAt: now + answerCountdownSeconds * 1000 }) : moved
+}
 
 export function undoStep(game: Game): Game {
   const last = game.steps.at(-1)

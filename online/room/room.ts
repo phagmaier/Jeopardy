@@ -1,6 +1,6 @@
 import type { BankGame, Picture } from '../../src/bank/format.ts'
 import {
-  type CluePosition, type Game, type GameState, MAX_PLAYERS, type Move, type Step, haveBuzzersOpened, makeMove, revealsAnswer,
+  type CluePosition, type Game, type GameState, MAX_PLAYERS, type Move, haveBuzzersOpened, makeMove, revealsAnswer,
   setHostPlaying, stateOf, takeStep, undoSeenStep,
 } from '../../src/game/game.ts'
 import { MAX_NAME_LENGTH, comparableName, createGame } from '../../src/game/setup.ts'
@@ -176,32 +176,30 @@ function rename(room: RoomState, renamed: RoomPlayer, name: string): RoomState |
   return problem ? { problem } : changePlayer(room, renamed.id, { name: name.trim() })
 }
 
-function takeGuestStep(room: RoomState, game: Game, step: Step): RoomState {
-  const changed = takeStep(game, step)
-  return changed === game ? room : { ...room, game: changed, revision: room.revision + 1 }
-}
+const withGuestChange = (room: RoomState, game: Game): RoomState =>
+  game === room.game ? room : { ...room, game, revision: room.revision + 1 }
 
 const isOpen = ({ open }: GameState, { category, row }: CluePosition) => open?.category === category && open.row === row
 
 const withFinalEntries = (room: RoomState, finalEntries: FinalEntries): RoomState =>
   finalEntries === room.finalEntries ? room : { ...room, finalEntries }
 
-type Context = { now: number; gameNumbers: number[]; connectedKeys: Set<string> }
+type Context = { now: number; gameNumbers: number[]; connectedKeys: Set<string>; answerCountdownSeconds: number }
 
 type GameEntry = Extract<Action, { type: 'buzz' | 'daily-double-bet' | 'final-bet' | 'final-answer' }>
 
-function applyGameEntry(room: RoomState, player: number, action: GameEntry, now: number): RoomState {
+function applyGameEntry(room: RoomState, player: number, action: GameEntry, { now }: Context): RoomState {
   const { game, finalEntries } = room
   if (!game) return room
   const state = stateOf(game)
   switch (action.type) {
     case 'buzz': {
       const isInTime = isOpen(state, action) && state.open !== null && haveBuzzersOpened(state.open, now)
-      return isInTime ? takeGuestStep(room, game, { type: 'buzz', player }) : room
+      return isInTime ? withGuestChange(room, takeStep(game, { type: 'buzz', player })) : room
     }
     case 'daily-double-bet': {
       const isPicker = isOpen(state, action) && state.open?.dailyDouble?.player === player
-      return isPicker ? takeGuestStep(room, game, { type: 'bet', amount: action.amount, placedAt: now }) : room
+      return isPicker ? withGuestChange(room, makeMove(game, { type: 'bet', amount: action.amount }, now)) : room
     }
     case 'final-bet':
       return withFinalEntries(room, placeBet(finalEntries, state, player, action.amount))
@@ -210,13 +208,13 @@ function applyGameEntry(room: RoomState, player: number, action: GameEntry, now:
   }
 }
 
-function applyGuestAction(room: RoomState, key: string, action: Action, { now, connectedKeys }: Context): RoomState | Problem {
+function applyGuestAction(room: RoomState, key: string, action: Action, context: Context): RoomState | Problem {
   const current = playerWith(room, key)
   switch (action.type) {
     case 'join':
     case 'share': {
       if (current) return room
-      const roomWithSpace = makeSpace(room, key, connectedKeys)
+      const roomWithSpace = makeSpace(room, key, context.connectedKeys)
       if (isFull(roomWithSpace) && !requestFrom(room, key)) return TOO_MANY_DEVICES
       return action.type === 'join' ? join(roomWithSpace, key, action.name) : share(roomWithSpace, key, action.player)
     }
@@ -227,7 +225,7 @@ function applyGuestAction(room: RoomState, key: string, action: Action, { now, c
     case 'daily-double-bet':
     case 'final-bet':
     case 'final-answer':
-      return current ? applyGameEntry(room, room.players.indexOf(current), action, now) : room
+      return current ? applyGameEntry(room, room.players.indexOf(current), action, context) : room
     default:
       return HOST_ONLY
   }
@@ -267,7 +265,7 @@ function moveFor(action: Extract<GameAction, { type: 'move' | 'show-entry' }>, r
   return amount === null ? null : { type: 'bet', amount }
 }
 
-function applyGameAction(room: RoomState, action: GameAction, now: number): RoomState | Problem {
+function applyGameAction(room: RoomState, action: GameAction, { now, answerCountdownSeconds }: Context): RoomState | Problem {
   const { game, revision, hostRevision } = room
   if (!game) return NOT_NOW
   if (action.after > revision || action.after < hostRevision) return room
@@ -276,12 +274,12 @@ function applyGameAction(room: RoomState, action: GameAction, now: number): Room
   if (action.type === 'undo') return withHostChange(room, undoSeenStep(game, game.steps.length - unseenSteps))
   const move = moveFor(action, room, game)
   if (unseenSteps > 0 && move && revealsAnswer(move)) return room
-  const changed = move ? makeMove(game, move, now) : game
+  const changed = move ? makeMove(game, move, now, answerCountdownSeconds) : game
   if (changed !== game) return withHostChange(room, changed)
   return unseenSteps > 0 ? room : NOT_NOW
 }
 
-function applyHostAction(room: RoomState, action: Action, { now, gameNumbers }: Context): RoomState | Problem {
+function applyHostAction(room: RoomState, action: Action, context: Context): RoomState | Problem {
   switch (action.type) {
     case 'join':
     case 'share':
@@ -300,11 +298,11 @@ function applyHostAction(room: RoomState, action: Action, { now, gameNumbers }: 
     case 'show-entry':
     case 'undo':
     case 'discard':
-      return applyGameAction(room, action, now)
+      return applyGameAction(room, action, context)
     case 'start':
       return room.game ? room : start(room)
     case 'choose-game':
-      if (room.game || !gameNumbers.includes(action.gameNumber)) return NOT_NOW
+      if (room.game || !context.gameNumbers.includes(action.gameNumber)) return NOT_NOW
       return { ...room, gameNumber: action.gameNumber }
   }
 
@@ -327,12 +325,13 @@ type Surroundings = {
   bankGame: (gameNumber: number) => BankGame
   connectedKeys: Set<string>
   urlOf: (pictureFile: string) => string
+  now: number
 }
 
 const creditFor = ({ author, license, source, changes }: Picture): PictureCredit => ({ author, license, source, changes })
 
 export function viewFor(room: RoomState, { key, isBoard }: Viewer, surroundings: Surroundings): RoomView {
-  const { bankGame, connectedKeys, urlOf } = surroundings
+  const { bankGame, connectedKeys, urlOf, now } = surroundings
   const { game, gameNumber, starterId, isHostPlaying, revision, hostRevision } = room
   const state = game && stateOf(game)
   const finalEntry = (player: number) => state && entryOf(room.finalEntries, state, player)
@@ -342,7 +341,7 @@ export function viewFor(room: RoomState, { key, isBoard }: Viewer, surroundings:
     credit: isRevealed ? creditFor(picture) : null,
   })
   const gameFor = (audience: Audience) =>
-    game && viewOf(game, bankGame(gameNumber), audience, showPicture, player => finalEntry(player)?.answer.trim() || null)
+    game && viewOf(game, bankGame(gameNumber), audience, now, showPicture, player => finalEntry(player)?.answer.trim() || null)
   const shared: SharedView = {
     hasStarted: game !== null,
     isHostConnected: connectedKeys.has(room.hostKey),

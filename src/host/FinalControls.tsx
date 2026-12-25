@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { AnswerCountdown } from '../AnswerCountdown.tsx'
 import { Countdown } from '../Countdown.tsx'
 import { Result } from '../Result.tsx'
 import { FINAL_SECONDS, type Final } from '../game/game.ts'
@@ -16,8 +17,8 @@ type Props = { gameNumber: number; view: GameView; final: Final; controls: HostC
 
 export function FinalControls({ gameNumber, view, final, controls, online }: Props) {
   const button = useRef<HTMLButtonElement>(null)
-  useFocusWhenLost(button, view.step)
-  const { players, clue, writtenAnswer, state: { scores } } = view
+  const { players, clue, isAnswerComing, writtenAnswer, state: { scores, answerAt } } = view
+  useFocusWhenLost(button, view.step, isAnswerComing)
   const { take, discard } = controls
 
   if (final.phase === 'result') {
@@ -68,18 +69,22 @@ export function FinalControls({ gameNumber, view, final, controls, online }: Pro
   return (
     <div className="host-clue">
       <section className="panel prompt">
-        <h1>{title}{final.phase === 'writing' && <Countdown endsAt={final.endsAt} from={FINAL_SECONDS} />}</h1>
+        <h1>
+          {title}
+          {final.phase === 'writing' && <Countdown endsAt={final.endsAt} from={FINAL_SECONDS} />}
+          {isAnswerComing && answerAt !== null && <AnswerCountdown answerAt={answerAt} />}
+        </h1>
         <HostClue content={content} />
         <div className="answer" role="status">
           {content.answer ? (
             <>
-              {final.phase === 'writing' ? 'Answer · Host only' : 'Answer revealed'}
+              {final.phase === 'writing' || isAnswerComing ? 'Answer · Host only' : 'Answer revealed'}
               <AnswerDetails answer={content.answer} />
             </>
           ) : 'Answer hidden while you play'}
         </div>
       </section>
-      {final.phase === 'writing' ? (
+      {final.phase === 'writing' || isAnswerComing ? (
         <section className="panel scoring">
           <h2>Collect written answers</h2>
           {online && final.order.map(writer => (
@@ -92,7 +97,7 @@ export function FinalControls({ gameNumber, view, final, controls, online }: Pro
               ? 'Showing the answer stops anyone still typing. Collect any papers first.'
               : 'Wait until all papers are in before revealing the answer.'}
           </p>
-          <button ref={button} onClick={() => take({ type: 'show' })}>Show the answer</button>
+          <button ref={button} disabled={isAnswerComing} onClick={() => take({ type: 'show' })}>Show the answer</button>
         </section>
       ) : final.bet === null && online && device?.hasBet ? (
         <section className="panel scoring">

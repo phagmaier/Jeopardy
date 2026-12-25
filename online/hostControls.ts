@@ -11,9 +11,7 @@ export function createHostControls({ view, act }: RoomConnection): OnlineHostCon
   const sinceScreenReplaced = createDoubleClickGuard()
   const sinceAnyChange = createDoubleClickGuard()
   let seenRevision: number | undefined
-  let seenHostRevision: number | undefined
-  let seenHostPlaying: boolean | undefined
-  let seenBet: number | null | undefined
+  let seenScreen: string | undefined
 
   const hostRoom = () => {
     const { room } = view.get()
@@ -29,14 +27,12 @@ export function createHostControls({ view, act }: RoomConnection): OnlineHostCon
     const room = hostRoom()
     if (room?.game?.state.final?.phase === 'result') markGamePlayed(room.gameNumber, ONLINE_KEY)
     const { revision, hostRevision, game } = room ?? {}
-    const isHostPlaying = game?.isHostPlaying
-    const bet = game?.state.open?.dailyDouble?.bet
-    const isScreenReplaced = seenHostRevision !== hostRevision || seenHostPlaying !== isHostPlaying || seenBet !== bet
+    const open = game?.state.open
+    const screen = JSON.stringify([hostRevision, game?.isHostPlaying, open?.dailyDouble?.bet, game?.isAnswerComing])
+    const isScreenReplaced = seenScreen !== screen
     if (seenRevision === revision && !isScreenReplaced) return
     seenRevision = revision
-    seenHostRevision = hostRevision
-    seenHostPlaying = isHostPlaying
-    seenBet = bet
+    seenScreen = screen
     sinceAnyChange.noteChange()
     if (isScreenReplaced) sinceScreenReplaced.noteChange()
   })

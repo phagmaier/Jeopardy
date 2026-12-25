@@ -25,10 +25,11 @@ const bank: BankGame = {
 
 const NOW = 1_000_000
 const everyKey = { has: () => true } as unknown as Set<string>
-const applyAction = (room: RoomState, key: string, action: Action, now = NOW, connectedKeys = everyKey) =>
-  applyActionIn(room, key, action, { now, gameNumbers: [3, 4], connectedKeys })
-const viewFor = (room: RoomState, key: string, connectedKeys: Set<string>) =>
-  viewForViewer(room, { key, isBoard: false }, { bankGame: () => bank, connectedKeys, urlOf: file => file })
+const applyAction = (
+  room: RoomState, key: string, action: Action, now = NOW, connectedKeys = everyKey, answerCountdownSeconds = 0,
+) => applyActionIn(room, key, action, { now, gameNumbers: [3, 4], connectedKeys, answerCountdownSeconds })
+const viewFor = (room: RoomState, key: string, connectedKeys: Set<string>, now = NOW) =>
+  viewForViewer(room, { key, isBoard: false }, { bankGame: () => bank, connectedKeys, urlOf: file => file, now })
 const hostView = (room: RoomState) => viewFor(room, HOST, everyone) as HostRoomView
 const ownEntry = (room: RoomState, key: string) => (viewFor(room, key, everyone) as PlayerRoomView).finalEntry!
 
@@ -405,6 +406,20 @@ const MAYA = 0
 const ROB = 1
 const LEE = 2
 
+test('during the countdown no screen has the answer, and the host can’t mark until it ends', () => {
+  const locked = buzzFrom(readyToBuzz([HOST, { type: 'host-playing', isHostPlaying: true }]), 'phone-1')
+  const show: Action = { type: 'move', after: locked.revision, move: { type: 'show' } }
+  const shown = applyAction(locked, HOST, show, AFTER_DELAY, everyKey, 3) as RoomState
+  const answerAt = AFTER_DELAY + 3000
+  const mark: Action = { type: 'move', after: shown.revision, move: { type: 'right', player: MAYA } }
+  expect(applyAction(shown, HOST, mark, answerAt - 1)).toHaveProperty('problem')
+  expect(applyAction(shown, HOST, mark, answerAt)).not.toHaveProperty('problem')
+  for (const key of [HOST, 'phone-1']) {
+    expect(JSON.stringify(viewFor(shown, key, everyone, answerAt - 1))).not.toContain('"Answer ')
+    expect(JSON.stringify(viewFor(shown, key, everyone, answerAt))).toContain('"Answer ')
+  }
+})
+
 const dailyDoubleFor = (room: RoomState) => room.game!.dailyDoubles[0][0]!
 const pickedDailyDouble = () => {
   const room = started()
@@ -492,7 +507,7 @@ test('a final clue is played with two names on devices and one on paper, and eac
   expect(ownEntry(room, 'phone-1')).toMatchObject({ bet: BET, isAnswerDone: true })
   room = moveAll(room, { type: 'show' })
 
-  expect(finalIn(room)).toEqual({ phase: 'marking', order: [ROB, LEE, MAYA], bet: null })
+  expect(finalIn(room)).toEqual({ phase: 'marking', order: [ROB, LEE, MAYA], bet: null, isHostPlaying: false })
   expect(hostView(room).game!.writtenAnswer).toBeNull()
   room = showEntry(room) as RoomState
   for (const key of [HOST, 'phone-1', 'phone-2']) {
@@ -662,7 +677,7 @@ test('a picture’s credit reaches every screen with the answer, and no screen b
   const pictured = structuredClone(bank)
   pictured.boards[0][category]!.clues[row]!.picture = picture
   const pictureOn = (current: RoomState, key: string) => {
-    const view = viewForViewer(current, { key, isBoard: false }, { bankGame: () => pictured, connectedKeys: everyone, urlOf: file => file })
+    const view = viewForViewer(current, { key, isBoard: false }, { bankGame: () => pictured, connectedKeys: everyone, urlOf: file => file, now: NOW })
     return (view as HostRoomView).game!.clue!.content!.picture
   }
   const opened = moveAll(room, { type: 'open', category, row })

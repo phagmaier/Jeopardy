@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import {
-  type Game, type Step, canBuzzOnceOpen, haveBuzzersOpened, makeMove, setHostPlaying, stateOf, takeStep, undoSeenStep, undoStep,
+  type Game, type Move, type Step, canBuzzOnceOpen, haveBuzzersOpened, isAnswerVisible, makeMove, setHostPlaying, stateOf, takeStep, undoSeenStep, undoStep,
 } from './game.ts'
 
 const MAYA = 0
@@ -245,6 +245,50 @@ describe('buzzers', () => {
     expect(namesThatCanBuzz(saved)).toEqual([MAYA, COUCH])
     const unopened = play([open(0, 0)])
     expect(takeStep(unopened, buzz(ROB))).toBe(unopened)
+  })
+})
+
+describe('the countdown to the answer', () => {
+  const SHOWN_AT = 2_000_000
+  const ANSWER_AT = SHOWN_AT + 3000
+  const answerAtAfter = (game: Game, move: Move) => stateOf(makeMove(game, move, SHOWN_AT)).answerAt
+
+  test.each<[string, Step[], Move]>([
+    ['a right answer', [open(0, 0)], { type: 'right', player: MAYA }],
+    ['the last name’s miss', [open(0, 0), wrong(MAYA), wrong(ROB)], { type: 'wrong', player: COUCH }],
+    ['nobody getting it', [open(0, 0)], { type: 'nobody' }],
+    ['a miss on a Daily Double', [open(4, 1), bet(5)], { type: 'wrong', player: MAYA }],
+    ['a playing host showing it', [openAsPlayer(0, 0), lock(ROB)], { type: 'show' }],
+  ])('%s shows the answer three seconds later', (_, before, move) => {
+    const shown = makeMove(play(before), move, SHOWN_AT)
+    expect(stateOf(shown).answerAt).toBe(ANSWER_AT)
+    expect(isAnswerVisible(stateOf(shown), ANSWER_AT - 1)).toBe(false)
+    expect(isAnswerVisible(stateOf(shown), ANSWER_AT)).toBe(true)
+  })
+
+  test('a miss that leaves someone to try starts no countdown', () => {
+    expect(answerAtAfter(play([open(0, 0)]), { type: 'wrong', player: MAYA })).toBeNull()
+  })
+
+  test('only undo works until the answer appears, and marking it doesn’t start another countdown', () => {
+    const shown = makeMove(play([openAsPlayer(0, 0), lock(ROB)]), { type: 'show' }, SHOWN_AT)
+    const markRob: Move = { type: 'right', player: ROB }
+    expect(makeMove(shown, markRob, ANSWER_AT - 1)).toBe(shown)
+    expect(stateOf(undoStep(shown))).toMatchObject({ answerAt: null, open: { answerShown: false, locked: [ROB] } })
+    const marked = makeMove(shown, markRob, ANSWER_AT)
+    expect(stateOf(marked)).toMatchObject({ scores: [0, 200, 0], answerAt: ANSWER_AT })
+    expect(stateOf(makeMove(marked, { type: 'close' }, ANSWER_AT))).toMatchObject({ open: null, answerAt: null })
+  })
+
+  test('the final answer waits too, and the bets after it', () => {
+    const shown = makeMove(play([startFinal], bothBoards()), { type: 'show' }, SHOWN_AT)
+    expect(stateOf(shown)).toMatchObject({ answerAt: ANSWER_AT, final: { phase: 'marking' } })
+    expect(makeMove(shown, { type: 'bet', amount: 0 }, ANSWER_AT - 1)).toBe(shown)
+    expect(stateOf(makeMove(shown, { type: 'bet', amount: 0 }, ANSWER_AT)).final).toMatchObject({ bet: 0 })
+  })
+
+  test('a game saved before there was a countdown shows its answer at once', () => {
+    expect(isAnswerVisible(stateOf(play([open(0, 0), nobody])), 0)).toBe(true)
   })
 })
 

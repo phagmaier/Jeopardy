@@ -1,7 +1,8 @@
-import { localView } from '../bank/bank.ts'
+import type { Game } from '../game/game.ts'
 import artwork from '../spotlight.svg'
 import type { BoardSession } from '../windows/boardSession.ts'
 import { useObservable } from '../windows/observable.ts'
+import { useLocalView } from '../windows/useLocalView.ts'
 import { GameOnBoard } from './GameOnBoard.tsx'
 import { useFullScreenKey } from './useFullScreenKey.ts'
 
@@ -20,5 +21,9 @@ export function BoardWindow({ session }: { session: BoardSession }) {
       </main>
     )
   }
-  return <GameOnBoard view={localView(game, 'board')} />
+  return <LocalGameOnBoard game={game} />
+}
+
+function LocalGameOnBoard({ game }: { game: Game }) {
+  return <GameOnBoard view={useLocalView(game, 'board')} />
 }
