@@ -5,15 +5,9 @@ Spec: [SPEC.md](SPEC.md)
 ## Status
 
 - Next: JEO-016 — Show who gained or lost points on the TV. JEO-019 can start independently for a content-first session.
-- The game is online, and the user has played it there. JEO-008 (family trial) and the last checks in JEO-015 (public hosting) are still open. Neither blocks the family-night backlog below.
-- Last done: JEO-014 and the code for JEO-015, followed by three changes the user asked for: the buzzers and countdown start with the clue, answers appear after a 3-second countdown, and the picker can open a clue from their own device when the host plays. The lobby notice after a lost game is tested but hasn't been looked at
-- Waiting on the user: feedback on the clues, rules and layout for JEO-008, and which JEO-015 acceptance points their online game covered
-
-## M3 — Trial game
-
-- [ ] JEO-008 — Play the trial game
-  - The user plays game 1 with friends on the real TV and says what was too easy, too hard, unclear or annoying.
-  - Done when: changes to difficulty, rules and layout are recorded in the spec, and any changes the other games need are planned.
+- The game is online, and the user has played it there. JEO-015 stays open only for a check of the password limit on the public address, which doesn't block the family-night backlog below.
+- Last done: JEO-008. The user played, said the game was good and asked for no changes to difficulty, rules or layout. Before that: JEO-014, the code for JEO-015, and three changes the user asked for: the buzzers and countdown start with the clue, answers appear after a 3-second countdown, and the picker can open a clue from their own device when the host plays. The lobby notice after a lost game is tested but hasn't been looked at
+- Waiting on the user: permission to try wrong passwords on the public address for JEO-015
 
 ## M4 — Online play
 
@@ -21,10 +15,10 @@ Goal: people join from their own devices and buzz in. Spec: Online play. The use
 
 - [ ] JEO-015 — Put it online
   - Spec: Public site, Acceptance. Technical notes: [ONLINE.md](ONLINE.md)
-  - Done so far: picture credits after the reveal, limits on password tries and stored devices, `pnpm deploy:online`, and [HOSTING.md](HOSTING.md). The user has put the game online and played it there.
+  - Done so far: picture credits after the reveal, limits on password tries and stored devices, `pnpm deploy:online`, and [HOSTING.md](HOSTING.md). The user has put the game online and played it there, with and without the host playing and with a phone on mobile data, and it worked.
   - The host password is stored as a Worker secret, never in the repository.
-  - Still to do: go through the acceptance points with the user, correct HOSTING.md where it was wrong, and check on the public address that password tries really are cut off, because Cloudflare counts them approximately and separately in each location.
-  - Done when: every acceptance point for online play is met on the public address, using real phones.
+  - Still to do: check on the public address that password tries really are cut off, because Cloudflare counts them approximately and separately in each location.
+  - Done when: a run of wrong passwords is refused on the public address, and the right one works again a minute later.
 
 ## Family-night backlog
 
