@@ -1,4 +1,4 @@
-import type { CluePosition, Move } from '../../src/game/game.ts'
+import { type CluePosition, type GameOptions, type Move, RULES } from '../../src/game/game.ts'
 import type { WrittenAnswer } from './finalEntries.ts'
 import type { RoomView } from './room.ts'
 
@@ -16,6 +16,7 @@ export type Action =
   | { type: 'remove'; player: number }
   | { type: 'starter'; player: number }
   | { type: 'choose-game'; gameNumber: number }
+  | { type: 'choose-rules'; rules: GameOptions['rules'] }
   | { type: 'host-playing'; isHostPlaying: boolean }
   | { type: 'start' }
   | { type: 'admit'; request: number }
@@ -82,6 +83,7 @@ function parseMove(value: unknown): Move | null {
 export function parseClientMessage(text: string): ClientMessage | null {
   const {
     type, key, isBoard, page, attempt, name, player, gameNumber, isHostPlaying, request, after, move, category, row, amount, text: answer, isDone, edit,
+    rules,
   } = readJson(text)
   switch (type) {
     case 'hello':
@@ -109,6 +111,10 @@ export function parseClientMessage(text: string): ClientMessage | null {
       return typeof answer === 'string' && typeof isDone === 'boolean' && isNumber(edit) ? { type, text: answer, isDone, edit } : null
     case 'choose-game':
       return isNumber(gameNumber) ? { type, gameNumber } : null
+    case 'choose-rules': {
+      const chosen = RULES.find(known => known === rules)
+      return chosen ? { type, rules: chosen } : null
+    }
     case 'host-playing':
       return typeof isHostPlaying === 'boolean' ? { type, isHostPlaying } : null
     case 'admit':

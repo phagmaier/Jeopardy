@@ -1,17 +1,19 @@
 import { type FormEvent, useRef, useState } from 'react'
 import { gameNumbers } from '../bank/bank.ts'
 import { loadPlayedGames, suggestedGame } from '../bank/playedGames.ts'
-import { type Game, MAX_PLAYERS, MIN_PLAYERS } from '../game/game.ts'
+import { DEFAULT_OPTIONS, type Game, MAX_PLAYERS, MIN_PLAYERS } from '../game/game.ts'
 import { MAX_NAME_LENGTH, createGame } from '../game/setup.ts'
 import { PlayerFace } from '../PlayerFace.tsx'
 import { StarterChoice } from '../StarterChoice.tsx'
 import artwork from '../spotlight.svg'
+import { GameOptionChoices } from './GameOptionChoices.tsx'
 import { PictureCredits } from './PictureCredits.tsx'
 
 export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
   const [entries, setEntries] = useState<string[]>(() => Array(MIN_PLAYERS).fill(''))
   const [starter, setStarter] = useState(0)
   const [isHostPlaying, setHostPlaying] = useState(false)
+  const [rules, setRules] = useState(DEFAULT_OPTIONS.rules)
   const [playedGames] = useState(loadPlayedGames)
   const [gameNumber, setGameNumber] = useState(() => suggestedGame(gameNumbers, playedGames))
   const [problem, setProblem] = useState<string | null>(null)
@@ -28,7 +30,7 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
   const start = (event: FormEvent) => {
     event.preventDefault()
     if (gameNumber === undefined) return setProblem('There are no games in the clue bank yet.')
-    const result = createGame(entries, starter, gameNumber, { isHostPlaying })
+    const result = createGame(entries, starter, gameNumber, { isHostPlaying, rules })
     if ('problem' in result) return setProblem(result.problem)
     const isReplay = playedGames.includes(gameNumber)
     if (!isReplay || confirm(`Game ${gameNumber} has been played before. Play it again?`)) onStart(result.game)
@@ -85,6 +87,7 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
             </button>
           )}
         </div>
+        <GameOptionChoices rules={rules} onChooseRules={setRules} />
         <label className="host-option">
           <span><strong>Host is playing too</strong><small>Keep answers hidden until you reveal them.</small></span>
           <input className="switch" type="checkbox" role="switch" checked={isHostPlaying} onChange={event => setHostPlaying(event.target.checked)} />

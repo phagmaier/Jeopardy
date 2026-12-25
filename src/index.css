@@ -1,5 +1,6 @@
 @import './host/round.css';
 @import './board/board.css';
+@import './host/options.css';
 
 @font-face {
   font-family: Bricolage;
@@ -204,9 +205,9 @@ h1[tabindex] { outline: none; }
   .setup-row input[type=text] { height: 46px; }
   .setup .host-option { padding-top: 16px; }
   .start { margin-top: 20px; min-height: 52px; }
-  .setup:has(.setup-row:nth-child(5)) { padding-block: 20px; }
-  .setup:has(.setup-row:nth-child(5)) .roster { margin: 14px 0; gap: 7px; }
-  .roster:has(.setup-row:nth-child(5)) input[type=text] { height: 42px; }
+  .setup:has(.setup-row:nth-child(5)) { padding-block: 14px; }
+  .setup:has(.setup-row:nth-child(5)) .roster { margin: 10px 0; gap: 5px; }
+  .roster:has(.setup-row:nth-child(5)) input[type=text] { height: 34px; }
 }
 
 @media (max-width: 1000px) {

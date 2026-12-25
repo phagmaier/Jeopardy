@@ -26,6 +26,7 @@ Added after the first version: playing from separate devices, with buzzers and w
 
 - The host enters 2 to 6 different names, each up to 20 characters *(delegated)*. Use **Add player** for more than two and select the star beside the name that starts.
 - The next unplayed game is suggested. Games appear only as numbers, so the list gives nothing away. A finished game is marked as played and can be replayed after a warning.
+- The host chooses the [rules](#family-rules-and-shorter-games), and the form says what the chosen ones change. Classic is chosen at first.
 - "Host is playing too" is off at first. It can be changed during setup and between clues, but not while a clue is open.
 
 ### Two windows
@@ -76,7 +77,7 @@ The highest score wins, and a tie is a shared win *(delegated)*. If nobody has m
 
 ### Countdown
 
-A 10-second countdown starts by itself when a regular clue opens, and when the bet makes a Daily Double visible. If the host is playing, a regular clue's countdown waits at 10 for 3 seconds first. It disappears once the answer is shown. The final clue has a 30-second countdown. Both windows show the same countdown, including after a refresh. When it runs out it says so but changes nothing else, so the host stays in charge.
+A 10-second countdown, or 15 seconds with [Family rules](#family-rules-and-shorter-games), starts by itself when a regular clue opens, and when the bet makes a Daily Double visible. If the host is playing, a regular clue's countdown waits at its full time for 3 seconds first. It disappears once the answer is shown. The final clue has a 30-second countdown. Both windows show the same countdown, including after a refresh. When it runs out it says so but changes nothing else, so the host stays in charge.
 
 ### Countdown to the answer
 
@@ -239,7 +240,7 @@ The local game must keep working with `pnpm start` and no internet connection, a
 
 1. The host enters the host password, picks a game, and gets a room with a five-character code, a link and a QR code. Codes leave out characters that are easily confused.
 2. A player opens the link or enters the code, then types a name or picks one the host has already entered. Several devices can share a name, for a team, but only by picking it: typing a name that already has a device is refused, so two people called Sam don't end up as one player by accident. The limits on names stay the same.
-3. The host sees who is connected, can add a name that has no device, rename or remove one, and picks who starts. The first name starts unless the host picks another. A player can go back and use another name, and the old one stays until the host removes it. That button is hidden while the buzzer, a bet form or the final answer is showing, so a stray press can't take a player out in the middle of a clue. Names are fixed once the game starts.
+3. The host sees who is connected, can add a name that has no device, rename or remove one, and picks who starts and which rules apply. The first name starts unless the host picks another. A player can go back and use another name, and the old one stays until the host removes it. That button is hidden while the buzzer, a bet form or the final answer is showing, so a stray press can't take a player out in the middle of a clue. Names are fixed once the game starts.
 4. After the start, a device can join only under an existing name. The host has to approve it if that name already has a device. A refused device is told, and can ask again.
 5. **Set up a new game** and **Abandon game** return everyone to the lobby with the same names and code, where the host can pick another game.
 

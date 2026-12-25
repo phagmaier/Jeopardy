@@ -1,7 +1,7 @@
 import { AnswerCountdown } from '../AnswerCountdown.tsx'
 import { BuzzerStatus } from '../BuzzerStatus.tsx'
 import { Countdown } from '../Countdown.tsx'
-import { CLUE_SECONDS, MIN_BET, type OpenClue, clueValue } from '../game/game.ts'
+import { MIN_BET, type OpenClue, clueValue } from '../game/game.ts'
 import { money } from '../game/money.ts'
 import type { ClueView } from '../game/view.ts'
 import { ClueText } from './ClueText.tsx'
@@ -27,7 +27,7 @@ export function ClueOnBoard({ clue: { title, content }, open, answerAt, players,
       {hasBuzzers && !answerShown && buzzersOpenAt !== null && (
         <p className="board-buzzers"><BuzzerStatus open={open} players={players} /></p>
       )}
-      {!answerShown && endsAt !== null && <Countdown endsAt={endsAt} from={CLUE_SECONDS} />}
+      {!answerShown && endsAt !== null && <Countdown endsAt={endsAt} from={open.seconds} />}
       {answerAt !== null && <AnswerCountdown answerAt={answerAt} />}
       {content.answer && <p className="board-answer">{content.answer.text}</p>}
     </section>

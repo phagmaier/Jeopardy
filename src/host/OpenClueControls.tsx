@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { AnswerCountdown } from '../AnswerCountdown.tsx'
 import { BuzzerStatus } from '../BuzzerStatus.tsx'
 import { Countdown } from '../Countdown.tsx'
-import { CLUE_SECONDS, type OpenClue, type Move, canClose, clueValue } from '../game/game.ts'
+import { type OpenClue, type Move, canClose, clueValue } from '../game/game.ts'
 import { money } from '../game/money.ts'
 import type { ClueContent } from '../game/view.ts'
 import { useSecondsLeft } from '../useSecondsLeft.ts'
@@ -48,7 +48,7 @@ export function OpenClueControls({ title, content, players, open, answerAt, step
             {hasBuzzers && open.buzzersOpenAt !== null && (
               <strong role="status"><BuzzerStatus open={open} players={players} /></strong>
             )}
-            {open.endsAt !== null && <Countdown endsAt={open.endsAt} from={CLUE_SECONDS} />}
+            {open.endsAt !== null && <Countdown endsAt={open.endsAt} from={open.seconds} />}
           </div>
         )}
         {isAnswerComing && <div className="host-clock"><AnswerCountdown answerAt={answerAt} /></div>}

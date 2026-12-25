@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { ONLINE_KEY, loadPlayedGames } from '../../src/bank/playedGames.ts'
 import { MAX_PLAYERS } from '../../src/game/game.ts'
+import { GameOptionChoices } from '../../src/host/GameOptionChoices.tsx'
 import { useFocusWhenLost } from '../../src/host/useFocusWhenLost.ts'
 import { StarterChoice } from '../../src/StarterChoice.tsx'
 import { PlayerFace } from '../../src/PlayerFace.tsx'
@@ -20,7 +21,7 @@ export function HostLobby({ code, room, problem, act }: Props) {
   useFocusWhenLost(heading, room.players.length)
   const { gameNumbers } = useGameNumbers()
   const [playedGames] = useState(() => loadPlayedGames(ONLINE_KEY))
-  const { players, gameNumber, starterId, isHostPlaying, hasLostGame } = room
+  const { players, gameNumber, starterId, isHostPlaying, rules, hasLostGame } = room
   const [renameProblems, setRenameProblems] = useState<Record<number, string | null>>({})
   const renameProblem = players.map(({ id }) => renameProblems[id]).find(Boolean)
 
@@ -87,6 +88,7 @@ export function HostLobby({ code, room, problem, act }: Props) {
           </ul>
         )}
         {players.length < MAX_PLAYERS && <AddNameForm players={players} onAdd={name => act({ type: 'add', name })} />}
+        <GameOptionChoices rules={rules} onChooseRules={chosen => act({ type: 'choose-rules', rules: chosen })} />
         <label className="host-option">
           <span><strong>Host is playing too</strong><small>Keep answers hidden until you reveal them.</small></span>
           <input

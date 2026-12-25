@@ -2,7 +2,6 @@ export const CATEGORY_COUNT = 6
 const FIRST_VALUES = [200, 400, 600, 800, 1000]
 export const CLUE_VALUES = [FIRST_VALUES, FIRST_VALUES.map(value => value * 2)] as const
 export const MIN_BET = 5
-export const CLUE_SECONDS = 10
 export const HOST_PLAYING_DELAY_SECONDS = 3
 export const FINAL_SECONDS = 30
 export const ANSWER_COUNTDOWN_SECONDS = 3
@@ -38,6 +37,10 @@ export type Move =
   | { type: 'show' | 'nobody' | 'close' }
   | { type: 'correct'; player: number; score: number }
 
+const RULE_SETS = {
+  classic: { clueSeconds: 10, isMissFree: false },
+  family: { clueSeconds: 15, isMissFree: true },
+}
 export const RULES = ['classic', 'family'] as const
 export const GAME_LENGTHS = ['full', 'short'] as const
 
@@ -63,6 +66,8 @@ export type OpenClue = CluePosition & {
   board: Board
   dailyDouble: { player: number; maximum: number; bet: number | null } | null
   isHostPlaying: boolean
+  seconds: number
+  isMissFree: boolean
   buzzersOpenAt: number | null
   buzzed: number | null
   locked: number[]
@@ -92,6 +97,8 @@ export type GameState = {
 }
 
 export const clueValue = (open: OpenClue) => open.dailyDouble?.bet ?? CLUE_VALUES[open.board][open.row] ?? 0
+
+export const missCost = (open: OpenClue) => (open.isMissFree ? 0 : clueValue(open))
 
 export const includesClue = (positions: CluePosition[], { category, row }: CluePosition) =>
   positions.some(clue => clue.category === category && clue.row === row)
@@ -206,9 +213,9 @@ function isAllowed(state: GameState, step: Step): boolean {
 const withScore = (scores: number[], player: number, change: (score: number) => number) =>
   scores.map((score, index) => (index === player ? change(score) : score))
 
-const clueEnd = (startsAt: number | null) => (startsAt === null ? null : startsAt + CLUE_SECONDS * 1000)
+const clueEnd = (startsAt: number | null, seconds: number) => (startsAt === null ? null : startsAt + seconds * 1000)
 
-function apply(state: GameState, step: Step, dailyDoubles: Game['dailyDoubles']): GameState {
+function apply(state: GameState, step: Step, { dailyDoubles, rules }: Game): GameState {
   const { open, board, picker, final } = state
   if (step.type === 'open') {
     const { category, row, isHostPlaying = false, openedAt } = step
@@ -217,11 +224,12 @@ function apply(state: GameState, step: Step, dailyDoubles: Game['dailyDoubles'])
       : null
     const delay = isHostPlaying ? HOST_PLAYING_DELAY_SECONDS * 1000 : 0
     const buzzersOpenAt = dailyDouble || openedAt === undefined ? null : openedAt + delay
+    const { clueSeconds: seconds, isMissFree } = RULE_SETS[rules]
     return {
       ...state,
       open: {
-        board, category, row, dailyDouble, isHostPlaying, buzzersOpenAt, buzzed: null,
-        locked: [], missed: [], winner: null, answerShown: false, endsAt: clueEnd(buzzersOpenAt),
+        board, category, row, dailyDouble, isHostPlaying, seconds, isMissFree: isMissFree && !dailyDouble, buzzersOpenAt, buzzed: null,
+        locked: [], missed: [], winner: null, answerShown: false, endsAt: clueEnd(buzzersOpenAt, seconds),
       },
     }
   }
@@ -247,12 +255,16 @@ function apply(state: GameState, step: Step, dailyDoubles: Game['dailyDoubles'])
   if (!open || step.type === 'final') return state
   switch (step.type) {
     case 'countdown':
-      return { ...state, open: { ...open, endsAt: clueEnd(step.startedAt) } }
+      return { ...state, open: { ...open, endsAt: clueEnd(step.startedAt, open.seconds) } }
     case 'bet':
       if (!open.dailyDouble) return state
       return {
         ...state,
-        open: { ...open, dailyDouble: { ...open.dailyDouble, bet: step.amount }, endsAt: clueEnd(step.placedAt ?? null) },
+        open: {
+          ...open,
+          dailyDouble: { ...open.dailyDouble, bet: step.amount },
+          endsAt: clueEnd(step.placedAt ?? null, open.seconds),
+        },
       }
     case 'open-buzzers':
       return { ...state, open: { ...open, buzzersOpenAt: 0 } }
@@ -274,7 +286,7 @@ function apply(state: GameState, step: Step, dailyDoubles: Game['dailyDoubles'])
       const answerShown = open.answerShown || open.dailyDouble !== null || missed.length === state.scores.length
       return {
         ...state,
-        scores: withScore(state.scores, step.player, score => score - clueValue(open)),
+        scores: withScore(state.scores, step.player, score => score - missCost(open)),
         open: { ...open, missed, buzzed, answerShown },
       }
     }
@@ -304,8 +316,9 @@ function answerTime(before: GameState, after: GameState, step: Step): number | n
 
 function markFrom({ open, final }: GameState, step: Step): Mark | null {
   if (step.type !== 'right' && step.type !== 'wrong') return null
-  const amount = final?.phase === 'marking' ? final.bet : open && clueValue(open)
-  return amount === null ? null : { player: step.player, isRight: step.type === 'right', amount }
+  const isRight = step.type === 'right'
+  const amount = final?.phase === 'marking' ? final.bet : open && (isRight ? clueValue(open) : missCost(open))
+  return amount === null ? null : { player: step.player, isRight, amount }
 }
 
 export function stateOf(game: Game): GameState {
@@ -321,7 +334,7 @@ export function stateOf(game: Game): GameState {
   }
   return game.steps.reduce((state, step) => {
     if (!isAllowed(state, step)) throw new Error(`The rules don't allow ${JSON.stringify(step)} here`)
-    const next = apply(state, step, game.dailyDoubles)
+    const next = apply(state, step, game)
     return { ...next, answerAt: answerTime(state, next, step), mark: markFrom(state, step) }
   }, start)
 }

@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import type { BankGame, Category, Clue } from '../../src/bank/format.ts'
 import { DEFAULT_OPTIONS, HOST_PLAYING_DELAY_SECONDS, type Move } from '../../src/game/game.ts'
-import type { Action } from './messages.ts'
+import { type Action, parseClientMessage } from './messages.ts'
 import {
   type HostRoomView, MAX_DEVICES, type PlayerRoomView, type RoomState, applyAction as applyActionIn, changeHost, newRoom, resumeRoom,
   viewFor as viewForViewer,
@@ -212,6 +212,21 @@ test('the host picks from the games in the bank, but not during a game', () => {
   expect(hostView(chosen).gameNumber).toBe(4)
   expect(problemOf(chosen, HOST, { type: 'choose-game', gameNumber: 99 })).not.toBeNull()
   expect(problemOf(started(), HOST, { type: 'choose-game', gameNumber: 4 })).not.toBeNull()
+})
+
+test('only the host chooses the rules, before the game starts, and a returning phone gets their timer', () => {
+  const chooseFamily: Action = { type: 'choose-rules', rules: 'family' }
+  expect(parseClientMessage(JSON.stringify(chooseFamily))).toEqual(chooseFamily)
+  expect(parseClientMessage(JSON.stringify({ type: 'choose-rules', rules: 'house' }))).toBeNull()
+  expect(problemOf(twoPlayers(), 'phone-1', chooseFamily)).not.toBeNull()
+  expect(problemOf(started(), HOST, chooseFamily)).not.toBeNull()
+
+  const room = started([HOST, chooseFamily])
+  expect(hostView(room)).toMatchObject({ rules: 'family' })
+  const missed = moveAll(room, { type: 'open', ...positionWithoutDailyDouble(room) }, { type: 'wrong', player: 0 })
+  const returned = viewFor(resumeRoom(JSON.parse(JSON.stringify(missed)), [3, 4]), 'phone-1', everyone)
+  expect(returned).toMatchObject({ game: { state: { scores: [0, 0, 0], open: { seconds: 15, endsAt: NOW + 15_000 } } } })
+  expect(hostView(applyAction(missed, HOST, { type: 'discard', after: missed.revision }) as RoomState).rules).toBe('family')
 })
 
 test.each<[string, Action]>([

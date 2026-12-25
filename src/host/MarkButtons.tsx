@@ -1,5 +1,5 @@
 import type { RefObject } from 'react'
-import { type OpenClue, type Move, canMark, clueValue } from '../game/game.ts'
+import { type OpenClue, type Move, canMark, clueValue, missCost } from '../game/game.ts'
 import { money } from '../game/money.ts'
 
 type Props = {
@@ -11,7 +11,7 @@ type Props = {
 
 export function MarkButtons(props: Props) {
   const { name, player, rightButton, onMove } = props
-  const value = 'open' in props ? clueValue(props.open) : props.bet
+  const [value, cost] = 'open' in props ? [clueValue(props.open), missCost(props.open)] : [props.bet, props.bet]
   const isDisabled = 'open' in props && !canMark(props.open, player)
   return (
     <>
@@ -26,11 +26,11 @@ export function MarkButtons(props: Props) {
       </button>
       <button
         className="wrong"
-        aria-label={`${name} is wrong, subtract ${money(value)}`}
+        aria-label={`${name} is wrong, subtract ${money(cost)}`}
         disabled={isDisabled}
         onClick={() => onMove({ type: 'wrong', player })}
       >
-        Wrong {money(-value)}
+        Wrong {money(-cost)}
       </button>
     </>
   )

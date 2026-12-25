@@ -37,6 +37,7 @@ export type HostRoomView = SharedView & {
   gameNumber: number
   starterId: number | null
   isHostPlaying: boolean
+  rules: GameOptions['rules']
   requests: { id: number; player: number }[]
   game: GameView | null
   revision: number
@@ -317,6 +318,8 @@ function applyHostAction(room: RoomState, action: Action, context: Context): Roo
     case 'choose-game':
       if (room.game || !context.gameNumbers.includes(action.gameNumber)) return NOT_NOW
       return { ...room, gameNumber: action.gameNumber }
+    case 'choose-rules':
+      return room.game ? NOT_NOW : { ...room, rules: action.rules }
   }
 
   if (room.game) return NAMES_FIXED
@@ -345,7 +348,7 @@ const creditFor = ({ author, license, source, changes }: Picture): PictureCredit
 
 export function viewFor(room: RoomState, { key, isBoard }: Viewer, surroundings: Surroundings): RoomView {
   const { bankGame, connectedKeys, urlOf, now } = surroundings
-  const { game, gameNumber, starterId, isHostPlaying, revision, hostRevision } = room
+  const { game, gameNumber, starterId, isHostPlaying, rules, revision, hostRevision } = room
   const state = game && stateOf(game)
   const finalEntry = (player: number) => state && entryOf(room.finalEntries, state, player)
   const showPicture = (picture: Picture, isRevealed: boolean) => ({
@@ -375,7 +378,7 @@ export function viewFor(room: RoomState, { key, isBoard }: Viewer, surroundings:
       return { hasBet: bet !== null, isAnswerDone }
     })
     return {
-      ...shared, role: 'host', gameNumber, starterId, isHostPlaying, requests, game: gameFor('host'), revision, hostRevision, finalEntries,
+      ...shared, role: 'host', gameNumber, starterId, isHostPlaying, rules, requests, game: gameFor('host'), revision, hostRevision, finalEntries,
       hasLostGame: room.hasLostGame,
     }
   }

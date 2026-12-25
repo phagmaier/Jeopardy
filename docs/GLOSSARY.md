@@ -44,6 +44,10 @@ One online session of a game, joined with a code. Not the physical room people s
 
 One browser that has joined a room. Several can share a name, and a name can have none.
 
+## Rules
+
+Classic or Family, chosen for a whole game before it starts. They decide what a miss costs, how long a clue lasts and who plays the final. A room's or a game's **options** are its rules, its length and whether the host is playing.
+
 ## Game
 
 One numbered set of 61 clues in the bank. Playing it doesn't change it.

@@ -72,11 +72,8 @@ Spec: Final clue, Look. Start in `src/Result.tsx`, `src/host/FinalControls.tsx` 
 
 Spec: Family rules and shorter games, Setup, Regular clues, Final clue, Countdown, Saved game, Online play. JEO-026 settled the rules and added the options to the saved game and the room, but nothing uses them yet. Start in `src/game/`, `src/windows/savedGame.test.ts`, `src/host/SetupForm.tsx`, `online/pages/HostLobby.tsx` and `online/room/`.
 
-- [ ] JEO-027 — Add a Family preset alongside Classic
-  - Offer no deduction for ordinary misses and 15 seconds per regular clue. Keep the three-second answer reveal. Explain the differences before starting.
-  - Done when: local and online players can still steal after a miss. All screens use the chosen timer and scoring after refresh or reconnect. Existing saves and default Classic games retain their original rules.
 - [ ] JEO-028 — Let everyone play the Family final
-  - Depends on: JEO-027. Apply the agreed wager allowance on paper and devices. Show each player's actual limits.
+  - Apply the agreed wager allowance on paper and devices. Show each player's actual limits.
   - Done when: zero and negative scores can participate, out-of-range wagers are rejected, and score corrections, ties and undo work. Classic still requires a positive score.
 - [ ] JEO-029 — Offer a one-board game
   - Let the host choose one board plus the final or the full game independently of scoring mode.
