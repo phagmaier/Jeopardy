@@ -21,7 +21,7 @@ export function HostLobby({ code, room, problem, act }: Props) {
   useFocusWhenLost(heading, room.players.length)
   const { gameNumbers } = useGameNumbers()
   const [playedGames] = useState(() => loadPlayedGames(ONLINE_KEY))
-  const { players, gameNumber, starterId, isHostPlaying, rules, hasLostGame } = room
+  const { players, gameNumber, starterId, isHostPlaying, rules, length, hasLostGame } = room
   const [renameProblems, setRenameProblems] = useState<Record<number, string | null>>({})
   const renameProblem = players.map(({ id }) => renameProblems[id]).find(Boolean)
 
@@ -88,7 +88,12 @@ export function HostLobby({ code, room, problem, act }: Props) {
           </ul>
         )}
         {players.length < MAX_PLAYERS && <AddNameForm players={players} onAdd={name => act({ type: 'add', name })} />}
-        <GameOptionChoices rules={rules} onChooseRules={chosen => act({ type: 'choose-rules', rules: chosen })} />
+        <GameOptionChoices
+          rules={rules}
+          length={length}
+          onChooseRules={chosen => act({ type: 'choose-rules', rules: chosen })}
+          onChooseLength={chosen => act({ type: 'choose-length', length: chosen })}
+        />
         <label className="host-option">
           <span><strong>Host is playing too</strong><small>Keep answers hidden until you reveal them.</small></span>
           <input

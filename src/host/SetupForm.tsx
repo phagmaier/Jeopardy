@@ -14,6 +14,7 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
   const [starter, setStarter] = useState(0)
   const [isHostPlaying, setHostPlaying] = useState(false)
   const [rules, setRules] = useState(DEFAULT_OPTIONS.rules)
+  const [length, setLength] = useState(DEFAULT_OPTIONS.length)
   const [playedGames] = useState(loadPlayedGames)
   const [gameNumber, setGameNumber] = useState(() => suggestedGame(gameNumbers, playedGames))
   const [problem, setProblem] = useState<string | null>(null)
@@ -30,7 +31,7 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
   const start = (event: FormEvent) => {
     event.preventDefault()
     if (gameNumber === undefined) return setProblem('There are no games in the clue bank yet.')
-    const result = createGame(entries, starter, gameNumber, { isHostPlaying, rules })
+    const result = createGame(entries, starter, gameNumber, { isHostPlaying, rules, length })
     if ('problem' in result) return setProblem(result.problem)
     const isReplay = playedGames.includes(gameNumber)
     if (!isReplay || confirm(`Game ${gameNumber} has been played before. Play it again?`)) onStart(result.game)
@@ -87,7 +88,7 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
             </button>
           )}
         </div>
-        <GameOptionChoices rules={rules} onChooseRules={setRules} />
+        <GameOptionChoices rules={rules} length={length} onChooseRules={setRules} onChooseLength={setLength} />
         <label className="host-option">
           <span><strong>Host is playing too</strong><small>Keep answers hidden until you reveal them.</small></span>
           <input className="switch" type="checkbox" role="switch" checked={isHostPlaying} onChange={event => setHostPlaying(event.target.checked)} />

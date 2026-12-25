@@ -68,14 +68,6 @@ Spec: Final clue, Look. Start in `src/Result.tsx`, `src/host/FinalControls.tsx` 
   - Depends on: JEO-024. Buzz steps currently lack timestamps. Measure from buzzer opening to server receipt for a correct buzz, not from clue selection or a phone clock.
   - Done when: early, wrong and undone buzzes don't win. Omit the award for local games and games without reliable timing data.
 
-## M8 — Offer Family rules and shorter games
-
-Spec: Family rules and shorter games, Setup, Regular clues, Final clue, Countdown, Saved game, Online play. JEO-026 settled the rules and added the options to the saved game and the room, but nothing uses them yet. Start in `src/game/`, `src/windows/savedGame.test.ts`, `src/host/SetupForm.tsx`, `online/pages/HostLobby.tsx` and `online/room/`.
-
-- [ ] JEO-029 — Offer a one-board game
-  - Let the host choose one board plus the final or the full game independently of scoring mode.
-  - Done when: closing the last tile leads to the correct phase for both lengths. Undo, resume, online rejoin and played marks follow the chosen length.
-
 ## M9 — Make buzzer rules clear
 
 Spec: Countdown, Online play → Buzzing in. Start in `src/BuzzerStatus.tsx`, `online/pages/Buzzer.tsx`, `src/host/LockInControls.tsx` and `online/room/room.ts`.

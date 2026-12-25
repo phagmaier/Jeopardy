@@ -26,7 +26,7 @@ Added after the first version: playing from separate devices, with buzzers and w
 
 - The host enters 2 to 6 different names, each up to 20 characters *(delegated)*. Use **Add player** for more than two and select the star beside the name that starts.
 - The next unplayed game is suggested. Games appear only as numbers, so the list gives nothing away. A finished game is marked as played and can be replayed after a warning.
-- The host chooses the [rules](#family-rules-and-shorter-games), and the form says what the chosen ones change. Classic is chosen at first.
+- The host chooses the [rules and the length](#family-rules-and-shorter-games), and the form says what the chosen rules change. Classic and two boards are chosen at first.
 - "Host is playing too" is off at first. It can be changed during setup and between clues, but not while a clue is open.
 
 ### Two windows
@@ -42,7 +42,7 @@ Clues are worth $200 to $1,000 on the first board and $400 to $2,000 on the seco
 
 The picker names the clue and the host opens it. In online play with the host playing, the picker can open it from their own device instead, as described under [Picking a clue](#picking-a-clue).
 
-Closing the last clue on the first board takes both windows straight to the second board. Scores and who picks next carry over. Undo returns to the last clue on the first board.
+Closing the last clue on the first board takes both windows straight to the second board, or to the final in a one-board game. Scores and who picks next carry over. Undo returns to the last clue on the first board.
 
 Whoever is first is decided by the people in the room. A right answer adds the clue's value, and a wrong one subtracts it. Scores can go below zero. Each name gets one answer per clue. The game doesn't enforce "What is…" phrasing.
 
@@ -240,7 +240,7 @@ The local game must keep working with `pnpm start` and no internet connection, a
 
 1. The host enters the host password, picks a game, and gets a room with a five-character code, a link and a QR code. Codes leave out characters that are easily confused.
 2. A player opens the link or enters the code, then types a name or picks one the host has already entered. Several devices can share a name, for a team, but only by picking it: typing a name that already has a device is refused, so two people called Sam don't end up as one player by accident. The limits on names stay the same.
-3. The host sees who is connected, can add a name that has no device, rename or remove one, and picks who starts and which rules apply. The first name starts unless the host picks another. A player can go back and use another name, and the old one stays until the host removes it. That button is hidden while the buzzer, a bet form or the final answer is showing, so a stray press can't take a player out in the middle of a clue. Names are fixed once the game starts.
+3. The host sees who is connected, can add a name that has no device, rename or remove one, and picks who starts, the rules and the length. The first name starts unless the host picks another. A player can go back and use another name, and the old one stays until the host removes it. That button is hidden while the buzzer, a bet form or the final answer is showing, so a stray press can't take a player out in the middle of a clue. Names are fixed once the game starts.
 4. After the start, a device can join only under an existing name. The host has to approve it if that name already has a device. A refused device is told, and can ask again.
 5. **Set up a new game** and **Abandon game** return everyone to the lobby with the same names and code, where the host can pick another game.
 

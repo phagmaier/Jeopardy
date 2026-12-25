@@ -516,7 +516,8 @@ test('undo and ending the game still work when a Daily Double bet lands just bef
 
 function finalWithScores(scores: number[], ...before: [key: string, action: Action][]): RoomState {
   let room = started(...before)
-  for (const doubles of room.game!.dailyDoubles) {
+  const { dailyDoubles, length } = room.game!
+  for (const doubles of length === 'short' ? dailyDoubles.slice(0, 1) : dailyDoubles) {
     for (let category = 0; category < 6; category++) {
       for (let row = 0; row < 5; row++) {
         const isDouble = doubles.some(double => double.category === category && double.row === row)
@@ -603,6 +604,20 @@ test('with Family rules a phone below zero bets in the final, up to $1,000 or it
   const bet = finalBet(lowered, 'phone-1', 1000)
   const marked = moveAll(showEntry(moveAll(bet, { type: 'final' }, { type: 'show' })) as RoomState, { type: 'wrong', player: MAYA })
   expect(hostView(marked).game!.state).toMatchObject({ scores: [-1400, 0, 3000], final: { phase: 'marking', order: [ROB, LEE] } })
+})
+
+test('a one-board room goes to the final after its only board, and a returning phone can still bet', () => {
+  const chooseShort: Action = { type: 'choose-length', length: 'short' }
+  expect(parseClientMessage(JSON.stringify(chooseShort))).toEqual(chooseShort)
+  expect(parseClientMessage(JSON.stringify({ type: 'choose-length', length: 3 }))).toBeNull()
+  expect(problemOf(twoPlayers(), 'phone-1', chooseShort)).not.toBeNull()
+  expect(problemOf(started(), HOST, chooseShort)).not.toBeNull()
+
+  const category = finalWithScores([3000, 0, 0], [HOST, chooseShort])
+  expect(hostView(category)).toMatchObject({ length: 'short', game: { state: { board: 0, final: { phase: 'category', order: [MAYA] } } } })
+  const resumed = resumeRoom(JSON.parse(JSON.stringify(category)), [3, 4])
+  expect(viewFor(resumed, 'phone-1', everyone)).toMatchObject({ game: { state: { final: { phase: 'category' } } } })
+  expect(ownEntry(finalBet(resumed, 'phone-1', 3000), 'phone-1').bet).toBe(3000)
 })
 
 test('a final bet stops counting when a score correction leaves it too high', () => {

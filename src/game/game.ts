@@ -43,6 +43,7 @@ const RULE_SETS = {
 }
 export const RULES = ['classic', 'family'] as const
 export const GAME_LENGTHS = ['full', 'short'] as const
+const LAST_BOARD: Record<GameOptions['length'], Board> = { full: 1, short: 0 }
 
 export type GameOptions = {
   isHostPlaying: boolean
@@ -221,7 +222,7 @@ const withScore = (scores: number[], player: number, change: (score: number) => 
 
 const clueEnd = (startsAt: number | null, seconds: number) => (startsAt === null ? null : startsAt + seconds * 1000)
 
-function apply(state: GameState, step: Step, { dailyDoubles, rules }: Game): GameState {
+function apply(state: GameState, step: Step, { dailyDoubles, rules, length }: Game): GameState {
   const { open, board, picker, final } = state
   if (step.type === 'open') {
     const { category, row, isHostPlaying = false, openedAt } = step
@@ -300,15 +301,16 @@ function apply(state: GameState, step: Step, { dailyDoubles, rules }: Game): Gam
     case 'nobody':
       return { ...state, open: { ...open, buzzed: null, answerShown: true } }
     case 'close': {
-      const last = state.played.length === BOARD_SIZE - 1
-      const advance = board === 0 && last
+      const isBoardDone = state.played.length === BOARD_SIZE - 1
+      const isLastBoard = board === LAST_BOARD[length]
+      const advance = isBoardDone && !isLastBoard
       return {
         ...state,
         board: advance ? 1 : board,
         picker: open.winner ?? picker,
         played: advance ? [] : [...state.played, { category: open.category, row: open.row }],
         open: null,
-        final: board === 1 && last ? finalCategory(state) : null,
+        final: isBoardDone && isLastBoard ? finalCategory(state) : null,
       }
     }
   }
