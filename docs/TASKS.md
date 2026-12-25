@@ -5,7 +5,7 @@ Spec: [SPEC.md](SPEC.md)
 ## Status
 
 - Next: JEO-033 — Bring player faces to the TV.
-- The game is online, and the user has played it there. Nothing since JEO-016 has been published yet. JEO-015 stays open only for a check of the password limit on the public address, which doesn't block the family-night backlog below.
+- The game is online, and the user has played it there. Nothing from JEO-017 on has been published. JEO-015 stays open only for a check of the password limit on the public address, which doesn't block the family-night backlog below.
 - Last done: JEO-017 to JEO-021 and JEO-023 to JEO-032, built while the user was away. They were checked with automated tests and in a browser, but the user hasn't seen them. The Family rules, the awards and the other choices the user didn't make are marked *(delegated)* in the spec.
 - Waiting on the user: permission to try wrong passwords on the public address for JEO-015, and a family playthrough of game 11 for JEO-022
 

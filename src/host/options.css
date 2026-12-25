@@ -5,15 +5,3 @@
   margin-bottom: 20px;
 }
 .game-options p { flex-basis: 100%; color: var(--muted); font-size: 15px; }
-
-@media (max-height: 780px) and (min-width: 801px) {
-  .game-options { margin-bottom: 14px; }
-  .setup:has(.setup-row:nth-child(5)) .setup-heading + p { margin-top: 4px; }
-  .setup:has(.setup-row:nth-child(5)) .roster .face { width: 28px; height: 28px; }
-  .setup:has(.setup-row:nth-child(5)) :is(.starter, .remove) { min-height: 34px; }
-  .setup:has(.setup-row:nth-child(5)) .game-options { gap: 4px 22px; margin-bottom: 10px; }
-  .setup:has(.setup-row:nth-child(5)) .game-options select { min-height: 34px; padding-block: 3px; }
-  .setup:has(.setup-row:nth-child(5)) .game-options p { font-size: 14px; line-height: 1.25; }
-  .setup:has(.setup-row:nth-child(5)) .host-option { padding-top: 10px; }
-  .setup:has(.setup-row:nth-child(5)) .start { margin-top: 14px; min-height: 48px; }
-}

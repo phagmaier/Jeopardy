@@ -5,6 +5,7 @@
 @import './board/expansion.css';
 @import './board/moments.css';
 @import './host/options.css';
+@import './host/setupHeight.css';
 @import './result.css';
 
 @font-face {
@@ -204,15 +205,7 @@ h1[tabindex] { outline: none; }
 
 @media (max-height: 780px) and (min-width: 801px) {
   .host-bar { min-height: 76px; }
-  .lobby { padding: 8px 0 25px; }
   .setup { padding: 28px 34px; }
-  .roster { margin: 18px 0; gap: 9px; }
-  .setup-row input[type=text] { height: 46px; }
-  .setup .host-option { padding-top: 16px; }
-  .start { margin-top: 20px; min-height: 52px; }
-  .setup:has(.setup-row:nth-child(5)) { padding-block: 14px; }
-  .setup:has(.setup-row:nth-child(5)) .roster { margin: 10px 0; gap: 5px; }
-  .roster:has(.setup-row:nth-child(5)) input[type=text] { height: 34px; }
 }
 
 @media (max-width: 1000px) {
