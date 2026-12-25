@@ -4,23 +4,11 @@ Spec: [SPEC.md](SPEC.md)
 
 ## Status
 
-- Next: JEO-015 — Repeat the password check on the public address, once the user has published. Nothing else can start without the user.
-- The game is online, and the user has played it there. Nothing from JEO-017 on has been published, including the fix for password guessing, so the public site doesn't limit guesses yet.
-- Last done: games 12 to 16, written for the interests the user listed, and games 1 to 5 deleted because the family has played them. Each new clue was checked against published pages by a second person who hadn't seen the writer's source, and every new clue was measured on screen.
+- Next: JEO-022 — Decide which formats to repeat, once the family has played some of games 11 to 16. Nothing else can start without the user.
+- Published on 2026-12-24, at the user's request, from commit 25ea724: everything up to JEO-036, games 12 to 16, and the exact limit on password tries. The version before it was 15a4dc69-b581-4807-b89b-e3c5bc228dca.
+- Last done: JEO-015. On the public address, 10 of 30 quick wrong passwords were checked and the other 20 refused, and tries were allowed again a minute later. Only wrong passwords were tried, because the user's password is private.
 - JEO-017 to JEO-036 were built while the user was away. The Family rules, the awards, the leaderboard's measures and the other choices the user didn't make are marked *(delegated)* in the spec. Nobody has listened to the sound effects yet. The looks, leaderboard and sounds had only the coordinating session's own review.
-- Waiting on the user: publishing the password fix, and a family playthrough of games 11 to 16 for JEO-022
-
-## M4 — Online play
-
-Goal: people join from their own devices and buzz in. Spec: Online play. The user has played online and said it worked great, but hasn't confirmed the delegated choices one by one.
-
-- [ ] JEO-015 — Put it online
-  - Spec: Public site, Acceptance. Technical notes: [ONLINE.md](ONLINE.md)
-  - Done so far: picture credits after the reveal, limits on password tries and stored devices, `pnpm deploy:online`, and [HOSTING.md](HOSTING.md). The user has put the game online and played it there, with and without the host playing and with a phone on mobile data, and it worked.
-  - The host password is stored as a Worker secret, never in the repository.
-  - Checked on the public address on 2026-12-24, with the user's permission: 33 wrong passwords in about a minute were all let through, because Cloudflare's rate limit binding only counts approximately. A Durable Object now counts them exactly, and 30 tries at once are cut off after 10 in the server tests.
-  - Still to do: the user publishes the fix with `pnpm deploy:online`, then the check is repeated on the public address.
-  - Done when: a run of wrong passwords is refused on the public address, and the right one works again a minute later.
+- Waiting on the user: a family playthrough of games 11 to 16 for JEO-022
 
 ## Family-night backlog
 

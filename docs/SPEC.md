@@ -248,7 +248,7 @@ Games up to number 10 follow these rules:
 
 ### Played games
 
-The user asked for games 1–5 to be deleted because the family has played them. A game that has been played is deleted from `bank/` when the user says so; nothing removes one automatically *(delegated)*. The other games keep their numbers, and a deleted number isn't used again, because played marks, saved results and unfinished games refer to games by number. Results from a deleted game stay on the leaderboard. New clues still mustn't repeat a deleted game's answers, which git history keeps.
+The user wants games deleted once the family has played them, and games 1–5 were deleted for that reason. A game leaves `bank/` when the user says it has been played; nothing removes one automatically, because a finished game may have an unseen second board. The other games keep their numbers, and a deleted number isn't used again, because played marks, saved results and unfinished games refer to games by number. Results from a deleted game stay on the leaderboard. New clues still mustn't repeat a deleted game's answers, which git history keeps.
 
 ### Games with a rotating mix
 
