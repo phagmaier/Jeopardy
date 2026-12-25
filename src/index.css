@@ -8,6 +8,7 @@
 @import './host/setupHeight.css';
 @import './result.css';
 @import './history/history.css';
+@import './sound/sound.css';
 
 @font-face {
   font-family: Bricolage;

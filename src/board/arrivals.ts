@@ -15,7 +15,9 @@ export function sceneOf({ open, final }: GameState): Scene {
 export const isSameScreen = (one: Screen, other: Screen) =>
   one.step === other.step && one.scene === other.scene && one.isConnected === other.isConnected
 
-const isSeenLive = (before: Screen, after: Screen) =>
+type Sighting = Pick<Screen, 'step' | 'isConnected'>
+
+export const isSeenLive = (before: Sighting, after: Sighting) =>
   before.isConnected && after.isConnected && after.step === before.step + 1
 
 function arrivalBetween(before: Screen, after: Screen): Arrival | null {

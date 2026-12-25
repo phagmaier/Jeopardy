@@ -1,0 +1,28 @@
+.sound-control ~ .board { padding-bottom: max(2.5vh, 28px); }
+.sound-control {
+  position: fixed;
+  right: 2vw;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  color: #b9afd6;
+  font-size: 14px;
+}
+.sound-control:has(~ .board-message) { color: var(--ink); }
+.sound-control button {
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  box-shadow: none;
+  font-weight: 500;
+}
+.sound-control.blocked button { background: var(--gold); color: var(--ink); font-weight: 800; }
+.sound-control svg { width: 17px; height: 17px; }
+.sound-control input { width: 84px; height: 24px; margin: 0; accent-color: currentColor; cursor: pointer; }
+.sound-control :is(button, input):focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }

@@ -45,12 +45,6 @@ Spec: Setup, Look, Online play → Starting and joining. Start in `src/PlayerFac
   - Depends on: JEO-033. Offer avatar and color choices for each name, shared by teammates. Add happy, nervous and disappointed expressions for the appropriate game moments.
   - Done when: choices survive renaming, refresh and reconnect on all screens. Old saves still have recognizable faces.
 
-## M11 — Optional extras (outline)
-
-- [ ] JEO-036 — Try optional original sound effects
-  - Spec: Scope currently excludes sound effects. Only proceed if the owner opts in and original or licensed effects are available.
-  - Try a buzzer, right/wrong cues and a victory cue. One screen plays them, with mute and volume controls. Keep all cues visible, work offline and leave the game silent when muted.
-
 ## When changing clues
 
 - Have someone who hasn't seen the source check the new clue from its text, looking for wrong facts, second correct answers and facts that go stale.

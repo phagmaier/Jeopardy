@@ -6,7 +6,9 @@ import { FinalOnBoard } from './FinalOnBoard.tsx'
 import { ResultOnBoard } from './ResultOnBoard.tsx'
 import { ScoresOnBoard } from './ScoresOnBoard.tsx'
 import { SecondBoardBanner } from './SecondBoardBanner.tsx'
+import { type Cue, momentOf } from './cues.ts'
 import { useArrival } from './useArrival.ts'
+import { useCues } from './useCues.ts'
 import { useFinish } from './useFinish.ts'
 import { useScoreChanges } from './useScoreChanges.ts'
 import { useTileExpansion } from './useTileExpansion.ts'
@@ -16,9 +18,10 @@ type Props = {
   hasBuzzers?: boolean
   isConnected?: boolean
   onPick?: (position: CluePosition) => void
+  onCue?: (cue: Cue) => void
 }
 
-export function GameOnBoard({ view, hasBuzzers = false, isConnected = true, onPick }: Props) {
+export function GameOnBoard({ view, hasBuzzers = false, isConnected = true, onPick, onCue }: Props) {
   const scoreChanges = useScoreChanges(view)
   const { shown, sawItEnd } = useFinish(view, scoreChanges.changes)
   const { players, state, clue, isAnswerComing, writtenAnswer } = shown
@@ -27,6 +30,7 @@ export function GameOnBoard({ view, hasBuzzers = false, isConnected = true, onPi
   const { arrival, settle } = useArrival(view, isConnected)
   const isExpanding = arrival === 'clue'
   const expansion = useTileExpansion(isExpanding, settle)
+  useCues(momentOf(view.step, view.state, isConnected, final?.phase === 'result'), onCue)
   if (final?.phase === 'result') {
     return <main className="board board-finished"><ResultOnBoard view={view} final={final} sawItEnd={sawItEnd} /></main>
   }

@@ -16,9 +16,9 @@ Required in the first version:
 - An option for the host to play too.
 - A bank of 11 games (671 clues) written before play, with sources checked and some pictures.
 
-Out of scope: solo play or computer opponents, a clue editor, clues generated during play, audio or video clues, sound effects, and accounts.
+Out of scope: solo play or computer opponents, a clue editor, clues generated during play, audio or video clues, and accounts.
 
-Added after the first version: playing from separate devices, with buzzers and web hosting. See [Online play](#online-play).
+Added after the first version: optional [sound effects](#sound-effects), and playing from separate devices, with buzzers and web hosting. See [Online play](#online-play).
 
 ## Behavior
 
@@ -34,7 +34,7 @@ Added after the first version: playing from separate devices, with buzzers and w
 
 - The host window opens the board window, which the host drags to the TV and makes full screen. The TV must extend the laptop's display, because a mirrored TV would show the host window.
 - The host window shows whether the board window is connected. If the board window is closed or refreshed, reopening it shows the current state.
-- The board window never shows an answer before it is revealed, and takes no input except the full screen key.
+- The board window never shows an answer before it is revealed, and takes no input except the full screen key and its own [sound control](#sound-effects).
 - If a second host window is opened, it says the game is already being run elsewhere and doesn't change it *(delegated)*. Once the first one is closed, "Try again" continues the game in the second.
 
 ### Regular clues
@@ -188,6 +188,24 @@ The host chooses two things before the game starts, separately from each other, 
 | The host undoes once as the final begins in a one-board game | The last clue on the only board is open again | The same |
 | A phone reconnects to a running room | It gets the room's rules, timer and limits | The same |
 
+### Sound effects
+
+The task list left sound effects for the user to opt in to. They were built while the user was away, so the game is silent until somebody turns them on. Everything in this section is *(delegated)*.
+
+| Sound | When |
+| --- | --- |
+| Buzz | A name buzzes in, or the host locks one in |
+| Right | An answer is marked right, as its [score change](#score-changes) appears |
+| Wrong | An answer is marked wrong, as its score change appears |
+| Victory | The [podium](#final-clue) appears |
+
+- Only the board plays sounds: the local board window, or a board screen online. The host window and players' devices never do.
+- The control is in the board's bottom margin, below the scores. It turns sound on, mutes it and sets one of five volumes. Turning sound on and changing the volume play the buzz as a sample. It works by keyboard and changes nothing in the game.
+- That browser remembers the choice, separately from saved games and played marks. After a refresh, a browser can block sound until somebody clicks or presses a key on the page. The control then says there is no sound yet.
+- A sound plays only on a board that saw the step happen. Refreshing, reconnecting, missing several steps and undoing are silent, and a sound that was blocked or muted isn't played later.
+- Each sound goes with something visible, so the game loses nothing without them, and none plays before what it goes with.
+- The sounds are original and made by the browser as they play, so there are no sound files and they work offline. None is taken from the show.
+
 ### Mistakes and interruptions
 
 - Every step can be undone, one at a time, back to the start of the game. This covers opening, locking in, showing, marking, bets and score corrections. Apart from undo, a click within half a second of the last change is ignored, so a double-click can't show an answer early *(delegated)*.
@@ -330,7 +348,7 @@ The local game must keep working with `pnpm start` and no internet connection, a
 | --- | --- | --- |
 | Host | One device, normally the laptop | Everything the host window does now, plus managing who has joined |
 | Player | Each person who joined | Shows the board, clue, scores and whose turn it is, with a large buzzer and forms for the player's own bets and final answer. When the host is playing, the picker chooses the clue on it |
-| Board | Any number, such as the TV | The current board window, joined by code. Takes no input, even in the host's browser. Before the start it shows the code, link and QR code |
+| Board | Any number, such as the TV | The current board window, joined by code. Takes no input for the game, even in the host's browser. Before the start it shows the code, link and QR code |
 
 ### Starting and joining
 
