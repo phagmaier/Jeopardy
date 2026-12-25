@@ -170,7 +170,7 @@ Only the host window saves. It sends the whole saved game to the board window af
 
 ## Online play
 
-**Built, but not on the internet yet.** Everything below works locally. [HOSTING.md](HOSTING.md) covers putting it online and running a game. The user asked for people to join from their own devices, connect to the game and buzz in. They haven't reviewed the details below, so every other choice in this section is *(delegated)*. Everything above still describes the local game, which stays as it is.
+**Built and online.** The user played a game online by 2026-12-24 and said it worked great. [HOSTING.md](HOSTING.md) covers updating it and running a game. The user asked for people to join from their own devices, connect to the game and buzz in. They haven't gone through the details below one by one, so every other choice in this section is *(delegated)*. Everything above still describes the local game, which stays as it is.
 
 ### Goal
 
@@ -297,5 +297,5 @@ The picture licenses require credit wherever the pictures are published. Once a 
 
 ## Open questions
 
-- **Online play:** the user hasn't confirmed the delegated choices. The ones most worth showing them are arrival order deciding who was first, the host showing each final bet and answer in turn, and the host password. None blocks starting.
+- **Online play:** the user has played online and was happy with it, but hasn't confirmed the delegated choices one by one. The ones most worth asking about are arrival order deciding who was first, the host showing each final bet and answer in turn, and the host password. None blocks further work.
 - **Name:** "Trivia night" is a placeholder. Doesn't block anything.

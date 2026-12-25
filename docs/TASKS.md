@@ -5,9 +5,9 @@ Spec: [SPEC.md](SPEC.md)
 ## Status
 
 - Next: JEO-016 — Show who gained or lost points on the TV. JEO-019 can start independently for a content-first session.
-- JEO-008 (family trial) and JEO-015 (public hosting) still wait on the user. Neither blocks the family-night backlog below.
+- The game is online, and the user has played it there. JEO-008 (family trial) and the last checks in JEO-015 (public hosting) are still open. Neither blocks the family-night backlog below.
 - Last done: JEO-014 and the code for JEO-015, followed by three changes the user asked for: the buzzers and countdown start with the clue, answers appear after a 3-second countdown, and the picker can open a clue from their own device when the host plays. The lobby notice after a lost game is tested but hasn't been looked at
-- Waiting on the user: the trial game, a look at the join, buzzer, betting, host, take over and board screens (`pnpm dev:online`), and a free Cloudflare account and host password for JEO-015
+- Waiting on the user: feedback on the clues, rules and layout for JEO-008, and which JEO-015 acceptance points their online game covered
 
 ## M3 — Trial game
 
@@ -17,13 +17,13 @@ Spec: [SPEC.md](SPEC.md)
 
 ## M4 — Online play
 
-Goal: people join from their own devices and buzz in. Spec: Online play. The user asked for this but hasn't reviewed the delegated choices, so show them the join and buzzer screens as soon as they work.
+Goal: people join from their own devices and buzz in. Spec: Online play. The user has played online and said it worked great, but hasn't confirmed the delegated choices one by one.
 
 - [ ] JEO-015 — Put it online
   - Spec: Public site, Acceptance. Technical notes: [ONLINE.md](ONLINE.md)
-  - Done so far: picture credits after the reveal, limits on password tries and stored devices, `pnpm deploy:online` (dry run only), and [HOSTING.md](HOSTING.md).
-  - Blocked: resume when the user has a free Cloudflare account, has signed in with `cf auth login`, and has chosen a host password. The password is stored as a Worker secret, never in the repository.
-  - Then follow HOSTING.md, correct it where it's wrong, and check on the public address that password tries really are cut off, because Cloudflare counts them approximately and separately in each location.
+  - Done so far: picture credits after the reveal, limits on password tries and stored devices, `pnpm deploy:online`, and [HOSTING.md](HOSTING.md). The user has put the game online and played it there.
+  - The host password is stored as a Worker secret, never in the repository.
+  - Still to do: go through the acceptance points with the user, correct HOSTING.md where it was wrong, and check on the public address that password tries really are cut off, because Cloudflare counts them approximately and separately in each location.
   - Done when: every acceptance point for online play is met on the public address, using real phones.
 
 ## Family-night backlog
