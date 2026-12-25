@@ -4,10 +4,10 @@ Spec: [SPEC.md](SPEC.md)
 
 ## Status
 
-- Next: JEO-017 — Open a clue from its tile. JEO-019 can start independently for a content-first session.
-- The game is online, and the user has played it there. JEO-015 stays open only for a check of the password limit on the public address, which doesn't block the family-night backlog below.
-- Last done: JEO-016. The board shows who gained or lost points, checked in a browser on the local TV, the online TV and a phone, but the user hasn't seen it yet. Before that: JEO-008. The user played, said the game was good and asked for no changes to difficulty, rules or layout. Earlier: JEO-014, the code for JEO-015, and three changes the user asked for: the buzzers and countdown start with the clue, answers appear after a 3-second countdown, and the picker can open a clue from their own device when the host plays. The lobby notice after a lost game is tested but hasn't been looked at
-- Waiting on the user: permission to try wrong passwords on the public address for JEO-015
+- Next: JEO-033 — Bring player faces to the TV.
+- The game is online, and the user has played it there. Nothing since JEO-016 has been published yet. JEO-015 stays open only for a check of the password limit on the public address, which doesn't block the family-night backlog below.
+- Last done: JEO-017 to JEO-021 and JEO-023 to JEO-032, built while the user was away. They were checked with automated tests and in a browser, but the user hasn't seen them. The Family rules, the awards and the other choices the user didn't make are marked *(delegated)* in the spec.
+- Waiting on the user: permission to try wrong passwords on the public address for JEO-015, and a family playthrough of game 11 for JEO-022
 
 ## M4 — Online play
 
@@ -30,14 +30,8 @@ For screen changes, check the affected screens with `pnpm dev` or `pnpm dev:onli
 
 Spec: Clue bank. Start in `src/bank/format.ts`, `src/bank/checkBank.ts`, its tests and `bank/`. Follow [When changing clues](#when-changing-clues). Keep games 1–10 intact so unfinished games and played marks still mean the same thing.
 
-- [ ] JEO-020 — Write and check the first pilot board
-  - Depends on: JEO-019. Try a wordplay or connection category such as Before & After, Finish the Phrase or Three Clues, One Answer. Keep unfinished material out of both game selectors.
-  - Done when: six categories have five sourced, independently reviewed clues each, ascending in difficulty. The checker accepts the pilot mix without weakening checks for existing games or accepting an incomplete game for play.
-- [ ] JEO-021 — Finish and release the pilot game
-  - Depends on: JEO-020. Add the second board and final. Try Higher or Lower, What Year Was It?, logo recognition or Then & Now where the answer and image rights are clear. Aim for 8–10 pictures across the game, at most one per category.
-  - Done when: `pnpm bank` passes, the online bundle fits the hosting limit, and the new number is playable locally and online. Verify picture credits, spoiler protection and resuming an older game.
 - [ ] JEO-022 — Decide which formats to repeat
-  - Depends on: JEO-021 and a family playthrough of the pilot. Compare participation, unanswered clues and disputed answers with the original trial if available.
+  - Depends on: a family playthrough of game 11, the pilot, which is ready to play. Compare participation, unanswered clues and disputed answers with the original trial if available.
   - Done when: record which topics, formats and picture frequency to keep. Plan each additional game separately rather than rewriting the whole bank.
 
 ## M10 — Give teams a recognizable identity
@@ -63,4 +57,4 @@ Spec: Setup, Look, Online play → Starting and joining. Start in `src/PlayerFac
 ## When changing clues
 
 - Have someone who hasn't seen the source check the new clue from its text, looking for wrong facts, second correct answers and facts that go stale.
-- Judge the pairs `pnpm bank` lists under "Check these by eye". All 17 listed for the ten games were judged harmless.
+- Judge the pairs `pnpm bank` lists under "Check these by eye". All 18 listed for the 11 games were judged harmless.

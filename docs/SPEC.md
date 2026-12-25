@@ -14,7 +14,7 @@ Required in the first version:
 - A players' board on the TV and a separate host window on the laptop.
 - 2 to 6 names, each a person or a team.
 - An option for the host to play too.
-- A bank of 10 games (610 clues) written before play, with sources checked and some pictures.
+- A bank of 11 games (671 clues) written before play, with sources checked and some pictures.
 
 Out of scope: solo play or computer opponents, a clue editor, clues generated during play, audio or video clues, sound effects, and accounts.
 
@@ -204,7 +204,7 @@ Later games can draw from a wider pool, so sports and history no longer fill mor
 - A category can have a format, which its title makes clear: finishing a phrase, saying whether something is higher or lower than a stated number, or joining two names that share a word.
 - An unfinished game never goes in `bank/`, because everything there can be picked for play. The checker rejects one that is missing a board, category, clue or final.
 
-Game 11 is the pilot. Its plan, by position:
+Game 11 is the pilot. Its categories, by position:
 
 | Category | Board 1 | Board 2 |
 | --- | --- | --- |

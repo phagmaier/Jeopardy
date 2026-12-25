@@ -1,0 +1,689 @@
+{
+  "number": 11,
+  "mix": "rotating",
+  "boards": [
+    [
+      {
+        "topic": "television",
+        "title": "TV Addresses",
+        "clues": [
+          {
+            "text": "On “The Flintstones,” Fred, Wilma, Barney and Betty live in this Stone Age town",
+            "answer": "Bedrock",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/The_Flintstones",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Rachel waits tables at this coffee house, where the gang on “Friends” likes to hang out",
+            "answer": "Central Perk",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Friends",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Blanche, Rose, Dorothy and Sophia share a house in this Florida city on “The Golden Girls”",
+            "answer": "Miami",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/The_Golden_Girls",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "On “Stranger Things,” Eleven turns up in this fictional Indiana town",
+            "answer": "Hawkins",
+            "accept": [
+              "Hawkins, Indiana"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Stranger_Things",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "On “Downton Abbey,” the Crawley family and their servants live in this English county",
+            "answer": "Yorkshire",
+            "accept": [
+              "North Yorkshire"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Downton_Abbey",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "food and cooking",
+        "title": "What’s Cooking?",
+        "clues": [
+          {
+            "text": "Mash avocados with salt and a squeeze of lime, and you have the start of this Mexican dip",
+            "answer": "Guacamole",
+            "accept": [
+              "Guac"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Guacamole",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This herb’s green leaves are the main ingredient of classic pesto from Genoa",
+            "answer": "Basil",
+            "accept": [
+              "Genovese basil",
+              "Sweet basil"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Pesto",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Pasta that’s still a little firm is “al dente,” or “to the” this part of the mouth in Italian",
+            "answer": "Tooth",
+            "accept": [
+              "Teeth"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Al_dente",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Crocus flowers give us this costly spice, sold as thin red threads",
+            "answer": "Saffron",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Saffron",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-2.jpg",
+              "description": "A small heap of thin, dark red threads with orange tips on a white background",
+              "author": "Hubertl",
+              "license": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Safran-Weinviertel_Niederreiter_2_Gramm_8285.jpg"
+            }
+          },
+          {
+            "text": "Food cooked “sous vide” is usually sealed in a bag first. The name is French for “under” this",
+            "answer": "Vacuum",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Sous_vide",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "brands",
+        "title": "Brand Recognition",
+        "clues": [
+          {
+            "text": "This Swedish furniture chain sells the Billy bookcase in big blue stores with yellow accents",
+            "answer": "IKEA",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/IKEA",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This toy maker’s name comes from the Danish for “play well”",
+            "answer": "Lego",
+            "accept": [
+              "The Lego Group"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Lego",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In Japanese, this company’s name can mean “three diamonds”",
+            "answer": "Mitsubishi",
+            "accept": [
+              "Mitsubishi Motors",
+              "Mitsubishi Electric"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mitsubishi",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-3.png",
+              "description": "A red logo of three diamond shapes that meet at one point in the middle",
+              "author": "Mitsubishi",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Mitsubishi_logo.svg",
+              "changes": "placed on a white background"
+            }
+          },
+          {
+            "text": "The company behind Post-it Notes began as Minnesota Mining and Manufacturing, now shortened to this",
+            "answer": "3M",
+            "accept": [
+              "The 3M Company"
+            ],
+            "source": "https://en.wikipedia.org/wiki/3M",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Two Dassler brothers had a shoe company, then split. Adi started Adidas, and Rudolf started this",
+            "answer": "Puma",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Puma_(brand)",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "animals",
+        "title": "Creature Features",
+        "clues": [
+          {
+            "text": "This long-necked African animal is the tallest on land",
+            "answer": "A giraffe",
+            "accept": [
+              "Giraffes"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Giraffe",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Flying squirrels only glide. This is the one kind of mammal that can truly fly",
+            "answer": "A bat",
+            "accept": [
+              "Bats"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Bat",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This little fish swims upright, and the male carries the eggs in a pouch",
+            "answer": "A seahorse",
+            "accept": [
+              "Seahorses",
+              "A sea horse"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Seahorse",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Wombats leave droppings in this shape, which forms inside their intestines",
+            "answer": "A cube",
+            "accept": [
+              "Cubes",
+              "Cube-shaped",
+              "A square",
+              "Squares"
+            ],
+            "source": "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "It’s the only kind of mammal covered in scales",
+            "answer": "A pangolin",
+            "accept": [
+              "Pangolins",
+              "A scaly anteater"
+            ],
+            "source": "https://kids.nationalgeographic.com/animals/mammals/facts/pangolin",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-1-category-4.jpg",
+              "description": "A brown animal with large overlapping scales and a long, thick tail, walking over red soil and dry grass",
+              "author": "David Brossard",
+              "license": "CC BY-SA 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Ground_Pangolin_at_Madikwe_Game_Reserve.jpg"
+            }
+          }
+        ]
+      },
+      {
+        "topic": "sayings",
+        "title": "Finish the Phrase",
+        "clues": [
+          {
+            "text": "“Don’t count your chickens before…”",
+            "answer": "They hatch",
+            "accept": [
+              "They’re hatched",
+              "They’ve hatched",
+              "They have hatched",
+              "The eggs hatch"
+            ],
+            "source": "https://dictionary.cambridge.org/dictionary/english/don-t-count-your-chickens-before-they-re-hatched",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“People who live in glass houses…”",
+            "answer": "Shouldn’t throw stones",
+            "accept": [
+              "Should not throw stones",
+              "Shouldn’t throw rocks"
+            ],
+            "source": "https://dictionary.cambridge.org/dictionary/english/people-who-live-in-glass-houses-shouldn-t-throw-stones",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“An ounce of prevention is worth…”",
+            "answer": "A pound of cure",
+            "accept": [],
+            "source": "https://dictionary.cambridge.org/dictionary/english/an-ounce-of-prevention-is-worth-a-pound-of-cure",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Beware of Greeks…”",
+            "answer": "Bearing gifts",
+            "accept": [
+              "Who bear gifts"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Timeo_Danaos_et_dona_ferentes",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "A father’s advice in “Hamlet”: “Neither a borrower nor…”",
+            "answer": "A lender be",
+            "accept": [
+              "A lender"
+            ],
+            "source": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/1/3/",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "everyday knowledge",
+        "title": "Higher or Lower?",
+        "clues": [
+          {
+            "text": "Is the number of cards in a standard deck, without jokers, higher or lower than 50?",
+            "answer": "Higher: there are 52",
+            "accept": [
+              "52"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Standard_52-card_deck",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Is the number of feet in a mile higher or lower than 7,000?",
+            "answer": "Lower: there are 5,280",
+            "accept": [
+              "5,280"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Mile",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Is the usual number of bones in an adult human body higher or lower than 300?",
+            "answer": "Lower: there are about 206",
+            "accept": [
+              "206"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Human_skeleton",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Is the total number of dots on a pair of ordinary dice higher or lower than 40?",
+            "answer": "Higher: there are 42",
+            "accept": [
+              "42"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Dice",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Is the number of seconds in a day higher or lower than 90,000?",
+            "answer": "Lower: there are 86,400",
+            "accept": [
+              "86,400"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Day",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "topic": "wordplay",
+        "title": "Before & After",
+        "clues": [
+          {
+            "text": "“Top Gun” star who becomes a floating vacation resort with a midnight buffet",
+            "answer": "Tom Cruise ship",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Top_Gun",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Ring of Fire” singer who becomes a machine that rings up your groceries",
+            "answer": "Johnny Cash register",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Ring_of_Fire_(song)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Superstition” singer who becomes an Amazon superhero with a golden lasso",
+            "answer": "Stevie Wonder Woman",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Superstition_(song)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“School of Rock” star who becomes a day of big sales after Thanksgiving",
+            "answer": "Jack Black Friday",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/School_of_Rock",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "John Steinbeck’s Dust Bowl novel that becomes the second “Star Trek” movie",
+            "answer": "The Grapes of Wrath of Khan",
+            "accept": [
+              "Grapes of Wrath of Khan"
+            ],
+            "source": "https://en.wikipedia.org/wiki/The_Grapes_of_Wrath",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "Olympics",
+        "title": "Going for Gold",
+        "clues": [
+          {
+            "text": "Winners in Paris in 2024 got medals with a piece of iron from this landmark",
+            "answer": "The Eiffel Tower",
+            "accept": [
+              "Eiffel Tower"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Olympic_medal",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Bobsledders from this Caribbean island at the 1988 Winter Games inspired the movie “Cool Runnings”",
+            "answer": "Jamaica",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Jamaica_national_bobsleigh_team",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Racers go headfirst down an icy track in this event with a spooky name",
+            "answer": "Skeleton",
+            "accept": [
+              "Skeleton racing",
+              "Skeleton sledding"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Skeleton_(sport)",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-2.jpg",
+              "description": "A racer in a helmet lies face down on a tiny sled, arms at his sides, speeding along a wall of ice",
+              "author": "jonwick04",
+              "license": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Skeleton_olympic_games_2010.jpg",
+              "changes": "cropped"
+            }
+          },
+          {
+            "text": "The scoreboard wasn’t built for Nadia Comăneci’s perfect 10 in 1976. It showed this number instead",
+            "answer": "1.00",
+            "accept": [
+              "One",
+              "One point zero",
+              "One point oh"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Nadia_Com%C4%83neci",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 1904, the first marathon runner across the line was disqualified for riding part of the way in this",
+            "answer": "A car",
+            "accept": [
+              "Car",
+              "An automobile",
+              "Automobile"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_%E2%80%93_Men%27s_marathon",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "music",
+        "title": "Decades of Hits",
+        "clues": [
+          {
+            "text": "Lil Nas X takes his horse to this title place in a 2019 hit with Billy Ray Cyrus",
+            "answer": "Old Town Road",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Old_Town_Road",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "In 1983, Michael Jackson wowed a TV audience by gliding backward in this dance move",
+            "answer": "The moonwalk",
+            "accept": [
+              "Moonwalk",
+              "Moonwalking",
+              "The backslide"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Moonwalk_(dance)",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "OutKast’s 2003 hit “Hey Ya!” tells dancers to shake it like this kind of picture",
+            "answer": "A Polaroid picture",
+            "accept": [
+              "Polaroid",
+              "A Polaroid",
+              "Polaroid picture"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Hey_Ya!",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Some fans booed when this folk star played electric guitar at a 1965 festival",
+            "answer": "Bob Dylan",
+            "accept": [
+              "Dylan"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Electric_Dylan_controversy",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-3.jpg",
+              "description": "A young man with curly hair plays an acoustic guitar, with a harmonica on a holder around his neck",
+              "author": "Rowland Scherman",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Joan_Baez_Bob_Dylan.jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "“Rapper’s Delight,” a 1979 hip-hop landmark, borrows its bass line from a song by this disco band",
+            "answer": "Chic",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Rapper%27s_Delight",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "science",
+        "title": "Mad Science",
+        "clues": [
+          {
+            "text": "Rusty dust gives this neighbor of Earth its reddish color",
+            "answer": "Mars",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/Mars",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The smallest bone in the human body, the stirrup, is found here",
+            "answer": "The ear",
+            "accept": [
+              "Ear",
+              "The middle ear",
+              "Middle ear"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Stapes",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Dry ice isn’t frozen water. It’s the frozen form of this gas",
+            "answer": "Carbon dioxide",
+            "accept": [
+              "CO2"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Dry_ice",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Named for a crown, this outer layer of the sun shows during a total eclipse",
+            "answer": "The corona",
+            "accept": [
+              "Corona",
+              "Solar corona"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Stellar_corona",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-4.jpg",
+              "description": "A black disk covers the sun, and pale wisps of light glow all around its edge",
+              "author": "NASA/Carla Thomas",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:2017_Total_Solar_Eclipse_(AFRC2017-0233-005).jpg",
+              "changes": "cropped and resized"
+            }
+          },
+          {
+            "text": "Lead’s chemical symbol, Pb, shares a Latin root with the name of this job",
+            "answer": "Plumber",
+            "accept": [
+              "A plumber",
+              "Plumbing"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Plumber",
+            "checked": "2026-12-24"
+          }
+        ]
+      },
+      {
+        "topic": "history",
+        "title": "What Year Was It?",
+        "clues": [
+          {
+            "text": "The Tokyo Olympics are postponed, and stores run out of toilet paper",
+            "answer": "2020",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/2020",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Germany and Japan surrender, and the United Nations is founded",
+            "answer": "1945",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/1945",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "“Star Wars” opens, Elvis Presley dies and the Apple II computer goes on sale",
+            "answer": "1977",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/1977",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Disneyland opens, “Rebel Without a Cause” premieres, and Marty McFly time-travels to this year",
+            "answer": "1955",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/1955",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "The airship shown here burns in New Jersey, and the Golden Gate Bridge opens",
+            "answer": "1937",
+            "accept": [],
+            "source": "https://en.wikipedia.org/wiki/1937",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-5.jpg",
+              "description": "A huge airship bursts into flames above a metal mooring tower",
+              "author": "Gus Pasquerella",
+              "license": "Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Hindenburg_burning.jpg",
+              "changes": "resized"
+            }
+          }
+        ]
+      },
+      {
+        "topic": "celebrities",
+        "title": "Then & Now",
+        "clues": [
+          {
+            "text": "Then: Hermione in the “Harry Potter” movies. Later: Belle in 2017’s “Beauty and the Beast”",
+            "answer": "Emma Watson",
+            "accept": [
+              "Watson"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Emma_Watson",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Then: Gertie, the little sister in “E.T.” Later: the host of her own daytime talk show",
+            "answer": "Drew Barrymore",
+            "accept": [
+              "Barrymore"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Drew_Barrymore",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "This 1930s child star grew up to be US ambassador to Ghana and Czechoslovakia",
+            "answer": "Shirley Temple",
+            "accept": [
+              "Temple",
+              "Shirley Temple Black"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Shirley_Temple",
+            "checked": "2026-12-24",
+            "picture": {
+              "file": "board-2-category-6.jpg",
+              "description": "A smiling girl with reddish-blond ringlets wears a blue bow in her hair and a blue dress with a lace collar",
+              "author": "Harry Warnecke and Lee Elkins",
+              "license": "CC0",
+              "source": "https://commons.wikimedia.org/wiki/File:Shirley_Temple,_NPG_94_48_(cropped).jpg",
+              "changes": "resized"
+            }
+          },
+          {
+            "text": "Then: Short Round in an Indiana Jones movie. Later: an Oscar winner for “Everything Everywhere All at Once”",
+            "answer": "Ke Huy Quan",
+            "accept": [
+              "Quan",
+              "Jonathan Ke Quan"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Ke_Huy_Quan",
+            "checked": "2026-12-24"
+          },
+          {
+            "text": "Then: Winnie Cooper on “The Wonder Years.” Later: the author of “Math Doesn’t Suck”",
+            "answer": "Danica McKellar",
+            "accept": [
+              "McKellar"
+            ],
+            "source": "https://en.wikipedia.org/wiki/Danica_McKellar",
+            "checked": "2026-12-24"
+          }
+        ]
+      }
+    ]
+  ],
+  "final": {
+    "topic": "travel",
+    "title": "Far From Home",
+    "clue": {
+      "text": "Sold in 1968, this landmark had its outer stones shipped from England to Arizona",
+      "answer": "London Bridge",
+      "accept": [
+        "The London Bridge"
+      ],
+      "source": "https://en.wikipedia.org/wiki/London_Bridge_(Lake_Havasu_City)",
+      "checked": "2026-12-24",
+      "picture": {
+        "file": "final-clue.jpg",
+        "description": "A long stone bridge with several arches crosses blue-green water, with palm trees on the far shore",
+        "author": "Larry E. Page",
+        "license": "CC BY 2.5",
+        "source": "https://commons.wikimedia.org/wiki/File:London_Bridge_in_Lake_Havasu,_AZ.jpg",
+        "changes": "resized"
+      }
+    }
+  }
+}

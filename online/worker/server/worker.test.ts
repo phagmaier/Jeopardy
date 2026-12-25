@@ -427,6 +427,7 @@ const filesIn = (folder: string) =>
     .map(entry => ({ name: entry.name, content: readFileSync(join(entry.parentPath, entry.name)) }))
 
 const RECOGNIZABLE_LENGTH = 3
+const PICTURE_NAME = /\.(jpg|jpeg|png|webp)$/
 
 const lettersOf = (text: string) =>
   text
@@ -441,7 +442,7 @@ function bankContentIn(folder: string) {
   const secrets = games
     .flatMap(game => secretsOf(game).map(secret => ({ ...secret, place: `game ${game.number}, ${secret.place}` })))
     .filter(({ kind, texts }) => kind === 'clue' || kind === 'source' || (kind === 'answer' && texts[0]!.length >= RECOGNIZABLE_LENGTH))
-  const pictures = readdirSync(BANK, { recursive: true, withFileTypes: true }).filter(entry => entry.name.endsWith('.jpg'))
+  const pictures = readdirSync(BANK, { recursive: true, withFileTypes: true }).filter(entry => PICTURE_NAME.test(entry.name))
   const isPresent = ({ kind, texts }: Secret) => {
     if (kind === 'clue') return letters.some(text => text.includes(lettersOf(texts[0]!)))
     if (kind === 'source') return contents.some(text => text.includes(texts[0]!))
@@ -464,5 +465,5 @@ test('the public files hold nothing from the clue bank, and the Worker holds all
   expect(bankContentIn('assets')).toMatchObject({ texts: [], pictures: [] })
   const inWorker = bankContentIn('bundle')
   expect(inWorker.missingTexts).toEqual([])
-  expect(inWorker.pictures).toHaveLength(40)
+  expect(inWorker.pictures).toHaveLength(49)
 }, 30_000)
