@@ -5,7 +5,10 @@ import { Countdown } from '../Countdown.tsx'
 import { CLUE_SECONDS, MIN_BET, type OpenClue, clueValue } from '../game/game.ts'
 import { money } from '../game/money.ts'
 import type { ClueView } from '../game/view.ts'
+import mascot from '../mascot.svg'
 import { ClueText } from './ClueText.tsx'
+import { Star } from './Star.tsx'
+import { classNames } from './classNames.ts'
 
 type ClueProps = {
   clue: ClueView
@@ -19,11 +22,13 @@ type ClueProps = {
 
 export function ClueOnBoard({ clue: { title, content }, open, answerAt, players, hasBuzzers, isExpanding, ref }: ClueProps) {
   const { dailyDouble, buzzersOpenAt, answerShown, endsAt } = open
-  const className = isExpanding ? 'board-clue expanding' : 'board-clue'
+  const look = dailyDouble && (content ? 'wagered' : 'daily-double')
+  const className = classNames('board-clue', look, isExpanding && 'expanding')
   const picker = dailyDouble && players[dailyDouble.player]
   if (!content) {
     return (
       <section className={className} ref={ref}>
+        <img src={mascot} alt="" />
         <p>{title}</p>
         <h1>Daily Double</h1>
         <p>{picker}, bet <strong>{money(MIN_BET)} to {money(dailyDouble?.maximum ?? 0)}</strong></p>
@@ -32,7 +37,7 @@ export function ClueOnBoard({ clue: { title, content }, open, answerAt, players,
   }
   return (
     <section className={className} ref={ref}>
-      <p>{title} {dailyDouble && `· ${picker} bets`} <strong>{money(clueValue(open))}</strong></p>
+      <p>{dailyDouble && <Star />}{title} {dailyDouble && `· ${picker} bets`} <strong>{money(clueValue(open))}</strong></p>
       <ClueText content={content} />
       {hasBuzzers && !answerShown && buzzersOpenAt !== null && (
         <p className="board-buzzers"><BuzzerStatus open={open} players={players} /></p>

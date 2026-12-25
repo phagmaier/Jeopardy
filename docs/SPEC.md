@@ -44,7 +44,7 @@ The picker names the clue and the host opens it. In online play with the host pl
 
 On the board and on players' devices, the chosen tile grows into the clue, or into the Daily Double's bet screen, in 0.4 seconds *(delegated)*. It looks the same whoever opened the clue. The timer, the buzzers and the bet form are in place from the start, and nothing is sent earlier because of it. A screen that didn't see the clue open, because it was refreshed, was disconnected or is showing an undone step, goes straight to the clue. So does every screen with reduced motion.
 
-Closing the last clue on the first board takes both windows straight to the second board. Scores and who picks next carry over. Undo returns to the last clue on the first board.
+Closing the last clue on the first board takes both windows straight to the second board. Scores and who picks next carry over. Undo returns to the last clue on the first board. A **Values doubled** banner shows over the new board for 3 seconds *(delegated)*. A clue can be picked while it shows, and a game with only one board never shows it.
 
 Whoever is first is decided by the people in the room. A right answer adds the clue's value, and a wrong one subtracts it. Scores can go below zero. Each name gets one answer per clue. The game doesn't enforce "What is…" phrasing.
 
@@ -146,6 +146,13 @@ The host chooses two things before the game starts, separately from each other, 
 The user chose a purple board with gold values, paired with a paper-colored host console. The [board style demo](prototypes/board-styles/index.html) holds the earlier options and is not code to ship.
 
 - The board fits 16:9 without scrolling, and everything on it is readable from across a room.
+- Four moments look different enough to tell apart from the couch *(delegated)*:
+  - A Daily Double's bet screen is gold, with the star from the lobby. Its clue keeps a gold frame and a small star.
+  - The second board has gold titles and gold edges on its tiles.
+  - The final is nearly black with a gold frame. Its category has spotlights in the corners and makes a 0.7-second entrance.
+  - The first board and ordinary clues stay plain purple.
+- Background detail stays at the edges, away from text, and none of these looks adds a click or takes answering time. With reduced motion they look the same without moving.
+- The banner and the final's entrance play only on a screen that saw the step happen, like the [opening of a clue](#regular-clues). Refreshing, reconnecting or undoing goes straight to the current state.
 - Six names, five-figure scores and negative scores fit without being cut off.
 - Meaning never depends on color alone, and animation respects the reduced motion setting.
 - The host window works by keyboard and fits a 1280 by 720 laptop screen.

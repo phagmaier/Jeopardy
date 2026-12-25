@@ -2,14 +2,16 @@ import { Fragment, type Ref } from 'react'
 import { CLUE_VALUES, type CluePosition, isPlayed } from '../game/game.ts'
 import { money } from '../game/money.ts'
 import type { GameView } from '../game/view.ts'
+import { classNames } from './classNames.ts'
 
 type Props = { view: GameView; onPick?: (position: CluePosition) => void; tileBehindClue?: Ref<HTMLDivElement> }
 
 export function BoardGrid({ view: { state, categories }, onPick, tileBehindClue }: Props) {
   const isBehindClue = tileBehindClue !== undefined
+  const className = classNames('board-grid', state.board === 1 && 'doubled', isBehindClue && 'behind-clue')
   return (
     <section
-      className={isBehindClue ? 'board-grid behind-clue' : 'board-grid'}
+      className={className}
       aria-label={`Board ${state.board + 1}`}
       aria-hidden={isBehindClue}
     >

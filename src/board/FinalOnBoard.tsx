@@ -4,6 +4,8 @@ import { FINAL_SECONDS, type Final } from '../game/game.ts'
 import { money } from '../game/money.ts'
 import type { ClueView } from '../game/view.ts'
 import { ClueText } from './ClueText.tsx'
+import { classNames } from './classNames.ts'
+import { whenAnimationEnds } from './whenAnimationEnds.ts'
 
 type FinalProps = {
   clue: ClueView
@@ -11,11 +13,14 @@ type FinalProps = {
   answerAt: number | null
   players: string[]
   writtenAnswer: string | null
+  isArriving: boolean
+  onArrived: () => void
 }
 
-export function FinalOnBoard({ clue: { title, content }, final, answerAt, players, writtenAnswer }: FinalProps) {
+export function FinalOnBoard({ clue: { title, content }, final, answerAt, players, writtenAnswer, isArriving, onArrived }: FinalProps) {
+  const className = classNames('board-clue', 'final-clue', final.phase === 'category' && 'final-title', isArriving && 'arriving')
   return (
-    <section className="board-clue">
+    <section className={className} onAnimationEnd={whenAnimationEnds(onArrived)}>
       {final.phase === 'category' || !content ? (
         <>
           <p>Final clue</p>

@@ -26,14 +26,6 @@ Pick one unchecked task per session. These are proposals, not changes to Classic
 
 For screen changes, check the affected screens with `pnpm dev` or `pnpm dev:online`: 16:9 TV, 1280×720 host and portrait phone as applicable. Try six names, long names and negative scores. Respect reduced motion, keep controls usable by keyboard and don't add waits between clues. Use the existing game, view, saved-game and room tests for the rules each task changes.
 
-## M5 — Make the TV easier to follow
-
-Spec: Look, Regular clues, Daily Doubles, Countdown to the answer, Score changes. Start in `src/board/GameOnBoard.tsx` and `src/board/board.css`.
-
-- [ ] JEO-018 — Give big moments a distinct look
-  - Bring the lobby star and gold accents into Daily Doubles, introduce board two with “Values doubled”, and give the final its own entrance. Try subtle background detail only outside the reading area.
-  - Done when: each event is recognizable from the couch without obscuring the bet, clue or scores. No extra host click or lost answering time.
-
 ## M6 — Broaden the clue bank
 
 Spec: Clue bank. Start in `src/bank/format.ts`, `src/bank/checkBank.ts`, its tests and `bank/`. Follow [When changing clues](#when-changing-clues). Keep games 1–10 intact so unfinished games and played marks still mean the same thing.

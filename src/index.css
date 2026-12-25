@@ -3,6 +3,7 @@
 @import './board/board.css';
 @import './board/answering.css';
 @import './board/expansion.css';
+@import './board/moments.css';
 
 @font-face {
   font-family: Bricolage;

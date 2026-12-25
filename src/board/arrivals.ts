@@ -1,9 +1,9 @@
-import type { GameState } from '../game/game.ts'
+import type { Board, GameState } from '../game/game.ts'
 
 type Scene = 'board' | 'clue' | 'final' | 'result'
 
-export type Arrival = 'clue'
-export type Screen = { step: number; scene: Scene; isConnected: boolean }
+export type Arrival = 'clue' | 'second-board' | 'final'
+export type Screen = { step: number; board: Board; scene: Scene; isConnected: boolean }
 export type ScreenHistory = Screen & { arrival: Arrival | null }
 
 export function sceneOf({ open, final }: GameState): Scene {
@@ -20,7 +20,9 @@ const isSeenLive = (before: Screen, after: Screen) =>
 
 function arrivalBetween(before: Screen, after: Screen): Arrival | null {
   if (!isSeenLive(before, after)) return null
-  return before.scene === 'board' && after.scene === 'clue' ? 'clue' : null
+  if (before.scene === 'board' && after.scene === 'clue') return 'clue'
+  if (before.scene === 'clue' && after.scene === 'final') return 'final'
+  return after.scene === 'board' && after.board > before.board ? 'second-board' : null
 }
 
 export function followScreen(history: ScreenHistory, screen: Screen): ScreenHistory {

@@ -5,6 +5,7 @@ import { BoardGrid } from './BoardGrid.tsx'
 import { ClueOnBoard } from './ClueOnBoard.tsx'
 import { FinalOnBoard } from './FinalOnBoard.tsx'
 import { ScoresOnBoard } from './ScoresOnBoard.tsx'
+import { SecondBoardBanner } from './SecondBoardBanner.tsx'
 import { useArrival } from './useArrival.ts'
 import { useTileExpansion } from './useTileExpansion.ts'
 
@@ -40,8 +41,21 @@ export function GameOnBoard({ view, hasBuzzers = false, isConnected = true, onPi
       ) : final?.phase === 'result' ? (
         <Result final={final} players={players} scores={state.scores} />
       ) : final && clue ? (
-        <FinalOnBoard clue={clue} final={final} answerAt={answerAt} players={players} writtenAnswer={writtenAnswer} />
-      ) : <BoardGrid view={view} onPick={onPick} />}
+        <FinalOnBoard
+          clue={clue}
+          final={final}
+          answerAt={answerAt}
+          players={players}
+          writtenAnswer={writtenAnswer}
+          isArriving={arrival === 'final'}
+          onArrived={settle}
+        />
+      ) : (
+        <>
+          <BoardGrid view={view} onPick={onPick} />
+          {arrival === 'second-board' && <SecondBoardBanner onEnd={settle} />}
+        </>
+      )}
       <ScoresOnBoard view={view} hasBuzzers={hasBuzzers} />
     </main>
   )
