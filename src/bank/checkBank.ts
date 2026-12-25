@@ -6,8 +6,10 @@ import {
   MAX_CLUE_LENGTH,
   MAX_PICTURE_CLUE_LENGTH,
   MAX_TITLE_LENGTH,
+  ORIGINAL_TOPICS,
   type Picture,
-  TOPICS,
+  ROTATING_MIX,
+  ROTATING_TOPICS,
   type Topic,
 } from './format.ts'
 import { comparable, givesAwayAnotherAnswer, givesAwayOwnAnswer, otherNames } from './wording.ts'
@@ -17,8 +19,11 @@ export type BankFolder = { folder: string; game: unknown; pictures: PictureFile[
 export type Problem = { file: string; place?: string; message: string }
 
 const BOARD_COUNT = 2
-const MIN_PICTURES = 3
-const MAX_PICTURES = 5
+const LAST_ORIGINAL_GAME = 10
+const ORIGINAL_PICTURES = { least: 3, most: 5 }
+const ROTATING_PICTURES = { least: 8, most: 10 }
+const MOST_SPORTS_AND_HISTORY = 3
+const MOST_SPORTS_AND_HISTORY_ON_A_BOARD = 2
 const MAX_PICTURE_BYTES = 1_000_000
 const PICTURE_NAME = /^(board-[12]-category-[1-6]|final-clue)\.(jpg|jpeg|png|webp)$/
 const FREE_LICENSE = /^(public domain|cc0( 1\.0)?|cc by(-sa)? \d\.\d( [a-z]{2,4})?)$/i
@@ -27,6 +32,7 @@ const SPORTS: Topic[] = ['NBA', 'college basketball', 'college football', 'NFL']
 const PLACES: Topic[] = ['geography', 'chain restaurants']
 const HISTORY: Topic[] = ['history', 'famous people from history', 'US presidents']
 const ENTERTAINMENT: Topic[] = ['music', 'movies', 'celebrities']
+const SPORTS_AND_HISTORY: Topic[] = [...SPORTS, 'Olympics', ...HISTORY]
 
 type Fields = Record<string, unknown>
 type Report = (message: string) => void
@@ -52,9 +58,54 @@ const isRealDate = (value: unknown): value is string => {
 
 const lengthOf = (text: string) => [...text].length
 
-const isTopic = (value: unknown): value is Topic => TOPICS.some(topic => topic === value)
+const isOneOf = (topics: readonly Topic[], value: unknown): value is Topic => topics.some(topic => topic === value)
 
 const countIn = (topics: Topic[], group: Topic[]) => topics.filter(topic => group.includes(topic)).length
+
+function checkOriginalBoard(topics: Topic[], report: Report) {
+  if (countIn(topics, SPORTS) !== 2) report('there have to be two of the four sports')
+  if (countIn(topics, PLACES) !== 1) report('there has to be one of geography or chain restaurants')
+  if (countIn(topics, HISTORY) > 2) report('there are more than two history topics')
+  if (countIn(topics, ENTERTAINMENT) > 2) report('there are more than two entertainment topics')
+}
+
+function checkOriginalTopics(topics: Topic[], report: Report) {
+  ORIGINAL_TOPICS.forEach(topic => {
+    const uses = countIn(topics, [topic])
+    if (uses !== 1) report(`the topic ${topic} is used ${uses} times instead of once`)
+  })
+}
+
+function checkRotatingBoard(topics: Topic[], report: Report) {
+  if (countIn(topics, SPORTS_AND_HISTORY) > MOST_SPORTS_AND_HISTORY_ON_A_BOARD) {
+    report('there are more than two sports and history categories')
+  }
+}
+
+function checkRotatingTopics(topics: Topic[], report: Report) {
+  ROTATING_TOPICS.forEach(topic => {
+    const uses = countIn(topics, [topic])
+    if (uses > 1) report(`the topic ${topic} is used ${uses} times`)
+  })
+  const sportsAndHistory = countIn(topics, SPORTS_AND_HISTORY)
+  if (sportsAndHistory > MOST_SPORTS_AND_HISTORY) {
+    report(`there are ${sportsAndHistory} sports and history categories, and a rotating game has up to ${MOST_SPORTS_AND_HISTORY}`)
+  }
+}
+
+const ORIGINAL_RULES = {
+  topics: ORIGINAL_TOPICS,
+  unknownTopic: 'the topic isn’t one of the original 12',
+  pictures: ORIGINAL_PICTURES,
+  checkBoardTopics: checkOriginalBoard,
+}
+
+const ROTATING_RULES = {
+  topics: ROTATING_TOPICS,
+  unknownTopic: 'the topic isn’t in the pool',
+  pictures: ROTATING_PICTURES,
+  checkBoardTopics: checkRotatingBoard,
+}
 
 function checkText(value: unknown, name: string, limit: number, report: Report): value is string {
   if (!isFilled(value)) {
@@ -137,7 +188,12 @@ function checkGame({ folder, game, pictures }: BankFolder, today: string, proble
     return { titles, clues }
   }
 
-  const { number, boards, final } = game
+  const { number, mix, boards, final } = game
+  const isOriginal = Number(number) <= LAST_ORIGINAL_GAME
+  const isRotating = mix !== undefined && !isOriginal
+  const { topics: allowedTopics, unknownTopic, pictures: pictureLimits, checkBoardTopics } = isRotating ? ROTATING_RULES : ORIGINAL_RULES
+  if (mix !== undefined && mix !== ROTATING_MIX) report(`the mix can only be “${ROTATING_MIX}”`)
+  if (mix !== undefined && isOriginal) report(`games 1 to ${LAST_ORIGINAL_GAME} can’t have a rotating mix`)
   if (!Number.isInteger(number) || Number(number) < 1) report('the game number isn’t a positive whole number')
   else if (folder !== `game-${String(number).padStart(2, '0')}`) report('the game number doesn’t match the folder name')
 
@@ -168,8 +224,8 @@ function checkGame({ folder, game, pictures }: BankFolder, today: string, proble
       .flatMap((clue, row) => checkPlacedClue(clue, cluePlace(board, position, row)))
     checkTitle(category.title, place, ownClues)
     if (ownClues.filter(({ clue }) => clue.picture).length > 1) reportAt(place)('there is more than one picture clue')
-    if (isTopic(category.topic)) return [category.topic]
-    reportAt(place)('the topic isn’t one of the 12')
+    if (isOneOf(allowedTopics, category.topic)) return [category.topic]
+    reportAt(place)(unknownTopic)
     return []
   }
 
@@ -180,43 +236,38 @@ function checkGame({ folder, game, pictures }: BankFolder, today: string, proble
     }
     const list: unknown[] = Array.isArray(categories) ? categories : []
     const topics = list.flatMap((category, position) => checkCategory(category, board, position))
-    if (topics.length === CATEGORY_COUNT) {
-      if (countIn(topics, SPORTS) !== 2) reportBoard('there have to be two of the four sports')
-      if (countIn(topics, PLACES) !== 1) reportBoard('there has to be one of geography or chain restaurants')
-      if (countIn(topics, HISTORY) > 2) reportBoard('there are more than two history topics')
-      if (countIn(topics, ENTERTAINMENT) > 2) reportBoard('there are more than two entertainment topics')
-    }
+    if (topics.length === CATEGORY_COUNT) checkBoardTopics(topics, reportBoard)
     return topics
   }
 
   if (!Array.isArray(boards) || boards.length !== BOARD_COUNT) report(`there aren’t ${BOARD_COUNT} boards`)
   const topics = (Array.isArray(boards) ? boards : []).slice(0, BOARD_COUNT).flatMap(checkBoard)
-  TOPICS.forEach(topic => {
-    const uses = topics.filter(used => used === topic).length
-    if (uses !== 1) report(`the topic ${topic} is used ${uses} times instead of once`)
-  })
+  const finalTopic = isFields(final) && isOneOf(allowedTopics, final.topic) ? [final.topic] : []
+  if (isRotating) checkRotatingTopics([...topics, ...finalTopic], report)
+  else checkOriginalTopics(topics, report)
 
   if (isFields(final)) {
-    if (!isTopic(final.topic)) reportAt(FINAL_CLUE_PLACE)('the topic isn’t one of the 12')
+    if (finalTopic.length === 0) reportAt(FINAL_CLUE_PLACE)(unknownTopic)
     checkTitle(final.title, FINAL_CLUE_PLACE, checkPlacedClue(final.clue, FINAL_CLUE_PLACE))
   } else {
     reportAt(FINAL_CLUE_PLACE)('the final clue is missing')
   }
 
-  checkPictureFiles(clues, pictures, folder, reportAt, problems)
+  checkPictureFiles(clues, pictures, pictureLimits, folder, reportAt, problems)
   return { titles, clues }
 }
 
 function checkPictureFiles(
   clues: PlacedClue[],
   pictures: PictureFile[],
+  { least, most }: { least: number; most: number },
   folder: string,
   reportAt: (place?: string) => Report,
   problems: Problem[],
 ) {
   const listed = clues.flatMap(({ place, clue }) => (clue.picture ? [{ place, name: clue.picture.file }] : []))
-  if (listed.length < MIN_PICTURES || listed.length > MAX_PICTURES) {
-    reportAt()(`there are ${listed.length} picture clues, and a game has ${MIN_PICTURES} to ${MAX_PICTURES}`)
+  if (listed.length < least || listed.length > most) {
+    reportAt()(`there are ${listed.length} picture clues, and a game has ${least} to ${most}`)
   }
   listed.forEach(({ place, name }, index) => {
     if (!pictures.some(picture => picture.name === name)) reportAt(place)('the picture file doesn’t exist')

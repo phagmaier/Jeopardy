@@ -41,9 +41,6 @@ Spec: Look, Regular clues, Daily Doubles, Countdown to the answer, Score changes
 
 Spec: Clue bank. Start in `src/bank/format.ts`, `src/bank/checkBank.ts`, its tests and `bank/`. Follow [When changing clues](#when-changing-clues). Keep games 1–10 intact so unfinished games and played marks still mean the same thing.
 
-- [ ] JEO-019 — Plan one mixed-interest pilot game
-  - Choose a rotating pool instead of requiring the same 12 topics every game. Consider TV, pop culture, celebrities, cartoons, reality shows, music from different generations, food, brands, everyday knowledge, sayings, animals, travel, science and the Olympics alongside existing favorites.
-  - Done when: a spoiler-free plan for two balanced boards and a final identifies the topic and format of each category, with fewer than the current seven sports/history categories combined. Set the new validation rules and picture budget before writing clues.
 - [ ] JEO-020 — Write and check the first pilot board
   - Depends on: JEO-019. Try a wordplay or connection category such as Before & After, Finish the Phrase or Three Clues, One Answer. Keep unfinished material out of both game selectors.
   - Done when: six categories have five sourced, independently reviewed clues each, ascending in difficulty. The checker accepts the pilot mix without weakening checks for existing games or accepting an incomplete game for play.

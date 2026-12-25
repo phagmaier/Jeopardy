@@ -1,4 +1,4 @@
-export const TOPICS = [
+export const ORIGINAL_TOPICS = [
   'NBA',
   'college basketball',
   'college football',
@@ -13,7 +13,26 @@ export const TOPICS = [
   'chain restaurants',
 ] as const
 
-export type Topic = (typeof TOPICS)[number]
+export const ROTATING_TOPICS = [
+  ...ORIGINAL_TOPICS,
+  'television',
+  'cartoons',
+  'reality shows',
+  'pop culture',
+  'food and cooking',
+  'brands',
+  'animals',
+  'sayings',
+  'everyday knowledge',
+  'wordplay',
+  'Olympics',
+  'science',
+  'travel',
+] as const
+
+export const ROTATING_MIX = 'rotating'
+
+export type Topic = (typeof ROTATING_TOPICS)[number]
 
 export type Picture = {
   file: string
@@ -37,7 +56,7 @@ export type Category = { topic: Topic; title: string; clues: Clue[] }
 
 export type FinalClue = { topic: Topic; title: string; clue: Clue }
 
-export type BankGame = { number: number; boards: [Category[], Category[]]; final: FinalClue }
+export type BankGame = { number: number; mix?: typeof ROTATING_MIX; boards: [Category[], Category[]]; final: FinalClue }
 
 export const gameFolder = (number: number) => `game-${String(number).padStart(2, '0')}`
 

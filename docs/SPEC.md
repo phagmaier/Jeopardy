@@ -148,11 +148,38 @@ The user chose a purple board with gold values, paired with a paper-colored host
 
 ### Contents
 
-- Each game uses all 12 topics once: NBA, college basketball, college football, NFL, music, movies, celebrities, geography, history, famous people from history, US presidents, and chain restaurants.
+Games 1–10 follow these rules:
+
+- Each game uses all 12 original topics once: NBA, college basketball, college football, NFL, music, movies, celebrities, geography, history, famous people from history, US presidents, and chain restaurants.
 - Each topic gets a new theme in each game, such as "NBA Nicknames". The theme is the category title.
 - Each board has two of the four sports, one of geography or chain restaurants, and a mix of the three history topics and three entertainment topics, with at most two from either group *(delegated)*.
 - The final clue can come from any topic.
 - Each game has about four picture clues, at most one per category *(delegated)*.
+
+### Games with a rotating mix
+
+Later games can draw from a wider pool, so sports and history no longer fill more than half the board. The user listed the interests to add: pop culture, general knowledge, food, brands, celebrities, the Olympics and TV. The rest of this section is *(delegated)*.
+
+- The pool is the 12 original topics plus television, cartoons, reality shows, pop culture, food and cooking, brands, animals, sayings, everyday knowledge, wordplay, Olympics, science and travel.
+- A game says it follows these rules with `"mix": "rotating"` in its `game.json`. Without that, or for games 1–10 in any case, `pnpm bank` applies the original rules.
+- The 12 categories and the final all have different topics.
+- At most three of those 13 are about sports, the Olympics or history, and at most two on one board.
+- Each game has 8 to 10 picture clues, at most one per category.
+- A category can have a format, which its title makes clear: finishing a phrase, saying whether something is higher or lower than a stated number, or joining two names that share a word.
+- An unfinished game never goes in `bank/`, because everything there can be picked for play. The checker rejects one that is missing a board, category, clue or final.
+
+Game 11 is the pilot. Its plan, by position:
+
+| Category | Board 1 | Board 2 |
+| --- | --- | --- |
+| 1 | Television, including cartoons | Wordplay, as Before & After |
+| 2 | Food and cooking, with a picture | Olympics, with a picture |
+| 3 | Brands, with a logo to recognize | Music, with a clue for each generation and a picture |
+| 4 | Animals, with a picture | Science, with a picture |
+| 5 | Sayings, as Finish the Phrase | History, as What Year Was It?, with a picture |
+| 6 | Everyday knowledge, as Higher or Lower | Celebrities, as Then & Now, with a picture |
+
+The final is about travel, with a picture. That makes nine pictures and two sports or history categories, against seven in the original mix.
 
 ### Difficulty
 

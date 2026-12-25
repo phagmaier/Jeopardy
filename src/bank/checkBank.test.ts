@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { type BankFolder, checkBank, describeProblem, findDoubts } from './checkBank.ts'
-import type { BankGame, Category, Clue, Picture, Topic } from './format.ts'
+import { type BankGame, type Category, type Clue, type Picture, type Topic, gameFolder } from './format.ts'
 
 const TODAY = '2026-12-23'
 
@@ -46,7 +46,7 @@ function sampleFolder(number = 1) {
   files.forEach((file, position) => {
     clueIn(game, 0, position, 1).picture = samplePicture(file)
   })
-  return { folder: `game-0${number}`, game, pictures: files.map(name => ({ name, bytes: 1000, isImage: true })) }
+  return { folder: gameFolder(number), game, pictures: files.map(name => ({ name, bytes: 1000, isImage: true })) }
 }
 
 const categoryIn = (game: BankGame, board: number, position: number) => game.boards[board]![position]!
@@ -233,6 +233,103 @@ describe('a broken game is reported', () => {
     ],
   ])('%s', (_, breakIt, expected) => {
     expect(problemsAfter(breakIt)).toEqual(expected)
+  })
+})
+
+describe('a game with a rotating mix of topics', () => {
+  const ROTATING_GAME = 'bank/game-11/game.json'
+  const ROTATING_BOARDS: [Topic[], Topic[]] = [
+    ['television', 'food and cooking', 'brands', 'animals', 'sayings', 'everyday knowledge'],
+    ['wordplay', 'Olympics', 'music', 'science', 'history', 'celebrities'],
+  ]
+
+  function rotatingFolder() {
+    const { game } = sampleFolder(11)
+    game.mix = 'rotating'
+    game.final.topic = 'travel'
+    game.boards.forEach((categories, board) =>
+      categories.forEach((category, position) => {
+        category.topic = ROTATING_BOARDS[board]![position]!
+        category.clues.forEach(clue => delete clue.picture)
+      }),
+    )
+    const pictured = game.boards.flatMap((categories, board) =>
+      categories.slice(0, 4).map(({ clues }, position) => ({ clue: clues[2]!, file: `board-${board + 1}-category-${position + 1}.jpg` })),
+    )
+    for (const { clue, file } of pictured) clue.picture = samplePicture(file)
+    return { folder: 'game-11', game, pictures: pictured.map(({ file }) => ({ name: file, bytes: 1000, isImage: true })) }
+  }
+
+  const problemsAfterRotating = (breakIt: (sample: ReturnType<typeof rotatingFolder>) => void) => {
+    const sample = rotatingFolder()
+    breakIt(sample)
+    return problemsIn([sample])
+  }
+
+  test('is valid beside the original games', () => {
+    expect(problemsIn([sampleFolder(1), rotatingFolder()])).toEqual([])
+  })
+
+  test('has to say so, or the original rules apply', () => {
+    const problems = problemsAfterRotating(({ game }) => delete game.mix)
+    expect(problems).toContain(`${ROTATING_GAME}, board 1, category 1: the topic isn’t one of the original 12`)
+    expect(problems).toContain(`${ROTATING_GAME}: the topic NBA is used 0 times instead of once`)
+    expect(problems).toContain(`${ROTATING_GAME}: there are 8 picture clues, and a game has 3 to 5`)
+  })
+
+  test('can’t replace one of the first ten, which keep the original rules', () => {
+    const problems = problemsIn([{ ...rotatingFolder(), folder: 'game-10', game: { ...rotatingFolder().game, number: 10 } }])
+    expect(problems).toContain('bank/game-10/game.json: games 1 to 10 can’t have a rotating mix')
+    expect(problems).toContain('bank/game-10/game.json: the topic NBA is used 0 times instead of once')
+  })
+
+  test.each<[string, (sample: ReturnType<typeof rotatingFolder>) => void, string[]]>([
+    ['an unknown mix', ({ game }) => Object.assign(game, { mix: 'random' }), ['the mix can only be “rotating”']],
+    ['a topic outside the pool', ({ game }) => Object.assign(game.final, { topic: 'weather' }), ['final clue: the topic isn’t in the pool']],
+    ['a repeated topic', ({ game }) => void (categoryIn(game, 1, 0).topic = 'brands'), ['the topic brands is used 2 times']],
+    ['a final on a board’s topic', ({ game }) => void (game.final.topic = 'music'), ['the topic music is used 2 times']],
+    [
+      'four sports and history categories',
+      ({ game }) => {
+        categoryIn(game, 0, 0).topic = 'NFL'
+        categoryIn(game, 0, 1).topic = 'US presidents'
+      },
+      ['there are 4 sports and history categories, and a rotating game has up to 3'],
+    ],
+    [
+      'three sports and history categories on one board',
+      ({ game }) => void (categoryIn(game, 1, 0).topic = 'NBA'),
+      ['board 2: there are more than two sports and history categories'],
+    ],
+    [
+      'too few pictures',
+      ({ game, pictures }) => {
+        delete clueIn(game, 0, 0, 2).picture
+        pictures.shift()
+      },
+      ['there are 7 picture clues, and a game has 8 to 10'],
+    ],
+    [
+      'two pictures in a category',
+      ({ game, pictures }) => {
+        clueIn(game, 0, 0, 3).picture = samplePicture('board-1-category-5.jpg')
+        pictures.push({ name: 'board-1-category-5.jpg', bytes: 1000, isImage: true })
+      },
+      ['board 1, category 1: there is more than one picture clue'],
+    ],
+    ['a missing clue', ({ game }) => void categoryIn(game, 0, 5).clues.pop(), ['board 1, category 6: there are 4 clues instead of 5']],
+    ['a missing category', ({ game }) => void game.boards[1].pop(), ['board 2: there aren’t 6 categories']],
+    ['no final clue', ({ game }) => void Reflect.deleteProperty(game, 'final'), ['final clue: the final clue is missing']],
+  ])('%s is reported', (_, breakIt, expected) => {
+    expect(problemsAfterRotating(breakIt)).toEqual(
+      expected.map(problem => `${ROTATING_GAME}${/^(board|final clue)/.test(problem) ? ', ' : ': '}${problem}`),
+    )
+  })
+
+  test('a single board is reported', () => {
+    expect(problemsAfterRotating(({ game }) => void Object.assign(game, { boards: [game.boards[0]] }))).toContain(
+      `${ROTATING_GAME}: there aren’t 2 boards`,
+    )
   })
 })
 
