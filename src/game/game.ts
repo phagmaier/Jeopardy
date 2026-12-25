@@ -67,6 +67,8 @@ export type Final =
   | { phase: 'marking'; order: number[]; bet: number | null; isHostPlaying: boolean }
   | { phase: 'result'; winners: number[]; skipped: boolean }
 
+export type Mark = { player: number; isRight: boolean; amount: number }
+
 export type GameState = {
   board: Board
   scores: number[]
@@ -75,6 +77,7 @@ export type GameState = {
   open: OpenClue | null
   final: Final | null
   answerAt: number | null
+  mark: Mark | null
 }
 
 export const clueValue = (open: OpenClue) => open.dailyDouble?.bet ?? CLUE_VALUES[open.board][open.row] ?? 0
@@ -288,6 +291,12 @@ function answerTime(before: GameState, after: GameState, step: Step): number | n
   return step.answerAt ?? null
 }
 
+function markFrom({ open, final }: GameState, step: Step): Mark | null {
+  if (step.type !== 'right' && step.type !== 'wrong') return null
+  const amount = final?.phase === 'marking' ? final.bet : open && clueValue(open)
+  return amount === null ? null : { player: step.player, isRight: step.type === 'right', amount }
+}
+
 export function stateOf(game: Game): GameState {
   const start: GameState = {
     board: 0,
@@ -297,11 +306,12 @@ export function stateOf(game: Game): GameState {
     open: null,
     final: null,
     answerAt: null,
+    mark: null,
   }
   return game.steps.reduce((state, step) => {
     if (!isAllowed(state, step)) throw new Error(`The rules don't allow ${JSON.stringify(step)} here`)
     const next = apply(state, step, game.dailyDoubles)
-    return { ...next, answerAt: answerTime(state, next, step) }
+    return { ...next, answerAt: answerTime(state, next, step), mark: markFrom(state, step) }
   }, start)
 }
 

@@ -84,6 +84,12 @@ The user asked for a short countdown before an answer is displayed. Every answer
 
 Only undo works during the countdown *(delegated)*. Marking, final bets and going back to the board wait until the answer has appeared.
 
+### Score changes
+
+When an answer is marked, that name's score on the board turns green or red and shows a check or cross with the signed amount for 2.5 seconds *(delegated)*. Then it shows the new total. This covers regular clues, Daily Doubles and final bets, and a $0 bet still shows its check or cross. Two marks in quick succession, such as a miss and a steal, show side by side. Names stay in place throughout. In online play, players' devices show the same change.
+
+Only a new mark does this. Refreshing the board, undoing a step or correcting a score goes straight to the totals, and undoing a mark removes its highlight at once. A screen that missed several steps while disconnected also goes straight to the totals. With reduced motion, the change appears and disappears without moving.
+
 ### Mistakes and interruptions
 
 - Every step can be undone, one at a time, back to the start of the game. This covers opening, locking in, showing, marking, bets and score corrections. Apart from undo, a click within half a second of the last change is ignored, so a double-click can't show an answer early *(delegated)*.

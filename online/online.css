@@ -171,6 +171,7 @@ ul.roster { padding: 0; list-style: none; }
   .player-game .board-scores li { grid-row: auto; grid-template-rows: auto; row-gap: 2px; padding: 6px 4px; border-radius: 8px; font-size: 13px; }
   .player-game .board-scores strong { font-size: 18px; }
   .player-game .picker-label { font-size: 12px; }
+  .player-game .picker-label:empty { display: none; }
   .board-message { flex-direction: column; }
   .board-message .qr { width: min(70vw, 45vh); }
   .board-message h1 { font-size: 7vw; }

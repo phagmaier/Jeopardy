@@ -4,9 +4,9 @@ Spec: [SPEC.md](SPEC.md)
 
 ## Status
 
-- Next: JEO-016 — Show who gained or lost points on the TV. JEO-019 can start independently for a content-first session.
+- Next: JEO-017 — Open a clue from its tile. JEO-019 can start independently for a content-first session.
 - The game is online, and the user has played it there. JEO-015 stays open only for a check of the password limit on the public address, which doesn't block the family-night backlog below.
-- Last done: JEO-008. The user played, said the game was good and asked for no changes to difficulty, rules or layout. Before that: JEO-014, the code for JEO-015, and three changes the user asked for: the buzzers and countdown start with the clue, answers appear after a 3-second countdown, and the picker can open a clue from their own device when the host plays. The lobby notice after a lost game is tested but hasn't been looked at
+- Last done: JEO-016. The board shows who gained or lost points, checked in a browser on the local TV, the online TV and a phone, but the user hasn't seen it yet. Before that: JEO-008. The user played, said the game was good and asked for no changes to difficulty, rules or layout. Earlier: JEO-014, the code for JEO-015, and three changes the user asked for: the buzzers and countdown start with the clue, answers appear after a 3-second countdown, and the picker can open a clue from their own device when the host plays. The lobby notice after a lost game is tested but hasn't been looked at
 - Waiting on the user: permission to try wrong passwords on the public address for JEO-015
 
 ## M4 — Online play
@@ -28,11 +28,8 @@ For screen changes, check the affected screens with `pnpm dev` or `pnpm dev:onli
 
 ## M5 — Make the TV easier to follow
 
-Spec: Look, Regular clues, Daily Doubles, Countdown to the answer. Start in `src/board/GameOnBoard.tsx` and `src/board/board.css`.
+Spec: Look, Regular clues, Daily Doubles, Countdown to the answer, Score changes. Start in `src/board/GameOnBoard.tsx` and `src/board/board.css`.
 
-- [ ] JEO-016 — Show who gained or lost points
-  - Show a signed amount and a brief right/wrong highlight on the affected score, then settle on the new total. Keep names in place.
-  - Done when: the room can follow a miss followed by a steal, a Daily Double and a final wager. A refresh, undo or score correction doesn't replay a celebration. A zero bet still shows the verdict.
 - [ ] JEO-017 — Open a clue from its tile
   - Expand the chosen tile into the clue or Daily Double bet screen. Give the reveal a short transition without moving the timer or sending the answer early.
   - Done when: a host or phone pick leads to the same TV transition, including picture clues. A refresh jumps to the current state; reduced motion skips the movement.

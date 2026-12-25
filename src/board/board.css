@@ -112,6 +112,18 @@ button.board-cell { min-height: 0; border: 0; line-height: inherit; }
   overflow-wrap: anywhere;
 }
 .board-scores li.picking { color: var(--ink); background: var(--gold); }
+.board-scores li.right { color: var(--ink); background: #52dab5; }
+.board-scores li.wrong { color: white; background: #a52445; }
 .board-scores strong { font-size: min(2.7vw, 5vh); line-height: 1.15; letter-spacing: -.04em; }
-.picker-label { font-size: 1.25vw; font-weight: 800; }
-.picker-label:empty { display: none; }
+.picker-label { min-height: 1lh; font-size: 1.25vw; font-weight: 800; }
+.score-change { display: inline-block; white-space: nowrap; animation: score-change 2.5s ease-out; }
+.score-change svg { width: .7em; height: .7em; margin-right: .2em; }
+@keyframes score-change {
+  0% { scale: .5; }
+  8% { scale: 1.1; }
+  14% { scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .score-change { animation-name: score-change-still; }
+  @keyframes score-change-still { to { scale: 1; } }
+}

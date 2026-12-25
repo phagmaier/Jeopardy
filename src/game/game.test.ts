@@ -459,6 +459,34 @@ describe('final clue', () => {
   })
 })
 
+describe('the latest mark', () => {
+  const markIn = (game: Game) => stateOf(game).mark
+
+  test('a miss and the steal after it each report their own name and value', () => {
+    const missed = play([open(0, 2), wrong(MAYA)])
+    expect(markIn(missed)).toEqual({ player: MAYA, isRight: false, amount: 600 })
+    expect(markIn(play([right(ROB)], missed))).toEqual({ player: ROB, isRight: true, amount: 600 })
+  })
+
+  test('a Daily Double reports the bet, not the value on the board', () => {
+    const lost = play([open(0, 0), right(ROB), close, open(4, 1), bet(150), wrong(ROB)])
+    expect(markIn(lost)).toEqual({ player: ROB, isRight: false, amount: 150 })
+  })
+
+  test('the final reports each bet, and a bet of nothing still has a verdict', () => {
+    const marking = play([correct(ROB, 500), { type: 'final', startedAt: 0, isHostPlaying: false }, show], bothBoards())
+    const first = play([bet(0), wrong(MAYA)], marking)
+    expect(markIn(first)).toEqual({ player: MAYA, isRight: false, amount: 0 })
+    expect(markIn(play([bet(500), right(ROB)], first))).toEqual({ player: ROB, isRight: true, amount: 500 })
+  })
+
+  test('it’s gone after any other step, including a score correction', () => {
+    const closed = play([open(0, 0), right(ROB), close])
+    expect(markIn(closed)).toBeNull()
+    expect(markIn(play([correct(ROB, 900)], closed))).toBeNull()
+  })
+})
+
 test('undo goes back through every kind of step to the start', () => {
   const steps = [
     open(0, 0), wrong(MAYA), right(ROB), close,
