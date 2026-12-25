@@ -38,11 +38,8 @@ Spec: Clue bank. Start in `src/bank/format.ts`, `src/bank/checkBank.ts`, its tes
 
 Spec: Setup, Look, Online play → Starting and joining. Start in `src/PlayerFace.tsx`, the setup screens and `src/board/GameOnBoard.tsx`.
 
-- [ ] JEO-033 — Bring player faces to the TV
-  - Reuse the existing faces and colors on the scoreboard. Distinguish the leader's crown from the next picker's marker, including tied leaders. Keep positions fixed.
-  - Done when: the room can tell who's leading and who's picking even when they're different, without relying on color or shrinking long names and scores out of legibility.
 - [ ] JEO-034 — Let teams choose their look
-  - Depends on: JEO-033. Offer avatar and color choices for each name, shared by teammates. Add happy, nervous and disappointed expressions for the appropriate game moments.
+  - Offer avatar and color choices for each name, shared by teammates. Add happy, nervous and disappointed expressions for the appropriate game moments.
   - Done when: choices survive renaming, refresh and reconnect on all screens. Old saves still have recognizable faces.
 
 ## When changing clues

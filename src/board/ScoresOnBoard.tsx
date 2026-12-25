@@ -1,7 +1,9 @@
 import { type OpenClue, canSteal, isPicking, maximumFinalBet, speakerIn } from '../game/game.ts'
 import { money, moneyChange } from '../game/money.ts'
 import { PLACES } from '../game/places.ts'
+import { leadersOf } from '../game/standings.ts'
 import type { GameView } from '../game/view.ts'
+import { ScoreFace } from './ScoreFace.tsx'
 import type { ScoreChange } from './scoreChanges.ts'
 import type { ScoreChanges } from './useScoreChanges.ts'
 
@@ -28,6 +30,7 @@ type Props = { view: GameView; scoreChanges: ScoreChanges; hasBuzzers: boolean }
 export function ScoresOnBoard({ view, scoreChanges: { changes, settle }, hasBuzzers }: Props) {
   const { players, state, isAnswerComing } = view
   const { open, final } = state
+  const leaders = leadersOf(state.scores)
   return (
     <ul className="board-scores">
       {players.map((name, player) => {
@@ -40,9 +43,10 @@ export function ScoresOnBoard({ view, scoreChanges: { changes, settle }, hasBuzz
           <li key={name} className={change ? verdictOf(change) : label ? 'picking' : undefined}>
             <span>{name}</span>
             <strong>
+              <ScoreFace player={player} isLeading={leaders.includes(player)} />
               {change ? (
                 <ScoreChangeOnBoard key={change.step} change={change} onEnd={() => settle(change)} />
-              ) : money(state.scores[player] ?? 0)}
+              ) : <span>{money(state.scores[player] ?? 0)}</span>}
             </strong>
             <span className="picker-label">{label || (open && turnNote(open, player, hasBuzzers))}</span>
           </li>

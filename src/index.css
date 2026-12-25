@@ -2,6 +2,7 @@
 @import './host/readingTime.css';
 @import './board/board.css';
 @import './board/answering.css';
+@import './board/scoreFace.css';
 @import './board/expansion.css';
 @import './board/moments.css';
 @import './host/options.css';

@@ -1,0 +1,12 @@
+.board-scores strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .16em;
+  max-width: 100%;
+  white-space: nowrap;
+}
+.score-face { position: relative; flex: none; width: .96em; height: 1.28em; color: var(--ink); }
+.score-face .face { position: absolute; bottom: 0; left: 0; width: 100%; height: auto; }
+.crown { position: absolute; top: 0; left: 50%; translate: -50%; width: .84em; }
+.board-scores:has(> :nth-child(6)) .score-change { font-size: .8em; }

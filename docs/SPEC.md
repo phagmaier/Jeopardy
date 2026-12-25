@@ -225,6 +225,8 @@ The user chose a purple board with gold values, paired with a paper-colored host
   - The first board and ordinary clues stay plain purple.
 - Background detail stays at the edges, away from text, and none of these looks adds a click or takes answering time. With reduced motion they look the same without moving.
 - The banner and the final's entrance play only on a screen that saw the step happen, like the [opening of a clue](#regular-clues). Refreshing, reconnecting or undoing goes straight to the current state.
+- Each score has its name's face beside it *(delegated)*. The highest score wears a crown, and so does every name tied for it. Nobody wears one while all the scores are level, as at the start.
+- The name that picks next has a gold panel that says "Picks the clue", so it can't be confused with the crown *(delegated)*. Names stay in the order they were entered, and a panel keeps its size and place when a crown or a label appears.
 - Six names, five-figure scores and negative scores fit without being cut off.
 - Meaning never depends on color alone, and animation respects the reduced motion setting.
 - The host window works by keyboard and fits a 1280 by 720 laptop screen.
