@@ -33,6 +33,8 @@ export function hasValidDailyDoubles({ dailyDoubles, steps }: Game) {
 export const hasValidOptions = ({ isHostPlaying, hasReadingTime, rules, length }: GameOptions) =>
   typeof isHostPlaying === 'boolean' && typeof hasReadingTime === 'boolean' && RULES.includes(rules) && GAME_LENGTHS.includes(length)
 
+export const tidyName = (name: string) => name.trim().replace(/\s+/g, ' ')
+
 export const comparableName = (name: string) => name.toLocaleLowerCase()
 
 export const hasValidPlayers = (players: string[]) =>

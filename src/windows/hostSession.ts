@@ -1,5 +1,6 @@
 import { markGamePlayed } from '../bank/playedGames.ts'
 import { type Game, type Move, makeMove, setHostPlaying, setReadingTime, stateOf, undoStep } from '../game/game.ts'
+import { updateSavedResult } from '../history/savedResults.ts'
 import { type BoardMessage, type HostMessage, openChannel } from './channel.ts'
 import { createDoubleClickGuard } from './doubleClickGuard.ts'
 import { createObservable } from './observable.ts'
@@ -15,6 +16,7 @@ export type RunningHost = {
   isBoardConnected: boolean
   canSave: boolean
   hasUnreadableSave: boolean
+  areResultsCurrent: boolean
 }
 
 export type HostView = { status: 'checking' } | { status: 'elsewhere' } | RunningHost
@@ -43,7 +45,8 @@ export function createHostSession() {
     const isGameSaved = saveGame(game)
     const isFinished = state?.final?.phase === 'result'
     const isPlayedMarkSaved = !game || !isFinished || markGamePlayed(game.gameNumber)
-    change({ game, canSave: isGameSaved && isPlayedMarkSaved, hasUnreadableSave: false })
+    const areResultsCurrent = !game || updateSavedResult(game, Date.now())
+    change({ game, canSave: isGameSaved && isPlayedMarkSaved, hasUnreadableSave: false, areResultsCurrent })
     send({ type: 'game', game })
   }
 
@@ -56,7 +59,7 @@ export function createHostSession() {
     return true
   }
 
-  const start = (game: Game) => setGame(game)
+  const start = (game: Game) => setGame({ ...game, id: crypto.randomUUID() })
   const undo = () => updateGame(undoStep)
   const take = (move: Move) => !isSecondClick() && updateGame(game => makeMove(game, move, Date.now()))
   const chooseHostPlaying = (isHostPlaying: boolean) => {
@@ -88,7 +91,8 @@ export function createHostSession() {
       if (data.type === 'board-opened') sendGame()
     }
     const { game, isUnreadable, canSave } = loadGame('host')
-    view.set({ status: 'running', game, isBoardConnected: false, canSave, hasUnreadableSave: isUnreadable })
+    const areResultsCurrent = !game || updateSavedResult(game, Date.now())
+    view.set({ status: 'running', game, isBoardConnected: false, canSave, hasUnreadableSave: isUnreadable, areResultsCurrent })
     sendGame()
     send({ type: 'is-board-there' })
     setInterval(() => {

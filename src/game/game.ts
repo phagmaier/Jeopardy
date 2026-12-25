@@ -57,6 +57,7 @@ export const DEFAULT_OPTIONS: GameOptions = { isHostPlaying: false, hasReadingTi
 
 export type Game = GameOptions & {
   version: 1
+  id?: string
   gameNumber: number
   players: string[]
   starter: number

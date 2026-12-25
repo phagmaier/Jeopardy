@@ -2,7 +2,7 @@ import { type FormEvent, useRef, useState } from 'react'
 import { gameNumbers } from '../bank/bank.ts'
 import { loadPlayedGames, suggestedGame } from '../bank/playedGames.ts'
 import { DEFAULT_OPTIONS, type Game, MAX_PLAYERS, MIN_PLAYERS, READING_SECONDS } from '../game/game.ts'
-import { MAX_NAME_LENGTH, createGame } from '../game/setup.ts'
+import { MAX_NAME_LENGTH, createGame, tidyName } from '../game/setup.ts'
 import { PlayerFace } from '../PlayerFace.tsx'
 import { StarterChoice } from '../StarterChoice.tsx'
 import artwork from '../spotlight.svg'
@@ -33,7 +33,7 @@ export function SetupForm({ onStart }: { onStart: (game: Game) => void }) {
   const start = (event: FormEvent) => {
     event.preventDefault()
     if (gameNumber === undefined) return setProblem('There are no games in the clue bank yet.')
-    const result = createGame(entries, starter, gameNumber, { isHostPlaying, hasReadingTime, rules, length })
+    const result = createGame(entries.map(tidyName), starter, gameNumber, { isHostPlaying, hasReadingTime, rules, length })
     if ('problem' in result) return setProblem(result.problem)
     const isReplay = playedGames.includes(gameNumber)
     if (!isReplay || confirm(`Game ${gameNumber} has been played before. Play it again?`)) onStart(result.game)

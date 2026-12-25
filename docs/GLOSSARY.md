@@ -56,6 +56,10 @@ One browser that has joined a room. Several can share a name, and a name can hav
 
 Classic or Family, chosen for a whole game before it starts. They decide what a miss costs, how long a clue lasts and who plays the final. A room's or a game's **options** are its rules, its length and whether the host is playing.
 
+## Result
+
+What is kept about one finished local game: its number, rules, length and date, and each name's score and answers. Playing the same game number twice makes two results.
+
 ## Game
 
 One numbered set of 61 clues in the bank. Playing it doesn't change it.

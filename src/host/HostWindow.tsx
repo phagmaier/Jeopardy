@@ -23,7 +23,7 @@ export function HostWindow({ session }: { session: HostSession }) {
 }
 
 function RunningHostWindow({ session, view }: { session: HostSession; view: RunningHost }) {
-  const { game, isBoardConnected, canSave, hasUnreadableSave } = view
+  const { game, isBoardConnected, canSave, hasUnreadableSave, areResultsCurrent } = view
   const [blocked, setBlocked] = useState(false)
   const openBoard = () => {
     const board = window.open('?board', 'trivia-night-board', 'popup,width=1280,height=720')
@@ -50,6 +50,11 @@ function RunningHostWindow({ session, view }: { session: HostSession; view: Runn
       {!canSave && (
         <p role="alert" className="host-warning">
           This browser can’t save the game. You can keep playing, but the game won’t survive a refresh.
+        </p>
+      )}
+      {canSave && !areResultsCurrent && (
+        <p role="alert" className="host-warning">
+          The saved results can’t be read or updated, so this game may be missing from them. The game itself isn’t affected.
         </p>
       )}
       {hasUnreadableSave && (

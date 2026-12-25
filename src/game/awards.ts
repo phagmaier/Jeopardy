@@ -3,7 +3,7 @@ import { type Game, type GameState, statesOf } from './game.ts'
 export type AwardKind = 'most-correct' | 'longest-streak' | 'biggest-comeback' | 'biggest-bet' | 'best-category' | 'fastest-buzz'
 export type Award = { kind: AwardKind; players: number[]; amount: number; category: string | null }
 
-type Answer = { player: number; isRight: boolean; bet: number | null; category: string | null }
+export type Answer = { player: number; isRight: boolean; bet: number | null; category: string | null }
 type Feat = { player: number; amount: number; category?: string }
 
 const MIN_STREAK = 2
@@ -12,7 +12,7 @@ const MIN_IN_CATEGORY = 2
 const betOn = ({ open, final }: GameState) =>
   open ? open.dailyDouble?.bet ?? null : final?.phase === 'marking' ? final.bet : null
 
-function answersIn(states: GameState[], titles: string[][]): Answer[] {
+export function answersIn(states: GameState[], categories: string[][]): Answer[] {
   return states.slice(1).flatMap(({ mark }, index) => {
     if (!mark) return []
     const before = states[index]!
@@ -21,7 +21,7 @@ function answersIn(states: GameState[], titles: string[][]): Answer[] {
       player: mark.player,
       isRight: mark.isRight,
       bet: betOn(before),
-      category: open ? titles[open.board]![open.category]! : null,
+      category: open ? categories[open.board]![open.category]! : null,
     }]
   })
 }

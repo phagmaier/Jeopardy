@@ -101,6 +101,36 @@ An answer here is any answer marked right or wrong: on a regular clue, a Daily D
 
 Names that tie share an award, and "Everyone" stands for three or more names that all tie. An award that nobody earned is left out. A name locked in by hand has no buzz to time, so a local game has no fastest buzz.
 
+### Results of past games
+
+Finished local games stay in the browser that runs the host window, so the family can look back over its game nights. Everything in this section is *(delegated)*. Online games aren't kept, because that would keep guests' names.
+
+**What is kept:** one result for each game that was started and finished: when it finished, the number of the bank game, the rules and length, and each name with its final score and how many answers it got right and missed in each topic. No clues or answers are kept.
+
+- Finishing a game adds its result. Undoing the finish removes it, and finishing again puts the new result in its place. A correction after a skipped final updates it.
+- Refreshing the finished screen changes nothing, and neither does setting up a new game.
+- Playing the same game number again is a new result.
+- An abandoned game leaves nothing behind.
+- A game that was unfinished when this was added counts once it finishes.
+
+**Who is who:** names that match are the same name, whatever the capital letters or extra spaces. "the couch" on Friday and "The Couch" on Saturday are counted together, under the latest spelling. If two different families used the same name, the host can remove the game that doesn't belong. Setup removes extra spaces from new names.
+
+An answer here is the same as for the [awards](#game-night-awards): any answer marked right or wrong on a regular clue, a Daily Double or the final. A score correction is never an answer, but it does count in a final score.
+
+| Measure | What counts |
+| --- | --- |
+| Wins | Games finished in first place. A shared win counts for every name that shares it |
+| Games | Finished games the name played |
+| Best score | The highest final score, kept apart for Classic and Family and for one and two boards, because those scores can't be compared |
+| Accuracy | Right answers out of all the name's answers, once it has given 10 |
+| Strongest topic | The topic with the highest share of right answers, among topics where the name has given at least 5. The [topic](GLOSSARY.md#topic) is used because category titles never repeat between games. If two are level, the one with more right answers counts, then the one it answered first |
+| Best streak | The most wins in a row, counting only games the name played. A shared win keeps it going |
+| Defending champion | Whoever won the game that finished last, including everyone who shared it |
+
+Names are listed by most wins, then by fewest games, then alphabetically.
+
+**Damaged results:** if the saved results can't be read, nothing is added to them or written over them. Setting up, playing and finishing work as usual, and the host window says the results aren't up to date.
+
 ### Countdown
 
 A 10-second countdown, or 15 seconds with [Family rules](#family-rules-and-shorter-games), starts by itself when a regular clue opens, and when the bet makes a Daily Double visible. If the host is playing or reading time is on, a regular clue's countdown waits at its full time for 3 seconds first, so the full answer time is still to come. A Daily Double never waits. It disappears once the answer is shown. The final clue has a 30-second countdown. Both windows show the same countdown, including after a refresh. When it runs out it changes nothing, so the host stays in charge.
@@ -261,6 +291,8 @@ A game saved before the clue bank existed resumes as game 1. If the bank no long
 The step that opens a clue records the time, and so does a bet. The buzzers and the countdown follow from those times. A buzz and a miss record the time too, for the [fastest buzz](#game-night-awards). The step that shows an answer records when the answer appears, and an answer shown in a game saved before that existed appears at once. Games saved when the host started the countdown by hand still resume, but a clue that was open at the time has no countdown. Undo it and open it again to get one.
 
 When resuming a game saved before Daily Doubles were added, the host assigns and saves positions among unopened clues. If none qualify on the first board, the first eligible clue made available by undo becomes its Daily Double.
+
+Each new game also gets an identifier, which ties it to its [result](#results-of-past-games). A game saved before that existed is recognized by its number, names, who started and the second board's Daily Doubles, which stay the same until it ends.
 
 Only the host window saves. It sends the whole saved game to the board window after each change, and holds a browser lock that keeps a second host window out.
 

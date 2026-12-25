@@ -10,6 +10,7 @@ export function parseGame(text: string | null): { game: Game; migrated: boolean 
     const game: Game = { ...DEFAULT_OPTIONS, gameNumber: 1, ...JSON.parse(text) }
     const isUsable =
       game.version === 1 &&
+      (game.id === undefined || typeof game.id === 'string') &&
       Number.isInteger(game.gameNumber) &&
       hasValidOptions(game) &&
       hasValidPlayers(game.players) &&
