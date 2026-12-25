@@ -1,0 +1,35 @@
+import { AnswerCountdown } from '../AnswerCountdown.tsx'
+import { BuzzerStatus } from '../BuzzerStatus.tsx'
+import { Countdown } from '../Countdown.tsx'
+import { CLUE_SECONDS, MIN_BET, type OpenClue, clueValue } from '../game/game.ts'
+import { money } from '../game/money.ts'
+import type { ClueView } from '../game/view.ts'
+import { ClueText } from './ClueText.tsx'
+
+type ClueProps = { clue: ClueView; open: OpenClue; answerAt: number | null; players: string[]; hasBuzzers: boolean }
+
+export function ClueOnBoard({ clue: { title, content }, open, answerAt, players, hasBuzzers }: ClueProps) {
+  const { dailyDouble, buzzersOpenAt, answerShown, endsAt } = open
+  const picker = dailyDouble && players[dailyDouble.player]
+  if (!content) {
+    return (
+      <section className="board-clue">
+        <p>{title}</p>
+        <h1>Daily Double</h1>
+        <p>{picker}, bet <strong>{money(MIN_BET)} to {money(dailyDouble?.maximum ?? 0)}</strong></p>
+      </section>
+    )
+  }
+  return (
+    <section className="board-clue">
+      <p>{title} {dailyDouble && `· ${picker} bets`} <strong>{money(clueValue(open))}</strong></p>
+      <ClueText content={content} />
+      {hasBuzzers && !answerShown && buzzersOpenAt !== null && (
+        <p className="board-buzzers"><BuzzerStatus open={open} players={players} /></p>
+      )}
+      {!answerShown && endsAt !== null && <Countdown endsAt={endsAt} from={CLUE_SECONDS} />}
+      {answerAt !== null && <AnswerCountdown answerAt={answerAt} />}
+      {content.answer && <p className="board-answer">{content.answer.text}</p>}
+    </section>
+  )
+}
