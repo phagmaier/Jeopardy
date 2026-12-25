@@ -18,7 +18,7 @@ Required in the first version:
 
 Out of scope: solo play or computer opponents, a clue editor, clues generated during play, audio or video clues, sound effects, and accounts.
 
-Planned for later: playing from separate devices, with buzzers and web hosting. See [Online play](#online-play).
+Added after the first version: playing from separate devices, with buzzers and web hosting. See [Online play](#online-play).
 
 ## Behavior
 
