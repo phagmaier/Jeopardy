@@ -1,5 +1,7 @@
 import { afterAll, expect, test } from 'vitest'
 import { newDeviceKey } from '../../room/messages.ts'
+import { networkOf } from '../network.ts'
+import { MOST_TRIES } from '../tryLimit.ts'
 import { PASSWORD, startServer } from './testServer.ts'
 
 const { server, createRoom, connect, takeOver } = startServer()
@@ -62,10 +64,11 @@ test('nobody can take over a game that doesn’t exist', async () => {
 test('guessing the password is cut off for one network, even with the right password, and not for others', async () => {
   const { code, host, maya } = await startedGame()
   const guess = (password: string, address: string) => takeOver(code, { password, key: newDeviceKey() }, address)
-  const statuses: number[] = []
-  for (let attempt = 0; attempt < 14; attempt++) statuses.push((await guess(`guess ${attempt}`, `2001:db8:1:2::${attempt + 1}`)).status)
-  expect(statuses[0]).toBe(403)
-  expect(statuses.at(-1)).toBe(429)
+  const guessTogether = Array.from({ length: 30 }, (_, attempt) => guess(`guess ${attempt}`, `2001:db8:1:2::${attempt + 1}`))
+  const statuses = (await Promise.all(guessTogether)).map(({ status }) => status)
+  expect(statuses.filter(status => status === 403)).toHaveLength(MOST_TRIES)
+  expect(statuses.filter(status => status === 429)).toHaveLength(30 - MOST_TRIES)
+  await server.getWorker().evictDurableObject('PasswordTries', { name: networkOf('2001:db8:1:2::1') })
   expect((await guess(PASSWORD, '2001:db8:1:2:9:9:9:9')).status).toBe(429)
   expect((await guess(PASSWORD, '2001:db8:1:3::1')).status).toBe(200)
   for (const screen of [host, maya]) screen.close()

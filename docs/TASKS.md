@@ -18,7 +18,8 @@ Goal: people join from their own devices and buzz in. Spec: Online play. The use
   - Spec: Public site, Acceptance. Technical notes: [ONLINE.md](ONLINE.md)
   - Done so far: picture credits after the reveal, limits on password tries and stored devices, `pnpm deploy:online`, and [HOSTING.md](HOSTING.md). The user has put the game online and played it there, with and without the host playing and with a phone on mobile data, and it worked.
   - The host password is stored as a Worker secret, never in the repository.
-  - Still to do: check on the public address that password tries really are cut off, because Cloudflare counts them approximately and separately in each location.
+  - Checked on the public address on 2026-12-24, with the user's permission: 33 wrong passwords in about a minute were all let through, because Cloudflare's rate limit binding only counts approximately. A Durable Object now counts them exactly, and 30 tries at once are cut off after 10 in the server tests.
+  - Still to do: the user publishes the fix with `pnpm deploy:online`, then the check is repeated on the public address.
   - Done when: a run of wrong passwords is refused on the public address, and the right one works again a minute later.
 
 ## Family-night backlog

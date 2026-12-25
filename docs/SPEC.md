@@ -367,7 +367,7 @@ The local game must keep working with `pnpm start` and no internet connection, a
 
 A device is one browser. It keeps a random key, and the room recognizes the host and each player by that key, so opening the link again brings back the same screen.
 
-Without the host password nobody can create a room, because whoever hosts can see the answers. Password tries are limited to about 10 a minute from one network. A room stores up to 40 devices, so a stranger with the code can't fill it without end.
+Without the host password nobody can create a room, because whoever hosts can see the answers. Password tries are limited to 10 a minute from one network. A room stores up to 40 devices, so a stranger with the code can't fill it without end.
 
 ### Picking a clue
 

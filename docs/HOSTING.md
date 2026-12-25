@@ -37,7 +37,7 @@ The last command prints the address, which ends in `workers.dev`. Cloudflare kee
 | A player changes phone or browser | They open the link and choose their name. If the name already has a device, the host lets the new one in |
 | The host's laptop is refreshed or restarted | Open the same link in the same browser |
 | The host's laptop is gone | On another device, open the link, choose **Take over as host** and enter the password. If that device was playing, its name stays in the game without a device |
-| "Too many tries" | Wait a minute. Password tries are limited to about 10 a minute from one network |
+| "Too many tries" | Wait a minute. Password tries are limited to 10 a minute from one network, and the right password counts too |
 | "Too many devices have joined" | A room holds 40 devices. Refuse any that are waiting, or go back to the lobby and remove a name |
 
 A room is deleted 24 hours after anyone last used it.
